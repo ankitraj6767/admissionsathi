@@ -7,10 +7,10 @@ const {expandedExamIssuerHosts,expandedExamIssuerBySlug}=hostsModule.default??ho
 const load=n=>JSON.parse(readFileSync(new URL('../data/verified/exam-identities-cohort-'+n+'.json',import.meta.url),'utf8'));
 const source=load(17),review={now:new Date('2026-12-27T00:00:00Z'),cohort:17};
 const identity=s=>s.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');
-test('23 distinct source exams, 12 notices and exact issuer hosts; no collisions through cohort 17',()=>{
+test('23 distinct source exams, 14 notices and exact issuer hosts; no collisions through cohort 17',()=>{
  const d=validateExamIdentityData(source,review);
  assert.equal(d.exams.length,23);assert.equal(d.exams.filter(e=>e.examYear===2027).length,20);
- assert.equal(d.exams.reduce((n,e)=>n+e.events.length,0),12);
+ assert.equal(d.exams.reduce((n,e)=>n+e.events.length,0),14);
  assert.equal(d.exams.reduce((n,e)=>n+e.courseLinks.length,0),15);
  assert.equal(d.exams.reduce((n,e)=>n+e.institutionReferences.length,0),23);
  const all=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17].flatMap(n=>load(n).exams),keys=new Set();
@@ -42,7 +42,7 @@ test('source test scope and dates preserve distinct families and avoid fabricate
 });
 test('dry planner defers unmatched course candidates and rejects modified evidence',()=>{
  const docs={exams:[],examdates:[],courses:[]};const p=planExamIdentities('fixture',source,docs,review);const stats=summary(p);
- assert.equal(stats.identitiesToInsert,23);assert.equal(stats.eventsToInsert,12);assert.equal(stats.courseLinksToInsert,0);assert.equal(p.deferredCourseLinks.length,15);
+ assert.equal(stats.identitiesToInsert,23);assert.equal(stats.eventsToInsert,14);assert.equal(stats.courseLinksToInsert,0);assert.equal(p.deferredCourseLinks.length,15);
  const again=planExamIdentities('fixture',source,{...docs,exams:[p.inserts.find(x=>x.exam.slug==='xim-xlet').exam]},review);
  assert(again.skipped.some(e=>e.slug==='xim-xlet'));assert.notEqual(planHash(again),planHash(p));
  const bad=structuredClone(source);bad.exams[1].events[0].date='2026-04-28';assert.throws(()=>validateExamIdentityData(bad,review));

@@ -9,15 +9,15 @@ const manifest=n=>JSON.parse(readFileSync(new URL('../data/verified/exam-identit
 const medical=manifest(25),other=manifest(26);
 const row=(manifest,slug)=>manifest.exams.find(e=>e.slug===slug);
 const event=(manifest,slug,key)=>row(manifest,slug).events.find(e=>e.key===key);
-test('exact 22 medical and 15 nonmedical independent families; cumulative identity and issuer scope validated',()=>{
+test('exact 22 medical and 14 nonmedical independent families; cumulative identity and issuer scope validated',()=>{
  const rows=readOfficialExamManifests(Array.from({length:26},(_,i)=>manifest(i+1)));
- assert.equal(rows.length,757);
+ assert.equal(rows.length,756);
  assert.equal(rows.filter(e=>e.cohort===25).length,22);
- assert.equal(rows.filter(e=>e.cohort===26).length,15);
+ assert.equal(rows.filter(e=>e.cohort===26).length,14);
  assert.equal(medical.exams.reduce((n,e)=>n+e.events.length,0),75);
- assert.equal(other.exams.reduce((n,e)=>n+e.events.length,0),28);
+ assert.equal(other.exams.reduce((n,e)=>n+e.events.length,0),26);
  assert.equal(medical.exams.reduce((n,e)=>n+e.institutionReferences.length,0),20);
- assert.equal(other.exams.reduce((n,e)=>n+e.institutionReferences.length,0),15);
+ assert.equal(other.exams.reduce((n,e)=>n+e.institutionReferences.length,0),14);
  assert(medical.exams.every(e=>['Medical','Pharmacy','Nursing'].includes(e.category)));
  assert(other.exams.every(e=>!['Medical','Pharmacy','Nursing'].includes(e.category)));
  for(const e of [...medical.exams,...other.exams]){
@@ -43,7 +43,7 @@ test('medical issuer dates retain exact historical scope; distinct simultaneous 
 test('nonmedical source-only distinctions, original notices and missing exam dates',()=>{
  assert.equal(event(other,'iitism-emba-entrance','exam').date,'2026-06-14');
  assert.equal(event(other,'iitism-emba-entrance','result').tentative,true);
- assert.equal(event(other,'dpu-gbsrc-entrance','exam').date,'2027-04-11');
+ assert.equal(event(manifest(17),'dpu-aie-test','exam').date,'2027-04-11');
  assert.equal(event(other,'khalsa-llm-entrance','exam').date,'2026-08-19');
  assert.equal(event(other,'khalsa-kucet','exam').date,'2026-06-30');
  assert.equal(event(other,'juet-pget','exam').date,'2026-07-04');
@@ -60,4 +60,16 @@ test('new cohorts reject arbitrary query strings, unrelated issuer URLs and unre
   copy.exams.push(copy.exams[0]);
   assert.throws(()=>readOfficialExamManifests([copy]));
  }
+});
+
+test('issuer re-review merges DPU GBSRC duplicate into the earlier exact source family',()=>{
+ const rows=readOfficialExamManifests(Array.from({length:26},(_,i)=>manifest(i+1)));
+ const dpu=rows.filter(e=>e.identitySource==='https://gbsrc.dpu.edu.in/admissions.aspx');
+ assert.equal(dpu.length,1);assert.equal(dpu[0].slug,'dpu-aie-test');
+ assert.deepEqual(dpu[0].mode,['Online (CBT)']);
+ assert.deepEqual(dpu[0].events.map(e=>[e.key,e.date]),[['application-deadline','2027-02-28'],['exam','2027-04-11']]);
+ assert.equal(dpu[0].courseLinks[0].slug,'mba');assert.equal(dpu[0].institutionReferences[0].programmes,'MBA; Executive MBA; BBA (Hons.)');
+ assert.equal(searchOfficialExamCatalogue(parseOfficialExamFilters({q:'DPU GBSRC Entrance Test'})).total,1);
+ assert.equal(searchOfficialExamCatalogue(parseOfficialExamFilters({q:'dpu-gbsrc-entrance'})).rows[0].slug,'dpu-aie-test');
+ assert.equal(Object.hasOwn(expandedExamIssuerBySlug,'dpu-gbsrc-entrance'),false);
 });

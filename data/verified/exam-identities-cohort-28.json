@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official state and institutional admission-test families, covering nonmedical general postgraduate, management, education and physical education routes.",
+  "notes": [
+    "Unknown exact dates and modes are left absent. Original historical schedule notices do not prove occurrence. Tentative dates remain tentative.",
+    "Separate distinct entrance mechanisms only; papers, campuses, sittings and selection stages do not increase family counts. No canonical course associations or candidate identifiers.",
+    "No new query-string exceptions."
+  ],
+  "exams": [
+    {
+      "slug": "sndt-cdoe-bms-mba-cet",
+      "name": "SNDT Women’s University CDOE Common Entrance Test for BMS and MBA",
+      "shortName": "SNDT CDOE CET",
+      "examYear": 2026,
+      "conductingBody": "SNDT Women’s University",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://sndt.ac.in/",
+      "identitySource": "https://sndt.ac.in/pdf/exam-section/circular/2026/notification-regarding-bms-and-distance-common-entrance-test-cet-in-the-year-2026-27.pdf#page=1",
+      "purpose": "One institution-administered common entrance for BMS and MBA distance admission in the 2026–27 notification, for eligible candidates without relevant external CET scores. Different programme paper durations are not separate exam families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://sndt.ac.in/node/4126"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "SNDT Women’s University",
+          "programmes": "BMS; MBA (Distance)",
+          "sourceUrl": "https://sndt.ac.in/pdf/exam-section/circular/2026/notification-regarding-bms-and-distance-common-entrance-test-cet-in-the-year-2026-27.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online applications commence",
+          "date": "2026-09-10",
+          "sourceUrl": "https://sndt.ac.in/pdf/exam-section/circular/2026/notification-regarding-bms-and-distance-common-entrance-test-cet-in-the-year-2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online applications close",
+          "date": "2026-10-05",
+          "sourceUrl": "https://sndt.ac.in/pdf/exam-section/circular/2026/notification-regarding-bms-and-distance-common-entrance-test-cet-in-the-year-2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "mock-test",
+          "event": "Scheduled mock test",
+          "date": "2026-10-09",
+          "sourceUrl": "https://sndt.ac.in/pdf/exam-section/circular/2026/notification-regarding-bms-and-distance-common-entrance-test-cet-in-the-year-2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled online CET",
+          "date": "2026-10-10",
+          "sourceUrl": "https://sndt.ac.in/pdf/exam-section/circular/2026/notification-regarding-bms-and-distance-common-entrance-test-cet-in-the-year-2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled result declaration",
+          "date": "2026-10-10",
+          "sourceUrl": "https://sndt.ac.in/pdf/exam-section/circular/2026/notification-regarding-bms-and-distance-common-entrance-test-cet-in-the-year-2026-27.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sndt-mca-m-cet",
+      "name": "SNDT Women’s University MCA-M Admission Entrance Test",
+      "shortName": "SNDT MCA-M CET",
+      "examYear": 2026,
+      "conductingBody": "SNDT Women’s University",
+      "level": "University",
+      "category": "Computer Applications",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://sndt.ac.in/",
+      "identitySource": "https://sndt.ac.in/pdf/jdbimsrpune/announcement/2026/notice-for-mca-m-admission-entrance-test-on-23-8-26-for-ay-26-27-at-jdbimsrpune-sndtwu.pdf",
+      "purpose": "Separately named university-level management-quota MCA-M test for the Janaki Devi Bajaj Institute of Management Studies and Research Pune campus. Historical second round is one sitting of the same mechanism, not a distinct exam identity.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "SNDT Women’s University",
+          "programmes": "MCA-M (JDBIMSR Pune)",
+          "sourceUrl": "https://sndt.ac.in/pdf/jdbimsrpune/announcement/2026/notice-for-mca-m-admission-entrance-test-on-23-8-26-for-ay-26-27-at-jdbimsrpune-sndtwu.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "round-two-deadline",
+          "event": "Second-round registration deadline",
+          "date": "2026-08-22",
+          "sourceUrl": "https://sndt.ac.in/pdf/jdbimsrpune/announcement/2026/notice-for-mca-m-admission-entrance-test-on-23-8-26-for-ay-26-27-at-jdbimsrpune-sndtwu.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Second-round scheduled online test",
+          "date": "2026-08-23",
+          "sourceUrl": "https://sndt.ac.in/pdf/jdbimsrpune/announcement/2026/notice-for-mca-m-admission-entrance-test-on-23-8-26-for-ay-26-27-at-jdbimsrpune-sndtwu.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sambalpur-pg-entrance",
+      "name": "Sambalpur University Postgraduate Entrance Test",
+      "shortName": "Sambalpur PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sambalpur University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.suniv.ac.in/",
+      "identitySource": "https://eadmission.suniv.ac.in/pg/",
+      "purpose": "University-published PG regular and self-financing entrance route for specified programmes under the September 2026 admission schedule. Not the Odisha statewide CPET, and not separate exams by subject.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sambalpur University",
+          "programmes": "Specified regular and self-financing postgraduate programmes",
+          "sourceUrl": "https://eadmission.suniv.ac.in/pg/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online PG application opens",
+          "date": "2026-09-10",
+          "sourceUrl": "https://eadmission.suniv.ac.in/pg/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online PG application closes",
+          "date": "2026-09-16",
+          "sourceUrl": "https://eadmission.suniv.ac.in/pg/",
+          "tentative": false
+        },
+        {
+          "key": "hard-copy-deadline",
+          "event": "Application hard-copy submission deadline",
+          "date": "2026-09-19",
+          "sourceUrl": "https://eadmission.suniv.ac.in/pg/",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card availability begins",
+          "date": "2026-09-22",
+          "sourceUrl": "https://eadmission.suniv.ac.in/pg/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled PG entrance test",
+          "date": "2026-09-25",
+          "sourceUrl": "https://eadmission.suniv.ac.in/pg/",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled entrance result publication",
+          "date": "2026-09-28",
+          "sourceUrl": "https://eadmission.suniv.ac.in/pg/",
+          "tentative": false
+        },
+        {
+          "key": "admission",
+          "event": "Admission completion by",
+          "date": "2026-09-30",
+          "sourceUrl": "https://eadmission.suniv.ac.in/pg/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mauj-maucet",
+      "name": "Maulana Azad University Jodhpur Entrance Examination",
+      "shortName": "MAUCET",
+      "examYear": 2026,
+      "conductingBody": "Maulana Azad University, Jodhpur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.mauj.ac.in/",
+      "identitySource": "https://www.mauj.ac.in/Faculty/FacultyBABEd",
+      "purpose": "Institutional MAUCET option mentioned in the 2026–27 integrated teacher education programme eligibility pages, alongside qualifying-exam merit. Regulatory requirements may prevail; no current availability or test date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.mauj.ac.in/Faculty/FacultyBScBEd"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Maulana Azad University, Jodhpur",
+          "programmes": "B.A.-B.Ed.; B.Sc.-B.Ed.",
+          "sourceUrl": "https://www.mauj.ac.in/Faculty/FacultyBABEd"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bnmu-met",
+      "name": "Bhupendra Narayan Mandal University M.Ed. Entrance Test",
+      "shortName": "BNMU MET",
+      "examYear": 2026,
+      "conductingBody": "Bhupendra Narayan Mandal University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://bnmu.ac.in/",
+      "identitySource": "https://apid.bnmu.ac.in/files/academics-syllabus/Information%20Brochure%20%26%20Syllabus%20for%20MET-2026Caaj1.pdf#page=1",
+      "purpose": "Named M.Ed. entrance test in the 2026–28 prospectus covering two institutions. The prospectus leaves test date to later communication; no exact exam day inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://apid.bnmu.ac.in/files/academics-syllabus/Information%20Brochure%20%26%20Syllabus%20for%20MET-2026Caaj1.pdf#page=4"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bhupendra Narayan Mandal University",
+          "programmes": "M.Ed. (University Department of Education and CTE Saharsa)",
+          "sourceUrl": "https://apid.bnmu.ac.in/files/academics-syllabus/Information%20Brochure%20%26%20Syllabus%20for%20MET-2026Caaj1.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "chandigarh-bed-cet",
+      "name": "Chandigarh B.Ed. Common Entrance Test",
+      "shortName": "Chandigarh B.Ed. CET",
+      "examYear": 2026,
+      "conductingBody": "Panjab University, Chandigarh",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.chandigarhbed.puchd.ac.in/",
+      "identitySource": "https://www.chandigarhbed.puchd.ac.in/importantdates.php",
+      "purpose": "Separate territorial 2026 B.Ed. admissions test for colleges affiliated with Panjab University located in Chandigarh, not the Punjab state B.Ed CET. Original published schedule is historical.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Panjab University, Chandigarh",
+          "programmes": "B.Ed. at affiliated Chandigarh colleges",
+          "sourceUrl": "https://www.chandigarhbed.puchd.ac.in/importantdates.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application form availability",
+          "date": "2026-06-10",
+          "sourceUrl": "https://www.chandigarhbed.puchd.ac.in/importantdates.php",
+          "tentative": false
+        },
+        {
+          "key": "registration-deadline",
+          "event": "Registration information submission deadline",
+          "date": "2026-06-30",
+          "sourceUrl": "https://www.chandigarhbed.puchd.ac.in/importantdates.php",
+          "tentative": false
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Online fee and form upload deadline",
+          "date": "2026-07-05",
+          "sourceUrl": "https://www.chandigarhbed.puchd.ac.in/importantdates.php",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card availability",
+          "date": "2026-07-07",
+          "sourceUrl": "https://www.chandigarhbed.puchd.ac.in/importantdates.php",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled Chandigarh B.Ed. test",
+          "date": "2026-07-12",
+          "sourceUrl": "https://www.chandigarhbed.puchd.ac.in/importantdates.php",
+          "tentative": false
+        },
+        {
+          "key": "merit-list",
+          "event": "Tentative merit list display",
+          "date": "2026-08-06",
+          "sourceUrl": "https://www.chandigarhbed.puchd.ac.in/importantdates.php",
+          "tentative": true
+        },
+        {
+          "key": "counselling",
+          "event": "First counselling",
+          "date": "2026-08-12",
+          "sourceUrl": "https://www.chandigarhbed.puchd.ac.in/importantdates.php",
+          "tentative": false,
+          "endDate": "2026-08-13"
+        }
+      ]
+    },
+    {
+      "slug": "nagaon-nupget",
+      "name": "Nagaon University Post Graduate Entrance Test",
+      "shortName": "NU-PGET",
+      "examYear": 2026,
+      "conductingBody": "Nagaon University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://nagaonuniversity.ac.in/",
+      "identitySource": "https://online.nagaonuniversity.ac.in/nupget/",
+      "purpose": "Named postgraduate entrance for the 2026–27 admission session across M.A., M.Sc. and M.Com. The exam date is explicitly tentative, and the admit-card week is not converted to a date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nagaonuniversity.ac.in/ngu_files/news/064103.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Nagaon University",
+          "programmes": "M.A.; M.Sc.; M.Com.",
+          "sourceUrl": "https://online.nagaonuniversity.ac.in/nupget/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-05-24",
+          "sourceUrl": "https://online.nagaonuniversity.ac.in/nupget/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative announced NU-PGET",
+          "date": "2026-06-13",
+          "sourceUrl": "https://online.nagaonuniversity.ac.in/nupget/",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "adbu-dbu-pget",
+      "name": "Don Bosco University Post Graduate Entrance Test",
+      "shortName": "DBU-PGET",
+      "examYear": 2026,
+      "conductingBody": "Assam Don Bosco University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://dbuniversity.ac.in/",
+      "identitySource": "https://dbuniversity.ac.in/postgraduate_mca",
+      "purpose": "Named university admission test on the 2026 MCA page, also used by M.Tech and integrated MCA routes. One family regardless of subject paper or programme; no dates inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dbuniversity.ac.in/postgraduate_MTech",
+        "https://dbuniversity.ac.in/Integrated-MCA"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Assam Don Bosco University",
+          "programmes": "MCA",
+          "sourceUrl": "https://dbuniversity.ac.in/postgraduate_mca"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nielit-university-entrance",
+      "name": "NIELIT Deemed to be University Entrance Test",
+      "shortName": "NIELIT University Entrance",
+      "examYear": 2026,
+      "conductingBody": "NIELIT Deemed to be University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://nielit.ac.in/",
+      "identitySource": "https://nielit.ac.in/pdf/2026/adv2026.pdf#page=1",
+      "purpose": "University-administered entrance option across its 2026–27 admission notice and June 2026 published syllabus. Different campus/course papers are not separate families. No exact sitting date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nielit.ac.in/pdf/academics/Syllabus_of_entrance-test.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "NIELIT Deemed to be University",
+          "programmes": "Specified B.Tech, postgraduate, undergraduate, diploma and lateral-entry pathways",
+          "sourceUrl": "https://nielit.ac.in/pdf/2026/adv2026.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "darrang-pget",
+      "name": "Darrang College Post Graduate Entrance Test",
+      "shortName": "Darrang PGET",
+      "examYear": 2026,
+      "conductingBody": "Darrang College (Autonomous)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://darrangcollege.ac.in/",
+      "identitySource": "https://darrangcollege.ac.in/upload/prospectus/Prospectus%202026-27.pdf#page=15",
+      "purpose": "Institution-specific postgraduate entrance named in the 2026–27 prospectus. One test family across the listed Assamese, Botany, Geography, Zoology, Chemistry and Commerce subjects.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Darrang College (Autonomous)",
+          "programmes": "Specified PG programmes",
+          "sourceUrl": "https://darrangcollege.ac.in/upload/prospectus/Prospectus%202026-27.pdf#page=15"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "arunachal-apucet",
+      "name": "Arunachal Pradesh University Common Entrance Test",
+      "shortName": "APUCET",
+      "examYear": 2026,
+      "conductingBody": "Arunachal Pradesh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.apupsg.ac.in/",
+      "identitySource": "https://www.apupsg.ac.in/wp-content/uploads/2026/06/Prosectus-2026-27.pdf#page=102",
+      "purpose": "Named university postgraduate admission test, an alternative to CUET PG for the specified 2026–27 programmes. Written test and interview are selection stages of one family. Calendar dates represent the original issuer window, not proof of occurrence or a later revision.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.apupsg.ac.in/wp-content/uploads/2026/06/Prosectus-2026-27.pdf#page=11"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Arunachal Pradesh University",
+          "programmes": "M.A.; M.Sc.; MCA; MSW; M.Com.",
+          "sourceUrl": "https://www.apupsg.ac.in/wp-content/uploads/2026/06/Prosectus-2026-27.pdf#page=102"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original application opening",
+          "date": "2026-06-18",
+          "sourceUrl": "https://www.apupsg.ac.in/wp-content/uploads/2026/06/Prosectus-2026-27.pdf#page=11",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Original application deadline",
+          "date": "2026-07-06",
+          "sourceUrl": "https://www.apupsg.ac.in/wp-content/uploads/2026/06/Prosectus-2026-27.pdf#page=11",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Original scheduled written test window",
+          "date": "2026-07-13",
+          "sourceUrl": "https://www.apupsg.ac.in/wp-content/uploads/2026/06/Prosectus-2026-27.pdf#page=11",
+          "tentative": false,
+          "endDate": "2026-07-17"
+        },
+        {
+          "key": "interview",
+          "event": "Original scheduled interview window",
+          "date": "2026-07-18",
+          "sourceUrl": "https://www.apupsg.ac.in/wp-content/uploads/2026/06/Prosectus-2026-27.pdf#page=11",
+          "tentative": true,
+          "endDate": "2026-07-22"
+        }
+      ]
+    },
+    {
+      "slug": "arunachal-apupet",
+      "name": "Arunachal Pradesh University Ph.D. Entrance Test",
+      "shortName": "APUPET",
+      "examYear": 2026,
+      "conductingBody": "Arunachal Pradesh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.apupsg.ac.in/",
+      "identitySource": "https://www.apupsg.ac.in/wp-content/uploads/2026/06/Prosectus-2026-27.pdf#page=115",
+      "purpose": "Separate doctoral entrance named in the prospectus. A later August revision supersedes the original July calendar, so the disputed exact exam date is withheld and only the dated revised-schedule notice is recorded.",
+      "aliases": [],
+      "additionalSources": [
+        "https://apupsg.ac.in/notification-regarding-the-schedule-of-apupet-2026-and-revised-list-of-candidates-exempted-from-the-test/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Arunachal Pradesh University",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://www.apupsg.ac.in/wp-content/uploads/2026/06/Prosectus-2026-27.pdf#page=115"
+        }
+      ],
+      "events": [
+        {
+          "key": "revised-notice",
+          "event": "Revised test schedule notice published",
+          "date": "2026-08-20",
+          "sourceUrl": "https://apupsg.ac.in/notification-regarding-the-schedule-of-apupet-2026-and-revised-list-of-candidates-exempted-from-the-test/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "jbu-pg-entrance",
+      "name": "Jagannath Barooah University Postgraduate Entrance Test",
+      "shortName": "JBU PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Jagannath Barooah University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://jbu.ac.in/",
+      "identitySource": "https://www.jbu.ac.in/index.php/general-notification/732-notice-for-pg-entrance-test-2026",
+      "purpose": "University test for the specifically named M.A. Political Science and Sociology programmes. Revised July 27 admission notice distinguishes these from merit-only programmes, so no other PG course or paper is counted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://jbu.ac.in/images/e-notice/AcR_Notice_PG_Admission_2026_Revised.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Jagannath Barooah University",
+          "programmes": "M.A. Political Science; M.A. Sociology",
+          "sourceUrl": "https://www.jbu.ac.in/index.php/general-notification/732-notice-for-pg-entrance-test-2026"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled PG entrance test",
+          "date": "2026-07-25",
+          "sourceUrl": "https://www.jbu.ac.in/index.php/general-notification/732-notice-for-pg-entrance-test-2026",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "lncpe-bped-admission-test",
+      "name": "Lakshmibai National College of Physical Education B.P.Ed. Admission Test",
+      "shortName": "LNCPE B.P.Ed. Admission Test",
+      "examYear": 2026,
+      "conductingBody": "Lakshmibai National College of Physical Education, Thiruvananthapuram",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://lncpe.ac.in/",
+      "identitySource": "https://lncpe.ac.in/admission/",
+      "purpose": "Separate institutional selection test for the four-year B.P.Ed. with independently scheduled written, fitness and sport-proficiency stages. LNIPE Gwalior and Guwahati are examination centres for this notice, not additional exam families. Schedule may extend in adverse conditions.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lncpe.ac.in/wp-content/uploads/2026/05/schedule-new_page-0001.jpg"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Lakshmibai National College of Physical Education, Thiruvananthapuram",
+          "programmes": "B.P.Ed. (four-year innovative course)",
+          "sourceUrl": "https://lncpe.ac.in/admission/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled written test",
+          "date": "2026-07-09",
+          "sourceUrl": "https://lncpe.ac.in/wp-content/uploads/2026/05/schedule-new_page-0001.jpg",
+          "tentative": false
+        },
+        {
+          "key": "fitness-test",
+          "event": "Scheduled physical fitness test",
+          "date": "2026-07-10",
+          "sourceUrl": "https://lncpe.ac.in/wp-content/uploads/2026/05/schedule-new_page-0001.jpg",
+          "tentative": false
+        },
+        {
+          "key": "sport-proficiency",
+          "event": "Scheduled sports proficiency test",
+          "date": "2026-07-11",
+          "sourceUrl": "https://lncpe.ac.in/wp-content/uploads/2026/05/schedule-new_page-0001.jpg",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "lncpe-mpes-admission-test",
+      "name": "Lakshmibai National College of Physical Education MPES Admission Test",
+      "shortName": "LNCPE MPES Admission Test",
+      "examYear": 2026,
+      "conductingBody": "Lakshmibai National College of Physical Education, Thiruvananthapuram",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://lncpe.ac.in/",
+      "identitySource": "https://lncpe.ac.in/admission/",
+      "purpose": "Separate two-year MPES entrance with dedicated eligibility, written test and sports proficiency schedule distinct from the four-year B.P.Ed. test. Other examination centres are not counted independently.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lncpe.ac.in/wp-content/uploads/2026/05/MPES-ADMISSION-SCHEDULE-2026.png"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Lakshmibai National College of Physical Education, Thiruvananthapuram",
+          "programmes": "Master of Physical Education and Sports",
+          "sourceUrl": "https://lncpe.ac.in/admission/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled written test",
+          "date": "2026-07-13",
+          "sourceUrl": "https://lncpe.ac.in/wp-content/uploads/2026/05/MPES-ADMISSION-SCHEDULE-2026.png",
+          "tentative": false
+        },
+        {
+          "key": "sport-proficiency",
+          "event": "Scheduled sports proficiency test",
+          "date": "2026-07-13",
+          "sourceUrl": "https://lncpe.ac.in/wp-content/uploads/2026/05/MPES-ADMISSION-SCHEDULE-2026.png",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "uou-professional-entrance",
+      "name": "Uttarakhand Open University MBA, MCA and MTTM Entrance",
+      "shortName": "UOU MBA/MCA/MTTM Entrance",
+      "examYear": 2027,
+      "conductingBody": "Uttarakhand Open University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.uou.ac.in/",
+      "identitySource": "https://www.uou.ac.in/entrance-exam",
+      "purpose": "January 2027 intake page separately lists application routes for MBA, MCA and MTTM entrance tests. Conservatively aggregated here as one review family rather than asserting independently administered instruments without detailed schedules. Exact test dates are unconfirmed.",
+      "aliases": [],
+      "additionalSources": [
+        "https://uou.ac.in/sites/default/files/announcement-2026-12/1.About-the-University.pdf#page=5"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Uttarakhand Open University",
+          "programmes": "MBA; MCA; MTTM",
+          "sourceUrl": "https://www.uou.ac.in/entrance-exam"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dwt-college-med-entrance",
+      "name": "Dayanand Women’s Training College M.Ed. Entrance Examination",
+      "shortName": "DWT College M.Ed. Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dayanand Women’s Training College, Kanpur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://dwtcollege.ac.in/",
+      "identitySource": "https://dwtcollege.ac.in/wp-content/uploads/2026/06/MED-Entrance-pdf.pdf#page=2",
+      "purpose": "The 2026–28 prospectus explicitly describes a college-conducted M.Ed. entrance with written test and interview. Later direct-admission information may differ; no actual exam day or current status inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dwtcollege.ac.in/wp-content/uploads/2026/06/MED-Entrance-pdf.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dayanand Women’s Training College, Kanpur",
+          "programmes": "M.Ed.",
+          "sourceUrl": "https://dwtcollege.ac.in/wp-content/uploads/2026/06/MED-Entrance-pdf.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original application forms available",
+          "date": "2026-06-18",
+          "sourceUrl": "https://dwtcollege.ac.in/wp-content/uploads/2026/06/MED-Entrance-pdf.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Original application form submission deadline",
+          "date": "2026-07-15",
+          "sourceUrl": "https://dwtcollege.ac.in/wp-content/uploads/2026/06/MED-Entrance-pdf.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

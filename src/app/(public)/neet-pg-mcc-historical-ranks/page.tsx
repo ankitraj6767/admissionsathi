@@ -39,7 +39,14 @@ export default async function NeetPgMccHistoricalRanksPage({searchParams}:{searc
 
             <section className="rounded-2xl border border-line bg-card p-4 sm:p-6" aria-labelledby="mcc-pg-filter-title">
                 <h2 id="mcc-pg-filter-title" className="text-lg font-extrabold text-ink">Filter exact historical allotment groups</h2>
+                {filters.institution&&!filters.invalid?<div className="mt-3 rounded-xl border border-navy-100 bg-navy-50 p-3">
+                    <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Exact source institution filter</p>
+                    <p className="mt-1 break-words text-sm font-semibold text-ink [overflow-wrap:anywhere]">{filters.institution}</p>
+                    <p className="mt-1 text-xs text-ink-soft">Only this literal issuer institution label is included. No other campus or similarly named college is substituted.</p>
+                    <Link href={mccPgHref({...filters,institution:''},1)} className="mt-1 inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline">Clear exact institution filter</Link>
+                </div>:null}
                 <form action="/neet-pg-mcc-historical-ranks" method="get" className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {filters.institution&&!filters.invalid?<input type="hidden" name="institution" value={filters.institution}/>:null}
                     <label htmlFor="mcc-pg-search" className="min-w-0 text-sm font-bold text-ink">Search source institution name
                         <input id="mcc-pg-search" name="q" defaultValue={filters.q} maxLength={80} placeholder="e.g. Madras Medical College" className="mt-1 min-h-11 w-full rounded-xl border border-line bg-white px-3 text-sm font-medium text-ink focus-visible:ring-2 focus-visible:ring-navy-500"/>
                     </label>
@@ -71,7 +78,7 @@ export default async function NeetPgMccHistoricalRanksPage({searchParams}:{searc
                 {!result?<p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">An unrecognised or repeated filter was supplied. Reset or choose a listed value.</p>:
                     result.total===0?<p role="status" className="mt-3 rounded-xl bg-muted p-3 text-sm text-ink-soft">No source group matches those filters. Try different exact programme, quota or category selections, or a shorter institution search.</p>:<>
                         <p role="status" className="mb-4 mt-2 text-sm text-ink-soft">{fmt(result.total)} matching groups · page {result.page} of {result.pageCount}</p>
-                        <MccNeetPgRankRows key={JSON.stringify([filters.quota,filters.programme,filters.category])} rows={result.rows} scope={comparable?{quota:filters.quota,programme:filters.programme,category:filters.category}:null} sourceUrl={MCC_PG_SOURCE} pageInfo={{total:result.total,page:result.page,pageCount:result.pageCount,search:filters.q}}/>
+                        <MccNeetPgRankRows key={JSON.stringify([filters.institution,filters.quota,filters.programme,filters.category])} rows={result.rows} scope={comparable?{quota:filters.quota,programme:filters.programme,category:filters.category}:null} sourceUrl={MCC_PG_SOURCE} pageInfo={{total:result.total,page:result.page,pageCount:result.pageCount,search:filters.q}}/>
                         {result.pageCount>1&&<nav aria-label="Historical rank group pages" className="mt-4 flex items-center justify-between gap-3">
                             {result.page>1?<Link href={mccPgHref(filters,result.page-1)} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700">← Previous</Link>:<span/>}
                             <span className="text-xs text-ink-soft">Page {result.page} of {result.pageCount}</span>

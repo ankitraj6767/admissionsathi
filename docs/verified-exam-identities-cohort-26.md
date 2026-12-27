@@ -1,6 +1,6 @@
 # Cohort 26 standalone official nonmedical exam identity draft
 
-Reviewed 2026-12-28 against exact 720-family check24 baseline. Adds 15 distinct families, 28 issuer milestones, 15 institutional references and zero canonical course links. Merge only after cumulative cohort25 deduplication.
+Reviewed 2026-12-28 against exact 720-family check24 baseline. After 2026-12-28 issuer re-review, adds 14 distinct families, 26 issuer milestones, 14 institutional references and zero canonical course links. Merge only after cumulative cohort25 deduplication.
 
 ## Official evidence pins
 
@@ -30,8 +30,8 @@ Institute-specific entrance test option for applicants without preferred externa
 - Additional: https://www.jaipuriamba.edu.in/news/mba-admissions-2027-29-at-jaipuria-institute-of-management-ghaziabad-step-by-step-process
 - Institution/programme: Jaipuria Institute of Management, Indirapuram, Ghaziabad — MBA
 
-### DPU GBSRC Entrance Test — 2027
-Named online proctored aptitude test for the Global Business School and Research Centre 2027 management intake. Separate from the design iDAT; do not infer separate tests by programme.
+### DPU GBSRC Entrance Test — 2027 (merged, not counted)
+Same 2027 DPU All India Entrance Test as cohort 17 canonical source identity `dpu-aie-test`. The issuer names one online proctored test, with one application deadline (28 February 2027) and one exam date (11 April 2027). Both dates, mode, MBA course-link candidate and expanded MBA/Executive MBA/BBA (Hons.) contextual scope are retained in cohort 17. Former source slug `dpu-gbsrc-entrance` resolves only to that canonical identity. No production DB migration or deletion.
 
 - Identity: https://gbsrc.dpu.edu.in/admissions.aspx
 - Institution/programme: Global Business School and Research Centre, Dr. D. Y. Patil Vidyapeeth — MBA; Executive MBA; BBA (Hons.)

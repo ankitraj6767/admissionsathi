@@ -1,0 +1,643 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official state and institutional admission-test families, covering institutional management, engineering, social work, law and postgraduate routes.",
+  "notes": [
+    "Unknown exact dates and modes are left absent. Original historical schedule notices do not prove occurrence. Tentative dates remain tentative.",
+    "Separate distinct entrance mechanisms only; papers, campuses, sittings and selection stages do not increase family counts. No canonical course associations or candidate identifiers.",
+    "No new query-string exceptions."
+  ],
+  "exams": [
+    {
+      "slug": "csjmu-med-entrance",
+      "name": "Chhatrapati Shahu Ji Maharaj University M.Ed. Entrance Test",
+      "shortName": "CSJMU M.Ed. Entrance",
+      "examYear": 2026,
+      "conductingBody": "Chhatrapati Shahu Ji Maharaj University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://csjmu.ac.in/",
+      "identitySource": "https://csjmu.ac.in/admissions2627/brochures/med.pdf#page=2",
+      "purpose": "University campus M.Ed. entrance, separate from college-administered DWT M.Ed. admissions. Revised central admissions page identifies the test date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://csjmu.ac.in/admissions2627/",
+        "https://csjmu.ac.in/admissions2627/brochures/med.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chhatrapati Shahu Ji Maharaj University",
+          "programmes": "M.Ed. (university campus)",
+          "sourceUrl": "https://csjmu.ac.in/admissions2627/brochures/med.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled M.Ed. entrance test",
+          "date": "2026-05-29",
+          "sourceUrl": "https://csjmu.ac.in/admissions2627/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "csjmu-mca-entrance",
+      "name": "Chhatrapati Shahu Ji Maharaj University MCA Entrance Test",
+      "shortName": "CSJMU MCA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Chhatrapati Shahu Ji Maharaj University",
+      "level": "University",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://csjmu.ac.in/",
+      "identitySource": "https://csjmu.ac.in/admissions2627/",
+      "purpose": "Distinct MCA entrance scheduled separately from M.Ed. in the 2026 admissions portal.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chhatrapati Shahu Ji Maharaj University",
+          "programmes": "MCA",
+          "sourceUrl": "https://csjmu.ac.in/admissions2627/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled MCA entrance test",
+          "date": "2026-06-12",
+          "sourceUrl": "https://csjmu.ac.in/admissions2627/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "adbu-dbu-get",
+      "name": "Assam Don Bosco University Graduate Entrance Test",
+      "shortName": "DBU-GET",
+      "examYear": 2026,
+      "conductingBody": "Assam Don Bosco University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://dbuniversity.ac.in/",
+      "identitySource": "https://dbuniversity.ac.in/academics_graduate",
+      "purpose": "Named university B.Tech entrance mechanism, distinct from postgraduate DBU-PGET; lateral entry is not counted separately.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dbuniversity.ac.in/admissions_new_graduate"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Assam Don Bosco University",
+          "programmes": "B.Tech; B.Tech lateral entry",
+          "sourceUrl": "https://dbuniversity.ac.in/academics_graduate"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "adbu-integrated-mba-entrance",
+      "name": "Assam Don Bosco University Integrated MBA Entrance Examination",
+      "shortName": "ADBU Integrated MBA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Assam Don Bosco University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://dbuniversity.ac.in/",
+      "identitySource": "https://dbuniversity.ac.in/Integrated-MBA",
+      "purpose": "Integrated MBA admissions identify their own entrance examination in the 2026 prospectus; no date or mode inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dbuniversity.ac.in/pdfs/Prospectus-2026.pdf#page=63"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Assam Don Bosco University",
+          "programmes": "Integrated MBA",
+          "sourceUrl": "https://dbuniversity.ac.in/Integrated-MBA"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "psgcas-pg-entrance",
+      "name": "PSG College of Arts and Science Postgraduate Entrance Test",
+      "shortName": "PSGCAS PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "PSG College of Arts and Science, Coimbatore",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.psgcas.ac.in/",
+      "identitySource": "https://www.psgcas.ac.in/wp-content/uploads/2026/05/PG-Programme-Wise-SL-WL-PSGCAS-for-Website-2026-1.pdf#page=1",
+      "purpose": "Issuer identifies computer-based entrance selection for MSW and MJMC on the same day. Conservatively counted once across both programmes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.psgcas.ac.in/admissions/faq.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "PSG College of Arts and Science, Coimbatore",
+          "programmes": "MSW; MJMC",
+          "sourceUrl": "https://www.psgcas.ac.in/wp-content/uploads/2026/05/PG-Programme-Wise-SL-WL-PSGCAS-for-Website-2026-1.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled postgraduate computer-based entrance",
+          "date": "2026-05-27",
+          "sourceUrl": "https://www.psgcas.ac.in/wp-content/uploads/2026/05/PG-Programme-Wise-SL-WL-PSGCAS-for-Website-2026-1.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "devagiri-dsee",
+      "name": "Devagiri Social Work Entrance Examination",
+      "shortName": "DSEE",
+      "examYear": 2026,
+      "conductingBody": "St. Joseph’s College (Autonomous), Devagiri",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://sjdevagiri.ac.in/",
+      "identitySource": "https://sjdevagiri.ac.in/wp-content/uploads/2026/04/2026_MSW-MCA-Admission-Notification-2026.pdf#page=2",
+      "purpose": "Named social-work entrance distinct from the institution’s MCA examination. Original schedule explicitly provisional.",
+      "aliases": [],
+      "additionalSources": [
+        "https://sjdevagiri.ac.in/wp-content/uploads/2026/04/2026_MSW-MCA-Admission-Notification-2026.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. Joseph’s College (Autonomous), Devagiri",
+          "programmes": "MSW",
+          "sourceUrl": "https://sjdevagiri.ac.in/wp-content/uploads/2026/04/2026_MSW-MCA-Admission-Notification-2026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Provisional application opening",
+          "date": "2026-03-31",
+          "sourceUrl": "https://sjdevagiri.ac.in/wp-content/uploads/2026/04/2026_MSW-MCA-Admission-Notification-2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "application-deadline",
+          "event": "Provisional application deadline",
+          "date": "2026-05-06",
+          "sourceUrl": "https://sjdevagiri.ac.in/wp-content/uploads/2026/04/2026_MSW-MCA-Admission-Notification-2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Provisional DSEE and selection stages",
+          "date": "2026-05-07",
+          "sourceUrl": "https://sjdevagiri.ac.in/wp-content/uploads/2026/04/2026_MSW-MCA-Admission-Notification-2026.pdf#page=3",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "devagiri-mca-entrance",
+      "name": "St. Joseph’s College Devagiri MCA Entrance Examination",
+      "shortName": "Devagiri MCA Entrance",
+      "examYear": 2026,
+      "conductingBody": "St. Joseph’s College (Autonomous), Devagiri",
+      "level": "University",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://sjdevagiri.ac.in/",
+      "identitySource": "https://sjdevagiri.ac.in/mca-entrance-examination-date-08-06-2026/",
+      "purpose": "Separate objective entrance used for MCA selection; June date notice supersedes original provisional calendar.",
+      "aliases": [],
+      "additionalSources": [
+        "https://sjdevagiri.ac.in/wp-content/uploads/2026/04/2026_MSW-MCA-Admission-Notification-2026.pdf#page=2",
+        "https://sjdevagiri.ac.in/wp-content/uploads/2026/04/2026_MSW-MCA-Admission-Notification-2026.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. Joseph’s College (Autonomous), Devagiri",
+          "programmes": "MCA",
+          "sourceUrl": "https://sjdevagiri.ac.in/mca-entrance-examination-date-08-06-2026/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Announced MCA entrance examination",
+          "date": "2026-06-08",
+          "sourceUrl": "https://sjdevagiri.ac.in/mca-entrance-examination-date-08-06-2026/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "loyola-academy-pg-entrance",
+      "name": "Loyola Academy Postgraduate Online Aptitude Entrance Test",
+      "shortName": "Loyola Academy PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Loyola Academy (Autonomous), Secunderabad",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://loyolaacademy.edu.in/",
+      "identitySource": "https://loyolaacademy.edu.in/wp-content/uploads/2026/09/PG-Admission-Notification-2026-27.pdf#page=1",
+      "purpose": "One postgraduate online aptitude entrance family for the general admission schedule. Management quota dates are not mixed into this schedule.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Loyola Academy (Autonomous), Secunderabad",
+          "programmes": "M.Sc. Food Technology & Management; M.Sc. Data Science",
+          "sourceUrl": "https://loyolaacademy.edu.in/wp-content/uploads/2026/09/PG-Admission-Notification-2026-27.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-08-08",
+          "sourceUrl": "https://loyolaacademy.edu.in/wp-content/uploads/2026/09/PG-Admission-Notification-2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled online aptitude test",
+          "date": "2026-08-12",
+          "sourceUrl": "https://loyolaacademy.edu.in/wp-content/uploads/2026/09/PG-Admission-Notification-2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled interview",
+          "date": "2026-08-17",
+          "sourceUrl": "https://loyolaacademy.edu.in/wp-content/uploads/2026/09/PG-Admission-Notification-2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled provisional selection list",
+          "date": "2026-08-18",
+          "sourceUrl": "https://loyolaacademy.edu.in/wp-content/uploads/2026/09/PG-Admission-Notification-2026-27.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "vimala-msw-entrance",
+      "name": "Vimala College MSW Entrance Test",
+      "shortName": "Vimala College MSW Entrance",
+      "examYear": 2026,
+      "conductingBody": "Vimala College (Autonomous), Thrissur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://vimalacollege.edu.in/",
+      "identitySource": "https://vimalacollege.edu.in/wp-content/uploads/2026/05/MSW.pdf#page=1",
+      "purpose": "Institution-specific MSW entrance date in the 2026 admission notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Vimala College (Autonomous), Thrissur",
+          "programmes": "MSW",
+          "sourceUrl": "https://vimalacollege.edu.in/wp-content/uploads/2026/05/MSW.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-05-20",
+          "sourceUrl": "https://vimalacollege.edu.in/wp-content/uploads/2026/05/MSW.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled MSW entrance test",
+          "date": "2026-05-22",
+          "sourceUrl": "https://vimalacollege.edu.in/wp-content/uploads/2026/05/MSW.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "cswnn-msw-entrance",
+      "name": "College of Social Work Nirmala Niketan MSW Entrance Test",
+      "shortName": "Nirmala Niketan MSW Entrance",
+      "examYear": 2026,
+      "conductingBody": "College of Social Work (Autonomous), Nirmala Niketan, Mumbai",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://cswnn.edu.in/",
+      "identitySource": "https://cswnn.edu.in/MSW-Admission-Portal",
+      "purpose": "One institution-administered written entrance across the papers. Dates in the schedule may change under university directives.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cswnn.edu.in/sites/default/files/users/user23/Schedule%20of%20the%20MSW%20Admission%202026-27_0001.pdf"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "College of Social Work (Autonomous), Nirmala Niketan, Mumbai",
+          "programmes": "MSW",
+          "sourceUrl": "https://cswnn.edu.in/MSW-Admission-Portal"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-05-31",
+          "sourceUrl": "https://cswnn.edu.in/MSW-Admission-Portal",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance",
+          "date": "2026-06-17",
+          "sourceUrl": "https://cswnn.edu.in/sites/default/files/users/user23/Schedule%20of%20the%20MSW%20Admission%202026-27_0001.pdf",
+          "tentative": true
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled group discussion and interview",
+          "date": "2026-06-22",
+          "sourceUrl": "https://cswnn.edu.in/sites/default/files/users/user23/Schedule%20of%20the%20MSW%20Admission%202026-27_0001.pdf",
+          "tentative": true,
+          "endDate": "2026-06-24"
+        },
+        {
+          "key": "result",
+          "event": "Scheduled provisional merit list",
+          "date": "2026-06-25",
+          "sourceUrl": "https://cswnn.edu.in/sites/default/files/users/user23/Schedule%20of%20the%20MSW%20Admission%202026-27_0001.pdf",
+          "tentative": true
+        },
+        {
+          "key": "admission",
+          "event": "Scheduled admission window",
+          "date": "2026-06-26",
+          "sourceUrl": "https://cswnn.edu.in/sites/default/files/users/user23/Schedule%20of%20the%20MSW%20Admission%202026-27_0001.pdf",
+          "tentative": true,
+          "endDate": "2026-06-29"
+        }
+      ]
+    },
+    {
+      "slug": "nitttr-chennai-pg-entrance",
+      "name": "NITTTR Chennai Postgraduate Entrance Test",
+      "shortName": "NITTTR Chennai PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "National Institute of Technical Teachers Training and Research, Chennai",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.nitttrc.ac.in/",
+      "identitySource": "https://www.nitttrc.ac.in/admission/index.php",
+      "purpose": "Issuer publishes postgraduate Phase II entrance schedule; counted as a single family, not a new identity per programme or admission phase.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nitttrc.ac.in/admission/syllabus.php",
+        "https://www.nitttrc.ac.in/nitttr_updated/study-at-nitttr.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Technical Teachers Training and Research, Chennai",
+          "programmes": "Postgraduate admissions (M.Tech. and MBA routes)",
+          "sourceUrl": "https://www.nitttrc.ac.in/admission/index.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase-two-opening",
+          "event": "Phase II portal opening",
+          "date": "2026-08-27",
+          "sourceUrl": "https://www.nitttrc.ac.in/admission/index.php",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Phase II scheduled entrance test",
+          "date": "2026-09-01",
+          "sourceUrl": "https://www.nitttrc.ac.in/admission/index.php",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "cnlc-cnlet",
+      "name": "Chotanagpur Law Entrance Test",
+      "shortName": "CNLET",
+      "examYear": 2026,
+      "conductingBody": "Chotanagpur Law College, Ranchi",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://cnlawcollege.ac.in/",
+      "identitySource": "https://cnlawcollege.ac.in/assets/pdf/epravesh/CNLC%20-%20ePravesh%20Bulletin%202026%20LLM%20One%20Year.pdf#page=1",
+      "purpose": "Institutional CNLET in the 2026 LL.M. admission bulletin. Different LL.M. formats are not separate families. Calendar reflects original schedule, not confirmation of occurrence or revision.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.cnlawcollege.ac.in/assets/pdf/student/Academic-Calendar-LLB-LLM-2026-2027.pdf#page=2",
+        "https://www.cnlawcollege.ac.in/assets/pdf/student/Academic-Calendar-LLB-LLM-2026-2027.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chotanagpur Law College, Ranchi",
+          "programmes": "LL.M. (one-year and two-year)",
+          "sourceUrl": "https://cnlawcollege.ac.in/assets/pdf/epravesh/CNLC%20-%20ePravesh%20Bulletin%202026%20LLM%20One%20Year.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Original calendar LL.M. entrance test",
+          "date": "2026-07-19",
+          "sourceUrl": "https://www.cnlawcollege.ac.in/assets/pdf/student/Academic-Calendar-LLB-LLM-2026-2027.pdf#page=2",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Original calendar LL.M. result",
+          "date": "2026-07-31",
+          "sourceUrl": "https://www.cnlawcollege.ac.in/assets/pdf/student/Academic-Calendar-LLB-LLM-2026-2027.pdf#page=2",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "mumbai-university-llm-cet",
+      "name": "University of Mumbai LL.M. Common Entrance Test",
+      "shortName": "Mumbai University LL.M. CET",
+      "examYear": 2025,
+      "conductingBody": "University of Mumbai",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://mu.ac.in/",
+      "identitySource": "https://mu.ac.in/wp-content/uploads/2025/08/LL.M.-CET-2025-Advertisement.pdf#page=1",
+      "purpose": "Historical official 2025 LL.M. CET advertisement, not a claim about a subsequent edition or application availability.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Mumbai",
+          "programmes": "LL.M.",
+          "sourceUrl": "https://mu.ac.in/wp-content/uploads/2025/08/LL.M.-CET-2025-Advertisement.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opening",
+          "date": "2025-08-26",
+          "sourceUrl": "https://mu.ac.in/wp-content/uploads/2025/08/LL.M.-CET-2025-Advertisement.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2025-09-03",
+          "sourceUrl": "https://mu.ac.in/wp-content/uploads/2025/08/LL.M.-CET-2025-Advertisement.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled LL.M. CET",
+          "date": "2025-09-14",
+          "sourceUrl": "https://mu.ac.in/wp-content/uploads/2025/08/LL.M.-CET-2025-Advertisement.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "law-college-durgapur-msw-entrance",
+      "name": "Law College Durgapur MSW Entrance Test",
+      "shortName": "Law College Durgapur MSW Entrance",
+      "examYear": 2026,
+      "conductingBody": "Law College Durgapur (affiliated to Kazi Nazrul University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.knu.ac.in/",
+      "identitySource": "https://www.knu.ac.in/storage/announcementpages/17872069865496.pdf#page=1",
+      "purpose": "Kazi Nazrul University hosts its affiliated college’s exact MSW Phase II written test and interview notice; not a university-wide common exam.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Law College Durgapur (affiliated to Kazi Nazrul University)",
+          "programmes": "MSW",
+          "sourceUrl": "https://www.knu.ac.in/storage/announcementpages/17872069865496.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Phase II scheduled MSW written test and interview",
+          "date": "2026-08-21",
+          "sourceUrl": "https://www.knu.ac.in/storage/announcementpages/17872069865496.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dau-mtech-nongate-entrance",
+      "name": "Dhirubhai Ambani University M.Tech. Non-GATE Entrance Test",
+      "shortName": "DAU M.Tech. Non-GATE Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dhirubhai Ambani University (formerly DA-IICT)",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.daiict.ac.in/",
+      "identitySource": "https://www.daiict.ac.in/sites/default/files/other-files/MTech_ML_2026.pdf#page=10",
+      "purpose": "Separate non-GATE M.Tech. entrance option. Exact calendar only for the Machine Learning admissions brochure, not every M.Tech. pathway.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.daiict.ac.in/mtech-ict-all-india-category"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dhirubhai Ambani University (formerly DA-IICT)",
+          "programmes": "M.Tech. Machine Learning",
+          "sourceUrl": "https://www.daiict.ac.in/sites/default/files/other-files/MTech_ML_2026.pdf#page=10"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "M.Tech. Machine Learning application deadline",
+          "date": "2026-05-25",
+          "sourceUrl": "https://www.daiict.ac.in/sites/default/files/other-files/MTech_ML_2026.pdf#page=10",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled Machine Learning non-GATE entrance",
+          "date": "2026-06-26",
+          "sourceUrl": "https://www.daiict.ac.in/sites/default/files/other-files/MTech_ML_2026.pdf#page=10",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gsv-working-professional-entrance",
+      "name": "Gati Shakti Vishwavidyalaya Entrance Test",
+      "shortName": "GSV Entrance Test",
+      "examYear": 2026,
+      "conductingBody": "Gati Shakti Vishwavidyalaya",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://gsv.ac.in/",
+      "identitySource": "https://gsv.ac.in/admissionprocedure",
+      "purpose": "One conservative family for institution-administered working-professional MBA and M.Tech. entrance routes. Exact test date is not established. The same named test also appears in doctoral working-professional admissions; not counted separately.",
+      "aliases": [],
+      "additionalSources": [
+        "https://gsv.ac.in/m-tech-railway-engineering-new-template-design/",
+        "https://gsv.ac.in/mba-in-metro-rail-management-new-template-design/",
+        "https://gsv.ac.in/apply_for_admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gati Shakti Vishwavidyalaya",
+          "programmes": "M.Tech. Railway Engineering (Working Professionals); MBA Metro Rail Management (Working Professionals)",
+          "sourceUrl": "https://gsv.ac.in/admissionprocedure"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

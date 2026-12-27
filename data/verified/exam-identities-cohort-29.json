@@ -1,0 +1,605 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official institutional doctoral entrance test families, including historical 2026 and explicitly notified 2027 editions.",
+  "notes": [
+    "Universities, common entrance mechanisms and intake editions are not counted separately by discipline, component, stage or phase. Dates describe source notices, not verified occurrence or active admissions.",
+    "No candidate-level records or unsupported canonical course relations. Unknown examination dates or modes remain absent."
+  ],
+  "exams": [
+    {
+      "slug": "kerala-university-phd-gat",
+      "name": "University of Kerala Ph.D. Entrance Examination (General Aptitude Test)",
+      "shortName": "Kerala University PhD GAT",
+      "examYear": 2026,
+      "conductingBody": "University of Kerala",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.keralauniversity.ac.in/",
+      "identitySource": "https://www.keralauniversity.ac.in/pdfs/news/Notification1786681248.pdf#page=1",
+      "purpose": "University doctoral General Aptitude Test for full- or part-time research. The August notification lists revised registration and exam dates; research methodology and chosen subject portions are one exam family, distinct from Kerala CSS UG and PG tests.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.keralauniversity.ac.in/news"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Kerala",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.keralauniversity.ac.in/pdfs/news/Notification1786681248.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Applications open",
+          "date": "2026-08-14",
+          "sourceUrl": "https://www.keralauniversity.ac.in/pdfs/news/Notification1786681248.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application closing date",
+          "date": "2026-09-23",
+          "sourceUrl": "https://www.keralauniversity.ac.in/pdfs/news/Notification1786681248.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "General Aptitude Test",
+          "date": "2026-10-24",
+          "sourceUrl": "https://www.keralauniversity.ac.in/pdfs/news/Notification1786681248.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "calicut-phd-entrance",
+      "name": "University of Calicut Ph.D. Entrance Examination",
+      "shortName": "Calicut PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Calicut",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admission.uoc.ac.in/",
+      "identitySource": "https://admission.uoc.ac.in/downloads/1795849029_Latest_News_PhD3363.pdf#page=1",
+      "purpose": "Doctoral entrance examination for notified streams, separate from centralized UG/PG CU-CET. Timetable lists morning and afternoon subject sessions on one day; no separate exam identity per paper.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admission.uoc.ac.in/downloads/1795849029_Latest_News_PhD3363.pdf#page=2",
+        "https://www.cuonline.uoc.ac.in/admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Calicut",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://admission.uoc.ac.in/downloads/1795849029_Latest_News_PhD3363.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Ph.D. entrance examination",
+          "date": "2026-12-05",
+          "sourceUrl": "https://admission.uoc.ac.in/downloads/1795849029_Latest_News_PhD3363.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kannur-phd-entrance",
+      "name": "Kannur University Ph.D. Entrance Test",
+      "shortName": "Kannur University PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Kannur University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.kannuruniversity.ac.in/",
+      "identitySource": "https://newportal.kannuruniversity.ac.in/media/documents/NOTIFICATION_PhD_merged_RpGKw5D.pdf#page=3",
+      "purpose": "Doctoral entrance test under notified admission rules; subject and research methodology components are one family. Original registration window and later Education-specific re-notification are distinct milestones, no exact written-test date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://newportal.kannuruniversity.ac.in/media/documents/NOTIFICATION_PhD_merged_RpGKw5D.pdf#page=6",
+        "https://research.kannuruniversity.ac.in/upload2/phd_renotification.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kannur University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://newportal.kannuruniversity.ac.in/media/documents/NOTIFICATION_PhD_merged_RpGKw5D.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original Ph.D. registration opens",
+          "date": "2026-10-24",
+          "sourceUrl": "https://newportal.kannuruniversity.ac.in/media/documents/NOTIFICATION_PhD_merged_RpGKw5D.pdf#page=6",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Original application closing date",
+          "date": "2026-11-24",
+          "sourceUrl": "https://newportal.kannuruniversity.ac.in/media/documents/NOTIFICATION_PhD_merged_RpGKw5D.pdf#page=6",
+          "tentative": false
+        },
+        {
+          "key": "education-application-deadline",
+          "event": "Education re-notification application closing date",
+          "date": "2026-12-20",
+          "sourceUrl": "https://research.kannuruniversity.ac.in/upload2/phd_renotification.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mangalore-phd-entrance",
+      "name": "Mangalore University Ph.D. Entrance Test",
+      "shortName": "Mangalore University PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Mangalore University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://mangaloreuniversity.ac.in/",
+      "identitySource": "https://www.mangaloreuniversity.ac.in/upload/2026/news-notification/Mathematics%20Ph.D.%20Entrance%20Exam.pdf#page=1",
+      "purpose": "Doctoral entrance test at notified departments, separate from the physical education admission examination. Mathematics and Economics departmental notices specify their own dates; these are not universal dates or distinct exam identities. Exemptions depend on published rules.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.mangaloreuniversity.ac.in/upload/2026/news-notification/Ph.D.%20Entrence%20test%202026-27.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mangalore University",
+          "programmes": "Ph.D. (documented departments: Mathematics and Economics)",
+          "sourceUrl": "https://www.mangaloreuniversity.ac.in/upload/2026/news-notification/Mathematics%20Ph.D.%20Entrance%20Exam.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam-mathematics",
+          "event": "Mathematics doctoral entrance test",
+          "date": "2026-08-31T10:30:00+05:30",
+          "sourceUrl": "https://www.mangaloreuniversity.ac.in/upload/2026/news-notification/Mathematics%20Ph.D.%20Entrance%20Exam.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "interview-mathematics",
+          "event": "Mathematics doctoral interview",
+          "date": "2026-08-31T14:00:00+05:30",
+          "sourceUrl": "https://www.mangaloreuniversity.ac.in/upload/2026/news-notification/Mathematics%20Ph.D.%20Entrance%20Exam.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam-economics",
+          "event": "Economics doctoral entrance test",
+          "date": "2026-09-02T10:30:00+05:30",
+          "sourceUrl": "https://www.mangaloreuniversity.ac.in/upload/2026/news-notification/Ph.D.%20Entrence%20test%202026-27.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "shivaji-university-phd-pet",
+      "name": "Shivaji University Ph.D. Entrance Examination",
+      "shortName": "Shivaji University PET",
+      "examYear": 2026,
+      "conductingBody": "Shivaji University, Kolhapur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.unishivaji.ac.in/",
+      "identitySource": "https://www.unishivaji.ac.in/uploads/admission/2026/Oct/03-Oct/fianalTimetable.pdf",
+      "purpose": "University Ph.D. admission entrance examination. Final timetable dated 3 October 2026 lists 41 subject sittings over two days, all one institutional family; instructions explicitly require pen and OMR answer sheets.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.unishivaji.ac.in/admission/PhD-Admission-2026-2027"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Shivaji University, Kolhapur",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.unishivaji.ac.in/uploads/admission/2026/Oct/03-Oct/fianalTimetable.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Final doctoral entrance examination window",
+          "date": "2026-10-06",
+          "sourceUrl": "https://www.unishivaji.ac.in/uploads/admission/2026/Oct/03-Oct/fianalTimetable.pdf",
+          "tentative": false,
+          "endDate": "2026-10-07"
+        }
+      ]
+    },
+    {
+      "slug": "mangalayatan-jabalpur-phd-entrance",
+      "name": "Mangalayatan University Jabalpur Ph.D. Research Entrance Test",
+      "shortName": "MU Jabalpur PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Mangalayatan University, Jabalpur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.mangalayatan.ac.in/",
+      "identitySource": "https://www.mangalayatan.ac.in/phd-admission/",
+      "purpose": "Doctoral entrance test for the Jabalpur institution, not a different campus or common undergraduate test. The current doctoral admission page schedules a December online assessment; alternate labels on issuer pages refer to the one entrance family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mangalayatan University, Jabalpur",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.mangalayatan.ac.in/phd-admission/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Doctoral application closing date",
+          "date": "2026-11-29",
+          "sourceUrl": "https://www.mangalayatan.ac.in/phd-admission/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Ph.D. online entrance test",
+          "date": "2026-12-06",
+          "sourceUrl": "https://www.mangalayatan.ac.in/phd-admission/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "hits-phd-entrance",
+      "name": "Hindustan Institute of Technology and Science Ph.D. Entrance Test",
+      "shortName": "HITS PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Hindustan Institute of Technology and Science",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://hindustanuniv.ac.in/",
+      "identitySource": "https://hindustanuniv.ac.in/research/",
+      "purpose": "Separate doctoral written test for January 2027 intake, with phases in December 2026. The published phases and disciplines are grouped in one family, not HITSEEE or HITSCAT. National test exemptions remain separate.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Hindustan Institute of Technology and Science",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://hindustanuniv.ac.in/research/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam-phase1",
+          "event": "Entrance test and interview phase 1",
+          "date": "2026-12-02",
+          "sourceUrl": "https://hindustanuniv.ac.in/research/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Last date for applying",
+          "date": "2026-12-15",
+          "sourceUrl": "https://hindustanuniv.ac.in/research/",
+          "tentative": false
+        },
+        {
+          "key": "exam-phase2",
+          "event": "Entrance test and interview phase 2",
+          "date": "2026-12-21",
+          "sourceUrl": "https://hindustanuniv.ac.in/research/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "desh-bhagat-phd-pet",
+      "name": "Desh Bhagat University Ph.D. Entrance Examination",
+      "shortName": "Desh Bhagat University PET",
+      "examYear": 2026,
+      "conductingBody": "Desh Bhagat University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://deshbhagatuniversity.in/",
+      "identitySource": "https://deshbhagatuniversity.in/wp-content/uploads/2026/01/January-Entrance-importance-dates.pdf#page=1",
+      "purpose": "Official January 2026 Ph.D. entrance timetable (online examination followed by offline interview). This historical dated notice is preferred over potentially changing promotional dates; doctoral subjects grouped as one exam family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Desh Bhagat University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/01/January-Entrance-importance-dates.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online registration starts",
+          "date": "2026-01-13",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/01/January-Entrance-importance-dates.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application closing date",
+          "date": "2026-01-30",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/01/January-Entrance-importance-dates.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Online entrance examination",
+          "date": "2026-01-31T11:00:00+05:30",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/01/January-Entrance-importance-dates.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled examination result",
+          "date": "2026-02-02",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/01/January-Entrance-importance-dates.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Offline interview",
+          "date": "2026-02-07T10:00:00+05:30",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/01/January-Entrance-importance-dates.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "final-result",
+          "event": "Scheduled interview result",
+          "date": "2026-02-10",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/01/January-Entrance-importance-dates.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "marwadi-phd-entrance",
+      "name": "Marwadi University Ph.D. Entrance Examination",
+      "shortName": "Marwadi University PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Marwadi University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.marwadiuniversity.ac.in/",
+      "identitySource": "https://www.marwadiuniversity.ac.in/doctor-of-philosophy-phd/",
+      "purpose": "Official doctoral admission schedule for Winter 2026 batch. Computer-based institutional entrance and interview; exempt national-score routes are separate. All disciplines share one admission family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Marwadi University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.marwadiuniversity.ac.in/doctor-of-philosophy-phd/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Online application closing date",
+          "date": "2026-11-15",
+          "sourceUrl": "https://www.marwadiuniversity.ac.in/doctor-of-philosophy-phd/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Computer-based entrance examination",
+          "date": "2026-12-05T11:00:00+05:30",
+          "sourceUrl": "https://www.marwadiuniversity.ac.in/doctor-of-philosophy-phd/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Personal interview",
+          "date": "2026-12-05T13:00:00+05:30",
+          "sourceUrl": "https://www.marwadiuniversity.ac.in/doctor-of-philosophy-phd/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ganpat-phd-entrance",
+      "name": "Ganpat University Ph.D. Entrance Test",
+      "shortName": "Ganpat University PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Ganpat University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ganpatuniversity.ac.in/",
+      "identitySource": "https://alumni.ganpatuniversity.ac.in/f/-FEW-DAYS-LEFT-APPLY-NOW---PhD-Admissions-January-2027-Intake-60569",
+      "purpose": "Institutional entrance for January 2027 intake, announced on official Ganpat University Alumni Office dated notice on 21 November 2026. Later notice extends deadline from 21 to 28 November, while entrance date stays December 5. One doctoral family across disciplines.",
+      "aliases": [],
+      "additionalSources": [
+        "https://alumni.ganpatuniversity.ac.in/f/Ganpat-University-Announces----57701"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Ganpat University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://alumni.ganpatuniversity.ac.in/f/-FEW-DAYS-LEFT-APPLY-NOW---PhD-Admissions-January-2027-Intake-60569"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Updated application closing date",
+          "date": "2026-11-28",
+          "sourceUrl": "https://alumni.ganpatuniversity.ac.in/f/-FEW-DAYS-LEFT-APPLY-NOW---PhD-Admissions-January-2027-Intake-60569",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Ph.D. entrance test",
+          "date": "2026-12-05",
+          "sourceUrl": "https://alumni.ganpatuniversity.ac.in/f/-FEW-DAYS-LEFT-APPLY-NOW---PhD-Admissions-January-2027-Intake-60569",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "takshashila-phd-entrance",
+      "name": "Takshashila University Ph.D. Entrance Test",
+      "shortName": "Takshashila University PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Takshashila University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://takshashilauniv.ac.in/",
+      "identitySource": "https://takshashilauniv.ac.in/ph-d-admission-december-2026/",
+      "purpose": "Official December 2026 VIII batch admission notification; one institutional doctoral assessment for listed disciplines, with interview on the same day and published exemptions. No inferred test results.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Takshashila University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://takshashilauniv.ac.in/ph-d-admission-december-2026/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Normal application receipt deadline",
+          "date": "2026-12-12",
+          "sourceUrl": "https://takshashilauniv.ac.in/ph-d-admission-december-2026/",
+          "tentative": false
+        },
+        {
+          "key": "late-application-deadline",
+          "event": "Late-fee application receipt deadline",
+          "date": "2026-12-18",
+          "sourceUrl": "https://takshashilauniv.ac.in/ph-d-admission-december-2026/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Ph.D. entrance test",
+          "date": "2026-12-26T10:30:00+05:30",
+          "sourceUrl": "https://takshashilauniv.ac.in/ph-d-admission-december-2026/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Same-day interview for qualified candidates",
+          "date": "2026-12-26",
+          "sourceUrl": "https://takshashilauniv.ac.in/ph-d-admission-december-2026/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "nagaon-nuret",
+      "name": "Nagaon University Research Eligibility Test",
+      "shortName": "NURET",
+      "examYear": 2027,
+      "conductingBody": "Nagaon University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.nagaonuniversity.ac.in/",
+      "identitySource": "https://www.nagaonuniversity.ac.in/ngu_files/news/nuret-advertisement-6aede23caa50e.pdf#page=1",
+      "purpose": "Officially named NURET-2027 for doctoral admission in Botany, Chemistry, Economics, Education, English, Hindi, Sanskrit and Zoology. The dated notice provides the application deadline only; exact examination date is to be notified. No date guessed.",
+      "aliases": [],
+      "additionalSources": [
+        "https://online.nagaonuniversity.ac.in/nurat/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Nagaon University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.nagaonuniversity.ac.in/ngu_files/news/nuret-advertisement-6aede23caa50e.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "NURET 2027 advertisement date",
+          "date": "2026-11-05",
+          "sourceUrl": "https://www.nagaonuniversity.ac.in/ngu_files/news/nuret-advertisement-6aede23caa50e.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application closing date",
+          "date": "2026-11-25",
+          "sourceUrl": "https://www.nagaonuniversity.ac.in/ngu_files/news/nuret-advertisement-6aede23caa50e.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mse-phd-entrance",
+      "name": "Madras School of Economics Ph.D. Written Qualifying Test",
+      "shortName": "MSE PhD Written Test",
+      "examYear": 2026,
+      "conductingBody": "Madras School of Economics",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://mse.ac.in/",
+      "identitySource": "https://mse.ac.in/wp-content/uploads/2026/10/MSE_PhD_Admission_Dec2026_Jan2027_Advertisement-8th-October-2026.pdf#page=2",
+      "purpose": "Institutional doctoral qualifying written test for applicants without specified external test scores; one family for Economics, Management and Data Science. Written assessment and interview on 1 December are confirmed by both advertisement and programme page. Conflicting application deadlines were not imported.",
+      "aliases": [],
+      "additionalSources": [
+        "https://mse.ac.in/wp-content/uploads/2026/10/MSE_PhD_Admission_Dec2026_Jan2027_Advertisement-8th-October-2026.pdf#page=1",
+        "https://mse.ac.in/phd-admission/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Madras School of Economics",
+          "programmes": "Ph.D. Economics, Management, Data Science and interdisciplinary areas",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/10/MSE_PhD_Admission_Dec2026_Jan2027_Advertisement-8th-October-2026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Written qualifying test where applicable",
+          "date": "2026-12-01",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/10/MSE_PhD_Admission_Dec2026_Jan2027_Advertisement-8th-October-2026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Online personal interview",
+          "date": "2026-12-01",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/10/MSE_PhD_Admission_Dec2026_Jan2027_Advertisement-8th-October-2026.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

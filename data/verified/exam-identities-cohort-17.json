@@ -5,7 +5,8 @@
   "notes": [
     "Official cycle-specific evidence; dates may be historical or appointment windows, not confirmation of open applications.",
     "ATLAS business variants grouped; technical and law are separately documented; XIM distinct undergraduate law, postgraduate law, engineering and psychology tests retained.",
-    "No rounds, campuses or subject papers counted as separate families. No individual candidate information."
+    "No rounds, campuses or subject papers counted as separate families. No individual candidate information.",
+    "Source re-review: the DPU GBSRC designation previously recorded in cohort 26 describes the same 2027 DPU All India Entrance Test; merged exact issuer dates, mode and contextual programmes into this earlier canonical source identity."
   ],
   "exams": [
     {
@@ -130,11 +131,17 @@
       "conductingBody": "Dr. D. Y. Patil Vidyapeeth, Pune",
       "level": "University",
       "category": "Management",
-      "mode": [],
+      "mode": [
+        "Online (CBT)"
+      ],
       "officialWebsite": "https://gbsrc.dpu.edu.in/",
       "identitySource": "https://gbsrc.dpu.edu.in/admissions.aspx",
-      "purpose": "Institutional entrance test for Global Business School and Research Centre programmes in the 2027 admission process; distinct from DPU iDAT design admission.",
-      "aliases": [],
+      "purpose": "One DPU All India Entrance Test for the Global Business School and Research Centre 2027 management admission cycle, described by the issuer as a single online proctored aptitude test. MBA, Executive MBA and BBA (Hons.) share this source; distinct from DPU iDAT design admission.",
+      "aliases": [
+        "DPU All India Entrance Test for GBSRC",
+        "DPU GBSRC Entrance Test",
+        "dpu-gbsrc-entrance"
+      ],
       "additionalSources": [],
       "courseLinks": [
         {
@@ -147,11 +154,26 @@
       "institutionReferences": [
         {
           "name": "Dr. D. Y. Patil Vidyapeeth, Pune",
-          "programmes": "MBA programmes",
+          "programmes": "MBA; Executive MBA; BBA (Hons.)",
           "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx"
         }
       ],
-      "events": []
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Last date to apply",
+          "date": "2027-02-28",
+          "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2027-04-11",
+          "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx",
+          "tentative": false
+        }
+      ]
     },
     {
       "slug": "nbsat",

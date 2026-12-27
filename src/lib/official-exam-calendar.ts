@@ -1,5 +1,5 @@
 import 'server-only';
-import {getOfficialExamCatalogueRecords,OFFICIAL_EXAM_COUNTS,parseOfficialExamFilters,type OfficialExamRecord,type OfficialExamEvent} from './official-exam-catalogue';
+import {getOfficialExamCatalogueRecords,resolveRetiredOfficialExamSlug,OFFICIAL_EXAM_COUNTS,parseOfficialExamFilters,type OfficialExamRecord,type OfficialExamEvent} from './official-exam-catalogue';
 import {getOfficialExamEditionNotice,officialExamDisplayEvents} from './official-exam-edition-notices';
 
 export const OFFICIAL_EXAM_CALENDAR_ROUTE='/official-exam-calendar';
@@ -56,7 +56,8 @@ function exactDay(raw:unknown):string{
 export function parseOfficialExamCalendarFilters(params:Params):OfficialExamCalendarFilters{
     const core=parseOfficialExamFilters(params);
     const from=exactDay(params.from),to=exactDay(params.to);
-    const exam=typeof params.exam==='string'&&params.exam.length<=120&&exactExamSlugs.has(params.exam)?params.exam:'';
+    const resolvedExam=typeof params.exam==='string'&&params.exam.length<=120?resolveRetiredOfficialExamSlug(params.exam):'';
+    const exam=exactExamSlugs.has(resolvedExam)?resolvedExam:'';
     const year=OFFICIAL_EXAM_CALENDAR_YEARS.find(y=>String(y)===params.year);
     const timing=OFFICIAL_EXAM_CALENDAR_TIMINGS.find(t=>t===params.timing)??'';
     return {q:core.q,category:core.category,exam,year:year===undefined?'':String(year),from,to,timing,page:core.page,rangeInvalid:!!from&&!!to&&from>to};

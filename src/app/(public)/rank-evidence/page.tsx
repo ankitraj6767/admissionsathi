@@ -20,7 +20,7 @@ const routes = [
     { title: 'CUET College Predictor', summary: 'Compare the exact programme-specific CUET score and category in the relevant university allocation round. Different subject combinations or selection routes are not a single national rank.',
       pages: [{ href:'/du-cuet-historical-scores', label:'University of Delhi 2026 historical score explorer' }, { href:'/du-cuet-economics-yearly-evidence',label:'DU Economics 2025–2026 official yearly score evidence' }, { href:'/du-cuet-pg-historical-scores',label:'Separate DU CUET PG 2026 official allocation scores' }], official:{ href:'https://admission.uod.ac.in/userfiles/17072026-CutOff_UG_Round_One_compressed.pdf', label:'University of Delhi UG 2026 Round 1 minimum scores' } },
     { title: 'CAT College Predictor', summary: 'Use officially published MBA admission policies, percentile thresholds and the selection criteria of each institution. A shortlist also depends on profile and sectional requirements; a CAT percentile is not a guaranteed IIM call.',
-      pages:[{ href:'/cat-minimum-percentile-criteria', label:'Official IIM minimum CAT criteria' },{ href:'/mba-admission-policies', label:'Official MBA admission policy guide' },{ href:'/tamil-nadu-mba-historical-ranks', label:'Separate TANCET MBA historical ranks' }] },
+      pages:[{ href:'/cat-minimum-percentile-criteria', label:'Official IIM minimum CAT criteria' }, {href:'/iim-guwahati-profile-score',label:'IIM Guwahati published Stage 2 educational score'},{ href:'/mba-admission-policies', label:'Official MBA admission policy guide' },{ href:'/tamil-nadu-mba-historical-ranks', label:'Separate TANCET MBA historical ranks' }] },
     { title: 'CLAT College Predictor', summary: 'Compare CLAT UG AIR with exact NLU category, reservation and round from the consortium’s published allotment list. This is historical allocation evidence, not a marks-to-rank model or future offer.',
       pages:[{ href:'/clat-historical-ranks', label:'CLAT UG official historical ranks' },{ href:'/clat-pg-historical-ranks', label:'CLAT PG LL.M. official historical ranks' },{ href:'/law-admission-policies', label:'Official law admission policy guide' }], official:{ href:'https://clat2026.consortiumofnlus.ac.in/clat-2026/first-list.html', label:'CLAT 2026 Round 1 official allotment list' } },
 ] as const;
@@ -32,6 +32,7 @@ export default function RankEvidencePage() {
             breadcrumbs={[{label:'Home',href:'/'},{label:'Predictors',href:'/predictors'},{label:'Rank evidence'}]} />
         <div className="shell space-y-6 py-6">
             <JeeAdvancedRankEstimator />
+            <Link href="/jee-advanced-category-rank-evidence" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Explore separate official JEE Advanced category-rank evidence →</Link>
             <section aria-labelledby="other-rank-evidence">
                 <h2 id="other-rank-evidence" className="text-xl font-extrabold text-ink">Find evidence for your exam</h2>
                 <p className="mt-2 text-sm text-ink-soft">These are pathways to historical admission records or official criteria, not six trained marks-to-rank models.</p>

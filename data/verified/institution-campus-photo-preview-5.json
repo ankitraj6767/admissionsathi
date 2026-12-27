@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "institution-campus-photo-preview-5",
+  "reviewedOn": "2026-12-28",
+  "baseReviewedIdentityCommit": "b109e533f06c157e870aa79a51f343394151de50",
+  "scope": "Two distinct source-reviewed historical campus architecture photos. The exact institution, source marker, historical caption and licensed author/revision attribution are retained. Do not infer current facility or service availability.",
+  "previewPolicy": "Bounded Commons-generated 500px JPEG unchanged bytes; no APP/COM or private metadata; only exact local asset paths with CC BY-SA 4.0. No original download, reencoding, remote hotlink or unreviewed license expansion.",
+  "rows": [
+    {
+      "sourceId": "IR-O-U-0500",
+      "institutionName": "Banaras Hindu University",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.bhu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Faculty of Arts, Banaras Hindu University, Varanasi, Uttar Pradesh, India (2018) 1.jpg",
+          "caption": "Faculty of Arts building at Banaras Hindu University, Varanasi (2018)",
+          "author": "Grjsonu",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Faculty_of_Arts,_Banaras_Hindu_University,_Varanasi,_Uttar_Pradesh,_India_(2018)_1.jpg",
+          "filePageId": 72940379,
+          "filePageRevisionId": 1127573627,
+          "filePageRevisionTimestamp": "2025-12-08T07:08:22Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AFaculty_of_Arts%2C_Banaras_Hindu_University%2C_Varanasi%2C_Uttar_Pradesh%2C_India_%282018%29_1.jpg&oldid=1127573627",
+          "imageRevisionTimestamp": "2018-09-22T12:56:27Z",
+          "originalSha1": "6ad092c84c91977803d2379dfeef960a8c5c89ed",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 3072,
+            "height": 1728
+          },
+          "sourceDateLabel": "2018-08-17 13:39:14",
+          "issuerProofUrl": "https://www.bhu.ac.in/Images/files/Annual%20Report%202018-19%20English.pdf#page=71",
+          "issuerProofScope": "Official annual report §2.1.2.1 includes a Faculty of Arts building photograph and exact institution context.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Faculty_of_Arts%2C_Banaras_Hindu_University%2C_Varanasi%2C_Uttar_Pradesh%2C_India_%282018%29_1.jpg/500px-Faculty_of_Arts%2C_Banaras_Hindu_University%2C_Varanasi%2C_Uttar_Pradesh%2C_India_%282018%29_1.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort5/ir-o-u-0500.jpg",
+            "bytes": 55836,
+            "sha256": "845a66b937b036170617d86ddd109069b0fbdc4bcbc8cfd0aa8b5b2e3b76daf7",
+            "width": 500,
+            "height": 281
+          },
+          "reviewedVisualNote": "Landscape view of red-edged cream Faculty of Arts architecture and lawn; no visible identifiable people, vehicles, banners or watermarks. Independently fetched exact bytes; no JPEG APP or comment segments."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0027",
+      "institutionName": "Osmania University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.osmania.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Osmania Arts College.jpg",
+          "caption": "Historic Arts College architectural facade at Osmania University, Hyderabad (2016)",
+          "author": "Akhil.challa",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osmania_Arts_College.jpg",
+          "filePageId": 51475337,
+          "filePageRevisionId": 1248290106,
+          "filePageRevisionTimestamp": "2026-07-16T08:33:35Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AOsmania_Arts_College.jpg&oldid=1248290106",
+          "imageRevisionTimestamp": "2016-09-17T15:05:02Z",
+          "originalSha1": "18ea03ce14ccda777601d7df5e913d1631ee01a8",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 3264,
+            "height": 2448
+          },
+          "sourceDateLabel": "2016-09-17 16:14:01",
+          "issuerProofUrl": "https://www.osmania.ac.in/EventsConf2025/Arts%20College%20Conference%20Brochuer%20%282%29.pdf#page=2",
+          "issuerProofScope": "University brochure describes the Arts College’s historic pink-granite building at the new campus, subsequently University College of Arts and Social Sciences.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Osmania_Arts_College.jpg/500px-Osmania_Arts_College.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort5/ir-o-u-0027.jpg",
+            "bytes": 49549,
+            "sha256": "0e43e016b3bad5532725f71096cdca08b2457f1d3e60841c110e8228582a9998",
+            "width": 500,
+            "height": 375
+          },
+          "reviewedVisualNote": "Architectural close-up, no visible people, vehicles, banners or watermark; exact subject caption. Independently fetched exact bytes; no JPEG APP or comment segments."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "sourceId": "IR-E-U-0467",
+      "fileTitle": "File:Old library at NIT Trichy.jpg",
+      "decision": "withheld",
+      "reason": "Independent canonical 500px derivative did not match pinned byte SHA; withhold rather than substitute bytes or license scope."
+    },
+    {
+      "sourceId": "IR-O-U-0439",
+      "fileTitle": "File:College of Engineering, Guindy red building.JPG",
+      "decision": "withheld",
+      "reason": "Source thumbnail contains APP1 EXIF and independent derivative byte drift. No local publication or reencoding."
+    }
+  ]
+}

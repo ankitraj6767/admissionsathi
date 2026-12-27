@@ -1,0 +1,721 @@
+{
+  "schemaVersion": 1,
+  "state": "review-only-source-candidates-not-imported",
+  "reviewedOn": "2026-12-28",
+  "institution": {
+    "sourceId": "IR-O-U-0042",
+    "name": "University of Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "website": "https://www.uohyd.ac.in/",
+    "identityManifest": "data/verified/nirf-2025-cohort-4.json",
+    "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html"
+  },
+  "scope": "Ten exact 2026–27 issuer programme references. Source-only review; no published live Course, CollegeCourse, Exam or current admission status is asserted.",
+  "sources": [
+    {
+      "id": "prospectus",
+      "url": "https://acad.uohyd.ac.in/downloads/pros2026.PDF",
+      "kind": "PDF",
+      "sha256": "f245bfcf3af4e56cae876e9d98a0e37693a529528083419f4cf1edc6cd0e5425",
+      "reviewedOn": "2026-12-28",
+      "pdfPageCount": 419,
+      "reviewMethod": "Raw issuer document retrieved over HTTPS and inspected."
+    },
+    {
+      "id": "mca-notice",
+      "url": "https://acad.uohyd.ac.in/MCA26.html",
+      "kind": "HTML",
+      "sha256": "f92ef18ce7de27e1e8af5f43524e4dd81806852adcaf47a0f957dc16a6abe23c",
+      "reviewedOn": "2026-12-28",
+      "reviewMethod": "Raw issuer document retrieved over HTTPS and inspected."
+    },
+    {
+      "id": "mba-notice",
+      "url": "https://acad.uohyd.ac.in/mba26.html",
+      "kind": "HTML",
+      "sha256": "e7e56e81c693293075927618ae6059b775d33b72f22a4a0dd49e47f6eb1abc56",
+      "reviewedOn": "2026-12-28",
+      "reviewMethod": "Raw issuer document retrieved over HTTPS and inspected."
+    },
+    {
+      "id": "executive-notice",
+      "url": "https://acad.uohyd.ac.in/mba_em_26.html",
+      "kind": "HTML",
+      "sha256": "f09798612935de20aa1b1b47b2d3aa2a37c06a1c1484917f1e80bc251bd23b61",
+      "reviewedOn": "2026-12-28",
+      "reviewMethod": "Raw issuer document retrieved over HTTPS and inspected."
+    },
+    {
+      "id": "biotechnology-notice",
+      "url": "https://acad.uohyd.ac.in/MSBT26.html",
+      "kind": "HTML",
+      "sha256": "51840011f7380fb1d54de2fcba130f4a0ad65cdc03bb773875dd913808240316",
+      "reviewedOn": "2026-12-28",
+      "reviewMethod": "Raw issuer document retrieved over HTTPS and inspected."
+    },
+    {
+      "id": "business-analytics-department",
+      "url": "https://uohyd.ac.in/sms/mba-business-analytics/",
+      "kind": "HTML",
+      "sha256": "c53d3bb7d733ddd2ee5853db0c37f50bd61bc3aa5c89daabaca8c9589334be22",
+      "reviewedOn": "2026-12-28",
+      "reviewMethod": "Raw issuer document retrieved over HTTPS and inspected."
+    },
+    {
+      "id": "mba-department",
+      "url": "https://uohyd.ac.in/sms/mba/",
+      "kind": "HTML",
+      "sha256": "4de4232fd2e12ac93646b6bcb264b3368a54262aa4a63b281fcb7e1dc07b0c53",
+      "reviewedOn": "2026-12-28",
+      "reviewMethod": "Raw issuer document retrieved over HTTPS and inspected."
+    },
+    {
+      "id": "pg-notification",
+      "url": "https://acad.uohyd.ac.in/downloads/PG_Admission_Notification_2026.pdf",
+      "kind": "PDF",
+      "sha256": "38614ac6ab5ec5588fa45a7377063b05daf577d7f5213f3c2054a6ab17f28905",
+      "reviewedOn": "2026-12-28",
+      "pdfPageCount": 7,
+      "reviewMethod": "Raw issuer PDF retrieved and hashed; scanned page 5 text corroborated with indexed issuer PDF and the machine-readable prospectus."
+    }
+  ],
+  "programmes": [
+    {
+      "key": "mca",
+      "issuerDegreeLabel": "M.C.A.",
+      "issuerSubjectLabel": "Computer Applications",
+      "programmeTitle": "Master of Computer Applications (MCA)",
+      "level": "Postgraduate",
+      "academicIntakeCycle": "2026-27",
+      "explicitDurationSemesters": 4,
+      "explicitDurationMonths": 24,
+      "studyMode": null,
+      "studyModeEvidence": [],
+      "programmeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            39,
+            93,
+            94,
+            95
+          ]
+        },
+        {
+          "sourceId": "mca-notice"
+        }
+      ],
+      "admissionRoute": {
+        "kind": "single-exam-then-university-counselling",
+        "examFamilyCandidates": [
+          {
+            "familyCandidateSlug": "nimcet",
+            "issuerLabel": "NIMCET",
+            "editionYear": 2026,
+            "familyIdentityEvidence": "src/db/seeds/data/exam.data.ts"
+          }
+        ],
+        "selectionStages": [
+          "NIMCET 2026 rank/score",
+          "Separate UoH application and university counselling"
+        ],
+        "evidence": [
+          {
+            "sourceId": "prospectus",
+            "pdfPages": [
+              39,
+              95
+            ]
+          },
+          {
+            "sourceId": "mca-notice"
+          }
+        ]
+      },
+      "canonicalCourseCandidate": {
+        "state": "exact-reviewed-candidate-not-live-verified",
+        "slug": "mca",
+        "name": "Master of Computer Applications (MCA)",
+        "level": "Postgraduate",
+        "durationMonths": 24,
+        "categorySlug": "bca-it",
+        "reviewedIdentityEvidence": [
+          "src/db/seeds/data/course.data.ts"
+        ]
+      },
+      "canonicalIdentityReview": "Issuer notice expands the exact degree; the prospectus explicitly states two years. Seed identity matches in title, level and duration; no live relation is asserted."
+    },
+    {
+      "key": "mba-general",
+      "issuerDegreeLabel": "MBA",
+      "issuerSubjectLabel": null,
+      "programmeTitle": "MBA (General)",
+      "level": "Postgraduate",
+      "academicIntakeCycle": "2026-27",
+      "explicitDurationSemesters": 4,
+      "explicitDurationMonths": 24,
+      "studyMode": "Full-time",
+      "studyModeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            326
+          ]
+        },
+        {
+          "sourceId": "mba-department"
+        }
+      ],
+      "programmeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            39,
+            326,
+            328
+          ]
+        },
+        {
+          "sourceId": "mba-department"
+        },
+        {
+          "sourceId": "mba-notice"
+        }
+      ],
+      "admissionRoute": {
+        "kind": "alternative-exams-then-gd-interview",
+        "examFamilyCandidates": [
+          {
+            "familyCandidateSlug": "cat",
+            "issuerLabel": "CAT",
+            "editionYear": 2025,
+            "familyIdentityEvidence": "src/db/seeds/data/exam.data.ts"
+          },
+          {
+            "familyCandidateSlug": "mat",
+            "issuerLabel": "MAT",
+            "editionYear": 2025,
+            "familyIdentityEvidence": "src/db/seeds/data/exam.data.ts"
+          },
+          {
+            "familyCandidateSlug": "cmat",
+            "issuerLabel": "CMAT",
+            "editionYear": 2026,
+            "familyIdentityEvidence": "data/verified/exam-identities-cohort-1.json"
+          }
+        ],
+        "selectionStages": [
+          "One of CAT 2025, MAT 2025 or CMAT 2026 for shortlisting",
+          "Group discussion and interview"
+        ],
+        "evidence": [
+          {
+            "sourceId": "mba-notice"
+          },
+          {
+            "sourceId": "prospectus",
+            "pdfPages": [
+              39,
+              328
+            ]
+          }
+        ]
+      },
+      "canonicalCourseCandidate": {
+        "state": "exact-reviewed-candidate-not-live-verified",
+        "slug": "mba",
+        "name": "Master of Business Administration (MBA)",
+        "level": "Postgraduate",
+        "durationMonths": 24,
+        "categorySlug": "management",
+        "reviewedIdentityEvidence": [
+          "src/db/seeds/data/course.data.ts",
+          "data/verified/course-degree-families-1.json"
+        ]
+      },
+      "canonicalIdentityReview": "The issuer distinguishes the standalone general MBA from its three specialized/executive programmes; explicit two-year general degree matches the seed.",
+      "notes": [
+        "Do not substitute CAT 2026, MAT 2026 or CMAT 2027 for this intake. The institution has a separate next-cycle notice."
+      ],
+      "issuerCohortLabel": "2026–2028"
+    },
+    {
+      "key": "mba-business-analytics",
+      "issuerDegreeLabel": "MBA",
+      "issuerSubjectLabel": "BUSINESS ANALYTICS",
+      "programmeTitle": "MBA (Business Analytics)",
+      "level": "Postgraduate",
+      "academicIntakeCycle": "2026-27",
+      "explicitDurationSemesters": 4,
+      "explicitDurationMonths": 24,
+      "studyMode": null,
+      "studyModeEvidence": [],
+      "programmeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            38,
+            326,
+            328
+          ]
+        },
+        {
+          "sourceId": "business-analytics-department"
+        }
+      ],
+      "admissionRoute": {
+        "kind": "single-exam-then-gd-interview",
+        "examFamilyCandidates": [
+          {
+            "familyCandidateSlug": "cuet-pg",
+            "issuerLabel": "CUET PG",
+            "editionYear": 2026,
+            "familyIdentityEvidence": "data/verified/exam-identities-cohort-1.json",
+            "paperCodes": [
+              "COQP12"
+            ]
+          }
+        ],
+        "selectionStages": [
+          "CUET PG 2026, paper COQP12",
+          "Group discussion and personal interview"
+        ],
+        "evidence": [
+          {
+            "sourceId": "prospectus",
+            "pdfPages": [
+              38,
+              42,
+              328
+            ]
+          }
+        ]
+      },
+      "canonicalCourseCandidate": {
+        "state": "exact-reviewed-candidate-not-live-verified",
+        "slug": "mba-business-analytics",
+        "name": "MBA (Business Analytics)",
+        "level": "Postgraduate",
+        "durationMonths": 24,
+        "categorySlug": "management",
+        "reviewedIdentityEvidence": [
+          "data/verified/course-degree-families-1.json",
+          "scripts/import-verified-programmes.mjs"
+        ]
+      },
+      "canonicalIdentityReview": "Issuer department uses the exact title and explicitly states two years. Reviewed canonical family/import identity is exact; no live relation is asserted.",
+      "notes": [
+        "Different from the Business Analytics elective of MBA General. The 2026 prospectus gives proposed CUET/GD/PI weights of 60/15/25; do not substitute a generic or older university-written entrance route."
+      ]
+    },
+    {
+      "key": "mba-executive",
+      "issuerDegreeLabel": "MBA",
+      "issuerSubjectLabel": "Executive",
+      "programmeTitle": "MBA (Executive)",
+      "level": "Postgraduate",
+      "academicIntakeCycle": "2026-27",
+      "explicitDurationSemesters": 4,
+      "explicitDurationMonths": null,
+      "studyMode": "Weekend classes (Saturday and Sunday)",
+      "studyModeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            327
+          ]
+        }
+      ],
+      "programmeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            39,
+            326,
+            327,
+            328
+          ]
+        },
+        {
+          "sourceId": "executive-notice"
+        }
+      ],
+      "admissionRoute": {
+        "kind": "institution-entrance-then-interview",
+        "examFamilyCandidates": [
+          {
+            "familyCandidateSlug": "uoh-executive-mba-entrance",
+            "issuerLabel": "UoH Executive MBA entrance examination",
+            "editionYear": 2026,
+            "familyIdentityEvidence": "data/verified/exam-identities-cohort-3.json"
+          }
+        ],
+        "selectionStages": [
+          "University written entrance examination",
+          "Personal interview"
+        ],
+        "evidence": [
+          {
+            "sourceId": "prospectus",
+            "pdfPages": [
+              39,
+              328
+            ]
+          },
+          {
+            "sourceId": "executive-notice"
+          }
+        ]
+      },
+      "canonicalCourseCandidate": null,
+      "canonicalIdentityReview": "Executive weekend programme is distinct from generic MBA and the reviewed one-year MBA-PGPX. No exact canonical Course identity is established.",
+      "notes": [
+        "The notice page heading names 2026–2027 while its notification link names 2026–28. Preserve intake cycle and the explicit four semesters; do not infer calendar completion or months from the conflicting labels."
+      ]
+    },
+    {
+      "key": "msc-biotechnology",
+      "issuerDegreeLabel": "M.Sc.",
+      "issuerSubjectLabel": "Biotechnology",
+      "programmeTitle": "M.Sc. Biotechnology",
+      "level": "Postgraduate",
+      "academicIntakeCycle": "2026-27",
+      "explicitDurationSemesters": 4,
+      "explicitDurationMonths": null,
+      "studyMode": null,
+      "studyModeEvidence": [],
+      "programmeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            39
+          ]
+        },
+        {
+          "sourceId": "biotechnology-notice"
+        }
+      ],
+      "admissionRoute": {
+        "kind": "single-exam-then-university-counselling",
+        "examFamilyCandidates": [
+          {
+            "familyCandidateSlug": "gat-b",
+            "issuerLabel": "GAT-B",
+            "editionYear": 2026,
+            "familyIdentityEvidence": "data/verified/exam-identities-cohort-1.json"
+          }
+        ],
+        "selectionStages": [
+          "GAT-B 2026 score/rank",
+          "Separate UoH application and counselling"
+        ],
+        "evidence": [
+          {
+            "sourceId": "biotechnology-notice"
+          },
+          {
+            "sourceId": "prospectus",
+            "pdfPages": [
+              39
+            ]
+          },
+          {
+            "sourceId": "pg-notification",
+            "pdfPages": [
+              5
+            ]
+          }
+        ]
+      },
+      "canonicalCourseCandidate": null,
+      "canonicalIdentityReview": "No exact reviewed M.Sc. Biotechnology canonical Course identity found in the seed/import mappings. B.Tech. Biotechnology is a different qualification.",
+      "notes": [
+        "Do not map to the separately named CUET PG plant/animal biology and biotechnology programmes."
+      ]
+    },
+    {
+      "key": "msc-physics",
+      "issuerDegreeLabel": "M.SC",
+      "issuerSubjectLabel": "PHYSICS",
+      "programmeTitle": "M.Sc. Physics",
+      "level": "Postgraduate",
+      "academicIntakeCycle": "2026-27",
+      "explicitDurationSemesters": 4,
+      "explicitDurationMonths": null,
+      "studyMode": null,
+      "studyModeEvidence": [],
+      "programmeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            28
+          ]
+        }
+      ],
+      "admissionRoute": {
+        "kind": "single-exam",
+        "examFamilyCandidates": [
+          {
+            "familyCandidateSlug": "cuet-pg",
+            "issuerLabel": "CUET PG",
+            "editionYear": 2026,
+            "familyIdentityEvidence": "data/verified/exam-identities-cohort-1.json",
+            "paperCodes": [
+              "SCQP24"
+            ]
+          }
+        ],
+        "selectionStages": [
+          "CUET PG 2026, paper SCQP24",
+          "Institution programme-specific admission rules"
+        ],
+        "evidence": [
+          {
+            "sourceId": "prospectus",
+            "pdfPages": [
+              28
+            ]
+          }
+        ]
+      },
+      "canonicalCourseCandidate": null,
+      "canonicalIdentityReview": "No exact reviewed M.Sc. Physics canonical Course identity found. The reviewed B.Sc. (Hons.) Physics and generic science-related titles are not interchangeable."
+    },
+    {
+      "key": "mtech-bioinformatics",
+      "issuerDegreeLabel": "M.Tech.",
+      "issuerSubjectLabel": "Bioinformatics",
+      "programmeTitle": "M.Tech. Bioinformatics",
+      "level": "Postgraduate",
+      "academicIntakeCycle": "2026-27",
+      "explicitDurationSemesters": 4,
+      "explicitDurationMonths": null,
+      "studyMode": null,
+      "studyModeEvidence": [],
+      "programmeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            39
+          ]
+        }
+      ],
+      "admissionRoute": {
+        "kind": "gate-then-ccmt-counselling",
+        "examFamilyCandidates": [
+          {
+            "familyCandidateSlug": "gate",
+            "issuerLabel": "valid GATE score in relevant subject",
+            "editionYear": null,
+            "familyIdentityEvidence": "src/db/seeds/data/exam.data.ts"
+          }
+        ],
+        "selectionStages": [
+          "Valid GATE score in the relevant subject",
+          "CCMT counselling"
+        ],
+        "evidence": [
+          {
+            "sourceId": "prospectus",
+            "pdfPages": [
+              39
+            ]
+          },
+          {
+            "sourceId": "pg-notification",
+            "pdfPages": [
+              5
+            ]
+          }
+        ]
+      },
+      "canonicalCourseCandidate": null,
+      "canonicalIdentityReview": "No exact reviewed postgraduate Bioinformatics canonical title identified; generic M.Tech and undergraduate Bioinformatics are not equivalent.",
+      "notes": [
+        "The source row does not establish a single GATE examination edition or exact paper code. CCMT 2026 is the counselling cycle, not a claim that only GATE 2026 scores were valid."
+      ]
+    },
+    {
+      "key": "mtech-computer-science",
+      "issuerDegreeLabel": "M.Tech.",
+      "issuerSubjectLabel": "Computer Science",
+      "programmeTitle": "M.Tech. (Computer Science)",
+      "level": "Postgraduate",
+      "academicIntakeCycle": "2026-27",
+      "explicitDurationSemesters": 4,
+      "explicitDurationMonths": 24,
+      "studyMode": null,
+      "studyModeEvidence": [],
+      "programmeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            41,
+            93,
+            94,
+            95
+          ]
+        }
+      ],
+      "admissionRoute": {
+        "kind": "gate-then-ccmt-counselling",
+        "examFamilyCandidates": [
+          {
+            "familyCandidateSlug": "gate",
+            "issuerLabel": "valid GATE score",
+            "editionYear": null,
+            "familyIdentityEvidence": "src/db/seeds/data/exam.data.ts",
+            "paperCodes": [
+              "CS",
+              "DA"
+            ]
+          }
+        ],
+        "selectionStages": [
+          "Valid GATE CS or DA paper",
+          "CCMT counselling"
+        ],
+        "evidence": [
+          {
+            "sourceId": "prospectus",
+            "pdfPages": [
+              41,
+              95
+            ]
+          },
+          {
+            "sourceId": "pg-notification",
+            "pdfPages": [
+              5
+            ]
+          }
+        ]
+      },
+      "canonicalCourseCandidate": null,
+      "canonicalIdentityReview": "No exact reviewed M.Tech Computer Science canonical identity; generic M.Tech or B.Tech CSE must not stand in for the named postgraduate award.",
+      "notes": [
+        "CCMT 2026 is the counselling cycle; accepted score validity across examination editions is not asserted."
+      ]
+    },
+    {
+      "key": "mtech-artificial-intelligence",
+      "issuerDegreeLabel": "M.Tech.",
+      "issuerSubjectLabel": "Artificial Intelligence",
+      "programmeTitle": "M.Tech. (Artificial Intelligence)",
+      "level": "Postgraduate",
+      "academicIntakeCycle": "2026-27",
+      "explicitDurationSemesters": 4,
+      "explicitDurationMonths": 24,
+      "studyMode": null,
+      "studyModeEvidence": [],
+      "programmeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            41,
+            93,
+            94,
+            95
+          ]
+        }
+      ],
+      "admissionRoute": {
+        "kind": "gate-then-ccmt-counselling",
+        "examFamilyCandidates": [
+          {
+            "familyCandidateSlug": "gate",
+            "issuerLabel": "valid GATE score",
+            "editionYear": null,
+            "familyIdentityEvidence": "src/db/seeds/data/exam.data.ts",
+            "paperCodes": [
+              "CS",
+              "DA"
+            ]
+          }
+        ],
+        "selectionStages": [
+          "Valid GATE CS or DA paper",
+          "CCMT counselling"
+        ],
+        "evidence": [
+          {
+            "sourceId": "prospectus",
+            "pdfPages": [
+              41,
+              95
+            ]
+          },
+          {
+            "sourceId": "pg-notification",
+            "pdfPages": [
+              5
+            ]
+          }
+        ]
+      },
+      "canonicalCourseCandidate": null,
+      "canonicalIdentityReview": "No exact reviewed M.Tech Artificial Intelligence canonical identity. Do not merge into generic M.Tech, B.Tech AI or B.Tech AI and Data Science.",
+      "notes": [
+        "CCMT 2026 is the counselling cycle; accepted score validity across examination editions is not asserted."
+      ]
+    },
+    {
+      "key": "integrated-mtech-cse",
+      "issuerDegreeLabel": "5-year Integrated M. Tech.",
+      "issuerSubjectLabel": "Computer Science and Engineering (CSE)",
+      "programmeTitle": "5-year Integrated M.Tech. (Computer Science and Engineering)",
+      "level": "Integrated",
+      "academicIntakeCycle": "2026-27",
+      "explicitDurationSemesters": 10,
+      "explicitDurationMonths": 60,
+      "studyMode": null,
+      "studyModeEvidence": [],
+      "programmeEvidence": [
+        {
+          "sourceId": "prospectus",
+          "pdfPages": [
+            93,
+            94,
+            95
+          ]
+        }
+      ],
+      "admissionRoute": {
+        "kind": "jee-main-then-josaa-csab-counselling",
+        "examFamilyCandidates": [
+          {
+            "familyCandidateSlug": "jee-main",
+            "issuerLabel": "IIT-JEE (Mains)",
+            "editionYear": 2026,
+            "familyIdentityEvidence": "src/db/seeds/data/exam.data.ts"
+          }
+        ],
+        "selectionStages": [
+          "JEE Main 2026 in the ordinary domestic route",
+          "JoSAA/CSAB counselling"
+        ],
+        "evidence": [
+          {
+            "sourceId": "prospectus",
+            "pdfPages": [
+              94,
+              95
+            ]
+          }
+        ]
+      },
+      "canonicalCourseCandidate": null,
+      "canonicalIdentityReview": "No exact reviewed five-year Integrated M.Tech CSE canonical identity; standalone four-year B.Tech CSE and two-year M.Tech are distinct awards.",
+      "notes": [
+        "Prospectus programme-specific admission table governs this historical domestic route. Separate international routes and broader generic admission procedure wording are not mapped."
+      ]
+    }
+  ],
+  "limitations": [
+    "Explicit semester counts are retained separately from months. Months are provided only when the relevant programme duration is explicitly expressed in years by the issuer. Null means not established for this review, not zero.",
+    "Exam-family identifiers are candidate catalogue identities, not a confirmation that a current Exam edition or active institution relationship exists. The historical edition and valid-GATE uncertainty remain literal.",
+    "No current intake, fees, seat availability, study mode where unrecorded, admission guarantee or eligibility inference is included. Do not automatically import, alter or publish existing records.",
+    "The source documents describe the cited historical intake. Separate 2027 notices and undated generic programme guidance must not replace the reviewed cycle-specific routes."
+  ]
+}

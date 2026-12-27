@@ -1,6 +1,7 @@
 import 'server-only';
 import { z } from 'zod';
 import manifest from '../../data/verified/institution-campus-photo-preview-4.json';
+import manifest5 from '../../data/verified/institution-campus-photo-preview-5.json';
 import cohort1 from '../../data/verified/nirf-2025-cohort.json';
 import cohort2 from '../../data/verified/nirf-2025-cohort-2.json';
 import cohort3 from '../../data/verified/nirf-2025-cohort-3.json';
@@ -30,14 +31,14 @@ const existingPhotos=existingRows.flatMap(row=>row.photos);
 const approvedIds=new Set(['IR-P-U-0391','IR-O-U-0496','IR-P-U-0078']);
 function https(value:string){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port?u:null;}catch{return null;}}
 const domain=(u:URL)=>u.hostname.replace(/^www\./,'');
-function validPhoto(row:z.infer<typeof rowSchema>){
+function validPhoto(row:z.infer<typeof rowSchema>,cohort:4|5=4){
     const p=row.photos[0],src=https(p.sourceUrl),rev=https(p.filePageRevisionUrl),thumb=https(p.previewSourceUrl),issuer=https(p.issuerProofUrl),website=https(row.officialWebsite);
     const file=p.fileTitle.replace(/^File:/,'').replace(/ /g,'_');
     if(!src||!rev||!thumb||!issuer||!website||!/^File:.+\.jpe?g$/i.test(p.fileTitle)||src.hostname!=='commons.wikimedia.org'||src.search||src.hash||
        rev.hostname!=='commons.wikimedia.org'||rev.pathname!=='/w/index.php'||rev.hash||rev.searchParams.size!==2||rev.searchParams.get('title')!==`File:${file}`||rev.searchParams.get('oldid')!==String(p.filePageRevisionId)||
        thumb.hostname!=='thumb.wikimedia.org'||thumb.search||thumb.hash||!thumb.pathname.startsWith('/wikipedia/commons/thumb/')||
        (domain(issuer)!==domain(website)&&!domain(issuer).endsWith('.'+domain(website)))||issuer.search||(issuer.hash&&!(/\.pdf$/i.test(issuer.pathname)&&/^#page=[1-9]\d{0,3}$/.test(issuer.hash)))||
-       p.preview.path!==`/media/verified-campus-cohort4/${row.sourceId.toLowerCase()}.jpg`||Math.abs(p.preview.height-p.originalDimensions.height*500/p.originalDimensions.width)>1)return false;
+       p.preview.path!==`/media/verified-campus-cohort${cohort}/${row.sourceId.toLowerCase()}.jpg`||Math.abs(p.preview.height-p.originalDimensions.height*500/p.originalDimensions.width)>1)return false;
     try{const segments=decodeURIComponent(thumb.pathname).split('/');return decodeURIComponent(src.pathname)===`/wiki/File:${file}`&&segments.at(-2)===file&&segments.at(-1)===`500px-${file}`;}catch{return false;}
 }
 const schema=z.object({schemaVersion:z.literal(1),cohortId:z.literal('institution-campus-photo-preview-4'),reviewedOn:z.literal('2026-12-28'),baseReviewedIdentityCommit:z.literal('63d70ff97bb0b2973e60154f946c90c22f03407a'),scope:text(500),previewPolicy:text(500),rows:z.array(rowSchema).length(3),withheld:z.array(z.object({sourceId:z.literal('IR-E-U-0467'),fileTitle:z.literal('File:NITT-gate.JPG'),decision:z.literal('withheld'),reason:text(500)}).strict()).length(1)}).strict().superRefine((value,ctx)=>{
@@ -51,21 +52,49 @@ const schema=z.object({schemaVersion:z.literal(1),cohortId:z.literal('institutio
 });
 export function validateLicensedCampusPhotoOverlays(value:unknown){return schema.parse(value);}
 const reviewed=schema.safeParse(manifest);
+// The second cohort uses only these two exact paths and the same CC BY-SA 4.0 schema.
+const photo5Schema=photoSchema.extend({preview:photoSchema.shape.preview.extend({path:z.enum([
+    '/media/verified-campus-cohort5/ir-o-u-0500.jpg','/media/verified-campus-cohort5/ir-o-u-0027.jpg',
+])})});
+const row5Schema=rowSchema.extend({photos:z.tuple([photo5Schema])});
+const approved5Ids=new Set(['IR-O-U-0500','IR-O-U-0027']);
+const schema5=z.object({schemaVersion:z.literal(1),cohortId:z.literal('institution-campus-photo-preview-5'),reviewedOn:z.literal('2026-12-28'),
+    baseReviewedIdentityCommit:z.literal('b109e533f06c157e870aa79a51f343394151de50'),scope:text(500),previewPolicy:text(500),
+    rows:z.array(row5Schema).length(2),withheld:z.tuple([
+        z.object({sourceId:z.literal('IR-E-U-0467'),fileTitle:z.literal('File:Old library at NIT Trichy.jpg'),decision:z.literal('withheld'),reason:text(500)}).strict(),
+        z.object({sourceId:z.literal('IR-O-U-0439'),fileTitle:z.literal('File:College of Engineering, Guindy red building.JPG'),decision:z.literal('withheld'),reason:text(500)}).strict(),
+    ])}).strict().superRefine((value,ctx)=>{
+    if(!reviewed.success){ctx.addIssue({code:'custom',message:'Prior approved photo cohort unavailable'});return;}
+    const previous=[...existingPhotos,...reviewed.data.rows.map(row=>row.photos[0])];
+    const ids=new Set<string>(),files=new Set<number>(),paths=new Set<string>(),hashes=new Set<string>();
+    for(const row of value.rows){
+        const p=row.photos[0],matches=identities.filter(i=>i.sourceId===row.sourceId),i=matches[0],expected=manifest5.rows.find(r=>r.sourceId===row.sourceId);
+        if(!approved5Ids.has(row.sourceId)||ids.has(row.sourceId)||existingPhotoIds.has(row.sourceId)||reviewed.data.rows.some(r=>r.sourceId===row.sourceId)||matches.length!==1||!i||
+            i.name!==row.institutionName||i.city!==row.city||i.state!==row.state||i.ownership!==row.ownership||i.website!==row.officialWebsite||i.rankingSource!==row.rankingSource||
+            !expected||JSON.stringify(row)!==JSON.stringify(expected))ctx.addIssue({code:'custom',message:'Unreviewed or duplicate exact cohort 5 identity/photo'});
+        if(!validPhoto(row,5)||files.has(p.filePageId)||paths.has(p.preview.path)||hashes.has(p.preview.sha256)||
+            previous.some(x=>x.filePageId===p.filePageId||x.fileTitle===p.fileTitle||x.preview.sha256===p.preview.sha256||x.preview.path===p.preview.path))ctx.addIssue({code:'custom',message:'Unsafe or duplicate cohort 5 photo provenance'});
+        ids.add(row.sourceId);files.add(p.filePageId);paths.add(p.preview.path);hashes.add(p.preview.sha256);
+    }
+});
+export function validateLicensedCampusPhotoOverlaysCohort5(value:unknown){return schema5.parse(value);}
+const reviewed5=schema5.safeParse(manifest5);
 export type LicensedCampusPhoto=z.infer<typeof photoSchema>;
 export type LicensedCampusPhotoOverlay={photo:LicensedCampusPhoto;reviewedOn:string};
 type Profile={_id:unknown;name:string;cityName?:string|null;stateName?:string|null;ownership?:string|null;status?:string;isDeleted?:boolean;contact?:{website?:string|null}|null;dataSourceNote?:string|null};
 export function getLicensedCampusPhotoOverlay(profile:Profile):LicensedCampusPhotoOverlay|null{
-    if(!reviewed.success||!profile._id||profile.status!=='published'||profile.isDeleted!==false)return null;
-    const rows=reviewed.data.rows.filter(row=>matchesReviewedInstitutionIdentity(profile,{sourceId:row.sourceId,name:row.institutionName,city:row.city,state:row.state,website:row.officialWebsite,ownership:row.ownership},rankedSourceMarker(row.sourceId,row.rankingSource)));
-    return rows.length===1?{photo:rows[0]!.photos[0],reviewedOn:reviewed.data.reviewedOn}:null;
+    if(!profile._id||profile.status!=='published'||profile.isDeleted!==false)return null;
+    const groups=[...(reviewed.success?[reviewed.data]:[]),...(reviewed5.success?[reviewed5.data]:[])];
+    const rows=groups.flatMap(group=>group.rows.map(row=>({row,reviewedOn:group.reviewedOn}))).filter(({row})=>matchesReviewedInstitutionIdentity(profile,{sourceId:row.sourceId,name:row.institutionName,city:row.city,state:row.state,website:row.officialWebsite,ownership:row.ownership},rankedSourceMarker(row.sourceId,row.rankingSource)));
+    return rows.length===1?{photo:rows[0]!.row.photos[0],reviewedOn:rows[0]!.reviewedOn}:null;
 }
 /** Preserve editor content except an exact duplicate of the independently attributed source photo. */
 export function withoutDuplicateLicensedPhoto(items:GalleryTile[],overlay:LicensedCampusPhotoOverlay|null):GalleryTile[]{
     // Reserved local previews may appear only through an exact attributed overlay, not an arbitrary editor attachment.
-    const protectedPhotos=reviewed.success?reviewed.data.rows.map(row=>row.photos[0]):[];
+    const protectedPhotos=[...(reviewed.success?reviewed.data.rows.map(row=>row.photos[0]):[]),...(reviewed5.success?reviewed5.data.rows.map(row=>row.photos[0]):[])];
     return items.filter(item=>{
         if(item.kind!=='image')return true;
-        if(item.url.split('?')[0]!.startsWith('/media/verified-campus-cohort4/'))return false;
+        if(/^\/media\/verified-campus-cohort[45]\//.test(item.url.split('?')[0]!))return false;
         if(!overlay)return true;
         for(const p of protectedPhotos){
             const thumb=new URL(p.previewSourceUrl),parts=decodeURIComponent(thumb.pathname).split('/'),sourceDir=parts.slice(0,-1).join('/'),file=parts.at(-2)!,originalPath=parts.slice(0,-2).filter((part,index)=>!(index===3&&part==='thumb')).join('/');

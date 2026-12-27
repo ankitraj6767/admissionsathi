@@ -8,6 +8,11 @@ import cohort5 from '../../data/verified/exam-identities-cohort-5.json';
 import cohort6 from '../../data/verified/exam-identities-cohort-6.json';
 import cohort7 from '../../data/verified/exam-identities-cohort-7.json';
 import cohort8 from '../../data/verified/exam-identities-cohort-8.json';
+import cohort31 from "../../data/verified/exam-identities-cohort-31.json";
+import cohort30 from "../../data/verified/exam-identities-cohort-30.json";
+import cohort29 from "../../data/verified/exam-identities-cohort-29.json";
+import cohort28 from "../../data/verified/exam-identities-cohort-28.json";
+import cohort27 from "../../data/verified/exam-identities-cohort-27.json";
 import cohort26 from "../../data/verified/exam-identities-cohort-26.json";
 import cohort25 from "../../data/verified/exam-identities-cohort-25.json";
 import cohort24 from "../../data/verified/exam-identities-cohort-24.json";
@@ -97,8 +102,10 @@ export function readOfficialExamManifests(inputs: readonly unknown[]): OfficialE
         });
     });
 }
-const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6,cohort7,cohort8,cohort9,cohort10,cohort11,cohort12,cohort13,cohort14,cohort15,cohort16,cohort17,cohort18,cohort19,cohort20,cohort21,cohort22,cohort23,cohort24,cohort25,cohort26]);
+const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6,cohort7,cohort8,cohort9,cohort10,cohort11,cohort12,cohort13,cohort14,cohort15,cohort16,cohort17,cohort18,cohort19,cohort20,cohort21,cohort22,cohort23,cohort24,cohort25,cohort26,cohort27,cohort28,cohort29,cohort30,cohort31]);
 export function getOfficialExamCatalogueRecords(): readonly OfficialExamRecord[] { return catalogue; }
+/** One reviewed retired duplicate source slug. This is not general alias resolution. */
+export function resolveRetiredOfficialExamSlug(slug:string):string { return slug==='dpu-gbsrc-entrance'?'dpu-aie-test':slug; }
 export const OFFICIAL_EXAM_COUNTS={
     identities:catalogue.length,events:catalogue.reduce((n,e)=>n+e.events.length,0),
     courseCandidates:catalogue.reduce((n,e)=>n+e.courseLinks.length,0),

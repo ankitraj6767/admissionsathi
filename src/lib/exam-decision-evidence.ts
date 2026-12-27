@@ -17,6 +17,7 @@ const specs:Readonly<Record<string,Spec>>={
     'jee-advanced':{shortName:'JEE Advanced',primary:'jee-advanced-college-predictor',links:[
         {label:'JoSAA historical opening & closing ranks',href:'/josaa-cutoffs',source:'JoSAA • 2026 Round 5',detail:'Selected IIT programmes; compare the applicable seat type, gender pool and rank list.'},
         {label:'Separate JEE Advanced CRL planning range',href:'/rank-evidence',source:'Official 2021–2026 score–rank evidence',detail:'Planning interval conditional on CRL eligibility; not a current rank conversion, category rank or IIT seat prediction.'},
+        {label:'Separate JEE Advanced category-rank historical evidence',href:'/jee-advanced-category-rank-evidence',source:'Official JIC • 2021–2026 category tables',detail:'Distinct GEN-EWS, OBC-NCL, SC and ST lists with held-out broad historical intervals; CRL-PwD historical evidence only. Not a category conversion or admission prediction.'},
     ]},
     bitsat:{shortName:'BITSAT',links:[{label:'BITSAT official final campus and programme cutoffs',href:'/bitsat-historical-cutoffs',source:'BITS Pilani • 2025–26 and 2026–27',detail:'Published final score thresholds out of 390, with tie conditions and missing prior-year entries; no rank conversion or forecast.'}]},
     'neet-ug':{shortName:'NEET UG',primary:'neet-ug-college-predictor',links:[
@@ -32,7 +33,7 @@ const specs:Readonly<Record<string,Spec>>={
     ]},
     'cuet-ug':{shortName:'CUET UG',primary:'cuet-college-predictor',links:[{label:'DU Economics yearly UR score evidence',href:'/du-cuet-economics-yearly-evidence',source:'University of Delhi • 2025 and 2026 Round 1',detail:'Exact programme and college labels; annual score values are not equated across cycles.'}]},
     'cuet-pg':{shortName:'CUET PG',links:[{label:'DU CUET PG official historical allocation scores',href:'/du-cuet-pg-historical-scores',source:'University of Delhi • 2026–27 Round I',detail:'Five selected two-year PG programmes, exact CUET paper and separately printed C1/C2 category, not a national rank or admission probability.'}]},
-    cat:{shortName:'CAT',primary:'cat-college-predictor',policy:mbaPolicy},
+    cat:{shortName:'CAT',primary:'cat-college-predictor',policy:mbaPolicy,links:[{label:'IIM Guwahati published Stage 2 profile score',href:'/iim-guwahati-profile-score',source:'IIM Guwahati • MBA 2027–29 CAT 2026 policy',detail:'Official 65% CAT and 35% profile educational composite only; no published shortlist threshold or admission probability.'}]},
     clat:{shortName:'CLAT',primary:'clat-college-predictor',links:[
         {label:'CLAT PG LL.M. historical ranks',href:'/clat-pg-historical-ranks',source:'Consortium of NLUs • 2026 first provisional list',detail:'Separate postgraduate AIR and category-rank summaries. Match the exact reservation type, and for category rank select the exact programme/list and verify the same rank basis.'},
     ],policy:lawPolicy},

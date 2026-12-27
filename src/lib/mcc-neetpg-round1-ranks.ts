@@ -3,6 +3,7 @@ import data from '../../data/verified/mcc-neetpg-2026-round1-ranks.json';
 
 export const MCC_PG_SOURCE=data.sourceUrl;
 export const MCC_PG_SOURCE_INDEX=data.sourceIndex;
+export const MCC_PG_SOURCE_SHA256=data.sourceSha256;
 export const MCC_PG_REVIEWED=data.reviewedOn;
 export type MccRankRow={quota:string;institution:string;programme:string;allottedCategory:string;firstRank:number;lastRank:number;firstPage:number;lastPage:number;allotmentCount:number};
 // Compact reviewed dictionaries keep the source file small. The client receives
@@ -22,10 +23,11 @@ export const MCC_PG_COUNTS={
 };
 const PAGE_SIZE=24;
 type Query=Record<string,string|string[]|undefined>;
-type Filters={quota:string;programme:string;category:string;q:string;page:number;invalid:boolean};
+type Filters={quota:string;programme:string;category:string;institution:string;q:string;page:number;invalid:boolean};
 const one=(value:Query[string])=>typeof value==='string'&&value.length<=250?value:'';
 export function parseMccPgFilters(query:Query):Filters{
     const quota=one(query.quota),programme=one(query.programme),category=one(query.category),page=one(query.page);
+    const institution=typeof query.institution==='string'&&query.institution.length<=512?query.institution:'';
     const rawTerm=typeof query.q==='string'?query.q:'';
     const q=rawTerm.trim();
     const validTerm=q.length<=80&&!Array.from(q).some(char=>char.charCodeAt(0)<32||char.charCodeAt(0)===127)&&(query.q===undefined||typeof query.q==='string');
@@ -33,11 +35,13 @@ export function parseMccPgFilters(query:Query):Filters{
         quota:MCC_PG_QUOTAS.includes(quota)?quota:'',
         programme:MCC_PG_PROGRAMMES.includes(programme)?programme:'',
         category:MCC_PG_CATEGORIES.includes(category)?category:'',
+        institution:data.institutionLabels.includes(institution)?institution:'',
         q:validTerm?q:'',
         page:/^[1-9]\d{0,2}$/.test(page)?Number(page):1,
         invalid:(query.quota!==undefined&&query.quota!==''&&!MCC_PG_QUOTAS.includes(quota))||
             (query.programme!==undefined&&query.programme!==''&&!MCC_PG_PROGRAMMES.includes(programme))||
             (query.category!==undefined&&query.category!==''&&!MCC_PG_CATEGORIES.includes(category))||
+            (query.institution!==undefined&&!data.institutionLabels.includes(institution))||
             !validTerm ||(query.page!==undefined&&!/^[1-9]\d{0,2}$/.test(page)),
     };
 }
@@ -49,10 +53,11 @@ export function queryMccPgRows(filters:Filters) {
     if(filters.invalid)throw new Error('Invalid or repeated MCC filter');
     const term=filters.q.toLowerCase();
     const quotaIndex=data.quotas.indexOf(filters.quota),programmeIndex=data.programmeLabels.indexOf(filters.programme),categoryIndex=data.allottedCategories.indexOf(filters.category);
+    const exactInstitutionIndex=data.institutionLabels.indexOf(filters.institution);
     const institutions=term?new Set(data.institutionLabels.flatMap((label,index)=>label.toLowerCase().includes(term)?[index]:[])):null;
     const filtered=rows.filter(row=>(!filters.quota||row[0]===quotaIndex)&&
         (!filters.programme||row[2]===programmeIndex)&&(!filters.category||row[3]===categoryIndex)&&
-        (!institutions||institutions.has(row[1])));
+        (!filters.institution||row[1]===exactInstitutionIndex)&&(!institutions||institutions.has(row[1])));
     const pageCount=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
     const page=Math.min(Math.max(filters.page,1),pageCount);
     return {rows:filtered.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE).map(decode),total:filtered.length,page,pageCount};
@@ -62,6 +67,7 @@ export function mccPgHref(filters:Filters,page:number){
     if(filters.quota)q.set('quota',filters.quota);
     if(filters.programme)q.set('programme',filters.programme);
     if(filters.category)q.set('category',filters.category);
+    if(filters.institution)q.set('institution',filters.institution);
     if(filters.q)q.set('q',filters.q);
     if(page>1)q.set('page',String(page));
     const value=q.toString();

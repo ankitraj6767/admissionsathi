@@ -5,7 +5,8 @@
   "notes": [
     "Unknown dates and modes are left absent. Scheduled notices do not prove occurrence or current availability.",
     "Count each entrance mechanism once regardless of programmes, papers, sessions or selection stages. No canonical course links or candidate-level data.",
-    "Preserve distinct source editions, optional pathways and explicitly scoped institutional campuses."
+    "Preserve distinct source editions, optional pathways and explicitly scoped institutional campuses.",
+    "DPU GBSRC duplicate removed after issuer re-review and merged into cohort 17 dpu-aie-test; literal dates retained there."
   ],
   "exams": [
     {
@@ -154,47 +155,6 @@
         }
       ],
       "events": []
-    },
-    {
-      "slug": "dpu-gbsrc-entrance",
-      "name": "DPU All India Entrance Test for GBSRC",
-      "shortName": "DPU GBSRC Entrance Test",
-      "examYear": 2027,
-      "conductingBody": "Dr. D. Y. Patil Vidyapeeth, Pimpri, Pune",
-      "level": "University",
-      "category": "Management",
-      "mode": [
-        "Online (CBT)"
-      ],
-      "officialWebsite": "https://gbsrc.dpu.edu.in/",
-      "identitySource": "https://gbsrc.dpu.edu.in/admissions.aspx",
-      "purpose": "Named online proctored aptitude test for the Global Business School and Research Centre 2027 management intake. Separate from the design iDAT; do not infer separate tests by programme.",
-      "aliases": [],
-      "additionalSources": [],
-      "courseLinks": [],
-      "institutionReferences": [
-        {
-          "name": "Global Business School and Research Centre, Dr. D. Y. Patil Vidyapeeth",
-          "programmes": "MBA; Executive MBA; BBA (Hons.)",
-          "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx"
-        }
-      ],
-      "events": [
-        {
-          "key": "application-deadline",
-          "event": "Last date to apply",
-          "date": "2027-02-28",
-          "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx",
-          "tentative": false
-        },
-        {
-          "key": "exam",
-          "event": "Scheduled entrance test",
-          "date": "2027-04-11",
-          "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx",
-          "tentative": false
-        }
-      ]
     },
     {
       "slug": "alliance-adat",

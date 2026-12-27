@@ -2,8 +2,9 @@ import {describe,it,expect} from 'vitest';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import manifest from '../../../data/verified/institution-campus-photo-preview-4.json';
-import {getLicensedCampusPhotoOverlay,validateLicensedCampusPhotoOverlays,withoutDuplicateLicensedPhoto} from '@/lib/licensed-campus-photo-overlays';
-const profile=(row:typeof manifest.rows[number])=>({_id:'public-profile',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,contact:{website:row.officialWebsite},status:'published',isDeleted:false,dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}. Independent evidence.`});
+import manifest5 from '../../../data/verified/institution-campus-photo-preview-5.json';
+import {getLicensedCampusPhotoOverlay,validateLicensedCampusPhotoOverlays,validateLicensedCampusPhotoOverlaysCohort5,withoutDuplicateLicensedPhoto} from '@/lib/licensed-campus-photo-overlays';
+const profile=(row:typeof manifest.rows[number]|typeof manifest5.rows[number])=>({_id:'public-profile',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,contact:{website:row.officialWebsite},status:'published',isDeleted:false,dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}. Independent evidence.`});
 /** JPEG APP metadata before the first scan. Exact pinned blobs additionally prevent drift. */
 function metadataMarkers(bytes:Buffer):number[]{
  const markers:number[]=[];let i=2;
@@ -41,5 +42,35 @@ describe('reviewed exact historical campus previews',()=>{
   const path=row.photos[0]!.preview.path,other={kind:'image' as const,url:'/uploads/editor-photo.jpg'};
   expect(withoutDuplicateLicensedPhoto([{kind:'image',url:path},{kind:'image',url:path+'?v=1'},{kind:'image',url:row.photos[0]!.previewSourceUrl},other],overlay)).toEqual([other]);
   expect(withoutDuplicateLicensedPhoto([{kind:'image',url:path},other],null)).toEqual([other]);
+ });
+});
+
+describe('separate exact cohort5 metadata-safe previews',()=>{
+ it('pins precisely two additional unchanged JPEGs without APP, COM or any alternate withheld file',()=>{
+  expect(validateLicensedCampusPhotoOverlaysCohort5(manifest5).rows).toHaveLength(2);
+  expect(manifest5.rows.map(r=>r.sourceId)).toEqual(['IR-O-U-0500','IR-O-U-0027']);
+  for(const row of manifest5.rows){
+   const photo=row.photos[0]!,bytes=fs.readFileSync('public'+photo.preview.path);
+   expect(bytes.length).toBe(photo.preview.bytes);expect(createHash('sha256').update(bytes).digest('hex')).toBe(photo.preview.sha256);
+   expect(bytes.subarray(0,2).toString('hex')).toBe('ffd8');expect(bytes.subarray(-2).toString('hex')).toBe('ffd9');
+   expect(metadataMarkers(bytes)).toEqual([]);
+   expect(getLicensedCampusPhotoOverlay(profile(row))?.photo.preview.path).toBe(photo.preview.path);
+  }
+  expect(fs.existsSync('public/media/verified-campus-cohort4/ir-o-u-0500.jpg')).toBe(false);
+  for(const id of ['IR-E-U-0467','IR-O-U-0439'])expect(fs.existsSync('public/media/verified-campus-cohort5/'+id.toLowerCase()+'.jpg')).toBe(false);
+ });
+ it('rejects altered license version, prior cohort path, wrong photo, draft and unrelated source marker',()=>{
+  for(const update of [
+   (m:typeof manifest5)=>{m.rows[0]!.photos[0]!.license='CC BY-SA 2.0';},
+   (m:typeof manifest5)=>{m.rows[0]!.photos[0]!.preview.path='/media/verified-campus-cohort4/ir-o-u-0500.jpg';},
+   (m:typeof manifest5)=>{m.rows[0]!.photos[0]!.fileTitle='Unreviewed image.jpg';},
+  ]){const altered=structuredClone(manifest5);update(altered);expect(()=>validateLicensedCampusPhotoOverlaysCohort5(altered)).toThrow();}
+  const p=profile(manifest5.rows[0]!);expect(getLicensedCampusPhotoOverlay({...p,status:'draft'})).toBeNull();expect(getLicensedCampusPhotoOverlay({...p,dataSourceNote:'Unreviewed identity'})).toBeNull();
+ });
+ it('protects both local path families, exact duplicates and keeps unrelated editor images',()=>{
+  const a=manifest5.rows[0]!,b=manifest.rows[0]!,photo=a.photos[0]!,overlay=getLicensedCampusPhotoOverlay(profile(a))!;
+  const other={kind:'image' as const,url:'/uploads/other-photo.jpg'};
+  expect(withoutDuplicateLicensedPhoto([{kind:'image',url:photo.preview.path},{kind:'image',url:photo.preview.path+'?v=1'},{kind:'image',url:photo.previewSourceUrl},{kind:'image',url:b.photos[0]!.preview.path},other],overlay)).toEqual([other]);
+  expect(withoutDuplicateLicensedPhoto([{kind:'image',url:photo.preview.path},{kind:'image',url:b.photos[0]!.preview.path},other],null)).toEqual([other]);
  });
 });

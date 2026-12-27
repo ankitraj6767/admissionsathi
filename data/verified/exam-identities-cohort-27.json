@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional distinct official medical, nursing, allied-health and health research admission entrance families.",
+  "notes": [
+    "One family per independently notified entrance mechanism; joint applications, stages, subject papers, repeated sittings, quotas, qualification-only or interview-only pathways are excluded.",
+    "Older editions and scheduled dates do not establish current availability. Unspecified or contradictory exam dates are not inferred. TMC public numeric DownloadFile document identifiers are pinned literally per family; no new broad query rule, credential-bearing URL, candidate rows or canonical course link."
+  ],
+  "exams": [
+    {
+      "slug": "barc-diprp-entrance",
+      "name": "BARC Diploma in Radiological Physics Entrance Screening Test",
+      "shortName": "BARC DipRP Entrance",
+      "examYear": 2026,
+      "conductingBody": "Bhabha Atomic Research Centre",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.barc.gov.in/",
+      "identitySource": "https://www.barc.gov.in/careers/vacancy17.pdf#page=1",
+      "purpose": "Educational Post-M.Sc. diploma admission screening for non-sponsored applicants followed by interview. Recruitment, professional certification and sponsor interview-only routes are not counted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.barc.gov.in/careers/vacancy17.pdf#page=4",
+        "https://www.barc.gov.in/careers/vacancy17.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bhabha Atomic Research Centre",
+          "programmes": "Post-M.Sc. Diploma in Radiological Physics",
+          "sourceUrl": "https://www.barc.gov.in/careers/vacancy17.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opens",
+          "date": "2026-05-20",
+          "sourceUrl": "https://www.barc.gov.in/careers/vacancy17.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2026-06-10",
+          "sourceUrl": "https://www.barc.gov.in/careers/vacancy17.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative written screening test",
+          "date": "2026-06-28",
+          "sourceUrl": "https://www.barc.gov.in/careers/vacancy17.pdf#page=2",
+          "tentative": true
+        },
+        {
+          "key": "interview",
+          "event": "Tentative selection interview window",
+          "date": "2026-06-29",
+          "sourceUrl": "https://www.barc.gov.in/careers/vacancy17.pdf#page=2",
+          "tentative": true,
+          "endDate": "2026-07-01"
+        }
+      ]
+    },
+    {
+      "slug": "actrec-phd-jrf-entrance",
+      "name": "TMC-ACTREC Ph.D. Life Sciences Junior Research Fellowship Entrance Examination",
+      "shortName": "ACTREC PhD/JRF Entrance",
+      "examYear": 2026,
+      "conductingBody": "Advanced Centre for Treatment, Research and Education in Cancer, Tata Memorial Centre",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://actrec.gov.in/",
+      "identitySource": "https://ns2.actrec.gov.in/sites/default/files/JRF2026-Advertisement-%20Approved%20by%20Director.pdf#page=1",
+      "purpose": "Institute-conducted online objective entrance for Ph.D. Life Sciences and associated fellowship. External fellowship and JGEEBILS direct interview routes are not new families.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Advanced Centre for Treatment, Research and Education in Cancer, Tata Memorial Centre",
+          "programmes": "Ph.D. Life Sciences (HBNI affiliated)",
+          "sourceUrl": "https://ns2.actrec.gov.in/sites/default/files/JRF2026-Advertisement-%20Approved%20by%20Director.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2025-12-01",
+          "sourceUrl": "https://ns2.actrec.gov.in/sites/default/files/JRF2026-Advertisement-%20Approved%20by%20Director.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled online entrance examination",
+          "date": "2026-01-04T09:00:00+05:30",
+          "sourceUrl": "https://ns2.actrec.gov.in/sites/default/files/JRF2026-Advertisement-%20Approved%20by%20Director.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tmc-oncology-nursing-cet",
+      "name": "Tata Memorial Centre M.Sc. Oncology Nursing Common Entrance Test",
+      "shortName": "TMC Oncology Nursing CET",
+      "examYear": 2026,
+      "conductingBody": "Tata Memorial Centre, Mumbai",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://tmc.gov.in/",
+      "identitySource": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1104#page=1",
+      "purpose": "Separate PG/3/2026 application for oncology nursing, with course-specific CET, group discussion and viva. No exact entrance date shown in the advertisement; no additional stages counted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Tata Memorial Centre, Mumbai",
+          "programmes": "M.Sc. Nursing (Oncology Nursing)",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1104#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed online application deadline",
+          "date": "2026-05-30",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1104#page=1",
+          "tentative": false
+        },
+        {
+          "key": "course-commencement",
+          "event": "Scheduled course commencement",
+          "date": "2026-08-03",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1104#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tmc-msc-nmt-cet",
+      "name": "Tata Memorial Centre M.Sc. Nuclear Medicine Technology Common Entrance Test",
+      "shortName": "TMC M.Sc NMT CET",
+      "examYear": 2026,
+      "conductingBody": "Tata Memorial Centre, Mumbai",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://tmc.gov.in/",
+      "identitySource": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1342#page=1",
+      "purpose": "PG/5/2026 corrigendum changes the course title to Nuclear Medicine Technology and the application deadline to June 20. One family, not separate original and corrected versions. Exam date not specified.",
+      "aliases": [],
+      "additionalSources": [
+        "https://tmc.gov.in/postmaster/DownloadFile?FileId=1117#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Tata Memorial Centre, Mumbai",
+          "programmes": "Master of Science in Nuclear Medicine Technology",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1342#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Revised online application deadline",
+          "date": "2026-06-20",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1342#page=1",
+          "tentative": false
+        },
+        {
+          "key": "course-commencement",
+          "event": "Scheduled course commencement",
+          "date": "2026-08-03",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1342#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tmc-public-health-epidemiology-cet",
+      "name": "Tata Memorial Centre M.Sc. Public Health and Epidemiology Common Entrance Test",
+      "shortName": "TMC Public Health CET",
+      "examYear": 2026,
+      "conductingBody": "Tata Memorial Centre, Mumbai",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://tmc.gov.in/",
+      "identitySource": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1415#page=1",
+      "purpose": "Separate PG/7/2026 application and course-specific CET plus interview route. Exact exam day not given in the advertisement.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Tata Memorial Centre, Mumbai",
+          "programmes": "M.Sc. Public Health and Epidemiology",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1415#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed online application deadline",
+          "date": "2026-05-30",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1415#page=1",
+          "tentative": false
+        },
+        {
+          "key": "course-commencement",
+          "event": "Scheduled course commencement",
+          "date": "2026-08-03",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1415#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tmc-msc-clinical-research-cet",
+      "name": "Tata Memorial Centre M.Sc. Clinical Research Common Entrance Test",
+      "shortName": "TMC Clinical Research CET",
+      "examYear": 2026,
+      "conductingBody": "Tata Memorial Centre, Mumbai",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://tmc.gov.in/",
+      "identitySource": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1652#page=1",
+      "purpose": "Separate Clinical Research CET schedule dated 1 July 2026. Only the header date and exam schedule are retained; no candidate-specific rows, identifiers or login links.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Tata Memorial Centre, Mumbai",
+          "programmes": "M.Sc. Clinical Research",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1652#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "schedule-notice",
+          "event": "Exam schedule notice published",
+          "date": "2026-07-01",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1652#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-07-08T13:30:00+05:30",
+          "sourceUrl": "https://tmc.gov.in/postmaster/DownloadFile?FileId=1652#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kerala-lbs-msc-mlt-entrance",
+      "name": "Kerala LBS M.Sc. Medical Laboratory Technology Entrance Examination",
+      "shortName": "Kerala LBS M.Sc MLT Entrance",
+      "examYear": 2025,
+      "conductingBody": "LBS Centre for Science and Technology, Kerala",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://lbscentre.kerala.gov.in/",
+      "identitySource": "https://lbscentre.in/mscmedicalabtech2025/downloads/prospectus.pdf#page=16",
+      "purpose": "Single MLT admission examination covering the named subjects; the May 2025 DME notification bears the 2024-25 admission label. No exact entrance day is given in the cited prospectus.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lbscentre.in/mscmedicalabtech2025/index.aspx",
+        "https://lbscentre.in/mscmedicalabtech2025/downloads/notification.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "notification",
+          "event": "DME notification issued",
+          "date": "2025-05-30",
+          "sourceUrl": "https://lbscentre.in/mscmedicalabtech2025/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-open",
+          "event": "Listed online application opens",
+          "date": "2025-06-03",
+          "sourceUrl": "https://lbscentre.in/mscmedicalabtech2025/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2025-06-25",
+          "sourceUrl": "https://lbscentre.in/mscmedicalabtech2025/downloads/notification.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kerala-imhans-mphil-entrance",
+      "name": "Kerala LBS IMHANS M.Phil. Psychiatric Social Work and Clinical Psychology Entrance Examination",
+      "shortName": "Kerala IMHANS M.Phil Entrance",
+      "examYear": 2025,
+      "conductingBody": "LBS Centre for Science and Technology, Kerala",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://lbscentre.kerala.gov.in/",
+      "identitySource": "https://lbscentre.in/masphilophy2025/downloads/notification.pdf#page=1",
+      "purpose": "Joint 2025-27 admission notification for Psychiatric Social Work and Clinical Psychology; one family, not separate paper identities. Clinical Psychology approval extension was awaited in the notice; no current intake claims.",
+      "aliases": [],
+      "additionalSources": [
+        "https://imhans.ac.in/courses",
+        "https://lbscentre.in/masphilophy2025/downloads/notification.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Mental Health and Neuro Sciences, Kozhikode",
+          "programmes": "M.Phil. Psychiatric Social Work and Clinical Psychology",
+          "sourceUrl": "https://lbscentre.in/masphilophy2025/downloads/notification.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "notification",
+          "event": "Notification issued",
+          "date": "2025-09-09",
+          "sourceUrl": "https://lbscentre.in/masphilophy2025/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-open",
+          "event": "Online application opens",
+          "date": "2025-09-15",
+          "sourceUrl": "https://lbscentre.in/masphilophy2025/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2025-09-30",
+          "sourceUrl": "https://lbscentre.in/masphilophy2025/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2025-10-11",
+          "sourceUrl": "https://lbscentre.in/masphilophy2025/downloads/notification.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kerala-imhans-pgdei-entrance",
+      "name": "Kerala LBS IMHANS Postgraduate Diploma in Early Intervention Entrance Examination",
+      "shortName": "Kerala IMHANS PGDEI Entrance",
+      "examYear": 2027,
+      "conductingBody": "LBS Centre for Science and Technology, Kerala",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://lbscentre.kerala.gov.in/",
+      "identitySource": "https://lbscentre.in/pgdei2026/",
+      "purpose": "Separate 2026-27 PGDEI applications in December 2026 and issuer-listed entrance on 9 January 2027. Exam year reflects examination date, not a separate admission-cycle identity.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Mental Health and Neuro Sciences, Kozhikode",
+          "programmes": "Postgraduate Diploma in Early Intervention",
+          "sourceUrl": "https://lbscentre.in/pgdei2026/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opens",
+          "date": "2026-12-07",
+          "sourceUrl": "https://lbscentre.in/pgdei2026/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2026-12-28",
+          "sourceUrl": "https://lbscentre.in/pgdei2026/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2027-01-09",
+          "sourceUrl": "https://lbscentre.in/pgdei2026/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kerala-rcc-diprp-entrance",
+      "name": "Kerala LBS Regional Cancer Centre Post-M.Sc. Diploma in Radiological Physics Entrance Examination",
+      "shortName": "Kerala RCC DipRP Entrance",
+      "examYear": 2026,
+      "conductingBody": "LBS Centre for Science and Technology, Kerala",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://lbscentre.kerala.gov.in/",
+      "identitySource": "https://lbscentre.in/postmscdplmradiophysics2026/downloads/pressrelease.pdf",
+      "purpose": "Separate Kerala RCC educational diploma entrance, not the BARC DipRP admission. Director press release dated 23 October supplies exact application deadline and examination day.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lbscentre.in/postmscdplmradiophysics2026/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Regional Cancer Centre, Thiruvananthapuram",
+          "programmes": "Post-M.Sc. Diploma in Radiological Physics",
+          "sourceUrl": "https://lbscentre.in/postmscdplmradiophysics2026/downloads/pressrelease.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Press release published",
+          "date": "2026-10-23",
+          "sourceUrl": "https://lbscentre.in/postmscdplmradiophysics2026/downloads/pressrelease.pdf",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-10-28T15:00:00+05:30",
+          "sourceUrl": "https://lbscentre.in/postmscdplmradiophysics2026/downloads/pressrelease.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-10-29",
+          "sourceUrl": "https://lbscentre.in/postmscdplmradiophysics2026/downloads/pressrelease.pdf",
+          "tentative": false
+        },
+        {
+          "key": "spot-allotment",
+          "event": "Scheduled spot allotment",
+          "date": "2026-10-30",
+          "sourceUrl": "https://lbscentre.in/postmscdplmradiophysics2026/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kerala-imhans-pbdpn-entrance",
+      "name": "Kerala LBS IMHANS Post Basic Diploma in Psychiatric Nursing Entrance Examination",
+      "shortName": "Kerala IMHANS PBDPN Entrance",
+      "examYear": 2026,
+      "conductingBody": "LBS Centre for Science and Technology, Kerala",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://lbscentre.kerala.gov.in/",
+      "identitySource": "https://lbscentre.in/pbdippmhn2026/downloads/notification.pdf#page=1",
+      "purpose": "Separate 2026-27 psychiatric nursing diploma examination at IMHANS, not the Kerala general specialty nursing diploma or Post Basic B.Sc. Nursing admission.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lbscentre.in/pbdippmhn2026/downloads/notification.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Mental Health and Neuro Sciences, Kozhikode",
+          "programmes": "Post Basic Diploma in Psychiatric Nursing",
+          "sourceUrl": "https://lbscentre.in/pbdippmhn2026/downloads/notification.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "notification",
+          "event": "Notification issued",
+          "date": "2026-10-08",
+          "sourceUrl": "https://lbscentre.in/pbdippmhn2026/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-open",
+          "event": "Online application opens",
+          "date": "2026-10-10",
+          "sourceUrl": "https://lbscentre.in/pbdippmhn2026/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2026-10-19",
+          "sourceUrl": "https://lbscentre.in/pbdippmhn2026/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-10-25",
+          "sourceUrl": "https://lbscentre.in/pbdippmhn2026/downloads/notification.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kerala-lbs-mph-entrance",
+      "name": "Kerala LBS Master of Public Health Entrance Examination",
+      "shortName": "Kerala LBS MPH Entrance",
+      "examYear": 2026,
+      "conductingBody": "LBS Centre for Science and Technology, Kerala",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://lbscentre.kerala.gov.in/",
+      "identitySource": "https://lbscentre.in/mastpublichealth2026/downloads/notification.pdf#page=3",
+      "purpose": "Separate state MPH entrance under GO 3237/2026/H&FWD. The notice contains an inconsistent application opening year; only unambiguous final submission deadline and exam date are retained.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lbscentre.in/mastpublichealth2026/",
+        "https://lbscentre.in/mastpublichealth2026/downloads/notification.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Final application submission deadline",
+          "date": "2026-10-19",
+          "sourceUrl": "https://lbscentre.in/mastpublichealth2026/downloads/notification.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-10-24",
+          "sourceUrl": "https://lbscentre.in/mastpublichealth2026/downloads/notification.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Listed application fee deadline",
+          "date": "2026-10-17",
+          "sourceUrl": "https://lbscentre.in/mastpublichealth2026/downloads/notification.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kerala-lbs-moptom-entrance",
+      "name": "Kerala LBS Master of Optometry Entrance Examination",
+      "shortName": "Kerala LBS M.Optom Entrance",
+      "examYear": 2026,
+      "conductingBody": "LBS Centre for Science and Technology, Kerala",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://lbscentre.kerala.gov.in/",
+      "identitySource": "https://lbscentre.in/mastoptometry2026/downloads/notification.pdf#page=1",
+      "purpose": "Separate state optometry notification under GO 3239/2026/H&FWD, distinct from MPT on the same day. Fee-payment date and final submission date are not conflated.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lbscentre.in/mastoptometry2026/",
+        "https://lbscentre.in/mastoptometry2026/downloads/notification.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "notification",
+          "event": "DME notification issued",
+          "date": "2026-09-30",
+          "sourceUrl": "https://lbscentre.in/mastoptometry2026/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-open",
+          "event": "Listed online application opens",
+          "date": "2026-10-01",
+          "sourceUrl": "https://lbscentre.in/mastoptometry2026/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Final application submission deadline",
+          "date": "2026-10-14",
+          "sourceUrl": "https://lbscentre.in/mastoptometry2026/downloads/notification.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-10-18",
+          "sourceUrl": "https://lbscentre.in/mastoptometry2026/downloads/notification.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kerala-lbs-mpt-entrance",
+      "name": "Kerala LBS Master of Physiotherapy Entrance Examination",
+      "shortName": "Kerala LBS MPT Entrance",
+      "examYear": 2026,
+      "conductingBody": "LBS Centre for Science and Technology, Kerala",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://lbscentre.kerala.gov.in/",
+      "identitySource": "https://lbscentre.in/mastphysiotherapy2026/downloads/notification.pdf#page=1",
+      "purpose": "Separate state MPT notification under GO 3240/2026/H&FWD with BPT-standard test. The five physiotherapy specialisations are not five exams.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lbscentre.in/mastphysiotherapy2026/",
+        "https://lbscentre.in/mastphysiotherapy2026/downloads/notification.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "notification",
+          "event": "DME notification issued",
+          "date": "2026-09-30",
+          "sourceUrl": "https://lbscentre.in/mastphysiotherapy2026/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-open",
+          "event": "Listed online application opens",
+          "date": "2026-10-01",
+          "sourceUrl": "https://lbscentre.in/mastphysiotherapy2026/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Final application submission deadline",
+          "date": "2026-10-14",
+          "sourceUrl": "https://lbscentre.in/mastphysiotherapy2026/downloads/notification.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-10-18",
+          "sourceUrl": "https://lbscentre.in/mastphysiotherapy2026/downloads/notification.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kerala-lbs-specialty-nursing-diploma-entrance",
+      "name": "Kerala LBS Post Basic Diploma in Specialty Nursing Entrance Examination",
+      "shortName": "Kerala LBS Specialty Nursing Diploma",
+      "examYear": 2026,
+      "conductingBody": "LBS Centre for Science and Technology, Kerala",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://lbscentre.kerala.gov.in/",
+      "identitySource": "https://lbscentre.in/pbdiploma2026/downloads/notification.pdf#page=1",
+      "purpose": "DME notification dated 23 June and signed section 8 require common entrance followed by skill assessment for critical care, emergency/disaster, neonatal and nurse midwifery practitioner diplomas. One family distinct from psychiatric nursing. Exam day is not specified by this source.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lbscentre.in/pbdiploma2026/downloads/notification.pdf#page=3",
+        "https://lbscentre.in/pbdiploma2026/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "notification",
+          "event": "DME notification issued",
+          "date": "2026-06-23",
+          "sourceUrl": "https://lbscentre.in/pbdiploma2026/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "fee-open",
+          "event": "Listed application fee window begins",
+          "date": "2026-06-29",
+          "sourceUrl": "https://lbscentre.in/pbdiploma2026/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Listed application fee window ends",
+          "date": "2026-07-25",
+          "sourceUrl": "https://lbscentre.in/pbdiploma2026/downloads/notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "reporting",
+          "event": "Listed last reporting date for allotted candidates",
+          "date": "2026-09-25",
+          "sourceUrl": "https://lbscentre.in/pbdiploma2026/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ap-ntruhs-mptcet",
+      "name": "Andhra Pradesh Dr. NTR UHS Master of Physiotherapy Common Entrance Test",
+      "shortName": "AP NTRUHS MPTCET",
+      "examYear": 2026,
+      "conductingBody": "Dr. NTR University of Health Sciences, Andhra Pradesh",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://drntr.uhsap.in/",
+      "identitySource": "https://drntr.uhsap.in/index/notification/20261028184519103.pdf#page=1",
+      "purpose": "Separate state MPTCET 2026 covering the specified affiliated colleges and quota routes. University notification archive confirms examination held on 17 November; neither individual colleges nor specialties counted separately.",
+      "aliases": [],
+      "additionalSources": [
+        "https://drntr.uhsap.in/index/Notifications"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. NTR University of Health Sciences, Andhra Pradesh",
+          "programmes": "Master of Physiotherapy in specified affiliated colleges",
+          "sourceUrl": "https://drntr.uhsap.in/index/notification/20261028184519103.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed online application opens",
+          "date": "2026-10-30T10:00:00+05:30",
+          "sourceUrl": "https://drntr.uhsap.in/index/notification/20261028184519103.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-11-09T10:00:00+05:30",
+          "sourceUrl": "https://drntr.uhsap.in/index/notification/20261028184519103.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination held",
+          "date": "2026-11-17",
+          "sourceUrl": "https://drntr.uhsap.in/index/Notifications",
+          "tentative": false
+        },
+        {
+          "key": "key-release",
+          "event": "Primary key release notice",
+          "date": "2026-11-20",
+          "sourceUrl": "https://drntr.uhsap.in/index/Notifications",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ap-ntruhs-mphil-pdcp-entrance",
+      "name": "Dr. NTR UHS M.Phil. Clinical Psychology and Professional Diploma Entrance Examination",
+      "shortName": "NTRUHS M.Phil/PDCP Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dr. NTR University of Health Sciences, Andhra Pradesh",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://drntr.uhsap.in/",
+      "identitySource": "https://drntr.uhsap.in/index/notification/20260112160307017.pdf",
+      "purpose": "Joint M.Phil. Clinical Psychology and professional diploma entrance from the 2025-26 academic cycle. Signed key notice confirms one entrance held February 2026, not separate course papers.",
+      "aliases": [],
+      "additionalSources": [
+        "https://drntr.uhsap.in/index/notification/20260202171351297.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. NTR University of Health Sciences, Andhra Pradesh",
+          "programmes": "M.Phil. Clinical Psychology and Professional Diploma in Clinical Psychology",
+          "sourceUrl": "https://drntr.uhsap.in/index/notification/20260112160307017.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Extended online application deadline",
+          "date": "2026-01-19T16:00:00+05:30",
+          "sourceUrl": "https://drntr.uhsap.in/index/notification/20260112160307017.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination held",
+          "date": "2026-02-01",
+          "sourceUrl": "https://drntr.uhsap.in/index/notification/20260202171351297.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "key-release",
+          "event": "Key release notice issued",
+          "date": "2026-02-02",
+          "sourceUrl": "https://drntr.uhsap.in/index/notification/20260202171351297.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "objection-deadline",
+          "event": "Key objection deadline",
+          "date": "2026-02-04T16:00:00+05:30",
+          "sourceUrl": "https://drntr.uhsap.in/index/notification/20260202171351297.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ap-ntruhs-phd-rcet",
+      "name": "Dr. NTR UHS Ph.D. Research Common Entrance Test",
+      "shortName": "NTRUHS PhD RCET",
+      "examYear": 2026,
+      "conductingBody": "Dr. NTR University of Health Sciences, Andhra Pradesh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://drntr.uhsap.in/",
+      "identitySource": "https://drntr.uhsap.in/index/pdf/academics/Academic%20Calendar%20-%202026.pdf#page=26",
+      "purpose": "University calendar explicitly identifies its own doctoral entrance, and the official portal lists the RCET form. Revised Ph.D. application deadline is exact; no exam date asserted. Passing RCET is admission eligibility, not a guarantee of a seat.",
+      "aliases": [],
+      "additionalSources": [
+        "https://drntr.uhsap.in/index/Notifications",
+        "https://drntr.uhsap.in/index/notification/20261029104521457.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. NTR University of Health Sciences, Andhra Pradesh",
+          "programmes": "Ph.D. health sciences programmes",
+          "sourceUrl": "https://drntr.uhsap.in/index/pdf/academics/Academic%20Calendar%20-%202026.pdf#page=26"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Original notice date cited by registrar",
+          "date": "2026-09-21",
+          "sourceUrl": "https://drntr.uhsap.in/index/notification/20261029104521457.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Revised Ph.D. application deadline",
+          "date": "2026-11-25T17:00:00+05:30",
+          "sourceUrl": "https://drntr.uhsap.in/index/notification/20261029104521457.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

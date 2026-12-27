@@ -1,3 +1,4 @@
+import { UniversityHyderabadProgrammeReview } from '@/components/colleges/university-hyderabad-programme-review';
 import { RankedProgrammeFeeReview } from '@/components/colleges/ranked-programme-fee-review';
 import { RlbcauUgProgrammeEvidence } from '@/components/colleges/rlbcau-ug-programme-evidence';
 import { IitMadrasUgProgrammeEvidence } from '@/components/colleges/iit-madras-ug-programme-evidence';
@@ -102,6 +103,7 @@ export default async function CollegeCoursesPage({
             <SpecializedManagementProgrammeEvidence college={college} view="courses" />
             <NitTrichyUgProgrammeEvidence college={college} view="courses" />
             <EngineeringSpecializedProgrammeEvidence college={college} view="courses" />
+            <UniversityHyderabadProgrammeReview college={college} />
             <FisheriesPgProgrammeEvidence college={college} view="courses" />
             <IitDelhiUgProgrammeEvidence college={college} view="courses" />
             <IitBombayUgProgrammeEvidence college={college} view="courses" />

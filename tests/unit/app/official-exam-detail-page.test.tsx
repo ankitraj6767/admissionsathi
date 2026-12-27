@@ -30,6 +30,17 @@ describe('source-only examination detail',()=>{
         }
         const m=await generateMetadata(props);expect(m.robots).toMatchObject({index:false,follow:true});expect(m.alternates?.canonical).toBe('/official-exam-catalogue/karnataka-ugcet');
     });
+    it('keeps the one exact retired duplicate bookmark usable with a canonical source href',async()=>{
+        const legacy='dpu-gbsrc-entrance';
+        expect(getOfficialExamDetail(legacy)?.slug).toBe('dpu-aie-test');
+        expect(officialExamDetailHref(legacy)).toBe('/official-exam-catalogue/dpu-aie-test');
+        expect(getOfficialExamDetail('DPU-GBSRC-ENTRANCE')).toBeUndefined();
+        const props={params:Promise.resolve({slug:legacy})};
+        render(await Page(props));
+        expect(screen.getByRole('heading',{name:'DPU All India Entrance Test'})).toBeInTheDocument();
+        expect(screen.getByRole('link',{name:'All dates for this exam'})).toHaveAttribute('href','/official-exam-calendar?exam=dpu-aie-test');
+        expect((await generateMetadata(props)).alternates?.canonical).toBe('/official-exam-catalogue/dpu-aie-test');
+    });
     it('links exact source cards to matching detail routes; no raw query propagation',async()=>{
         render(await Catalogue({searchParams:Promise.resolve({q:'KCET',level:'State',category:'Engineering',year:'2026'})}));
         expect(screen.getByRole('link',{name:/View source record for Karnataka UGCET/})).toHaveAttribute('href','/official-exam-catalogue/karnataka-ugcet');

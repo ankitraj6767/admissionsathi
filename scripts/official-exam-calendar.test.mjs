@@ -8,14 +8,14 @@ const {formatOfficialExamDate,OFFICIAL_EXAM_COUNTS}=catalogueModule.default??cat
 const {exactExamIssuerQueryUrls}=hostsModule.default??hostsModule;
 const now=new Date('2026-12-26T23:00:00Z'); // 27 Dec in India
 const search=params=>searchOfficialExamCalendar(parseOfficialExamCalendarFilters(params),now);
-test('exact 1194 base + 1 UID supplement, same CMI identity and exact time, bounded 36-row pages',()=>{
- assert.deepEqual(OFFICIAL_EXAM_CALENDAR_COUNTS,{baseMilestones:1194,editionSupplementMilestones:1,refinedMilestones:1,total:1195,examsWithDates:438});
- assert.equal(OFFICIAL_EXAM_COUNTS.events,1194);
- const first=search({});assert.equal(first.today,'2026-12-27');assert.equal(first.total,1195);assert.equal(first.rows.length,OFFICIAL_EXAM_CALENDAR_PAGE_SIZE);assert.equal(first.start,1);assert.equal(first.end,36);
+test('exact 1399 base + 1 UID supplement, same CMI identity and exact time, bounded 36-row pages',()=>{
+ assert.deepEqual(OFFICIAL_EXAM_CALENDAR_COUNTS,{baseMilestones:1399,editionSupplementMilestones:1,refinedMilestones:1,total:1400,examsWithDates:504});
+ assert.equal(OFFICIAL_EXAM_COUNTS.events,1399);
+ const first=search({});assert.equal(first.today,'2026-12-27');assert.equal(first.total,1400);assert.equal(first.rows.length,OFFICIAL_EXAM_CALENDAR_PAGE_SIZE);assert.equal(first.start,1);assert.equal(first.end,36);
  const all=Array.from({length:first.pageCount},(_,i)=>search({page:String(i+1)})).flatMap(p=>p.rows);
- assert.equal(all.length,1195);assert.equal(new Set(all.map(r=>r.id)).size,1195);
+ assert.equal(all.length,1400);assert.equal(new Set(all.map(r=>r.id)).size,1400);
  const queryRows=all.filter(row=>new URL(row.sourceUrl).search);
- assert.equal(queryRows.length,23);
+ assert.equal(queryRows.length,31);
  for(const row of all){
   const u=new URL(row.sourceUrl);
   assert.equal(u.protocol,'https:');assert.equal(u.username,'');assert.equal(u.password,'');assert.equal(u.port,'');
@@ -38,7 +38,7 @@ test('bounded exact exam/edition filters, interval overlap and no reverse date r
 });
 test('source date relation split is exhaustive, future first, never application open status',()=>{
  const future=search({timing:'today-or-later'}),past=search({timing:'past'});
- assert.equal(future.total+past.total,1195);
+ assert.equal(future.total+past.total,1400);
  assert(future.rows.every(r=>(r.endDate??r.date).slice(0,10)>=future.today));
  assert(past.rows.every(r=>(r.endDate??r.date).slice(0,10)<past.today));
  assert.equal(sourceCalendarDateLabel(search({exam:'uid-dat'}).rows[0],future.today),'Future dated notice');
@@ -51,4 +51,13 @@ test('reject unsafe search/date/exam query; safe canonical pagination and clampe
  const f=parseOfficialExamCalendarFilters({q:'  KCET ',exam:'karnataka-ugcet',year:'2026',category:'Engineering',from:'2026-01-01',to:'2026-12-31',timing:'past',page:'2'});
  assert.equal(officialExamCalendarHref(f,3),'/official-exam-calendar?q=KCET&exam=karnataka-ugcet&year=2026&category=Engineering&from=2026-01-01&to=2026-12-31&timing=past&page=3');
  assert.equal(search({page:'9999'}).page,search({}).pageCount);
+});
+
+test('exact retired DPU calendar slug resolves to a single two-milestone family without widening',()=>{
+ const old=search({exam:'dpu-gbsrc-entrance'}),active=search({exam:'dpu-aie-test'});
+ assert.deepEqual(old,active);assert.equal(active.total,2);
+ assert(active.rows.every(e=>e.examSlug==='dpu-aie-test'));
+ assert.equal(parseOfficialExamCalendarFilters({exam:'DPU-GBSRC-ENTRANCE'}).exam,'');
+ assert.equal(parseOfficialExamCalendarFilters({exam:['dpu-gbsrc-entrance']}).exam,'');
+ assert.equal(officialExamCalendarHref(parseOfficialExamCalendarFilters({exam:'dpu-gbsrc-entrance'})),'/official-exam-calendar?exam=dpu-aie-test');
 });

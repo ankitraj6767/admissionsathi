@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "reviewedOn": "2026-12-28",
+  "matrixIndex": "https://mcc.nic.in/document/all-india-quota-seats-matrix-pg-2026-counselling-md-ms/",
+  "matrixPdf": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/10/202610151676193504.pdf",
+  "round1": {
+    "sourceIndex": "https://mcc.nic.in/document/final-allotment-result-for-pg-counselling-round-1-dated-24-10-2026/",
+    "sourceSha256": "0cc737b10d3b6fc23ee4d814a18736f786ac3f1ed4d46538a4f670f013b482ac"
+  },
+  "round2": {
+    "sourceIndex": "https://mcc.nic.in/document/final-allotment-result-for-pg-2026-round-2/",
+    "sourceSha256": "e869568f6d3e823b17e24f5db3c15807300b35dd7000575156cf453165450fa9"
+  },
+  "rows": [
+    {
+      "sourceId": "IR-N-U-0523",
+      "sourceKind": "ranked",
+      "slug": "king-georges-medical-university-lucknow",
+      "name": "King George`s Medical University",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "website": "https://www.kgmu.org/",
+      "exactSourceMarker": "(IR-N-U-0523): https://www.nirfindia.org/Rankings/2025/DentalRanking.html.",
+      "issuerInstituteCode": "700366",
+      "programme": "M.D. Paediatrics",
+      "quota": "All India",
+      "matrixSource": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/10/202610151676193504.pdf#page=538",
+      "round1InstitutionLabel": "King George Medical University, Lucknow,KING GEORGES MEDICAL UNIVERSITY, Shahmeena Road, Chowk, Lucknow-226003",
+      "round2InstitutionLabel": "King George Medical University, Lucknow"
+    },
+    {
+      "sourceId": "IR-D-N-33",
+      "sourceKind": "ranked",
+      "slug": "sanjay-gandhi-postgraduate-institute-of-medical-sciences-lucknow",
+      "name": "Sanjay Gandhi Postgraduate Institute of Medical Sciences",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "website": "https://www.sgpgims.org.in/",
+      "exactSourceMarker": "(IR-D-N-33): https://www.nirfindia.org/Rankings/2025/MedicalRanking.html.",
+      "issuerInstituteCode": "700376",
+      "programme": "M.D. Radio-Diagnosis /Radiology",
+      "quota": "All India",
+      "matrixSource": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/10/202610151676193504.pdf#page=557",
+      "round1InstitutionLabel": "Sanjay Gandhi Postgraduate Institute of Medical Sciences, Lucknow,Sanjay Gandhi Postgarduate Institute of Medical Sciences",
+      "round2InstitutionLabel": "Sanjay Gandhi Postgraduate Institute of Medical Sciences, Lucknow"
+    },
+    {
+      "sourceId": "issuer-rims-imphal",
+      "sourceKind": "issuer",
+      "slug": "regional-institute-of-medical-sciences-imphal-imphal",
+      "name": "Regional Institute of Medical Sciences, Imphal",
+      "city": "Imphal",
+      "state": "Manipur",
+      "ownership": "Government",
+      "website": "https://rims.edu.in/rimsman/",
+      "exactSourceMarker": "Official institution identity (issuer-rims-imphal): https://www.mohfw.gov.in/sites/default/files/8589632147856985_0.pdf#page=36. Campus: https://rims.edu.in/rimsman/about-us/. Rank and other metrics not verified.",
+      "issuerInstituteCode": "700331",
+      "programme": "M.D. General Medicine",
+      "quota": "All India",
+      "matrixSource": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/10/202610151676193504.pdf#page=367",
+      "round1InstitutionLabel": "Regional Institute of Medical Sciences, Imphal,Regional Institute of Medical Sciences, Imphal, Lamphelpat",
+      "round2InstitutionLabel": "Regional Institute of Medical Sciences, Imphal"
+    }
+  ]
+}

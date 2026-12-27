@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional distinct officially evidenced health, allied health, nursing and doctoral admission exams.",
+  "notes": [
+    "Count one independently administered admissions family, not each paper, course, sitting, campus or result. Separate UG/PG families are retained only where issuer explicitly separately names and notifies each exam (PIMS); MGMIHS UG/PG uses one umbrella family.",
+    "Older editions are historical. Exact official dates represent published schedules unless source confirms held/completed. No candidate records, rank assertions, canonical links, token URLs or query exceptions."
+  ],
+  "exams": [
+    {
+      "slug": "kuhs-phd-entrance",
+      "name": "Kerala University of Health Sciences Ph.D. Entrance Examination",
+      "shortName": "KUHS PhD Entrance",
+      "examYear": 2025,
+      "conductingBody": "Kerala University of Health Sciences",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.kuhs.ac.in/",
+      "identitySource": "https://www.kuhs.ac.in/kuhs_new/images/uploads/pdf/exam/exam_notifications/General/2025/PhD-Entrance_n.pdf#page=2",
+      "purpose": "University doctoral admission entrance; passing is one eligibility criterion only. The 2025 notice has no asserted current dates.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kerala University of Health Sciences",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://www.kuhs.ac.in/kuhs_new/images/uploads/pdf/exam/exam_notifications/General/2025/PhD-Entrance_n.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Controller approval of notice",
+          "date": "2025-07-29",
+          "sourceUrl": "https://www.kuhs.ac.in/kuhs_new/images/uploads/pdf/exam/exam_notifications/General/2025/PhD-Entrance_n.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-open",
+          "event": "Online registration opens",
+          "date": "2025-08-05",
+          "sourceUrl": "https://www.kuhs.ac.in/kuhs_new/images/uploads/pdf/exam/exam_notifications/General/2025/PhD-Entrance_n.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online registration deadline",
+          "date": "2025-09-03",
+          "sourceUrl": "https://www.kuhs.ac.in/kuhs_new/images/uploads/pdf/exam/exam_notifications/General/2025/PhD-Entrance_n.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "hardcopy-deadline",
+          "event": "Hard-copy application deadline",
+          "date": "2025-09-12",
+          "sourceUrl": "https://www.kuhs.ac.in/kuhs_new/images/uploads/pdf/exam/exam_notifications/General/2025/PhD-Entrance_n.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "hall-ticket",
+          "event": "Scheduled hall-ticket download",
+          "date": "2025-09-16",
+          "sourceUrl": "https://www.kuhs.ac.in/kuhs_new/images/uploads/pdf/exam/exam_notifications/General/2025/PhD-Entrance_n.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2025-09-20",
+          "sourceUrl": "https://www.kuhs.ac.in/kuhs_new/images/uploads/pdf/exam/exam_notifications/General/2025/PhD-Entrance_n.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sbv-phd-entrance",
+      "name": "Sri Balaji Vidyapeeth Ph.D. Entrance Examination",
+      "shortName": "SBV PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sri Balaji Vidyapeeth",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://sbvu.ac.in/",
+      "identitySource": "https://sbvu.ac.in/admissionphd//",
+      "purpose": "Single online doctoral admission test in research methodology and biostatistics for Batch I, across faculties and campuses. UGC-NET-exempt routes and interview are not separate exams.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Balaji Vidyapeeth",
+          "programmes": "Ph.D. across listed faculties",
+          "sourceUrl": "https://sbvu.ac.in/admissionphd//"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Admission web-page upload",
+          "date": "2026-07-01",
+          "sourceUrl": "https://sbvu.ac.in/admissionphd//",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2026-07-22",
+          "sourceUrl": "https://sbvu.ac.in/admissionphd//",
+          "tentative": false
+        },
+        {
+          "key": "call",
+          "event": "Scrutiny and call for exam and interview",
+          "date": "2026-07-29",
+          "sourceUrl": "https://sbvu.ac.in/admissionphd//",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled online examination",
+          "date": "2026-08-04",
+          "sourceUrl": "https://sbvu.ac.in/admissionphd//",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled online interview",
+          "date": "2026-08-06",
+          "sourceUrl": "https://sbvu.ac.in/admissionphd//",
+          "tentative": false
+        },
+        {
+          "key": "selection",
+          "event": "Scheduled provisional selection-list upload",
+          "date": "2026-08-11",
+          "sourceUrl": "https://sbvu.ac.in/admissionphd//",
+          "tentative": false
+        },
+        {
+          "key": "fee-confirmation",
+          "event": "Scheduled admission confirmation deadline",
+          "date": "2026-08-21",
+          "sourceUrl": "https://sbvu.ac.in/admissionphd//",
+          "tentative": false
+        },
+        {
+          "key": "induction",
+          "event": "Scheduled induction",
+          "date": "2026-09-15",
+          "sourceUrl": "https://sbvu.ac.in/admissionphd//",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pims-aicet-ug",
+      "name": "Pravara Institute of Medical Sciences All India Common Entrance Test (Undergraduate)",
+      "shortName": "PIMS AICET UG",
+      "examYear": 2026,
+      "conductingBody": "Pravara Institute of Medical Sciences (Deemed to be University)",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://pravara.com/",
+      "identitySource": "https://pravara.com/pdf/Notification_UG_2026.pdf",
+      "purpose": "Separately notified undergraduate common admission examination; eight programmes share one OMR test. MBBS/BDS and PG pathways are not included.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pravara.com/admission.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Pravara Institute of Medical Sciences (Deemed to be University)",
+          "programmes": "B.P.Th., B.Sc. Nursing, P.B.B.Sc. Nursing, B.Pharm and listed allied health UG programmes",
+          "sourceUrl": "https://pravara.com/pdf/Notification_UG_2026.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application forms available",
+          "date": "2026-04-06",
+          "sourceUrl": "https://pravara.com/pdf/Notification_UG_2026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed regular application deadline",
+          "date": "2026-05-25",
+          "sourceUrl": "https://pravara.com/pdf/Notification_UG_2026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "late-deadline",
+          "event": "Listed late-fee application deadline",
+          "date": "2026-06-26",
+          "sourceUrl": "https://pravara.com/pdf/Notification_UG_2026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled UG common entrance examination",
+          "date": "2026-07-05",
+          "sourceUrl": "https://pravara.com/pdf/Notification_UG_2026.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pims-aicet-pg",
+      "name": "Pravara Institute of Medical Sciences All India Common Entrance Test (Postgraduate)",
+      "shortName": "PIMS AICET PG",
+      "examYear": 2026,
+      "conductingBody": "Pravara Institute of Medical Sciences (Deemed to be University)",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://pravara.com/",
+      "identitySource": "https://pravara.com/pdf/Notification_PG_2026.pdf",
+      "purpose": "Separately named postgraduate common admission examination on a different day and for different qualifying degrees than PIMS AICET UG. Course specialisations and papers are not counted as families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pravara.com/admission.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Pravara Institute of Medical Sciences (Deemed to be University)",
+          "programmes": "M.P.Th., M.Pharm, M.Sc. Nursing, M.Sc. Medical Biotechnology, M.Sc. Medicals, MPH, MSW and listed PG diplomas",
+          "sourceUrl": "https://pravara.com/pdf/Notification_PG_2026.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application forms available",
+          "date": "2026-04-06",
+          "sourceUrl": "https://pravara.com/pdf/Notification_PG_2026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed regular application deadline",
+          "date": "2026-05-25",
+          "sourceUrl": "https://pravara.com/pdf/Notification_PG_2026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "late-deadline",
+          "event": "Listed late-fee application deadline",
+          "date": "2026-06-26",
+          "sourceUrl": "https://pravara.com/pdf/Notification_PG_2026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled PG common entrance examination",
+          "date": "2026-07-04",
+          "sourceUrl": "https://pravara.com/pdf/Notification_PG_2026.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pims-aipet",
+      "name": "Pravara Institute of Medical Sciences All India Ph.D. Entrance Test",
+      "shortName": "PIMS AIPET",
+      "examYear": 2026,
+      "conductingBody": "Pravara Institute of Medical Sciences (Deemed to be University)",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://pravara.com/",
+      "identitySource": "https://pravara.com/pdf/Notification_PG_2026_Ph.D_s.pdf",
+      "purpose": "Separate doctoral admission test; two papers form one exam family. Dates are the published schedule only.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pravara.com/admission.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Pravara Institute of Medical Sciences (Deemed to be University)",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://pravara.com/pdf/Notification_PG_2026_Ph.D_s.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application forms available",
+          "date": "2026-04-20",
+          "sourceUrl": "https://pravara.com/pdf/Notification_PG_2026_Ph.D_s.pdf",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed regular application deadline",
+          "date": "2026-07-01",
+          "sourceUrl": "https://pravara.com/pdf/Notification_PG_2026_Ph.D_s.pdf",
+          "tentative": false
+        },
+        {
+          "key": "late-deadline",
+          "event": "Listed late-fee application deadline",
+          "date": "2026-07-08",
+          "sourceUrl": "https://pravara.com/pdf/Notification_PG_2026_Ph.D_s.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled Ph.D. entrance examination (both papers)",
+          "date": "2026-07-12",
+          "sourceUrl": "https://pravara.com/pdf/Notification_PG_2026_Ph.D_s.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "nin-ncet",
+      "name": "National Institute of Nutrition Common Entrance Test",
+      "shortName": "NIN N-CET",
+      "examYear": 2025,
+      "conductingBody": "ICMR National Institute of Nutrition",
+      "level": "National",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.nin.res.in/",
+      "identitySource": "https://www.nin.res.in/academics/admissions/MSc_Prospectus_2025_Final.pdf#page=1",
+      "purpose": "One all-India CBT for both two-year nutrition master programmes affiliated to AcSIR. Official newsletter confirms 6 July test held; earlier tentative application and result dates are withheld because the prospectus was subject to revision.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.nin.res.in/mastercourse.html",
+        "https://www.nin.res.in/newsletter/Aug_2025_Newsletter.pdf#page=2",
+        "https://nin.res.in/academics/admissions/Latest_Updates_NCET2025.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "ICMR National Institute of Nutrition",
+          "programmes": "M.Sc. Applied Nutrition and M.Sc. Sports Nutrition",
+          "sourceUrl": "https://www.nin.res.in/academics/admissions/MSc_Prospectus_2025_Final.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Online common entrance test held",
+          "date": "2025-07-06",
+          "sourceUrl": "https://www.nin.res.in/newsletter/Aug_2025_Newsletter.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "spot-counselling",
+          "event": "Scheduled spot counselling",
+          "date": "2025-08-19",
+          "sourceUrl": "https://nin.res.in/academics/admissions/Latest_Updates_NCET2025.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kvv-kaiet",
+      "name": "Krishna Vishwa Vidyapeeth All India Entrance Test",
+      "shortName": "KVV KAIET",
+      "examYear": 2026,
+      "conductingBody": "Krishna Vishwa Vidyapeeth (Deemed to be University), Karad",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.kvv.edu.in/",
+      "identitySource": "https://kvv.edu.in/documents/7558/INSTRUCTIONS_FOR_CANDIDATES_F2Q1LK0.pdf#page=1",
+      "purpose": "One KAIET proctored online examination for the listed undergraduate nursing, physiotherapy, pharmacy and allied programmes. The academic calendar also uses KAIET for PG routes; no extra family or PG dates are inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.kvv.edu.in/admissions/",
+        "https://kvv.edu.in/documents/7448/NOTIFICATION_2026-27_29njmAv.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Krishna Vishwa Vidyapeeth (Deemed to be University), Karad",
+          "programmes": "B.Sc. Nursing, B.P.Th., B.Pharmacy, Pharm.D and listed B.Sc. allied programmes",
+          "sourceUrl": "https://kvv.edu.in/documents/7558/INSTRUCTIONS_FOR_CANDIDATES_F2Q1LK0.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed revised application availability",
+          "date": "2026-03-23",
+          "sourceUrl": "https://kvv.edu.in/documents/7448/NOTIFICATION_2026-27_29njmAv.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-06-15",
+          "sourceUrl": "https://kvv.edu.in/documents/7448/NOTIFICATION_2026-27_29njmAv.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled UG entrance examination",
+          "date": "2026-06-18",
+          "sourceUrl": "https://kvv.edu.in/documents/7448/NOTIFICATION_2026-27_29njmAv.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kvv-aiphdcet",
+      "name": "Krishna Vishwa Vidyapeeth All India Ph.D. Common Entrance Test",
+      "shortName": "KVV AIPHDCET",
+      "examYear": 2026,
+      "conductingBody": "Krishna Vishwa Vidyapeeth (Deemed to be University), Karad",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.kvv.edu.in/",
+      "identitySource": "https://www.kvv.edu.in/documents/7985/Notification_Ph_D_Jan_20271_F9UIFhM.pdf",
+      "purpose": "Separate doctoral entrance for academic year 2027-28, with examination scheduled in December 2026. Exam year follows the source examination date; the I/II sittings and subject papers are not separate families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.kvv.edu.in/admissions/ph-d-admission-2027-28/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Krishna Vishwa Vidyapeeth (Deemed to be University), Karad",
+          "programmes": "Ph.D. programmes across listed faculties",
+          "sourceUrl": "https://www.kvv.edu.in/documents/7985/Notification_Ph_D_Jan_20271_F9UIFhM.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Notification issued",
+          "date": "2026-11-30",
+          "sourceUrl": "https://www.kvv.edu.in/documents/7985/Notification_Ph_D_Jan_20271_F9UIFhM.pdf",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-12-24",
+          "sourceUrl": "https://www.kvv.edu.in/documents/7985/Notification_Ph_D_Jan_20271_F9UIFhM.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled online entrance examination",
+          "date": "2026-12-30",
+          "sourceUrl": "https://www.kvv.edu.in/documents/7985/Notification_Ph_D_Jan_20271_F9UIFhM.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mgmihs-ug-pg-cet",
+      "name": "MGM Institute of Health Sciences Undergraduate and Postgraduate Common Entrance Test",
+      "shortName": "MGMIHS UG/PG CET",
+      "examYear": 2026,
+      "conductingBody": "MGM Institute of Health Sciences, Navi Mumbai",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://mgmuhs.com/",
+      "identitySource": "https://mgmuhs.com/Website_program%20details%20table_2026-77.pdf",
+      "purpose": "University calls the umbrella the MGMIHS UG-PG CET. Group-specific dates are labelled exactly; no separate family per course, no implication that merit-only or NEET entries use this CET. Different from MGM University admissions.",
+      "aliases": [],
+      "additionalSources": [
+        "https://mgmuhs.com/admission-AY-25-26.html",
+        "https://www.mgmuhs.com/MGM%20UG%20CET1%202026%20%28BPT%20Programme%29.pdf#page=1",
+        "https://www.mgmuhs.com/1Revised%20MGM%20PG%20CET%202026%20%28MPT%20%26%20M.%20Optometry%2C%20M.Nutrition%20%26%20Dietetics%2C%20M.MRIT%2CM.%20MDT%2CM.ATOT%2C%20Master%20of%20Advance%20Care%20Paramedics%2C%20M.MLS%29.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "bpt-deadline",
+          "event": "BPT-group listed application deadline",
+          "date": "2026-06-27",
+          "sourceUrl": "https://www.mgmuhs.com/MGM%20UG%20CET1%202026%20%28BPT%20Programme%29.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "bpt-admit-card",
+          "event": "BPT-group scheduled admit card",
+          "date": "2026-07-03",
+          "sourceUrl": "https://www.mgmuhs.com/MGM%20UG%20CET1%202026%20%28BPT%20Programme%29.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "bpt-exam",
+          "event": "BPT-group scheduled CET",
+          "date": "2026-07-12",
+          "sourceUrl": "https://www.mgmuhs.com/MGM%20UG%20CET1%202026%20%28BPT%20Programme%29.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "bpt-result",
+          "event": "BPT-group scheduled result",
+          "date": "2026-07-15",
+          "sourceUrl": "https://www.mgmuhs.com/MGM%20UG%20CET1%202026%20%28BPT%20Programme%29.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "pg-allied-deadline",
+          "event": "MPT/allied PG-group revised application deadline",
+          "date": "2026-07-15",
+          "sourceUrl": "https://www.mgmuhs.com/1Revised%20MGM%20PG%20CET%202026%20%28MPT%20%26%20M.%20Optometry%2C%20M.Nutrition%20%26%20Dietetics%2C%20M.MRIT%2CM.%20MDT%2CM.ATOT%2C%20Master%20of%20Advance%20Care%20Paramedics%2C%20M.MLS%29.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "pg-allied-admit-card",
+          "event": "MPT/allied PG-group scheduled admit card",
+          "date": "2026-07-20",
+          "sourceUrl": "https://www.mgmuhs.com/1Revised%20MGM%20PG%20CET%202026%20%28MPT%20%26%20M.%20Optometry%2C%20M.Nutrition%20%26%20Dietetics%2C%20M.MRIT%2CM.%20MDT%2CM.ATOT%2C%20Master%20of%20Advance%20Care%20Paramedics%2C%20M.MLS%29.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "pg-allied-exam",
+          "event": "MPT/allied PG-group scheduled CET",
+          "date": "2026-07-26",
+          "sourceUrl": "https://www.mgmuhs.com/1Revised%20MGM%20PG%20CET%202026%20%28MPT%20%26%20M.%20Optometry%2C%20M.Nutrition%20%26%20Dietetics%2C%20M.MRIT%2CM.%20MDT%2CM.ATOT%2C%20Master%20of%20Advance%20Care%20Paramedics%2C%20M.MLS%29.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "pg-allied-result",
+          "event": "MPT/allied PG-group scheduled result",
+          "date": "2026-07-29",
+          "sourceUrl": "https://www.mgmuhs.com/1Revised%20MGM%20PG%20CET%202026%20%28MPT%20%26%20M.%20Optometry%2C%20M.Nutrition%20%26%20Dietetics%2C%20M.MRIT%2CM.%20MDT%2CM.ATOT%2C%20Master%20of%20Advance%20Care%20Paramedics%2C%20M.MLS%29.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mgmihs-phd-cet",
+      "name": "MGM Institute of Health Sciences Ph.D. Common Entrance Test",
+      "shortName": "MGMIHS PhD CET",
+      "examYear": 2026,
+      "conductingBody": "MGM Institute of Health Sciences, Navi Mumbai",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://mgmuhs.com/",
+      "identitySource": "https://mgmuhs.com/Ph.D.%20Admission%20Brochure%202026-27_Revised.pdf",
+      "purpose": "Separate doctoral admissions CET identified in official 2026–27 prospectus, with national-exam exemptions. Only the original brochure application-opening milestone is retained; no unverified exam date or DNP date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://mgmuhs.com/admission-AY-25-26.html",
+        "https://www.mgmuhs.com/Ph.D.%20Admission%20Brochure%202026-27_Final.pdf#page=6"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "MGM Institute of Health Sciences, Navi Mumbai",
+          "programmes": "Ph.D. Medical and Allied Health Sciences",
+          "sourceUrl": "https://mgmuhs.com/Ph.D.%20Admission%20Brochure%202026-27_Revised.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original brochure application issue date",
+          "date": "2026-02-16",
+          "sourceUrl": "https://www.mgmuhs.com/Ph.D.%20Admission%20Brochure%202026-27_Final.pdf#page=6",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kaher-aiet",
+      "name": "KLE Academy of Higher Education and Research All India Entrance Test",
+      "shortName": "KAHER AIET",
+      "examYear": 2024,
+      "conductingBody": "KLE Academy of Higher Education and Research",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://kledeemeduniversity.edu.in/",
+      "identitySource": "https://kledeemeduniversity.edu.in/kaher-aiet-2024-25/",
+      "purpose": "Historical independently administered UG pharmacy, nursing and allied entrance. Second-round test is a later sitting of the same exam and is not counted as a separate family; no 2026 or current availability claim.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "KLE Academy of Higher Education and Research",
+          "programmes": "Undergraduate pharmacy, nursing and allied courses",
+          "sourceUrl": "https://kledeemeduniversity.edu.in/kaher-aiet-2024-25/"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Initial admission entrance notification",
+          "date": "2024-04-04",
+          "sourceUrl": "https://kledeemeduniversity.edu.in/kaher-aiet-2024-25/",
+          "tentative": false
+        },
+        {
+          "key": "application-open",
+          "event": "Listed application availability",
+          "date": "2024-04-08",
+          "sourceUrl": "https://kledeemeduniversity.edu.in/kaher-aiet-2024-25/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "First entrance test held",
+          "date": "2024-05-10",
+          "sourceUrl": "https://kledeemeduniversity.edu.in/kaher-aiet-2024-25/",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "First result published",
+          "date": "2024-05-21",
+          "sourceUrl": "https://kledeemeduniversity.edu.in/kaher-aiet-2024-25/",
+          "tentative": false
+        },
+        {
+          "key": "round2-exam",
+          "event": "Rescheduled second-round entrance held",
+          "date": "2024-07-25",
+          "sourceUrl": "https://kledeemeduniversity.edu.in/kaher-aiet-2024-25/",
+          "tentative": false
+        },
+        {
+          "key": "round2-result",
+          "event": "Second-round result published",
+          "date": "2024-08-01",
+          "sourceUrl": "https://kledeemeduniversity.edu.in/kaher-aiet-2024-25/",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}
