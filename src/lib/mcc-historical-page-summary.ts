@@ -1,4 +1,4 @@
-export type MccHistoricalPageInfo={total:number;page:number;pageCount:number;search:string};
+export type MccHistoricalPageInfo={total:number;page:number;pageCount:number;search:string;institution?:string};
 export type MccHistoricalRankStatus='at-or-better'|'beyond'|'invalid';
 
 /** Both published MCC guides deliver 24 groups per page. Inconsistent or

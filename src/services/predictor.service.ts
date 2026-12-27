@@ -593,7 +593,7 @@ export async function getCutoffDatasetScreenData(): Promise<CutoffDatasetScreenD
         })),
         datasets: datasets.map((dataset) => ({
             id: String(dataset._id),
-            predictorName: (dataset.predictor as unknown as { name?: string })?.name ?? '—',
+            predictorName: dataset.predictor?.name ?? '—',
             name: dataset.name,
             version: dataset.version,
             year: dataset.year,

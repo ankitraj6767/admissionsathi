@@ -1,0 +1,891 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://www.bitsadmission.com/FD/BITSAT_cutOffs.html?yr=2026-2027",
+  "sourceSha256": "88a35a2e101f5740f7bd0c983d7ed6d2136436d53247c396aa798edc2cfb43d7",
+  "reviewedOn": "2026-12-28",
+  "stage": "Final BITSAT cut-off scores",
+  "rows": [
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B.E. Chemical",
+      "score": 210,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 3
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B.E. Civil",
+      "score": 206,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 4
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B.E. Electrical & Electronics",
+      "score": 260,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 5
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B.E. Mechanical",
+      "score": 235,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 6
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B.E. Computer Science",
+      "score": 304,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 7
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B.E. Electronics & Instrumentation",
+      "score": 250,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 8
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B.E. Electronics & Communication",
+      "score": 285,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 9
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B.E. Manufacturing",
+      "score": 211,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 10
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B.E. Mathematics and Computing",
+      "score": 295,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 11
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B.E. Environmental and Sustainability",
+      "score": 203,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 12
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "B. Pharm",
+      "score": 168,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 13
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "M.Sc. Biological Sciences",
+      "score": 208,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 14
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "M.Sc. Chemistry",
+      "score": 212,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 15
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "M.Sc. Economics",
+      "score": 251,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 16
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "M.Sc. Mathematics",
+      "score": 229,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 17
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "M.Sc. Physics",
+      "score": 223,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 18
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Pilani",
+      "programme": "M.Sc. Semiconductor and Nanoscience",
+      "score": 239,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 19
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Chemical",
+      "score": 206,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 2
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Electrical & Electronics",
+      "score": 243,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 3
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Mechanical",
+      "score": 223,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 4
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Computer Science",
+      "score": 274,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 5
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Electronics & Instrumentation",
+      "score": 234,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 6
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Electronics & Communication",
+      "score": 255,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 7
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Electronics and Computer",
+      "score": 262,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 8
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Mathematics and Computing",
+      "score": 268,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 9
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Environmental and Sustainability",
+      "score": 189,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 10
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Biological Sciences",
+      "score": 203,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 11
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Chemistry",
+      "score": 205,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 12
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Economics",
+      "score": 237,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 13
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Mathematics",
+      "score": 216,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 14
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Physics",
+      "score": 212,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 15
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Semiconductor and Nanoscience",
+      "score": 225,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 16
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "B.E. Chemical",
+      "score": 205,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 2
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "B.E. Civil",
+      "score": 203,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 3
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "B.E. Electrical & Electronics",
+      "score": 239,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 4
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "B.E. Mechanical",
+      "score": 214,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 5
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "B.E. Computer Science",
+      "score": 270,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 6
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "B.E. Electronics & Instrumentation",
+      "score": 232,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 7
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "B.E. Electronics & Communication",
+      "score": 256,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 8
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "B.E. Mathematics and Computing",
+      "score": 266,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 9
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "B.E. Environmental and Sustainability",
+      "score": 181,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 10
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "B. Pharm",
+      "score": 151,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 11
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Biological Sciences",
+      "score": 203,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 12
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Chemistry",
+      "score": 203,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 13
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Economics",
+      "score": 231,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 14
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Mathematics",
+      "score": 212,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 15
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Physics",
+      "score": 209,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 16
+    },
+    {
+      "cycle": "2025-2026",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Semiconductor and Nanoscience",
+      "score": 225,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 17
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Chemical",
+      "score": 226,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 3
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Civil",
+      "score": 222,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 4
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Electrical & Electronics",
+      "score": 266,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 5
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Mechanical",
+      "score": 239,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 6
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Computer Science",
+      "score": 308,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 7
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Electronics & Instrumentation",
+      "score": 261,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 8
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Electronics & Communication",
+      "score": 289,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 9
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Manufacturing",
+      "score": 226,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 10
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Mathematics and Computing",
+      "score": 299,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 11
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Environmental and Sustainability",
+      "score": 213,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 12
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B.E. Pharmaceutical Engg.",
+      "score": 211,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 13
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "B. Pharm",
+      "score": 200,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 14
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "M.Sc. Biological Sciences",
+      "score": 218,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 15
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "M.Sc. Chemistry",
+      "score": 227,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 16
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "M.Sc. Economics",
+      "score": 256,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 17
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "M.Sc. Mathematics",
+      "score": 241,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 18
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "M.Sc. Physics",
+      "score": 235,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 19
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Pilani",
+      "programme": "M.Sc. Semiconductor and Nanoscience",
+      "score": 246,
+      "maxMarks": 390,
+      "table": 1,
+      "row": 20
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Chemical",
+      "score": 223,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 2
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Electrical & Electronics",
+      "score": 253,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 3
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Mechanical",
+      "score": 233,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 4
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Computer Science",
+      "score": 274,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 5
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Electronics & Instrumentation",
+      "score": 250,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 6
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Electronics & Communication",
+      "score": 261,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 7
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Electronics and Computer",
+      "score": 266,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 8
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Mathematics and Computing",
+      "score": 270,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 9
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "B.E. Environmental and Sustainability",
+      "score": 210,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 10
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Biological Sciences",
+      "score": 217,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 11
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Chemistry",
+      "score": 223,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 12
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Economics",
+      "score": 246,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 13
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Mathematics",
+      "score": 233,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 14
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Physics",
+      "score": 231,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 15
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "K K Birla Goa",
+      "programme": "M.Sc. Semiconductor and Nanoscience",
+      "score": 241,
+      "maxMarks": 390,
+      "table": 2,
+      "row": 16
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B.E. Chemical",
+      "score": 223,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 2
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B.E. Civil",
+      "score": 220,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 3
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B.E. Electrical & Electronics",
+      "score": 251,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 4
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B.E. Mechanical",
+      "score": 228,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 5
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B.E. Computer Science",
+      "score": 272,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 6
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B.E. Electronics & Instrumentation",
+      "score": 249,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 7
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B.E. Electronics & Communication",
+      "score": 261,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 8
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B.E. Mathematics and Computing",
+      "score": 268,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 9
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B.E. Environmental and Sustainability",
+      "score": 208,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 10
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B.E. Pharmaceutical Engg.",
+      "score": 205,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 11
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "B. Pharm",
+      "score": 200,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 12
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Biological Sciences",
+      "score": 217,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 13
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Chemistry",
+      "score": 223,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 14
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Economics",
+      "score": 244,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 15
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Mathematics",
+      "score": 230,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 16
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Physics",
+      "score": 229,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 17
+    },
+    {
+      "cycle": "2026-2027",
+      "campus": "Hyderabad",
+      "programme": "M.Sc. Semiconductor and Nanoscience",
+      "score": 241,
+      "maxMarks": 390,
+      "table": 3,
+      "row": 18
+    }
+  ]
+}

@@ -84,6 +84,7 @@ export default async function DuCuetHistoricalScoresPage({searchParams}:{searchP
                         </nav>}
                     </>}
             </section>
+            <Link href="/du-cuet-economics-yearly-evidence" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Compare exact DU Economics UR scores published in 2025 and 2026 →</Link>
             <Link href="/rank-evidence" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Back to official rank and score evidence →</Link>
         </div>
     </>;

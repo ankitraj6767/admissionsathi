@@ -23,7 +23,7 @@ export default function InstitutionVerificationPage() {
                     <Breadcrumbs tone="dark" items={breadcrumb} />
                     <div className="mt-5 max-w-4xl">
                         <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white"><ShieldCheck className="h-4 w-4" aria-hidden="true" /> Check official evidence before you enrol</p>
-                        <h1 className="mt-4 text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-tight tracking-tight">Verify your college and qualification</h1>
+                        <h1 className="mt-4 text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-tight tracking-tight text-white">Verify your college and qualification</h1>
                         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/90 sm:text-base">Find official Indian regulatory, recognition and accreditation resources. Know what to check for the exact campus, programme, academic year and study mode, before relying on a college claim.</p>
                         <p className="mt-5 text-sm font-semibold">{VERIFICATION_AUTHORITIES.length} authority references · Independent guidance · No personal information required</p>
                     </div>

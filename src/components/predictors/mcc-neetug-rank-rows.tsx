@@ -11,7 +11,7 @@ export function MccNeetUgRankRows({rows,scope,sourceUrl,pageInfo}:{rows:MccRankR
     const [rank,setRank]=useState('');
     const [confirmed,setConfirmed]=useState(false);
     const [filteredViewKey,setFilteredViewKey]=useState<string|null>(null);
-    const comparisonAllowed=scope !== null && !!scope.quota && !!scope.programme && !!scope.category && rows.length > 0 && rows.every(row=>row.quota===scope.quota && row.programme===scope.programme && row.allottedCategory===scope.category);
+    const comparisonAllowed=scope !== null && !!scope.quota && !!scope.programme && !!scope.category && rows.length > 0 && rows.every(row=>row.quota===scope.quota && row.programme===scope.programme && row.allottedCategory===scope.category&&(!pageInfo.institution||row.institution===pageInfo.institution));
     const validRank=mccUgRank(rank.trim())!==null;
     const compare=comparisonAllowed&&confirmed&&validRank;
     const statuses=compare?rows.map(row=>compareMccUgRank(rank.trim(),row.lastRank)):null;

@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://admission.uod.ac.in/2025/userfiles/downloads/2025/19072025_CutOff_UG_Round_One.pdf",
+  "sourceSha256": "3383b283333648d0456b96ee48312782dafca3a0cdda4a32ff4197eaa1cf3249",
+  "sourcePages": 89,
+  "reviewedOn": "2026-12-28",
+  "academicCycle": "2025-26",
+  "round": "Round I",
+  "metric": "Minimum allocation score",
+  "scope": {
+    "programme": "B.A. (Hons.) Economics",
+    "category": "UR"
+  },
+  "rows": [
+    {
+      "serial": 42,
+      "sourcePage": 3,
+      "college": "Aryabhatta College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "751.8966907"
+    },
+    {
+      "serial": 63,
+      "sourcePage": 4,
+      "college": "Atma Ram Sanatan Dharma College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "793.9463506"
+    },
+    {
+      "serial": 144,
+      "sourcePage": 10,
+      "college": "College of Vocational Studies",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "762.8670282"
+    },
+    {
+      "serial": 158,
+      "sourcePage": 11,
+      "college": "Daulat Ram College (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "794.6840099"
+    },
+    {
+      "serial": 203,
+      "sourcePage": 13,
+      "college": "Delhi College of Arts and Commerce",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "784.3040477"
+    },
+    {
+      "serial": 226,
+      "sourcePage": 15,
+      "college": "Deshbandhu College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "722.9098625"
+    },
+    {
+      "serial": 278,
+      "sourcePage": 17,
+      "college": "Dr. Bhim Rao Ambedkar College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "686.0822721"
+    },
+    {
+      "serial": 299,
+      "sourcePage": 18,
+      "college": "Dyal Singh College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "758.683169"
+    },
+    {
+      "serial": 382,
+      "sourcePage": 23,
+      "college": "Gargi College (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "799.7742581"
+    },
+    {
+      "serial": 405,
+      "sourcePage": 24,
+      "college": "Hansraj College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "864.5004621"
+    },
+    {
+      "serial": 430,
+      "sourcePage": 25,
+      "college": "Hindu College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "888.1655407"
+    },
+    {
+      "serial": 450,
+      "sourcePage": 26,
+      "college": "Indraprastha College for Women (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "788.1999527"
+    },
+    {
+      "serial": 505,
+      "sourcePage": 30,
+      "college": "Janki Devi Memorial College (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "671.8336076"
+    },
+    {
+      "serial": 541,
+      "sourcePage": 32,
+      "college": "Jesus & Mary College (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "819.7963245"
+    },
+    {
+      "serial": 574,
+      "sourcePage": 34,
+      "college": "Kalindi College (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "670.790969"
+    },
+    {
+      "serial": 620,
+      "sourcePage": 37,
+      "college": "Kamala Nehru College (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "761.9537329"
+    },
+    {
+      "serial": 656,
+      "sourcePage": 39,
+      "college": "Kirori Mal College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "850.1627"
+    },
+    {
+      "serial": 690,
+      "sourcePage": 41,
+      "college": "Lady Shri Ram College for Women (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "874.3926414"
+    },
+    {
+      "serial": 712,
+      "sourcePage": 42,
+      "college": "Lakshmibai College (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "677.5659529"
+    },
+    {
+      "serial": 767,
+      "sourcePage": 45,
+      "college": "Maitreyi College (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "767.1977965"
+    },
+    {
+      "serial": 828,
+      "sourcePage": 49,
+      "college": "Miranda House (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "850.3074641"
+    },
+    {
+      "serial": 881,
+      "sourcePage": 52,
+      "college": "Motilal Nehru College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "755.7216459"
+    },
+    {
+      "serial": 918,
+      "sourcePage": 54,
+      "college": "P.G.D.A.V. College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "710.2343358"
+    },
+    {
+      "serial": 967,
+      "sourcePage": 56,
+      "college": "Rajdhani College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "699.6071494"
+    },
+    {
+      "serial": 1015,
+      "sourcePage": 59,
+      "college": "Ramanujan College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "743.5414364"
+    },
+    {
+      "serial": 1034,
+      "sourcePage": 60,
+      "college": "Ramjas College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "841.1564688"
+    },
+    {
+      "serial": 1052,
+      "sourcePage": 61,
+      "college": "Satyawati College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "696.6343841"
+    },
+    {
+      "serial": 1076,
+      "sourcePage": 62,
+      "college": "Satyawati College (Evening)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "627.6988644"
+    },
+    {
+      "serial": 1101,
+      "sourcePage": 64,
+      "college": "Shaheed Bhagat Singh College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "791.7437926"
+    },
+    {
+      "serial": 1142,
+      "sourcePage": 67,
+      "college": "Shivaji College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "725.3233387"
+    },
+    {
+      "serial": 1172,
+      "sourcePage": 68,
+      "college": "Shri Ram College of Commerce",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "908.9028325"
+    },
+    {
+      "serial": 1173,
+      "sourcePage": 68,
+      "college": "Shyam Lal College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "671.2185635"
+    },
+    {
+      "serial": 1193,
+      "sourcePage": 69,
+      "college": "Shyam Lal College (Evening)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "614.7962091"
+    },
+    {
+      "serial": 1209,
+      "sourcePage": 70,
+      "college": "Shyama Prasad Mukherji College For Women (W)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "642.2040066"
+    },
+    {
+      "serial": 1269,
+      "sourcePage": 74,
+      "college": "Sri Aurobindo College (Evening)",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "635.6488021"
+    },
+    {
+      "serial": 1295,
+      "sourcePage": 76,
+      "college": "Sri Guru Gobind Singh College of Commerce",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "806.3901992"
+    },
+    {
+      "serial": 1323,
+      "sourcePage": 77,
+      "college": "Sri Guru Tegh Bahadur Khalsa College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "823.1386267"
+    },
+    {
+      "serial": 1351,
+      "sourcePage": 79,
+      "college": "Sri Venketeswara College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "842.7468105"
+    },
+    {
+      "serial": 1373,
+      "sourcePage": 80,
+      "college": "St. Stephen's College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "904.6216142"
+    },
+    {
+      "serial": 1440,
+      "sourcePage": 84,
+      "college": "Zakir Husain Delhi College",
+      "programme": "B.A. (Hons.) Economics",
+      "category": "UR",
+      "score": "700.5961188"
+    }
+  ]
+}

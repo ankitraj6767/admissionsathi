@@ -1,5 +1,22 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "TUEE": ["www.tezu.ernet.in"],
+    "NEHU PhD Entrance": ["nehu.ac.in"],
+    "Tripura University RET": ["tripurauniv.ac.in"],
+    "CMRU PhD Entrance": ["cmr.edu.in"],
+    "Kokrajhar PhD Entrance": ["kokrajharuniversity.ac.in"],
+    "Quantum PhD Entrance": ["quantumuniversity.edu.in"],
+    "SRHU PhD EE": ["srhu.edu.in"],
+    "Sri Aurobindo PhD Entrance": ["sriaurobindouniversity.edu.in"],
+    "Lingaya PhD Entrance": ["www.lingayasvidyapeeth.edu.in"],
+    "SMRU PhD Entrance": ["smru.edu.in"],
+    "BIU PhD Entrance": ["www.biu.edu.in"],
+    "JGND PSOU PhD Entrance": ["psou.ac.in"],
+    "KMU PhD Entrance": ["kmu.edu.in"],
+    "LMU AIPHDCET": ["cal.lmu.edu.in"],
+    "DU Four-Year UG PhD Entrance": ["admission.uod.ac.in"],
+    "DAU PhD Entrance": ["daiict.ac.in"],
+    "SJU PhD Entrance": ["www.sju.edu.in"],
     "UOU B.Ed Entrance": [
         "www.uou.ac.in"
     ],
@@ -1833,6 +1850,23 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "tezpur-tuee": "TUEE",
+    "nehu-phd-entrance": "NEHU PhD Entrance",
+    "tripura-university-ret": "Tripura University RET",
+    "cmru-phd-entrance": "CMRU PhD Entrance",
+    "kokrajhar-phd-entrance": "Kokrajhar PhD Entrance",
+    "quantum-phd-entrance": "Quantum PhD Entrance",
+    "srhu-phdee": "SRHU PhD EE",
+    "sri-aurobindo-phd-entrance": "Sri Aurobindo PhD Entrance",
+    "lingayas-phd-entrance": "Lingaya PhD Entrance",
+    "smru-phd-entrance": "SMRU PhD Entrance",
+    "biu-phd-entrance": "BIU PhD Entrance",
+    "psou-phd-entrance": "JGND PSOU PhD Entrance",
+    "kmu-phd-entrance": "KMU PhD Entrance",
+    "lmu-aiphdcet": "LMU AIPHDCET",
+    "du-fyug-phd-entrance": "DU Four-Year UG PhD Entrance",
+    "dau-phd-entrance": "DAU PhD Entrance",
+    "sju-phd-entrance": "SJU PhD Entrance",
     "uou-bed-entrance": "UOU B.Ed Entrance",
     "baou-bed-entrance": "BAOU B.Ed Entrance",
     "burdwan-pg-entrance": "Burdwan PG Admission Test",

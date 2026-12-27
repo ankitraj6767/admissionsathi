@@ -12,7 +12,7 @@ export default function HistoricalAdmissionRanksPage(){
                 <Breadcrumbs tone="dark" items={[{label:'Home',href:'/'},{label:'Predictors',href:'/predictors'},{label:'Historical admission ranks'}]}/>
                 <div className="mt-5 max-w-4xl">
                     <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold"><ShieldCheck className="h-4 w-4" aria-hidden="true"/>Official historical source guides</span>
-                    <h1 className="mt-3 text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-tight">Find the right cutoff evidence for your admission route.</h1>
+                    <h1 className="mt-3 text-[clamp(1.9rem,4vw,3rem)] font-extrabold leading-tight text-white">Find the right cutoff evidence for your admission route.</h1>
                     <p className="mt-3 max-w-3xl text-sm leading-relaxed text-navy-50 sm:text-base">Explore reviewed issuer records by exam and region. A closing rank, state merit number and reported mark are different measures; compare only the matching source scope.</p>
                 </div>
             </div>

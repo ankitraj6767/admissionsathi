@@ -4,6 +4,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import { ExamDirectoryCard } from '@/components/exams/exam-directory-card';
 import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
+import { DirectoryMobileJump } from '@/components/shared/directory-mobile-jump';
 import { DirectoryQueryScope } from '@/components/shared/directory-query-scope';
 import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
@@ -75,6 +76,7 @@ export default async function ExamsPage({
             >
                 <div className="max-w-2xl">
                     <SearchBox key={params.q ?? ''} initialQuery={params.q ?? ''} searchPath="/exams" directoryParams={{ ...params }} ariaLabel="Search exams" placeholder="Search exams, e.g. JEE Main, NEET, CAT…" types={['exam']} size="md" />
+                    <DirectoryMobileJump targetId="exams-directory-controls" />
                 </div>
             </PageHeader>
 
@@ -90,7 +92,7 @@ export default async function ExamsPage({
                 </div>
                 {groupsRead.unavailable&&<p role="status" className="mb-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">Some exam cycle options could not be loaded. Existing selections can still be removed.</p>}
                 <DirectoryQueryScope basePath="/exams">
-                <div className="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
+                <div id="exams-directory-controls" tabIndex={-1} role="group" aria-label="Exam filters and results" className="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
                     <Suspense><FilterPanel groups={filterGroups} basePath="/exams" contextFilters={Object.entries(EXAM_FILTER_LABELS).filter(([key])=>!!params[key as keyof ExamSearchParams]&&!filterGroups.some(group=>group.key===key)).map(([key,label])=>({key,label}))} className="sticky top-24 self-start" /></Suspense>
 
                     <section aria-label="Exam directory results" className="min-w-0">

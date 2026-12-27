@@ -23,7 +23,7 @@ export default function CareerExplorerPage() {
                     <Breadcrumbs tone="dark" items={breadcrumb.slice(0, 2).concat([{ label: 'Career explorer', href: '/career-explorer' }])} />
                     <div className="mt-5 max-w-4xl">
                         <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-bold text-white"><Compass className="h-4 w-4" aria-hidden="true" /> Explore before you decide</p>
-                        <h1 className="mt-4 text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-tight tracking-tight">What could your future work look like?</h1>
+                        <h1 className="mt-4 text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-tight tracking-tight text-white">What could your future work look like?</h1>
                         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">Compare practical career directions, discover education and skills to investigate, and try small learning activities before committing to a course.</p>
                         <p className="mt-5 text-sm font-semibold text-white">{CAREER_PATHWAYS.length} curated pathways · {CAREER_SECTORS.length} career areas · No sign-in required</p>
                     </div>

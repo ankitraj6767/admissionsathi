@@ -29,6 +29,33 @@ describe('CAT minimum criteria year isolation and sectional-only screening',()=>
         expect(screen.queryByText(/Historical reference only/)).not.toBeInTheDocument();
         expect(screen.getByRole('heading',{name:'IIM Rohtak'})).toBeInTheDocument();
     });
+    it('associates format guidance and live correction with the exact invalid score field',()=>{
+        render(<CatMinimumCriteriaChecker policies={CAT_POLICIES} historicalPolicies={CAT_HISTORICAL_POLICIES}/>);
+        const overall=screen.getByLabelText('Overall percentile');
+        const qa=screen.getByLabelText('QA percentile');
+        const status=screen.getByRole('status');
+        expect(status).toBeEmptyDOMElement();
+        expect(overall).toHaveAccessibleDescription(/Use percentiles from 0 to 100 with up to two decimal places/);
+        expect(qa).toHaveAccessibleDescription(/A blank is not zero/);
+        expect(overall).toHaveAttribute('aria-invalid','false');
+        fireEvent.change(overall,{target:{value:'100.001'}});
+        expect(screen.getByRole('status')).toBe(status);
+        expect(status).toHaveTextContent(/Enter valid percentiles/);
+        expect(overall).toHaveAttribute('aria-invalid','true');
+        expect(overall).toHaveAccessibleDescription(/Enter valid percentiles from 0 to 100/);
+        expect(qa).toHaveAttribute('aria-invalid','false');
+        expect(qa).toHaveAccessibleDescription(/Use percentiles/);
+        fireEvent.change(overall,{target:{value:'100.00'}});
+        expect(overall).toHaveAttribute('aria-invalid','false');
+        expect(overall).toHaveAccessibleDescription(/Use percentiles/);
+        expect(status).toBeEmptyDOMElement();
+        fireEvent.change(qa,{target:{value:'101'}});
+        expect(qa).toHaveAccessibleDescription(/Enter valid percentiles/);
+        fireEvent.click(screen.getByRole('button',{name:'Clear personal inputs'}));
+        expect(qa).toHaveValue('');
+        expect(qa).toHaveAccessibleDescription(/Use percentiles/);
+        expect(status).toBeEmptyDOMElement();
+    });
     it('Finance compares exactly three section values; blank overall is neither invalid nor a claimed cutoff',()=>{
         render(<CatMinimumCriteriaChecker policies={CAT_POLICIES} historicalPolicies={CAT_HISTORICAL_POLICIES}/>);
         fireEvent.change(screen.getByLabelText('Filter reviewed IIM programmes'),{target:{value:'PGP-Finance'}});

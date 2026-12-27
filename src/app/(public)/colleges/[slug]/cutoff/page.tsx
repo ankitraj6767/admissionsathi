@@ -7,6 +7,7 @@ import { getCollegeCutoffGroups } from '@/services/college-cutoffs.service';
 import { CutoffTables } from '@/components/colleges/cutoff-tables';
 import { CollegeHistoricalRankJourney } from '@/components/colleges/college-historical-rank-journey';
 import { getCollegeHistoricalRankGuide } from '@/lib/college-historical-rank-guides';
+import { getCollegeMccHistoricalRankGuide } from '@/lib/college-mcc-historical-rank-guides';
 
 export default async function CollegeCutoffPage({
     params,
@@ -20,10 +21,11 @@ export default async function CollegeCutoffPage({
     const { college } = detail;
     const groups = await getCollegeCutoffGroups(college.slug);
     const guide = getCollegeHistoricalRankGuide(college);
+    const mccGuide = getCollegeMccHistoricalRankGuide(college);
 
     return (
         <div className="space-y-4">
-            <CollegeHistoricalRankJourney guide={guide} />
+            <CollegeHistoricalRankJourney guide={guide} mccGuide={mccGuide} />
             <SectionCard title="Published imported cut-off records" icon="Gauge" description="Historical ranks and percentiles recorded in published datasets">
                 {groups.length === 0 ? (
                     <EmptyState

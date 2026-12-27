@@ -14,6 +14,7 @@ import { College, type CollegeDoc } from '@/db/models/college.model';
 import { Lead } from '@/db/models/lead.model';
 import { connectToDatabase } from '@/db/connect';
 import { ConflictError } from '@/lib/action-helpers';
+import { UncacheableRead, withHealthyReads } from '@/lib/db-read-context';
 import { DEMO_CUTOFF_DATASET_FINGERPRINT, PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import {
     distinctLean,
@@ -585,24 +586,61 @@ export async function deletePredictorDataset(datasetId: string): Promise<void> {
     await PredictorDataset.deleteOne({ _id: datasetId }).exec();
 }
 
-/** Predictor name/slug pairs for admin pickers. */
-export async function listPredictorOptions(limit = 60): Promise<PredictorDoc[]> {
+/** Minimal predictor picker rows for the authorized cutoff import screen. */
+export async function listPredictorOptions(limit = 60): Promise<Pick<PredictorDoc, '_id' | 'name'>[]> {
     return findLean<PredictorDoc>(
         Predictor,
         { isDeleted: { $ne: true } },
-        { sort: { displayOrder: 1 }, limit, projection: { name: 1, slug: 1 } },
+        { sort: { displayOrder: 1 }, limit, projection: { _id: 1, name: 1 } },
     );
 }
 
-/** Recent dataset versions across every predictor, with the predictor name joined. */
-export async function listRecentDatasets(limit = 60): Promise<PredictorDatasetDoc[]> {
-    return findLean<PredictorDatasetDoc>(
-        PredictorDataset,
-        {},
-        {
-            sort: { createdAt: -1 },
-            limit,
-            populate: { path: 'predictor', model: Predictor, select: 'name' },
-        },
-    );
+type RecentDatasetSummary = Pick<PredictorDatasetDoc,
+    '_id' | 'name' | 'version' | 'year' | 'state' | 'rowCount' | 'validRowCount' | 'invalidRowCount' | 'publishedAt' | 'createdAt'
+> & { predictor: Pick<PredictorDoc, '_id' | 'name'> | null };
+
+/** The version history shows only the flat table summary. Do not fetch import
+ * diagnostics (up to 200 validation errors), source notes, column mappings,
+ * source filenames or actor IDs only to discard them during serialization. */
+export async function listRecentDatasets(limit = 60): Promise<RecentDatasetSummary[]> {
+    try {
+        return await withHealthyReads(async () => {
+            const rows = await findLean<PredictorDatasetDoc>(
+                PredictorDataset,
+                {},
+                {
+                    sort: { createdAt: -1 },
+                    limit,
+                    projection: {
+                        _id: 1, predictor: 1, name: 1, version: 1, year: 1, state: 1,
+                        rowCount: 1, validRowCount: 1, invalidRowCount: 1, publishedAt: 1, createdAt: 1,
+                    },
+                },
+            );
+            // Mongoose scalar populate can collapse a malformed array-valued
+            // stored reference to its first parent. Inspect the original BSON
+            // scalar before resolving a name; never guess from an array/string.
+            const parentIds = new Map<string, Types.ObjectId>();
+            for (const row of rows) {
+                if (row.predictor instanceof Types.ObjectId) parentIds.set(row.predictor.toHexString(), row.predictor);
+            }
+            const parents = parentIds.size ? await findLean<PredictorDoc>(Predictor, {
+                _id: { $in: [...parentIds.values()] }, isDeleted: { $ne: true },
+            }, {
+                limit: parentIds.size,
+                sort: { _id: 1 },
+                projection: { _id: 1, name: 1 },
+            }) : [];
+            const byId = new Map(parents.map(parent => [String(parent._id), { _id: parent._id, name: parent.name }]));
+            return rows.map(row => ({
+                ...row,
+                predictor: row.predictor instanceof Types.ObjectId ? byId.get(row.predictor.toHexString()) ?? null : null,
+            }));
+        });
+    } catch (error) {
+        // Preserve the previous one-query-plus-populate graceful fallback on
+        // a handled read failure; not a misleading partial table.
+        if (error instanceof UncacheableRead) return [];
+        throw error;
+    }
 }

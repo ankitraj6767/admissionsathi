@@ -26,6 +26,8 @@ describe('exam tracker and category recovery',()=>{
         expect(html).not.toContain('No exams match these filters');
         expect(html).toContain('href="/official-exam-resources"');
         expect(html).toContain('href="/official-exam-catalogue"');
+        expect(html.match(/Jump to filters &amp; results/g)).toHaveLength(1);
+        expect(html).toContain('id="exams-directory-controls"');
     });
     it('preserves exact contextual category and a unique first-page recovery',async()=>{
         mocks.search.mockResolvedValue({...empty,total:15,totalPages:2,page:99});

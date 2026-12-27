@@ -1,6 +1,6 @@
 'use client';
 
-import {useState} from 'react';
+import {useId,useState} from 'react';
 import {exactEvidenceNumericDraft} from '@/lib/exact-evidence-numeric-draft';
 import type {CatPolicy} from '@/lib/cat-minimum-criteria';
 import {CAT_PERCENTILE_FIELDS,compareCatPercentiles,percentileHundredths,type CatPercentiles,type CatField} from '@/lib/cat-percentile-comparison';
@@ -13,8 +13,11 @@ export function CatMinimumCriteriaChecker({policies,historicalPolicies=[]}:{poli
     const [scores,setScores]=useState<CatPercentiles>(blank);
     const [selection,setSelection]=useState<Record<string,string>>({});
     const [query,setQuery]=useState('');
+    const inputHelpId=useId();
+    const inputErrorId=useId();
     const anyInput=CAT_PERCENTILE_FIELDS.some(field=>scores[field]!=='');
-    const invalidEntered=CAT_PERCENTILE_FIELDS.some(field=>scores[field]!==''&&percentileHundredths(scores[field].trim())===null);
+    const fieldInvalid=(field:CatField)=>scores[field]!==''&&percentileHundredths(scores[field].trim())===null;
+    const invalidEntered=CAT_PERCENTILE_FIELDS.some(fieldInvalid);
     const shown=(year===2026?policies:historicalPolicies).filter(p=>(p.institution+' '+p.programme).toLowerCase().includes(query.trim().toLowerCase()));
     return <section aria-labelledby="cat-numeric-title" className="space-y-4">
         <div className="rounded-2xl border border-line bg-white p-4 sm:p-6">
@@ -28,14 +31,17 @@ export function CatMinimumCriteriaChecker({policies,historicalPolicies=[]}:{poli
                 </select>
                 {year===2025&&<p className="mt-2 text-sm font-semibold text-amber-900">Historical reference only. Do not use these CAT 2025 figures to evaluate your CAT 2026 scorecard or predict current admission.</p>}
             </div>}
-            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <p id={inputHelpId} className="mt-4 text-xs leading-relaxed text-ink-soft">Use percentiles from 0 to 100 with up to two decimal places. Only the fields listed in the selected source row are required. A blank is not zero.</p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {CAT_PERCENTILE_FIELDS.map(field=><label key={field} htmlFor={'cat-percentile-'+field} className="text-sm font-bold text-ink">{labels[field]}
                     <input id={'cat-percentile-'+field} value={scores[field]} inputMode="decimal" autoComplete="off"
-                        aria-invalid={scores[field]!==''&&percentileHundredths(scores[field].trim())===null}
+                        aria-invalid={fieldInvalid(field)} aria-describedby={fieldInvalid(field)?inputErrorId:inputHelpId}
                         onChange={e=>setScores(previous=>({...previous,[field]:exactEvidenceNumericDraft(e.target.value)}))} placeholder="0–100" className={inputStyle}/>
                 </label>)}
             </div>
-            {invalidEntered&&<p role="status" className="mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">Enter valid percentiles from 0 to 100 with up to two decimal places. Only the fields listed in the selected source row are required. A blank is not zero.</p>}
+            <div role="status" aria-live="polite" aria-atomic="true">
+                {invalidEntered&&<p id={inputErrorId} className="mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">Enter valid percentiles from 0 to 100 with up to two decimal places. Only the fields listed in the selected source row are required. A blank is not zero.</p>}
+            </div>
             <p className="mt-3 text-xs text-ink-soft">Scores and selected categories stay in browser memory. Nothing is submitted and no marks-to-rank estimate is calculated.</p>
             <button type="button" onClick={()=>{setScores(blank);setSelection({});}} className="mt-3 min-h-11 rounded-xl border border-line px-3 text-sm font-bold text-navy-700">Clear personal inputs</button>
         </div>

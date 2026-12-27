@@ -3,6 +3,7 @@ import { IntentLink as Link } from '@/components/ui/intent-link';
 import type { Metadata } from 'next';
 import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
+import { DirectoryMobileJump } from '@/components/shared/directory-mobile-jump';
 import { DirectoryQueryScope } from '@/components/shared/directory-query-scope';
 import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
@@ -83,6 +84,7 @@ export default async function CoursesPage({
             >
                 <div className="max-w-2xl">
                     <SearchBox key={params.q ?? ''} initialQuery={params.q ?? ''} searchPath="/courses" directoryParams={{ ...params }} ariaLabel="Search courses" placeholder="Search courses, e.g. B.Tech, MBBS, MBA…" types={['course']} size="md" />
+                    <DirectoryMobileJump targetId="courses-directory-controls" />
                 </div>
             </PageHeader>
 
@@ -97,7 +99,7 @@ export default async function CoursesPage({
                 <DirectoryQueryScope basePath="/courses">
                 <Suspense><CourseStreamShortcuts categories={categories.map(category=>({label:category.name,value:category.slug}))} initialParams={params}/></Suspense>
                 {(filtersRead.unavailable||categoriesRead.unavailable)&&<p role="status" className="mb-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">Some filter options could not be loaded. Existing selections can still be removed.</p>}
-                <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
+                <div id="courses-directory-controls" tabIndex={-1} role="group" aria-label="Course filters and results" className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
                     <Suspense><FilterPanel groups={filterGroups} basePath="/courses" contextFilters={Object.entries(COURSE_FILTER_LABELS).filter(([key])=>!!params[key as keyof CourseSearchParams]&&!filterGroups.some(group=>group.key===key)).map(([key,label])=>({key,label}))} className="sticky top-24 self-start" /></Suspense>
 
                     <section aria-label="Course directory results" className="min-w-0">

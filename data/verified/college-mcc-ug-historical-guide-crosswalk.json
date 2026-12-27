@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "year": 2026,
+  "round": 1,
+  "source": "https://mcc.nic.in/document/final-allotment-result-for-round-1-of-ug-counselling-2026/",
+  "sourceSha256": "946f8102b582479151b82a72c469523f8c9ce13922378b6ba3402bedb5d1d9d5",
+  "rows": [
+    {
+      "sourceId": "IR-D-N-15",
+      "slug": "all-india-institute-of-medical-sciences-delhi-new-delhi",
+      "name": "All India Institute of Medical Sciences, Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "website": "https://www.aiims.edu/?lang=en",
+      "exactSourceMarker": "(IR-D-N-15): https://www.nirfindia.org/Rankings/2025/MedicalRanking.html.",
+      "institutionLabel": "AIIMS, New Delhi,ANSARI NAGAR EAST, AUROBINDO MARG, NEW DELHI 110029",
+      "programme": "MBBS",
+      "issuerInstituteCode": "200502",
+      "scopes": [
+        {"quota": "Open Seat Quota", "matrixSource": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/202608071226580477.pdf#page=39", "medicalRouteId": "aiims-delhi-mbbs"}
+      ]
+    },
+    {
+      "sourceId": "IR-N-C-28507",
+      "slug": "maulana-azad-institute-of-dental-sciences-delhi",
+      "name": "Maulana Azad Institute of Dental Sciences",
+      "city": "Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "website": "https://maids.delhi.gov.in/",
+      "exactSourceMarker": "(IR-N-C-28507): https://www.nirfindia.org/Rankings/2025/DentalRanking.html.",
+      "institutionLabel": "Maulana Azad Institute of Dental Sciences, New Delhi,MAMC Complex, B.S. Zafar Marg, New Delhi",
+      "programme": "BDS",
+      "issuerInstituteCode": "200451",
+      "scopes": [
+        {"quota": "All India", "matrixSource": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/202608071226580477.pdf#page=52", "medicalRouteId": "maids-bds-aiq"},
+        {"quota": "Delhi University Quota", "matrixSource": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/202608071226580477.pdf#page=53", "medicalRouteId": "maids-bds-du"}
+      ]
+    }
+  ]
+}

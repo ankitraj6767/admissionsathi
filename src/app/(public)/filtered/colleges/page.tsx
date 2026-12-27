@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
+import { DirectoryMobileJump } from '@/components/shared/directory-mobile-jump';
 import { DirectoryQueryScope } from '@/components/shared/directory-query-scope';
 import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
@@ -127,6 +128,7 @@ export default async function CollegesPage({
                         types={['college', 'city', 'state']}
                         size="md"
                     />
+                    <DirectoryMobileJump targetId="colleges-directory-controls" />
                 </div>
             </PageHeader>
 
@@ -138,7 +140,7 @@ export default async function CollegesPage({
                 {facetsRead.unavailable && <p role="status" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Filter options are temporarily unavailable. Your existing selections can still be changed or removed.</p>}
                 <DirectoryQueryScope basePath="/colleges">
                 <Suspense><CollegeFacetShortcuts categories={facets.categories.slice(0, 8)} initialParams={params} showCounts={!directoryOnly && !params.course && !facetsRead.unavailable} /></Suspense>
-                <div className="grid gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
+                <div id="colleges-directory-controls" tabIndex={-1} role="group" aria-label="College filters and results" className="grid gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
                     <Suspense><FilterPanel groups={shownFilterGroups} basePath="/colleges" contextFilters={[{ key: 'course', label: 'Course' }, ...Object.entries(COLLEGE_FILTER_LABELS).filter(([key]) => key !== 'course' && !!params[key as keyof CollegeSearchParams] && !shownFilterGroups.some((group) => group.key === key)).map(([key,label]) => ({key,label}))]} className="sticky top-24 self-start" /></Suspense>
 
                     <section aria-labelledby="college-results-heading" className="min-w-0">

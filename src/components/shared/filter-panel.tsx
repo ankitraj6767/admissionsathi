@@ -275,7 +275,7 @@ export function FilterPanel({
                 <div className="min-w-0 lg:hidden">
                     <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-line bg-white p-2.5 shadow-xs">
                         <Dialog.Trigger asChild>
-                            <Button type="button" variant="outlineNavy" size="md">
+                            <Button type="button" variant="outlineNavy" size="md" data-directory-filter-trigger="">
                                 {pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Filter className="h-4 w-4" aria-hidden />}{title}
                                 {activeCount > 0 ? <span className="rounded-full bg-navy px-2 py-0.5 text-xs font-bold text-white">{activeCount}</span> : null}
                             </Button>

@@ -20,6 +20,8 @@ describe('main and level course directory recovery',()=>{
         for(const route of ['/official-medical-pg-programmes','/official-technical-course-nomenclature','/official-online-distance-programmes','/official-distance-programme-prospectus'])expect(html).toContain('href="'+route+'"');
         expect(html).toContain('Official course source catalogues');
         expect(html).toContain('published courses match');
+        expect(html.match(/Jump to filters &amp; results/g)).toHaveLength(1);
+        expect(html).toContain('id="courses-directory-controls"');
     });
     it('distinguishes unavailable selected filters, narrow removal preserving keyword and zero fee',async()=>{
         mocks.resolve.mockResolvedValue({page:1,pageSize:12,unresolvedFilters:['exam']});

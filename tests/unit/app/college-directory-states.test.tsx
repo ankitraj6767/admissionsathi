@@ -22,6 +22,8 @@ describe('directory empty and unavailable states',()=>{
         expect(html).toContain('href="/official-institution-catalogue"');
         expect(html).toContain('separate source catalogue');
         expect(html).toContain('published colleges match');
+        expect(html.match(/Jump to filters &amp; results/g)).toHaveLength(1);
+        expect(html).toContain('id="colleges-directory-controls"');
     });
     it('distinguishes unresolved filters with a narrow reset link',async()=>{
         mocks.resolve.mockResolvedValue({unresolvedFilters:['state'],page:1,pageSize:12});

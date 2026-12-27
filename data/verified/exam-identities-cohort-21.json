@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional independently documented university entrance identities for doctoral and selected advanced programmes; reviewed public source catalogue only.",
+  "notes": [
+    "Institution-specific entrance routes remain distinct from existing national tests and issuer undergraduate/postgraduate entrance families. Departments, disciplines, papers, rounds and interviews are not counted as separate exam families.",
+    "Date fields reproduce official issuer notices; source review is not a claim that a scheduled examination occurred or that applications remain open. Unknown written dates and modes are left absent. No candidate-level information or unsupported canonical course links."
+  ],
+  "exams": [
+    {
+      "slug": "tezpur-tuee",
+      "name": "Tezpur University Entrance Examination",
+      "shortName": "TUEE",
+      "examYear": 2026,
+      "conductingBody": "Tezpur University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.tezu.ernet.in/",
+      "identitySource": "https://www.tezu.ernet.in/adm26/",
+      "purpose": "University-administered entrance examination for specified postgraduate, design and doctoral programmes and candidates where TUEE is accepted; national qualification pathways and exemptions remain separate. Subject papers are one exam family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Tezpur University",
+          "programmes": "Specified M.Tech, MCA, M.Ed, MA, MSc, LLM, design and Ph.D. programmes (see exact eligibility matrix)",
+          "sourceUrl": "https://www.tezu.ernet.in/adm26/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "TUEE registration closes",
+          "date": "2026-05-10",
+          "sourceUrl": "https://www.tezu.ernet.in/adm26/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "TUEE examination window",
+          "date": "2026-06-05",
+          "sourceUrl": "https://www.tezu.ernet.in/adm26/",
+          "tentative": false,
+          "endDate": "2026-06-07"
+        }
+      ]
+    },
+    {
+      "slug": "nehu-phd-entrance",
+      "name": "North-Eastern Hill University Ph.D. Entrance Test",
+      "shortName": "NEHU PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "North-Eastern Hill University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://nehu.ac.in/",
+      "identitySource": "https://nehu.ac.in/public/assets/files/announcements/20261201012241_PhD-Notification-2026.pdf#page=1",
+      "purpose": "Doctoral entrance assessments administered by NEHU departments where required. One institutional family, not a separate identity for each subject. Dated notice is specifically for Biotechnology & Bioinformatics, not a university-wide test date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nehu.ac.in/admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "North-Eastern Hill University",
+          "programmes": "Ph.D. (documented department: Biotechnology and Bioinformatics)",
+          "sourceUrl": "https://nehu.ac.in/public/assets/files/announcements/20261201012241_PhD-Notification-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam-biotechnology",
+          "event": "Biotechnology and Bioinformatics Ph.D. written test",
+          "date": "2026-12-08T10:00:00+05:30",
+          "sourceUrl": "https://nehu.ac.in/public/assets/files/announcements/20261201012241_PhD-Notification-2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tripura-university-ret",
+      "name": "Tripura University Research Eligibility Test",
+      "shortName": "Tripura University RET",
+      "examYear": 2026,
+      "conductingBody": "Tripura University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://tripurauniv.ac.in/",
+      "identitySource": "https://tripurauniv.ac.in/site/images/contentpdf/1795188744_revised_date_for_conduct_of_ret_for_admission_to_ph_d_programme_for_the_academic_year_2026_27.pdf#page=1",
+      "purpose": "University doctoral Research Eligibility Test (RET) for notified disciplines against seats remaining after Stage I. Revised schedule supersedes the earlier notice; national-qualification stage and interviews are not counted as separate tests.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Tripura University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://tripurauniv.ac.in/site/images/contentpdf/1795188744_revised_date_for_conduct_of_ret_for_admission_to_ph_d_programme_for_the_academic_year_2026_27.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Revised Research Eligibility Test date",
+          "date": "2026-12-06T11:00:00+05:30",
+          "sourceUrl": "https://tripurauniv.ac.in/site/images/contentpdf/1795188744_revised_date_for_conduct_of_ret_for_admission_to_ph_d_programme_for_the_academic_year_2026_27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Interview/Viva-Voce for RET candidates",
+          "date": "2026-12-07T10:00:00+05:30",
+          "sourceUrl": "https://tripurauniv.ac.in/site/images/contentpdf/1795188744_revised_date_for_conduct_of_ret_for_admission_to_ph_d_programme_for_the_academic_year_2026_27.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "cmru-phd-entrance",
+      "name": "CMR University Ph.D. Entrance Test",
+      "shortName": "CMRU PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "CMR University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cmr.edu.in/",
+      "identitySource": "https://cmr.edu.in/wp-content/uploads/2026/11/Ph.D.-Notifification-January-2027-Final.pdf#page=4",
+      "purpose": "University doctoral entrance test for January 2027 admission, where applicable; official notification supplies test and application dates. Interview and any eligible exemptions remain separate.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cmr.edu.in/admissions/doctoral/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "CMR University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://cmr.edu.in/wp-content/uploads/2026/11/Ph.D.-Notifification-January-2027-Final.pdf#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Last date to submit Ph.D. application",
+          "date": "2026-12-30",
+          "sourceUrl": "https://cmr.edu.in/wp-content/uploads/2026/11/Ph.D.-Notifification-January-2027-Final.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test date",
+          "date": "2027-01-23",
+          "sourceUrl": "https://cmr.edu.in/wp-content/uploads/2026/11/Ph.D.-Notifification-January-2027-Final.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Interview of shortlisted candidates",
+          "date": "2027-01-25",
+          "sourceUrl": "https://cmr.edu.in/wp-content/uploads/2026/11/Ph.D.-Notifification-January-2027-Final.pdf#page=4",
+          "tentative": false,
+          "endDate": "2027-01-30"
+        }
+      ]
+    },
+    {
+      "slug": "kokrajhar-phd-entrance",
+      "name": "Kokrajhar University Ph.D. Entrance Test",
+      "shortName": "Kokrajhar PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Kokrajhar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://kokrajharuniversity.ac.in/",
+      "identitySource": "https://kokrajharuniversity.ac.in/wp-content/uploads/2026/12/Revised-Notification-for-Admission-into-Ph.D.-Programme-for-the-Academic-Session-2026-27-at-Kokrajhar-University.pdf#page=2",
+      "purpose": "Distinct doctoral written entrance route in revised notification dated 22 December 2026. Not Kokrajhar PGEE. NET-qualified applicants under published categories may be exempt; departmental subjects are one family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://kokrajharuniversity.ac.in/wp-content/uploads/2026/12/Revised-Notification-for-Admission-into-Ph.D.-Programme-for-the-Academic-Session-2026-27-at-Kokrajhar-University.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kokrajhar University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://kokrajharuniversity.ac.in/wp-content/uploads/2026/12/Revised-Notification-for-Admission-into-Ph.D.-Programme-for-the-Academic-Session-2026-27-at-Kokrajhar-University.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online applications open",
+          "date": "2026-12-24",
+          "sourceUrl": "https://kokrajharuniversity.ac.in/wp-content/uploads/2026/12/Revised-Notification-for-Admission-into-Ph.D.-Programme-for-the-Academic-Session-2026-27-at-Kokrajhar-University.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application closing date",
+          "date": "2027-01-08",
+          "sourceUrl": "https://kokrajharuniversity.ac.in/wp-content/uploads/2026/12/Revised-Notification-for-Admission-into-Ph.D.-Programme-for-the-Academic-Session-2026-27-at-Kokrajhar-University.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Offline doctoral written test",
+          "date": "2027-01-25",
+          "sourceUrl": "https://kokrajharuniversity.ac.in/wp-content/uploads/2026/12/Revised-Notification-for-Admission-into-Ph.D.-Programme-for-the-Academic-Session-2026-27-at-Kokrajhar-University.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Viva voce date",
+          "date": "2027-01-30",
+          "sourceUrl": "https://kokrajharuniversity.ac.in/wp-content/uploads/2026/12/Revised-Notification-for-Admission-into-Ph.D.-Programme-for-the-Academic-Session-2026-27-at-Kokrajhar-University.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "quantum-phd-entrance",
+      "name": "Quantum University Ph.D. Entrance Examination",
+      "shortName": "Quantum PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Quantum University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://quantumuniversity.edu.in/",
+      "identitySource": "https://quantumuniversity.edu.in/phd",
+      "purpose": "Separate doctoral entrance examination, not Q-CARE admission/scholarship test. The January 2027 call lists test date and application deadline; exemptions may apply.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Quantum University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://quantumuniversity.edu.in/phd"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Last date of application",
+          "date": "2027-01-10",
+          "sourceUrl": "https://quantumuniversity.edu.in/phd",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Ph.D. entrance examination",
+          "date": "2027-01-22",
+          "sourceUrl": "https://quantumuniversity.edu.in/phd",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "srhu-phdee",
+      "name": "Swami Rama Himalayan University Ph.D. Entrance Examination",
+      "shortName": "SRHU PhD EE",
+      "examYear": 2027,
+      "conductingBody": "Swami Rama Himalayan University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://srhu.edu.in/",
+      "identitySource": "https://srhu.edu.in/ph-d-research/",
+      "purpose": "University Ph.D. Entrance Examination (Ph.D.EE) for January 2027 research admissions. All subject papers grouped under the one issuer examination.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Swami Rama Himalayan University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://srhu.edu.in/ph-d-research/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-window",
+          "event": "Online application submission window",
+          "date": "2026-11-17",
+          "sourceUrl": "https://srhu.edu.in/ph-d-research/",
+          "tentative": false,
+          "endDate": "2027-01-03"
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card download date",
+          "date": "2027-01-12",
+          "sourceUrl": "https://srhu.edu.in/ph-d-research/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Ph.D. entrance examination",
+          "date": "2027-01-17",
+          "sourceUrl": "https://srhu.edu.in/ph-d-research/",
+          "tentative": false
+        },
+        {
+          "key": "answer-key",
+          "event": "Answer key upload date",
+          "date": "2027-01-19",
+          "sourceUrl": "https://srhu.edu.in/ph-d-research/",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled entrance result declaration",
+          "date": "2027-01-27",
+          "sourceUrl": "https://srhu.edu.in/ph-d-research/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sri-aurobindo-phd-entrance",
+      "name": "Sri Aurobindo University Ph.D. Entrance Test",
+      "shortName": "Sri Aurobindo PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Sri Aurobindo University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://sriaurobindouniversity.edu.in/",
+      "identitySource": "https://sriaurobindouniversity.edu.in/assets/notice/december-26/PHD-NOTIFICATION-FOR-ADMISSION.pdf#page=1",
+      "purpose": "Institutional doctoral written examination and interview for notified medical, dental, nursing and physiotherapy/research disciplines. Source specifies exemptions and one common admission notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Aurobindo University",
+          "programmes": "Ph.D. in notified Medical, Dental, Nursing, Physiotherapy & Rehabilitation Science subjects",
+          "sourceUrl": "https://sriaurobindouniversity.edu.in/assets/notice/december-26/PHD-NOTIFICATION-FOR-ADMISSION.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Last date for application submission",
+          "date": "2027-01-30",
+          "sourceUrl": "https://sriaurobindouniversity.edu.in/assets/notice/december-26/PHD-NOTIFICATION-FOR-ADMISSION.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Ph.D. entrance test",
+          "date": "2027-02-15",
+          "sourceUrl": "https://sriaurobindouniversity.edu.in/assets/notice/december-26/PHD-NOTIFICATION-FOR-ADMISSION.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "lingayas-phd-entrance",
+      "name": "Lingaya’s Vidyapeeth Ph.D. Entrance Test",
+      "shortName": "Lingaya PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Lingaya’s Vidyapeeth",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.lingayasvidyapeeth.edu.in/",
+      "identitySource": "https://www.lingayasvidyapeeth.edu.in/sanmax/wp-content/uploads/2026/11/Phd-Admission-December-2026.pdf#page=1",
+      "purpose": "Institutional doctoral written entrance examination and interview in December 2026 admission call, with written assessment scheduled in January 2027.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Lingaya’s Vidyapeeth",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.lingayasvidyapeeth.edu.in/sanmax/wp-content/uploads/2026/11/Phd-Admission-December-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Last date of application",
+          "date": "2026-12-25",
+          "sourceUrl": "https://www.lingayasvidyapeeth.edu.in/sanmax/wp-content/uploads/2026/11/Phd-Admission-December-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Offline written test and interview",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.lingayasvidyapeeth.edu.in/sanmax/wp-content/uploads/2026/11/Phd-Admission-December-2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "smru-phd-entrance",
+      "name": "St. Mary’s Rehabilitation University Ph.D. Entrance Test",
+      "shortName": "SMRU PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "St. Mary’s Rehabilitation University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://smru.edu.in/",
+      "identitySource": "https://smru.edu.in/assets/Notification_PhD_Admissions_Winter_Session_2026_27.pdf#page=3",
+      "purpose": "University doctoral entrance test for Winter 2026–27 January intake. Official notice specifies research methodology and subject knowledge; national-test exemptions remain separate.",
+      "aliases": [],
+      "additionalSources": [
+        "https://smru.edu.in/phd-admissions/",
+        "https://smru.edu.in/assets/Notification_PhD_Admissions_Winter_Session_2026_27.pdf#page=1",
+        "https://smru.edu.in/assets/Notification_PhD_Admissions_Winter_Session_2026_27.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. Mary’s Rehabilitation University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://smru.edu.in/assets/Notification_PhD_Admissions_Winter_Session_2026_27.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Applications open",
+          "date": "2026-12-24",
+          "sourceUrl": "https://smru.edu.in/assets/Notification_PhD_Admissions_Winter_Session_2026_27.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Applications close",
+          "date": "2027-01-23",
+          "sourceUrl": "https://smru.edu.in/assets/Notification_PhD_Admissions_Winter_Session_2026_27.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Ph.D. entrance test",
+          "date": "2027-02-13",
+          "sourceUrl": "https://smru.edu.in/assets/Notification_PhD_Admissions_Winter_Session_2026_27.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "biu-phd-entrance",
+      "name": "Bareilly International University Ph.D. Entrance Examination",
+      "shortName": "BIU PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Bareilly International University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.biu.edu.in/",
+      "identitySource": "https://www.biu.edu.in/notice/Ph.D.%20Notification%20January%202027.pdf#page=1",
+      "purpose": "January 2027 Ph.D. call explicitly states a written core-subject test followed by an oral examination. Test date, time and mode to be announced separately; do not infer a test day.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bareilly International University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.biu.edu.in/notice/Ph.D.%20Notification%20January%202027.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application must reach registrar by this date",
+          "date": "2026-11-30",
+          "sourceUrl": "https://www.biu.edu.in/notice/Ph.D.%20Notification%20January%202027.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "psou-phd-entrance",
+      "name": "Jagat Guru Nanak Dev Punjab State Open University Ph.D. Entrance Test",
+      "shortName": "JGND PSOU PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Jagat Guru Nanak Dev Punjab State Open University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://psou.ac.in/",
+      "identitySource": "https://psou.ac.in/beta/phd_programme",
+      "purpose": "Institutional Ph.D. entrance route. Official university index lists dated 19 November 2026 entrance-test advertisement for January 2027 intake, plus schedule and instructions. No exact written-test date inferred from the index.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Jagat Guru Nanak Dev Punjab State Open University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://psou.ac.in/beta/phd_programme"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Ph.D. entrance examination advertisement date",
+          "date": "2026-11-19",
+          "sourceUrl": "https://psou.ac.in/beta/phd_programme",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kmu-phd-entrance",
+      "name": "K.M. (Krishna Mohan) University Ph.D. Entrance Test",
+      "shortName": "KMU PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "K.M. (Krishna Mohan) University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://kmu.edu.in/",
+      "identitySource": "https://kmu.edu.in/",
+      "purpose": "University December 2026 doctoral admission advertisement explicitly schedules a January 2027 test and interview; national examination exemptions and research aptitude/subject portions remain part of this one family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "K.M. (Krishna Mohan) University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://kmu.edu.in/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Last date of application",
+          "date": "2027-01-11",
+          "sourceUrl": "https://kmu.edu.in/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Ph.D. entrance test",
+          "date": "2027-01-23",
+          "sourceUrl": "https://kmu.edu.in/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Ph.D. interview",
+          "date": "2027-01-23",
+          "sourceUrl": "https://kmu.edu.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "lmu-aiphdcet",
+      "name": "Lata Mangeshkar University All India Ph.D. Common Entrance Test",
+      "shortName": "LMU AIPHDCET",
+      "examYear": 2027,
+      "conductingBody": "Lata Mangeshkar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cal.lmu.edu.in/",
+      "identitySource": "https://cal.lmu.edu.in/",
+      "purpose": "Named All India Ph.D. Common Entrance Test administered by the Centre for Advanced Learning. Research methodology and subject papers grouped under one family; official date announced, interview dates not announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Lata Mangeshkar University",
+          "programmes": "Ph.D. in notified doctoral disciplines",
+          "sourceUrl": "https://cal.lmu.edu.in/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online applications open",
+          "date": "2026-12-10",
+          "sourceUrl": "https://cal.lmu.edu.in/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "All India Ph.D. Common Entrance Test",
+          "date": "2027-01-17",
+          "sourceUrl": "https://cal.lmu.edu.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "du-fyug-phd-entrance",
+      "name": "University of Delhi Direct Ph.D. Entrance Test for Four-Year Undergraduate Graduates",
+      "shortName": "DU Four-Year UG PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Delhi",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admission.uod.ac.in/",
+      "identitySource": "https://admission.uod.ac.in/userfiles/downloads/2026/10112026_PhD-reschedule.pdf#page=1",
+      "purpose": "Special direct Ph.D. admission test after the four-year UG programme with Research or Entrepreneurship under UGCF-2022. Revised official notification supersedes the earlier 14 November test date. Not a general DU PhD admission route.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Delhi",
+          "programmes": "Direct Ph.D. entry after eligible four-year undergraduate programme with research or entrepreneurship",
+          "sourceUrl": "https://admission.uod.ac.in/userfiles/downloads/2026/10112026_PhD-reschedule.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Rescheduled direct Ph.D. entrance test",
+          "date": "2026-11-21",
+          "sourceUrl": "https://admission.uod.ac.in/userfiles/downloads/2026/10112026_PhD-reschedule.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dau-phd-entrance",
+      "name": "Dhirubhai Ambani University Ph.D. Entrance Examination",
+      "shortName": "DAU PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dhirubhai Ambani University (formerly DA-IICT)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)",
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://daiict.ac.in/",
+      "identitySource": "https://daiict.ac.in/admission-phd",
+      "purpose": "Winter 2026–27 doctoral entrance for candidates not called directly for interview. Issuer describes computer-based technical disciplines and pen-paper HASSD examination; distinct subject papers not counted separately.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dhirubhai Ambani University (formerly DA-IICT)",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://daiict.ac.in/admission-phd"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online applications commence",
+          "date": "2026-10-21",
+          "sourceUrl": "https://daiict.ac.in/admission-phd",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online applications close",
+          "date": "2026-11-30",
+          "sourceUrl": "https://daiict.ac.in/admission-phd",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination for candidates not called for direct interview",
+          "date": "2026-12-08",
+          "sourceUrl": "https://daiict.ac.in/admission-phd",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled interview",
+          "date": "2026-12-09",
+          "sourceUrl": "https://daiict.ac.in/admission-phd",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sju-phd-entrance",
+      "name": "St Joseph’s University Ph.D. Entrance Test",
+      "shortName": "SJU PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "St Joseph’s University, Bengaluru",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.sju.edu.in/",
+      "identitySource": "https://www.sju.edu.in/school-of-languages-and-literatures/department-of-english/phd-in-english",
+      "purpose": "Separate doctoral admission test, not the university undergraduate/postgraduate SJUET. English department official page lists institutional entrance test date and interview; do not infer that every other department shares the same schedule.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St Joseph’s University, Bengaluru",
+          "programmes": "Ph.D. (documented department: English)",
+          "sourceUrl": "https://www.sju.edu.in/school-of-languages-and-literatures/department-of-english/phd-in-english"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Ph.D. English application opens",
+          "date": "2026-11-02",
+          "sourceUrl": "https://www.sju.edu.in/school-of-languages-and-literatures/department-of-english/phd-in-english",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Ph.D. English application deadline",
+          "date": "2026-12-02T14:00:00+05:30",
+          "sourceUrl": "https://www.sju.edu.in/school-of-languages-and-literatures/department-of-english/phd-in-english",
+          "tentative": false
+        },
+        {
+          "key": "exam-english",
+          "event": "SJU Ph.D. English entrance test",
+          "date": "2026-12-06T12:00:00+05:30",
+          "sourceUrl": "https://www.sju.edu.in/school-of-languages-and-literatures/department-of-english/phd-in-english",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Ph.D. English on-campus interviews",
+          "date": "2026-12-12T09:30:00+05:30",
+          "sourceUrl": "https://www.sju.edu.in/school-of-languages-and-literatures/department-of-english/phd-in-english",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

@@ -17,14 +17,18 @@ const specs:Readonly<Record<string,Spec>>={
         {label:'JoSAA historical opening & closing ranks',href:'/josaa-cutoffs',source:'JoSAA • 2026 Round 5',detail:'Selected IIT programmes; compare the applicable seat type, gender pool and rank list.'},
         {label:'Separate JEE Advanced CRL planning range',href:'/rank-evidence',source:'Official 2021–2026 score–rank evidence',detail:'Planning interval conditional on CRL eligibility; not a current rank conversion, category rank or IIT seat prediction.'},
     ]},
+    bitsat:{shortName:'BITSAT',links:[{label:'BITSAT official final campus and programme cutoffs',href:'/bitsat-historical-cutoffs',source:'BITS Pilani • 2025–26 and 2026–27',detail:'Published final score thresholds out of 390, with tie conditions and missing prior-year entries; no rank conversion or forecast.'}]},
     'neet-ug':{shortName:'NEET UG',primary:'neet-ug-college-predictor',links:[
         {label:'NTA historical score and AIR bounds',href:'/neet-ug-score-evidence',source:'NTA • 2026 aggregate score counts',detail:'Published historical aggregate bounds and 2024–2026 qualifying minima; not future AIR, eligibility or admission cutoffs.'},
         {label:'MCC UG historical counselling sources',href:'/neet-historical-ranks',detail:'Historical official MCC documents, not a current rank or seat forecast.'},
+        {label:'MCC UG second special stray MBBS evidence',href:'/neet-ug-mcc-second-special-stray-ranks',source:'MCC • 2026 final second special stray',detail:'Restricted later-round observed groups only; do not mix with Round 1.'},
     ],policy:{href:'/medical-admission-routes',label:'Official medical admission routes'}},
     'neet-pg':{shortName:'NEET PG',primary:'neet-pg-college-predictor',links:[
         {label:'Separate NMC medical PG programme matrix',href:'/official-medical-pg-programmes',source:'NMC • 6 November 2026 snapshot',detail:'Published approved intake and source programme labels, not counselling vacancies, eligibility or acceptance of NEET PG for every row.'},
+        {label:'MCC PG Round 2 fresh or upgraded allotment evidence',href:'/neet-pg-mcc-round2-historical-ranks',source:'MCC • 2026 final Round 2',detail:'Plain current-round fresh/upgraded allocations only; retained or ambiguous entries excluded.'},
+        {label:'NEET PG 2025 historical score qualification thresholds',href:'/neet-pg-historical-qualification',source:'NBEMS • 2025 result and January 2026 revision for 2025–26',detail:'Historical original and revised qualifying score criteria; not 2026 eligibility, rank or admission.'},
     ]},
-    'cuet-ug':{shortName:'CUET UG',primary:'cuet-college-predictor'},
+    'cuet-ug':{shortName:'CUET UG',primary:'cuet-college-predictor',links:[{label:'DU Economics yearly UR score evidence',href:'/du-cuet-economics-yearly-evidence',source:'University of Delhi • 2025 and 2026 Round 1',detail:'Exact programme and college labels; annual score values are not equated across cycles.'}]},
     cat:{shortName:'CAT',primary:'cat-college-predictor',policy:mbaPolicy},
     clat:{shortName:'CLAT',primary:'clat-college-predictor',links:[
         {label:'CLAT PG LL.M. historical ranks',href:'/clat-pg-historical-ranks',source:'Consortium of NLUs • 2026 first provisional list',detail:'Separate postgraduate AIR and category-rank summaries. Match the exact reservation type, and for category rank select the exact programme/list and verify the same rank basis.'},
@@ -34,6 +38,7 @@ const specs:Readonly<Record<string,Spec>>={
     ]},
     gate:{shortName:'GATE',links:[
         {label:'CCMT historical GATE scores',href:'/ccmt-gate-historical-scores',detail:'Official 2026 regular Rounds 1–3 programme, group and category scores. These are not ranks, raw marks or percentiles.'},
+        {label:'CCMT exact Round 2–3 score movement',href:'/ccmt-gate-round-movement',detail:'Same literal institute, programme, group and category only; no score forecast.'},
     ]},
     'mht-cet':{shortName:'MHT CET',links:[
         {label:'Maharashtra CAP historical state merit',href:'/maharashtra-cap-cutoffs',detail:'2026 state merit records, not your raw exam rank or an admission prediction.'},

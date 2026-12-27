@@ -5,13 +5,14 @@ describe('exact exam identity to reviewed evidence routes',()=>{
     const cases=[
         ['jee-main','JEE Main',['/jee-main-historical-rank-match','/josaa-nit-historical-ranks','/josaa-iiit-gfti-historical-ranks']],
         ['jee-advanced','JEE Advanced',['/josaa-cutoffs','/rank-evidence']],
-        ['neet-ug','NEET UG',['/neet-ug-mcc-historical-ranks','/neet-ug-score-evidence','/neet-historical-ranks']],
-        ['neet-pg','NEET PG',['/neet-pg-mcc-historical-ranks','/official-medical-pg-programmes']],
-        ['cuet-ug','CUET UG',['/du-cuet-historical-scores']],
+        ['neet-ug','NEET UG',['/neet-ug-mcc-historical-ranks','/neet-ug-score-evidence','/neet-historical-ranks','/neet-ug-mcc-second-special-stray-ranks']],
+        ['neet-pg','NEET PG',['/neet-pg-mcc-historical-ranks','/official-medical-pg-programmes','/neet-pg-mcc-round2-historical-ranks','/neet-pg-historical-qualification']],
+        ['cuet-ug','CUET UG',['/du-cuet-historical-scores','/du-cuet-economics-yearly-evidence']],
         ['cat','CAT',['/cat-minimum-percentile-criteria']],
         ['clat','CLAT',['/clat-historical-ranks','/clat-pg-historical-ranks']],
         ['wbjee','WBJEE',['/wbjee-historical-ranks']],
-        ['gate','GATE',['/ccmt-gate-historical-scores']],
+        ['gate','GATE',['/ccmt-gate-historical-scores','/ccmt-gate-round-movement']],
+        ['bitsat','BITSAT',['/bitsat-historical-cutoffs']],
         ['mht-cet','MHT CET',['/maharashtra-cap-cutoffs']],
     ] as const;
     it.each(cases)('preserves exact reviewed destinations for %s', (slug,shortName,hrefs)=>{

@@ -8,6 +8,7 @@ export function MccHistoricalPageSummary({summary,pageInfo,onlyAtOrBetter,onChan
         <p className="text-xs font-bold uppercase tracking-wide text-navy-700">2026 MCC final Round 1 · evidence shortlist</p>
         <h3 className="mt-1 font-extrabold text-ink">{summary.complete?'Complete filtered selection':'This page only'}</h3>
         <p role="status" className="mt-1 text-sm text-ink-soft">{fmt(summary.displayed)} of {fmt(pageInfo.total)} matching source groups · Page {pageInfo.page} of {pageInfo.pageCount}{summary.complete?' · All filtered groups loaded.':' · Remaining pages not compared.'}</p>
+        {pageInfo.institution?<p className="mt-1 break-words text-xs font-semibold text-ink [overflow-wrap:anywhere]">Exact institution source label: {pageInfo.institution}</p>:null}
         {pageInfo.search?<p className="mt-1 break-words text-xs text-ink-soft [overflow-wrap:anywhere]">Applied institution search: {pageInfo.search}</p>:<p className="mt-1 text-xs text-ink-soft">No institution search applied.</p>}
         <span role="status" className="sr-only">{fmt(summary.atOrBetter)} groups at or better, {fmt(summary.beyond)} beyond, {fmt(summary.notComparable)} not comparable.</span>
         <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
