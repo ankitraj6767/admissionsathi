@@ -45,3 +45,42 @@ describe('JEE category evidence local inspection',()=>{
   }finally{fetchSpy.mockRestore();setItem.mockRestore();}
  });
 });
+
+describe('JEE exact-score source-boundary explanations',()=>{
+ it('separates below published aggregate, unbounded eligible-format score and above highest anchor on actual route',()=>{
+  render(<Page/>);
+  const list=screen.getByLabelText('Exact published rank list');
+  const marks=screen.getByLabelText('Aggregate marks (0–360)');
+  const confirm=screen.getByRole('checkbox');
+  fireEvent.change(list,{target:{value:'CRL-PwD'}});
+  fireEvent.change(marks,{target:{value:'40'}});
+  expect(screen.queryByRole('heading',{name:'Historical brackets by edition · CRL-PwD'})).toBeNull();
+  fireEvent.click(confirm);
+  const card=(year:number)=>screen.getByRole('heading',{name:year+' · CRL-PwD'}).closest('li')!;
+  expect(within(card(2024)).getByText('Below this edition’s qualifying aggregate')).toBeInTheDocument();
+  expect(within(card(2025)).getByText('No finite upper rank bound')).toBeInTheDocument();
+  expect(within(card(2025)).getByText(/lowest sampled score is 41/)).toBeInTheDocument();
+  expect(within(card(2025)).getByText(/aggregate minimum alone does not establish eligibility/)).toBeInTheDocument();
+  expect(within(card(2026)).getByText('Below this edition’s qualifying aggregate')).toBeInTheDocument();
+  expect(within(card(2025)).getByRole('link',{name:/Qualifying minima/})).toHaveAttribute('href','https://jeeadv.ac.in/reports/2025.pdf#page=17');
+  fireEvent.change(marks,{target:{value:'261'}});
+  expect(confirm).not.toBeChecked();expect(screen.queryByRole('heading',{name:'Historical brackets by edition · CRL-PwD'})).toBeNull();
+  fireEvent.click(confirm);
+  expect(within(card(2025)).getByText('Above this edition’s sampled score maximum')).toBeInTheDocument();
+  expect(within(card(2025)).getByText(/highest sampled score is 260/)).toBeInTheDocument();
+  fireEvent.change(marks,{target:{value:'3600'}});
+  expect(confirm).toBeDisabled();expect(screen.queryByRole('heading',{name:'Historical brackets by edition · CRL-PwD'})).toBeNull();
+ });
+ it('shows exact common support direction yet never changes the supported formula',()=>{
+  render(<Page/>);
+  const list=screen.getByLabelText('Exact published rank list'),marks=screen.getByLabelText('Aggregate marks (0–360)'),confirm=screen.getByRole('checkbox');
+  fireEvent.change(list,{target:{value:'GEN-EWS'}});
+  fireEvent.change(marks,{target:{value:'98'}});fireEvent.click(confirm);
+  expect(screen.getByText(/98 marks is below the common prior score support of 99–292 marks/)).toBeInTheDocument();
+  fireEvent.change(marks,{target:{value:'293'}});fireEvent.click(confirm);
+  expect(screen.getByText(/293 marks is above the common prior score support of 99–292 marks/)).toBeInTheDocument();
+  fireEvent.change(marks,{target:{value:'150'}});fireEvent.click(confirm);
+  expect(screen.getByText('Frozen historical interval from prior editions')).toBeInTheDocument();
+  expect(screen.getByText(/At exactly 150 marks in the held-out 2026 report/)).toBeInTheDocument();
+ });
+});

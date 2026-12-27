@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest';
 import raw from '../../../data/verified/jee-advanced-category-score-anchors.json';
 import {allCategoryCohorts,categoryCohorts,categoryModel,categoryScoreSupport,categoryValidation,buildCategoryModel,historicalCategoryRankRange,makeCategoryBrowserEvidence,validateCategoryEvidence,JEE_CATEGORY_RANK_LISTS} from '@/lib/jee-advanced-category-rank-evidence';
-import {findScoreRow,parseCategoryMarks} from '@/lib/jee-advanced-category-rank-client-data';
+import {findScoreRow,parseCategoryMarks,assessCategoryEdition} from '@/lib/jee-advanced-category-rank-client-data';
 
 describe('official separate category rank scopes',()=>{
  it('pins the 27 aggregate tables, 1406 rows and only source-identical repeated rows',()=>{
@@ -53,5 +53,37 @@ describe('official separate category rank scopes',()=>{
  it('strict whole-number parser rejects malformed or oversized input',()=>{
   expect(parseCategoryMarks('150')).toBe(150);expect(parseCategoryMarks(' 360 ')).toBe(360);expect(parseCategoryMarks('0')).toBe(0);
   for(const s of ['','361','1234','150.0','150a','1e2','-1','150,160','0'.repeat(65)])expect(parseCategoryMarks(s)).toBeNull();
+ });
+});
+
+describe('exact edition-specific abstention reasons',()=>{
+ it('exhaustively classifies all 9747 edition/list/mark cases against the existing strict historical evaluator',()=>{
+  const dto=makeCategoryBrowserEvidence(),counts=new Map<string,number>();
+  for(const c of dto)for(const edition of c.editions){
+   const original=categoryCohorts(c.rankList).find(x=>x.year===edition.year)!;
+   expect(edition.lowestSampledMark).toBe(original.rankScorePairs.at(-1)![1]);
+   expect(edition.highestSampledMark).toBe(original.rankScorePairs[0][1]);
+   for(let score=0;score<=360;score++){
+    const result=assessCategoryEdition(edition,score),range=historicalCategoryRankRange(original,score);
+    counts.set(result.kind,(counts.get(result.kind)??0)+1);
+    expect(result.kind==='bracket'?[result.row[2],result.row[3]]:null).toEqual(range?[range.lower,range.upper]:null);
+    if(score<original.minimumAggregate)expect(result.kind).toBe('below-aggregate-minimum');
+    else if(score<=original.rankScorePairs.at(-1)![1])expect(result.kind).toBe('no-lower-score-anchor');
+    else if(score>original.rankScorePairs[0][1])expect(result.kind).toBe('above-sampled-maximum');
+    else expect(result.kind).toBe('bracket');
+   }
+  }
+  expect(Object.fromEntries(counts)).toEqual({'below-aggregate-minimum':1473,'no-lower-score-anchor':32,bracket:6367,'above-sampled-maximum':1875});
+  expect([...counts.values()].reduce((sum,n)=>sum+n,0)).toBe(9747);
+ });
+ it('distinguishes actual CRL-PwD sparse boundary, impossible historical floor, highest mark and invalid input',()=>{
+  const e=makeCategoryBrowserEvidence().find(c=>c.rankList==='CRL-PwD')!.editions.find(e=>e.year===2025)!;
+  expect([e.minimumAggregate,e.lowestSampledMark,e.highestSampledMark]).toEqual([37,41,260]);
+  expect(assessCategoryEdition(e,36).kind).toBe('below-aggregate-minimum');
+  for(const score of [37,38,39,40,41])expect(assessCategoryEdition(e,score).kind).toBe('no-lower-score-anchor');
+  expect(assessCategoryEdition(e,42).kind).toBe('bracket');
+  expect(assessCategoryEdition(e,260).kind).toBe('bracket');
+  expect(assessCategoryEdition(e,261).kind).toBe('above-sampled-maximum');
+  for(const score of [-1,361,1.1,NaN,Infinity])expect(assessCategoryEdition(e,score).kind).toBe('invalid');
  });
 });

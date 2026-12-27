@@ -140,7 +140,7 @@ export function makeCategoryBrowserEvidence():BrowserCategoryEvidence[]{
    return r?[r.range.lower,r.range.upper,r.tested,r.covered] as const:null;
   }) as CalibratedRow[],
   editions:categoryCohorts(rankList).map(c=>({
-   year:c.year,minimumEachSubject:c.minimumEachSubject,minimumAggregate:c.minimumAggregate,anchorCount:c.rankScorePairs.length,sourceUrl:c.sourceUrl,sourceStartPage:c.sourcePages[0],sourceEndPage:c.sourcePages[1],qualifyingSourceUrl:c.qualifyingSourceUrl,
+   year:c.year,minimumEachSubject:c.minimumEachSubject,minimumAggregate:c.minimumAggregate,anchorCount:c.rankScorePairs.length,sourceUrl:c.sourceUrl,sourceStartPage:c.sourcePages[0],sourceEndPage:c.sourcePages[1],qualifyingSourceUrl:c.qualifyingSourceUrl,lowestSampledMark:c.rankScorePairs.at(-1)![1],highestSampledMark:c.rankScorePairs[0][1],
    ranges:compactScoreRows(score=>{
     const r=historicalCategoryRankRange(c,score);
     return r?[r.lower,r.upper] as const:null;

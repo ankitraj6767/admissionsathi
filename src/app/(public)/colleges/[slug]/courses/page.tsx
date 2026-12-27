@@ -1,3 +1,4 @@
+import { CutnMcomCollegeSourceEvidence } from '@/components/shared/cutn-mcom-source-linkage';
 import { GeneralZeroLinkProgrammeReference } from '@/components/colleges/general-zero-link-programme-reference';
 import { DentalMedicalRankedProgrammeReference } from '@/components/colleges/dental-medical-ranked-programme-reference';
 import { PharmacyRankedProgrammeReference } from '@/components/colleges/pharmacy-ranked-programme-reference';
@@ -92,6 +93,7 @@ export default async function CollegeCoursesPage({
             <PharmacyRankedProgrammeReference college={college} view="courses" activeProgrammeCount={courses.length} />
             <DentalMedicalRankedProgrammeReference college={college} view="courses" activeProgrammeCount={courses.length} />
             <GeneralZeroLinkProgrammeReference college={college} view="courses" activeProgrammeCount={courses.length} />
+            <CutnMcomCollegeSourceEvidence college={college} activeProgrammeCount={courses.length} />
             <LawProgrammeEvidenceCohort2 college={college} view="courses" />
             <PharmacyAlliedProgrammeEvidence college={college} view="courses" />
             <DesignAgricultureProgrammeEvidence college={college} view="courses" />

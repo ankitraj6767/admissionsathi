@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "mode": "SOURCE_LINKAGE_REVIEW_ONLY_NOT_IMPORT",
+  "reviewedOn": "2026-12-28",
+  "identity": {
+    "sourceId": "IR-O-U-0449",
+    "name": "Central University of Tamil Nadu",
+    "city": "Tiruvarur",
+    "state": "Tamil Nadu",
+    "website": "https://cutn.ac.in/",
+    "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+    "profileSlug": "central-university-of-tamil-nadu-tiruvarur",
+    "sourceManifest": "nirf-2025-cohort-5.json"
+  },
+  "canonicalCourseTextReview": {
+    "slug": "m-com",
+    "name": "Master of Commerce (M.Com)",
+    "categoryName": "Management",
+    "categorySeedSlug": "management",
+    "level": "Postgraduate",
+    "durationMonths": 24,
+    "durationLabel": "2 Years",
+    "supportedMode": "Full Time",
+    "seedSource": "src/db/seeds/data/course.data.ts",
+    "publicUrl": "https://admissionsathi-sepia.vercel.app/courses/m-com",
+    "publicObservedHttpStatus": 200
+  },
+  "collegePublicReview": {
+    "overviewUrl": "https://admissionsathi-sepia.vercel.app/colleges/central-university-of-tamil-nadu-tiruvarur",
+    "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/central-university-of-tamil-nadu-tiruvarur/courses",
+    "observedHttpStatus": 200,
+    "observedPublishedProgrammeCount": 0,
+    "sourceMarkerObserved": "IR-O-U-0449",
+    "scope": "Anonymous public rendered evidence only; not an all-status database snapshot."
+  },
+  "issuerProgrammeReview": {
+    "title": "Master of Commerce (M. Com)",
+    "department": "Department of Commerce",
+    "campus": "Central University of Tamil Nadu, Thiruvarur",
+    "level": "Postgraduate",
+    "durationMonths": 24,
+    "durationLabel": "Two years (four semesters)",
+    "studyMode": "Full Time",
+    "programmeSourceUrl": "https://cutn.ac.in/department-of-commerce-2/",
+    "programmeSourceScope": "Department programme description expressly states two-year full-time M.Com and a four-semester duration. The page links a curriculum for the 2026 batch onward; its duration/mode statement is not itself cycle-specific.",
+    "historicalCurriculum": {
+      "sourceUrl": "https://cutn.ac.in/wp-content/uploads/2022/08/OBE_SYLLABUS_Commerce_12082022.pdf#page=2",
+      "pdfSha256": "39d0880947b6f211b33196dd203f741f5ee3a14876eafeeb74c7db11aa2857ea",
+      "bytes": 555036,
+      "scope": "Historical departmental syllabus, page 2, independently corroborates two-year full-time four-semester postgraduate programme; not a 2027 curriculum."
+    },
+    "admissionsListing": {
+      "cycle": "2027-28",
+      "sourceUrl": "https://cutn.ac.in/wp-content/uploads/2026/12/CUET-PG-2027_Eligibility_Test_Paper_Code_23122026_rev.pdf#page=1",
+      "pdfSha256": "5e888b665b6a80b78ff4d18a8fd28a9bfae185cbba14da9966f6dc98839c2dcf",
+      "bytes": 156949,
+      "physicalPdfPage": 1,
+      "row": 1,
+      "issuerInstitutionCode": "U-0449",
+      "subject": "Commerce",
+      "literalDegree": "M.Com.",
+      "testPaperCode": "COQP08",
+      "admissionsUrl": "https://cutn.ac.in/admissions-pg-programmes-2-years/",
+      "scope": "Issuer 2027 CUET PG matrix confirms programme listing and exact subject/test paper, not an application guarantee or independently cycle-specific study-mode statement."
+    }
+  },
+  "readiness": {
+    "sourceEvidenceCandidates": 1,
+    "completeCanonicalRelations": 0,
+    "missingRequiredReferences": ["college", "course"],
+    "noImportOrPublication": true,
+    "reason": "Exact public title and source review is not proof of unique published canonical College/Course IDs, active category ID, all-status relation absence, or current relation eligibility."
+  }
+}

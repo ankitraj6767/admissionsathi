@@ -1,3 +1,4 @@
+import { CutnMcomCourseSourceEvidence } from '@/components/shared/cutn-mcom-source-linkage';
 import { MbaHistoricalCapDiscovery } from '@/components/courses/mba-historical-cap-discovery';
 import { ClatHistoricalCourseCoverage } from '@/components/courses/clat-historical-course-coverage';
 import { NcahpCourseAdvisory } from '@/components/courses/ncahp-course-advisory';
@@ -118,6 +119,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                 <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
                     <div className="min-w-0 space-y-5">
                         <NcahpCourseAdvisory course={course} />
+                        <CutnMcomCourseSourceEvidence course={course} />
                         <SectionCard title="Course overview" icon={course.icon ?? 'GraduationCap'}>
                             <GuideFacts
                                 className="mb-4"

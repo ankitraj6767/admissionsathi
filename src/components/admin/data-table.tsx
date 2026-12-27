@@ -84,8 +84,13 @@ export function DataTable({
 }: DataTableProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const [draft, setDraft] = useState({ base: filters.q ?? '', value: filters.q ?? '' });
-    const term = draft.base === (filters.q ?? '') ? draft.value : filters.q ?? '';
+    // A search draft belongs to the committed list location, not just its
+    // query string. Back/Forward can revisit the same query after navigation;
+    // never resurrect unsubmitted text from a previous list context.
+    const queryScope = JSON.stringify([resourceKey, page, pageSize, filters.q ?? '', filters.status ?? '', filters.sort ?? '', filters.order ?? '']);
+    const [draft, setDraft] = useState({ scope: queryScope, value: filters.q ?? '' });
+    if (draft.scope !== queryScope) setDraft({ scope: queryScope, value: filters.q ?? '' });
+    const term = draft.scope === queryScope ? draft.value : filters.q ?? '';
     const [selected, setSelected] = useState<string[]>([]);
     const [bulkStatus, setBulkStatus] = useState('');
     const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
@@ -167,7 +172,7 @@ export function DataTable({
         });
     };
 
-    const clearFilters = () => { setDraft({ base: '', value: '' }); navigate((params) => { params.delete('q'); params.delete('status'); }); };
+    const clearFilters = () => navigate((params) => { params.delete('q'); params.delete('status'); });
     const sorted = filters.sort ? columns.find((column) => column.name === filters.sort) : undefined;
 
     return (
@@ -176,7 +181,7 @@ export function DataTable({
                 <form onSubmit={(event) => { event.preventDefault(); navigate((params) => { if (term.trim()) params.set('q', term.trim()); else params.delete('q'); }); }}
                     className="relative min-w-[min(100%,220px)] flex-1">
                     <Search className="pointer-events-none absolute left-3 top-4 h-4 lg:top-3 w-4 text-ink-soft" aria-hidden />
-                    <input value={term} onChange={(event) => setDraft({ base: filters.q ?? '', value: event.target.value })}
+                    <input value={term} onChange={(event) => setDraft({ scope: queryScope, value: event.target.value })}
                         placeholder="Search records…" aria-label="Search records" maxLength={120}
                         className="h-12 w-full rounded-xl lg:h-10 border border-line bg-page pl-9 pr-20 text-sm outline-none focus:border-navy-300" />
                     <button type="submit" aria-label="Submit record search" disabled={pending} className="absolute right-1 top-0.5 h-11 rounded-lg lg:top-1 lg:h-8 bg-white px-2 text-xs font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-500">Search</button>

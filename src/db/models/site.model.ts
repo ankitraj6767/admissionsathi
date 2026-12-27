@@ -409,6 +409,7 @@ export const RESERVED_PAGE_SLUGS = [
     'wbjee-historical-ranks',
     'institution-admission-notices',
     'mba-admission-policies',
+    'ipmat-historical-thresholds',
     'law-admission-policies',
     'medical-admission-routes',
     'teacher-pharmacy-admission-routes',

@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "mode": "REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE",
+  "notes": [
+    "Five exact public published profiles returned HTTP 200 and zero published programme records; overview markers and official websites matched. No DB access or canonical relation claim.",
+    "Full issuer PDFs downloaded and inspected physical pages: Jodhpur 3,17; IGKV 1,2; Dibrugarh 1; SKUAST Kashmir 26. Saveetha complete issuer HTML 200 and constituent programme table checked.",
+    "IGKV state-wide university system scope, not Raipur campus allocation; Dibrugarh historical reserved-only notice; Saveetha MBBS duration conflict withheld. Kashmir historical 2024 brochure exact literal source URL only. No broad query exception.",
+    "Bhopal/Rajkot full source inaccessible; Kaziranga official site moved to different host; Attingal PDF gateway denied. No indexed-only evidence included."
+  ],
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0689",
+        "name": "All India Institute of Medical Sciences Jodhpur",
+        "city": "Jodhpur",
+        "state": "Rajasthan",
+        "website": "https://www.aiimsjodhpur.edu.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html"
+      },
+      "profileSlug": "all-india-institute-of-medical-sciences-jodhpur-jodhpur",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/all-india-institute-of-medical-sciences-jodhpur-jodhpur/courses",
+        "sourceNote": "(IR-D-U-0689): https://www.nirfindia.org/Rankings/2025/MedicalRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "MBBS",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2025",
+          "scope": "AIIMS Jodhpur 2025 student admission booklet, physical page 17 (printed 15), describes entrants and first-year orientation. Historical academic record, not a current admission notice.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://aiimsjodhpur.edu.in/alldocs/studentdocs/STUDENT%20ADMISSION%20BOOKLET%202025%20A4.pdf#page=17",
+              "label": "2025 student admission booklet, page 17"
+            }
+          ]
+        },
+        {
+          "title": "B.Sc. (Hons.) Nursing",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2025",
+          "scope": "AIIMS Jodhpur 2025 booklet names the College of Nursing programme on physical page 3; page 17 describes the mentoring of MBBS and nursing entrants. No current intake inferred.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://aiimsjodhpur.edu.in/alldocs/studentdocs/STUDENT%20ADMISSION%20BOOKLET%202025%20A4.pdf#page=3",
+              "label": "2025 student admission booklet, page 3"
+            },
+            {
+              "url": "https://aiimsjodhpur.edu.in/alldocs/studentdocs/STUDENT%20ADMISSION%20BOOKLET%202025%20A4.pdf#page=17",
+              "label": "Entrant mentorship, page 17"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0087",
+        "name": "Indira Gandhi Krishi Vishwavidyalaya, Raipur",
+        "city": "Raipur",
+        "state": "Chhattisgarh",
+        "website": "https://igkv.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+      },
+      "profileSlug": "indira-gandhi-krishi-vishwavidyalaya-raipur-raipur",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/indira-gandhi-krishi-vishwavidyalaya-raipur-raipur/courses",
+        "sourceNote": "(IR-G-U-0087): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Sc. (Hons.) Agriculture",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "IGKV At a Glance, 2024 filename with 2023–24 academic statistics, identifies this degree across university system colleges. Specific Raipur campus allocation and current intake not stated.",
+          "route": "Historical brochure describes CG PAT merit. Verify the current year and participating college.",
+          "sources": [
+            {
+              "url": "https://igkv.ac.in/_Attachment/__impfix/IGKVataglance2024.pdf#page=1",
+              "label": "University-system programme list, page 1"
+            },
+            {
+              "url": "https://igkv.ac.in/_Attachment/__impfix/IGKVataglance2024.pdf#page=2",
+              "label": "Historical admissions description, page 2"
+            }
+          ]
+        },
+        {
+          "title": "B.Tech. Food Technology",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "IGKV At a Glance identifies the Food Technology degree at university-system level across constituent and affiliated colleges, not an exact Raipur campus allocation. Undated admissions cycle.",
+          "route": "Historical brochure describes the Pre-Engineering Test (PET) for agricultural engineering or food technology. Verify current rules.",
+          "sources": [
+            {
+              "url": "https://igkv.ac.in/_Attachment/__impfix/IGKVataglance2024.pdf#page=1",
+              "label": "University-system programme list, page 1"
+            },
+            {
+              "url": "https://igkv.ac.in/_Attachment/__impfix/IGKVataglance2024.pdf#page=2",
+              "label": "Historical admissions description, page 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-P-U-0051",
+        "name": "Dibrugarh University",
+        "city": "Dibrugarh",
+        "state": "Assam",
+        "website": "https://www.dibru.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html"
+      },
+      "profileSlug": "dibrugarh-university-dibrugarh",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/dibrugarh-university-dibrugarh/courses",
+        "sourceNote": "(IR-P-U-0051): https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "MBA (Full Time)",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": "2024-25",
+          "scope": "Signed 15 July 2024 second admission notice for Centre for Management Studies explicitly names the full-time programme, limited to SC and ST(H) reservations in that specific notice. No general or current seat claim.",
+          "route": "Historical online application notice; exact entrance route not verified from this document.",
+          "sources": [
+            {
+              "url": "https://oldweb.dibru.ac.in/wp-content/uploads/2024/07/MBA-and-BBA-2nd-admission.pdf#page=1",
+              "label": "Archived issuer second admission notice, page 1"
+            }
+          ]
+        },
+        {
+          "title": "BBA",
+          "level": "Undergraduate",
+          "duration": "3 years (6 semesters)",
+          "cycle": "2024-25",
+          "scope": "Signed 15 July 2024 second admission notice explicitly names Centre for Management Studies BBA and ST(H)-restricted seats only in that notice. Do not infer present duration or current general availability.",
+          "route": "Historical online application notice; exact entrance route not verified from this document.",
+          "sources": [
+            {
+              "url": "https://oldweb.dibru.ac.in/wp-content/uploads/2024/07/MBA-and-BBA-2nd-admission.pdf#page=1",
+              "label": "Archived issuer second admission notice, page 1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-I-1441",
+        "name": "Saveetha Institute of Medical and Technical Sciences",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "website": "https://www.saveetha.com/",
+        "ownership": "Deemed",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html"
+      },
+      "profileSlug": "saveetha-institute-of-medical-and-technical-sciences-chennai",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/saveetha-institute-of-medical-and-technical-sciences-chennai/courses",
+        "sourceNote": "(IR-N-I-1441): https://www.nirfindia.org/Rankings/2025/DentalRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "MBBS",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "Issuer constituent Saveetha Medical College programme page identifies Thandalam Chennai. Its detailed 5.5 years including internship differs from university homepage summary of 5 years; duration withheld.",
+          "route": "College describes NEET UG via MCC counselling; verify current applicable route.",
+          "sources": [
+            {
+              "url": "https://smc.saveetha.com/programs",
+              "label": "Constituent medical college programme detail"
+            },
+            {
+              "url": "https://www.saveetha.com/",
+              "label": "University featured programme summary"
+            }
+          ]
+        },
+        {
+          "title": "MD Anaesthesiology",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": null,
+          "scope": "Constituent Saveetha Medical College, Thandalam, Chennai programme table explicitly lists MD Anaesthesiology and 3 years, undated academic listing.",
+          "route": "College describes NEET PG and MCC counselling for MD; no separate speciality-specific eligibility claimed.",
+          "sources": [
+            {
+              "url": "https://smc.saveetha.com/programs",
+              "label": "Constituent medical college MD programme list"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0200",
+        "name": "Sher-e-Kashmir University of Agricultural Science and Technology of Kashmir",
+        "city": "Srinagar",
+        "state": "Jammu and Kashmir",
+        "website": "https://www.skuastkashmir.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+      },
+      "profileSlug": "sher-e-kashmir-university-of-agricultural-science-and-technology-of-kashmir-srinagar",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/sher-e-kashmir-university-of-agricultural-science-and-technology-of-kashmir-srinagar/courses",
+        "sourceNote": "(IR-G-U-0200): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Sc. (Hons.) Horticulture",
+          "level": "Undergraduate",
+          "duration": "4 years (8 semesters)",
+          "cycle": "2024",
+          "scope": "SKUAST-Kashmir historical 2024 UG/PG brochure p26 names this programme; document footer refers to UT of J&K and UT of Ladakh domiciles under NRI-sponsored category. No general/specific campus eligibility inferred; not SKUAST-Jammu.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://skuastkashmir.ac.in/frmDownloadPdf.aspx?FN=admission_brochure_uet2024.pdf#page=26",
+              "label": "2024 issuer brochure, page 26"
+            }
+          ]
+        },
+        {
+          "title": "B.Tech. Biotechnology",
+          "level": "Undergraduate",
+          "duration": "4 years (8 semesters)",
+          "cycle": "2024",
+          "scope": "SKUAST-Kashmir historical 2024 UG/PG brochure p26 lists this new undergraduate degree and duration; same limited brochure scope, not SKUAST-Jammu. No current admissions claim.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://skuastkashmir.ac.in/frmDownloadPdf.aspx?FN=admission_brochure_uet2024.pdf#page=26",
+              "label": "2024 issuer brochure, page 26"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

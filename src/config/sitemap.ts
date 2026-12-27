@@ -101,6 +101,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/wbjee-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/institution-admission-notices', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/mba-admission-policies', priority: 0.7, changeFrequency: 'weekly' },
+    { path: '/ipmat-historical-thresholds', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/law-admission-policies', priority: 0.7, changeFrequency: 'weekly' },
     { path: '/medical-admission-routes', priority: 0.7, changeFrequency: 'weekly' },
     { path: '/teacher-pharmacy-admission-routes', priority: 0.7, changeFrequency: 'weekly' },

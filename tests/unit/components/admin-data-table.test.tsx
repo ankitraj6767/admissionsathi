@@ -150,4 +150,34 @@ describe('admin table operational controls', () => {
         expect(mock.remove).toHaveBeenCalledOnce();
         confirm.mockRestore();
     });
+    it('never resurrects unsubmitted search text when browser history returns to an older query', () => {
+        const { rerender } = render(<DataTable {...base} filters={{ q: 'alpha' }} />);
+        const input = screen.getByRole('textbox', { name: 'Search records' });
+        rerender(<DataTable {...base} filters={{ q: 'beta' }} />);
+        fireEvent.change(input, { target: { value: 'unsubmitted beta draft' } });
+        expect(input).toHaveValue('unsubmitted beta draft');
+        rerender(<DataTable {...base} filters={{ q: 'alpha' }} />);
+        expect(input).toHaveValue('alpha');
+        rerender(<DataTable {...base} filters={{ q: 'beta' }} />);
+        expect(input).toHaveValue('beta');
+        expect(screen.getByRole('textbox', { name: 'Search records' })).toBe(input);
+    });
+    it('retains in-progress text on same-query refresh but resets when a different filter/page/sort commits', () => {
+        const { rerender } = render(<DataTable {...base} filters={{ q: 'alpha' }} />);
+        const input = screen.getByRole('textbox', { name: 'Search records' });
+        input.focus();
+        fireEvent.change(input, { target: { value: 'draft' } });
+        rerender(<DataTable {...base} rows={[{ _id: 'c', collegeName: 'College C' }]} filters={{ q: 'alpha' }} />);
+        expect(input).toHaveValue('draft');
+        expect(input).toHaveFocus();
+        rerender(<DataTable {...base} filters={{ q: 'alpha', status: 'active' }} />);
+        expect(input).toHaveValue('alpha');
+        fireEvent.change(input, { target: { value: 'second draft' } });
+        rerender(<DataTable {...base} filters={{ q: 'alpha', status: 'active' }} page={2} />);
+        expect(input).toHaveValue('alpha');
+        fireEvent.change(input, { target: { value: 'third draft' } });
+        rerender(<DataTable {...base} filters={{ q: 'alpha', status: 'active', sort: 'collegeName', order: 'asc' }} page={2} />);
+        expect(input).toHaveValue('alpha');
+        expect(input).toHaveFocus();
+    });
 });
