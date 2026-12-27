@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState, useTransition } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useTransition } from 'react';
 import dynamic from 'next/dynamic';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
@@ -144,6 +144,9 @@ export function ResourceForm({
     const [preview, setPreview] = useState<PublicationReport | null>(null);
     const [previewError, setPreviewError] = useState<string | null>(null);
     const [previewPending, startPreview] = useTransition();
+    const [previewStale, setPreviewStale] = useState(false);
+    const previewRevision = useRef(0);
+    const previewSubscription = useRef<{ unsubscribe: () => void } | null>(null);
     const previewEnabled = mode === 'edit' && Boolean(docId) && supportsPublicationReview(resource.key);
 
     const requiredRestricted = mode === 'create' && resource.fields.some(field => field.required && lockedReferenceFields.includes(field.name));
@@ -161,6 +164,7 @@ export function ResourceForm({
         handleSubmit,
         setValue,
         getValues,
+        subscribe,
         setError: setFieldError,
         formState: { errors, isSubmitting },
     } = useForm<Record<string, unknown>>({ defaultValues: defaults });
@@ -174,17 +178,46 @@ export function ResourceForm({
         return Array.from(map.entries());
     }, [resource.fields]);
 
-    const runPreview = () => {
-        if (!docId || !previewEnabled) return;
+    const clearPreview = useCallback((stale: boolean) => {
+        previewRevision.current += 1;
+        previewSubscription.current?.unsubscribe();
+        previewSubscription.current = null;
         setPreview(null);
         setPreviewError(null);
+        setPreviewStale(stale);
+    }, []);
+
+    // No form-wide value subscription while there is no review to invalidate.
+    // Dispose it after the first actual edit, including controlled editors,
+    // and disregard any response from the previous snapshot.
+    useEffect(() => () => {
+        previewRevision.current += 1;
+        previewSubscription.current?.unsubscribe();
+        previewSubscription.current = null;
+    }, []);
+    const permissionContext = JSON.stringify([
+        [...lockedReferenceFields].sort(),
+        resource.fields.map(field => [field.name, field.type, Boolean(field.readOnly), Boolean(field.required)]),
+    ]);
+    useLayoutEffect(() => {
+        if (previewSubscription.current) clearPreview(true);
+    }, [clearPreview, docId, resource.key, previewEnabled, initialValues, permissionContext]);
+
+    const runPreview = () => {
+        if (!docId || !previewEnabled || previewPending || mutationState.current !== 'idle') return;
+        clearPreview(false);
         const values = toFlatPayload(resource.fields, getValues(), lockedReferenceFields);
+        const revision = previewRevision.current;
+        previewSubscription.current = { unsubscribe: subscribe({ formState: { values: true }, callback: () => clearPreview(true) }) };
         startPreview(async () => {
             try {
                 const result = await previewPublicationAction(resource.key, docId, values);
+                if (previewRevision.current !== revision) return;
                 if (result.ok) setPreview(result.data);
                 else setPreviewError(result.error);
-            } catch { setPreviewError('Preview unavailable. Your unsaved edits have not been submitted.'); }
+            } catch {
+                if (previewRevision.current === revision) setPreviewError('Preview unavailable. Your unsaved edits have not been submitted.');
+            }
         });
     };
 
@@ -213,8 +246,7 @@ export function ResourceForm({
         if (mutationState.current !== 'idle') return;
         setError(null);
         setMessage(null);
-        setPreview(null);
-        setPreviewError(null);
+        clearPreview(false);
 
         if (requiredRestricted) { setError('A required relationship is restricted. Ask an appropriately authorized administrator to create this record.'); return; }
         const payload = toFlatPayload(resource.fields, values, lockedReferenceFields, mode === 'edit' ? defaults : undefined);
@@ -246,6 +278,7 @@ export function ResourceForm({
         if (!window.confirm(`Delete this ${resource.labelSingular.toLowerCase()}?`)) return;
         setError(null);
         setMessage(null);
+        clearPreview(false);
         void runMutation('delete', async () => {
             const result = await deleteResourceAction(resource.key, docId);
             if (result.ok) router.push(`/admin/${resource.key}`);
@@ -528,8 +561,9 @@ export function ResourceForm({
             {requiredRestricted ? <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-ink">Creation requires access to the restricted required relationship. Ask an appropriately authorized administrator.</p> : null}
 
             {previewEnabled ? <div className="space-y-2">
-                <Button type="button" variant="outline" loading={previewPending} disabled={isSubmitting || mutationKind !== null || uncertain} onClick={runPreview}>Review unsaved form</Button>
+                <Button type="button" variant="outline" loading={previewPending} disabled={isSubmitting || mutationKind !== null || uncertain || previewPending} onClick={runPreview}>Review unsaved form</Button>
                 <p className="text-xs text-muted-foreground">Checks a snapshot of the current form without saving. Rerun after making any edits.</p>
+                {previewStale ? <p role="status" className="text-sm font-semibold text-orange-700">The form or record changed since this review. Rerun Review unsaved form for the current draft.</p> : null}
                 {previewError ? <p role="alert" className="text-sm text-red-alert">{previewError}</p> : null}
                 {preview ? <PublicationPreflightPanel report={preview} editable /> : null}
             </div> : null}

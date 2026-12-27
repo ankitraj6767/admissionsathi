@@ -1,0 +1,679 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "institution": "University of Delhi",
+  "academicCycle": "2026-27",
+  "prospectusUrl": "https://admission.uod.ac.in/2025/userfiles/downloads/2025/23122025_Bulletin-of-Information-Two-Year_PG_compressed.pdf",
+  "prospectusSha256": "992f3aed7ad332545c6b91944bc03a9eba91e295a4aeec0f79ee70373dcb5570",
+  "admissionsUrl": "https://admission.uod.ac.in/",
+  "scope": "Historical original 2026–27 Two-Year PG Bulletin of Information, 35 selected distinct M.A. programme names from Faculty of Arts and Faculty of Social Science. Two-year scope comes from programme list physical pages 14–15; programme-specific eligibility and CUET paper rows on physical pages 20–42. C1/C2 are programme-specific eligibility pathways, not reservation categories. No separate institutional programme code stated in the reviewed rows. No current offering, delivery mode, seat, fee, or canonical course claim.",
+  "records": [
+    {
+      "id": "m-a-arabic",
+      "title": "M.A. ARABIC",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP05",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": "Delhi University honours bachelor’s degree in Arabic (three or four years), or a three- or four-year Delhi University bachelor’s degree with at least 8 credits (or equivalent) in Arabic."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        20
+      ]
+    },
+    {
+      "id": "m-a-bengali",
+      "title": "M.A. BENGALI",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP07",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": "Delhi University honours bachelor’s degree in Bengali (three or four years), or a three- or four-year Delhi University bachelor’s degree with at least 8 credits (or equivalent) in Bengali."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        20
+      ]
+    },
+    {
+      "id": "m-a-buddhist-studies",
+      "title": "M.A. BUDDHIST STUDIES",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "ACQP04",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": null
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        21
+      ]
+    },
+    {
+      "id": "m-a-comparative-indian-literature",
+      "title": "M.A. COMPARATIVE INDIAN LITERATURE",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP01",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": "Delhi University honours bachelor’s degree in an Indian language or English (three or four years), or a three- or four-year Delhi University bachelor’s degree with at least 8 credits (or equivalent) in an Indian language or English."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        21
+      ]
+    },
+    {
+      "id": "m-a-english",
+      "title": "M.A. ENGLISH",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP01",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": "Three- or four-year Delhi University honours bachelor’s degree in English."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        21,
+        22
+      ]
+    },
+    {
+      "id": "m-a-french",
+      "title": "M.A. FRENCH",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP10",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree plus advanced diploma in French with 50% marks, or recognized bachelor’s degree and B2-level French from a recognized institution.",
+        "C2": "Delhi University honours bachelor’s degree in French (three or four years), or a four-year Delhi University bachelor’s degree with French as major/minor."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        23
+      ]
+    },
+    {
+      "id": "m-a-german",
+      "title": "M.A. GERMAN",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP12",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree plus advanced diploma in German with 50% marks, or recognized bachelor’s degree and B2-level German from a recognized institution.",
+        "C2": "Delhi University honours bachelor’s degree in German (three or four years), or a four-year Delhi University bachelor’s degree with German as major/minor."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        23
+      ]
+    },
+    {
+      "id": "m-a-hindi",
+      "title": "M.A. HINDI",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP02",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree with at least 8 credits (or equivalent) in Hindi from a recognized university.",
+        "C2": "Three- or four-year Delhi University honours bachelor’s degree in Hindi."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        24
+      ]
+    },
+    {
+      "id": "m-a-hindi-journalism",
+      "title": "M.A. (HINDI) JOURNALISM",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP32",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": "Three- or four-year Delhi University honours bachelor’s degree in Hindi Patrakarita or Hindi."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        25
+      ]
+    },
+    {
+      "id": "m-a-hindu-studies",
+      "title": "M.A. HINDU STUDIES",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "ACQP08",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": null
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        26
+      ]
+    },
+    {
+      "id": "m-a-hispanic",
+      "title": "M.A. HISPANIC",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP14",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree plus advanced diploma in Spanish with 50% marks, or recognized bachelor’s degree and B2-level Spanish from a recognized institution.",
+        "C2": "Delhi University honours bachelor’s degree in Spanish (three or four years), or four-year Delhi University bachelor’s degree with Hispanic as major/minor."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        26
+      ]
+    },
+    {
+      "id": "m-a-italian-studies",
+      "title": "M.A. ITALIAN STUDIES",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP41",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree plus advanced diploma in Italian with 50% marks, or recognized bachelor’s degree and B2-level Italian from a recognized institution.",
+        "C2": "Delhi University honours bachelor’s degree in Italian (three or four years), or a four-year Delhi University bachelor’s degree with Italian as major/minor."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        26,
+        27
+      ]
+    },
+    {
+      "id": "m-a-linguistics",
+      "title": "M.A. LINGUISTICS",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP04",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": null
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        28
+      ]
+    },
+    {
+      "id": "m-a-persian",
+      "title": "M.A. PERSIAN",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP30",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree with advanced diploma in Persian, or bachelor’s degree with Munshi Fazil or an equivalent Persian degree from a recognized university/state board.",
+        "C2": "Delhi University honours bachelor’s degree in Persian (three or four years), or a three- or four-year Delhi University bachelor’s degree with at least 8 credits (or equivalent) in Persian."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        28
+      ]
+    },
+    {
+      "id": "m-a-punjabi",
+      "title": "M.A. PUNJABI",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP33",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree with at least 4 credits or equivalent in Punjabi, or recognized Punjabi certificate/diploma under the stated bachelor’s degree route.",
+        "C2": "Delhi University honours bachelor’s degree in Punjabi (three or four years), or a three- or four-year Delhi University bachelor’s degree with at least 8 credits (or equivalent) in Punjabi."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        29
+      ]
+    },
+    {
+      "id": "m-a-russian-studies",
+      "title": "M.A. RUSSIAN STUDIES",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP34",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Russian, or recognized bachelor’s degree plus intensive advanced/advanced diploma in Russian.",
+        "C2": "Three- or four-year Delhi University bachelor’s degree with at least 8 credits in Russian."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        29
+      ]
+    },
+    {
+      "id": "m-a-sanskrit",
+      "title": "M.A. SANSKRIT",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP03",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree with at least 8 Sanskrit credits, or recognized bachelor’s degree plus Delhi University Sanskrit diploma, or Shastri/Acharya (Sanskrit) examination from a recognized university/deemed university.",
+        "C2": "Delhi University honours bachelor’s degree in Sanskrit (three or four years), or a three- or four-year Delhi University bachelor’s degree with at least 8 credits (or equivalent) in Sanskrit."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        30
+      ]
+    },
+    {
+      "id": "m-a-tamil",
+      "title": "M.A. TAMIL",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP35",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree with at least 8 credits (or equivalent) in Tamil from a recognized university.",
+        "C2": "Three- or four-year Delhi University bachelor’s degree with at least 8 credits or equivalent in Tamil."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        31
+      ]
+    },
+    {
+      "id": "m-a-urdu",
+      "title": "M.A. URDU",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP37",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree with at least 8 Urdu credits or equivalent, or three- or four-year bachelor’s degree with advanced Urdu diploma from a recognized institution.",
+        "C2": "Delhi University honours bachelor’s degree in Urdu (three or four years), or a three- or four-year Delhi University bachelor’s degree with at least 8 credits (or equivalent) in Urdu."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        32
+      ]
+    },
+    {
+      "id": "m-a-applied-psychology",
+      "title": "M.A. APPLIED PSYCHOLOGY",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP20",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Psychology or Applied Psychology.",
+        "C2": "Delhi University honours bachelor’s degree in Psychology or Applied Psychology (three or four years), or a three- or four-year Delhi University bachelor’s degree with at least 8 credits (or equivalent) in Psychology or Applied Psychology."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        32
+      ]
+    },
+    {
+      "id": "m-a-philosophy",
+      "title": "M.A. PHILOSOPHY",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP16",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": "Three- or four-year Delhi University honours bachelor’s degree in Philosophy."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        33
+      ]
+    },
+    {
+      "id": "m-a-psychology",
+      "title": "M.A. PSYCHOLOGY",
+      "faculty": "Faculty of Arts",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP20",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Psychology or Applied Psychology.",
+        "C2": "Delhi University honours bachelor’s degree in Psychology or Applied Psychology (three or four years), or a three- or four-year Delhi University bachelor’s degree with at least 8 credits (or equivalent) in Psychology or Applied Psychology."
+      },
+      "durationPage": 14,
+      "eligibilityPages": [
+        34
+      ]
+    },
+    {
+      "id": "m-a-african-studies",
+      "title": "M.A. AFRICAN STUDIES",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP11",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": null
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        36
+      ]
+    },
+    {
+      "id": "m-a-east-asian-studies",
+      "title": "M.A. EAST ASIAN STUDIES",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP11",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Social Sciences, Humanities or Arts.",
+        "C2": null
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        36
+      ]
+    },
+    {
+      "id": "m-a-economics",
+      "title": "M.A. ECONOMICS",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP10",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree, plus Mathematics in Class XII or at least 4 Mathematics credits in the bachelor’s degree.",
+        "C2": "Delhi University honours bachelor’s degree in Economics (three or four years), or a four-year Delhi University bachelor’s degree with Economics as major/minor."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        36
+      ]
+    },
+    {
+      "id": "m-a-geography",
+      "title": "M.A. GEOGRAPHY",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP08",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Geography.",
+        "C2": "Delhi University honours bachelor’s degree in Geography (three or four years), or a four-year Delhi University bachelor’s degree with Geography as major/minor."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        37
+      ]
+    },
+    {
+      "id": "m-a-history",
+      "title": "M.A. HISTORY",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP09",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": "Delhi University honours bachelor’s degree in History (three or four years), or a four-year Delhi University bachelor’s degree with History as major/minor."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        37
+      ]
+    },
+    {
+      "id": "m-a-lifelong-learning-and-extension",
+      "title": "M.A. LIFELONG LEARNING AND EXTENSION",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP03",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": null
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        38
+      ]
+    },
+    {
+      "id": "m-a-political-science",
+      "title": "M.A. POLITICAL SCIENCE",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP18",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": "Delhi University honours bachelor’s degree in Political Science (three or four years), or a four-year Delhi University bachelor’s degree with Political Science as major/minor."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        38
+      ]
+    },
+    {
+      "id": "m-a-social-work",
+      "title": "M.A. SOCIAL WORK",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP21",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": "Delhi University honours bachelor’s degree in Social Work (three or four years), or a four-year Delhi University bachelor’s degree with Social Work as major/minor."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        40
+      ]
+    },
+    {
+      "id": "m-a-sociology",
+      "title": "M.A. SOCIOLOGY",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP22",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": "Delhi University honours bachelor’s degree in Sociology (three or four years), or a four-year Delhi University bachelor’s degree with Sociology as major/minor."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        40
+      ]
+    },
+    {
+      "id": "m-a-journalism",
+      "title": "M.A. JOURNALISM",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP17",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": null
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        40
+      ]
+    },
+    {
+      "id": "m-a-chinese",
+      "title": "M.A. CHINESE",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP09",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree plus the specified one-year full-time Chinese postgraduate intensive advanced diploma from Delhi University’s East Asian Studies department, or three- or four-year recognized bachelor’s degree in Chinese.",
+        "C2": null
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        41
+      ]
+    },
+    {
+      "id": "m-a-japanese",
+      "title": "M.A. JAPANESE",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP15",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree plus one-year Japanese postgraduate intensive advanced diploma from Delhi University’s East Asian Studies department, or three- or four-year recognized bachelor’s degree in Japanese.",
+        "C2": null
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        41
+      ]
+    },
+    {
+      "id": "m-a-tourism-management",
+      "title": "M.A. TOURISM MANAGEMENT",
+      "faculty": "Faculty of Social Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP12",
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree from a recognized university.",
+        "C2": null
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        42
+      ]
+    }
+  ]
+}
