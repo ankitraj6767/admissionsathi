@@ -1,0 +1,46 @@
+import type {Metadata} from 'next';
+import {PageHeader} from '@/components/shared/page-header';
+import {IntentLink as Link} from '@/components/ui/intent-link';
+import {buildMetadata} from '@/lib/seo/metadata';
+import {KERALA_MEDICAL_ADDITIONAL_PATH,KERALA_MEDICAL_ADDITIONAL_CATEGORIES,KERALA_MEDICAL_ADDITIONAL_DEFAULT,keralaMedicalAdditionalData,queryKeralaMedicalAdditional} from '@/lib/kerala-medical-phase1-and-self-financing-ranks';
+export const metadata:Metadata=buildMetadata({title:'Kerala Medical 2026 First Phase and Second Phase Type S last ranks',description:'Official CEE Kerala Last Rank tables for all First Phase MBBS/BDS institution types and additional Second Phase Type S. Literal historical source evidence.',path:KERALA_MEDICAL_ADDITIONAL_PATH});
+const fmt=(n:number)=>n.toLocaleString('en-IN');
+const select='mt-1 min-h-11 w-full rounded-xl border border-line bg-card px-3 text-sm font-medium text-ink focus-visible:ring-2 focus-visible:ring-navy-500';
+export default async function KeralaMedicalFirstPhasePage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
+ const d=keralaMedicalAdditionalData,result=queryKeralaMedicalAdditional(await searchParams),scope=result??KERALA_MEDICAL_ADDITIONAL_DEFAULT;
+ const [first,second]=d.phases;
+ return <>
+  <PageHeader eyebrow="Official CEE Kerala MBBS/BDS historical evidence" title="Kerala Medical First Phase and additional Type S last ranks" description="Explore separate official Last Rank tables by exact course, named category and institution type. First Phase includes G and S; Second Phase here adds S only." breadcrumbs={[{label:'Home',href:'/'},{label:'Predictors',href:'/predictors'},{label:'Kerala Medical phase evidence'}]}/>
+  <div className="shell min-w-0 space-y-5 py-6">
+   <section aria-label="Official historical evidence coverage" className="rounded-2xl border border-line bg-card p-4 shadow-card sm:p-6">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{[[first.namedNumeric,'First Phase G + S numeric cells'],[second.numericS,'Second Phase S numeric cells'],[second.numericG,'Separate existing Phase 2 G cells'],[first.physicalCells+second.physicalCells,'Reconciled physical source cells']].map(([n,label])=><div key={label} className="rounded-xl bg-muted p-3"><p className="text-xl font-extrabold text-ink">{fmt(Number(n))}</p><p className="mt-1 text-xs text-ink-soft">{label}</p></div>)}</div>
+    <p className="mt-4 text-sm leading-relaxed text-ink-soft">Both official CEE Last Rank tables were completely reconciled: First Phase dated 27 August 2026 has {first.sourceRows} programme/college rows ({first.rowsG} G, {first.rowsS} S), Second Phase dated 14 September 2026 has {second.sourceRows} rows ({second.rowsG} G, {second.rowsS} S). First Phase has {first.numericG} G and {first.numericS} S numeric named-category cells. Second Phase has {second.numericS} S numeric cells; its {second.numericG} G cells exactly match the separate existing government-labelled evidence and are not counted again here. Each of the 13 printed named categories is preserved. Printed dashes are not zero; {first.otherNonblank} First Phase and {second.otherNonblank} Second Phase nonblank Other Categories fields are retained literally in the archived source and excluded from the named-category explorer.</p>
+    <div className="mt-3 rounded-xl border border-amber-100 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900"><h2 className="font-extrabold">Exact Last Rank terminology, no forecast</h2><p className="mt-1">The tables use Last Rank, not an explicit NEET AIR designation. We do not infer equivalence, compare phases arithmetically, estimate current vacancies, admission chances or eligibility. This historical explorer does not collect personal ranks.</p></div>
+    <div className="mt-3 flex flex-wrap gap-x-4"><a href={d.portal} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Official CEE archive ↗</a><a href={first.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">First Phase official PDF ↗</a><a href={second.source} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Second Phase official PDF ↗</a></div><p className="text-xs text-ink-soft">Reviewed {d.reviewedOn} (India) · aggregate records only, no applicant data.</p>
+   </section>
+   <section aria-labelledby="kerala-medical-phase" className="rounded-2xl border border-line bg-card p-4 sm:p-6">
+    <h2 id="kerala-medical-phase" className="text-lg font-extrabold text-ink">Choose a separate historical source</h2>
+    <nav aria-label="Kerala medical reports" className="mt-3 grid gap-2 sm:grid-cols-3">
+     <Link href={KERALA_MEDICAL_ADDITIONAL_PATH+'?phase=phase1'} aria-current={result?.phase.key==='phase1'?'page':undefined} className="flex min-h-11 items-center rounded-xl border border-line p-3 text-sm font-bold text-ink">First Phase · G and S</Link>
+     <Link href={KERALA_MEDICAL_ADDITIONAL_PATH+'?phase=phase2'} aria-current={result?.phase.key==='phase2'?'page':undefined} className="flex min-h-11 items-center rounded-xl border border-line p-3 text-sm font-bold text-ink">Second Phase · S only</Link>
+     <Link href="/kerala-medical-historical-ranks" className="flex min-h-11 items-center rounded-xl border border-line p-3 text-sm font-bold text-navy-700">Second Phase · G separate →</Link>
+    </nav>
+   </section>
+   {!result?<p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">An unrecognised or incompatible scope was supplied. Second Phase G evidence is available in its separate tool.</p>:<>
+   <section aria-labelledby="kerala-medical-scope" className="rounded-2xl border border-line bg-card p-4 sm:p-6"><h2 id="kerala-medical-scope" className="text-lg font-extrabold text-ink">{result.phase.label}: exact scope</h2>
+    <form method="get" action={KERALA_MEDICAL_ADDITIONAL_PATH} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+     <input type="hidden" name="phase" value={result.phase.key}/>
+     <label className="text-sm font-bold text-ink">Published course<select name="course" className={select} defaultValue={scope.course}><option>MBBS</option><option>BDS</option></select></label>
+     <label className="text-sm font-bold text-ink">Published category<select name="category" className={select} defaultValue={scope.category}>{KERALA_MEDICAL_ADDITIONAL_CATEGORIES.map(v=><option key={v}>{v}</option>)}</select></label>
+     <label className="text-sm font-bold text-ink">Published institution type<select name="typeCode" className={select} defaultValue={scope.typeCode}>{result.phase.key==='phase1'&&<><option value="all">Both printed types (separate labels)</option><option>G</option></>}<option>S</option></select></label>
+     <div className="flex flex-wrap gap-2"><button type="submit" className="min-h-11 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white">Apply filters</button><Link href={KERALA_MEDICAL_ADDITIONAL_PATH+'?phase='+result.phase.key} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Reset filters</Link></div>
+    </form>
+   </section>
+   <section aria-labelledby="kerala-medical-records" className="rounded-2xl border border-line bg-card p-4 sm:p-6"><h2 id="kerala-medical-records" className="text-lg font-extrabold text-ink">{result.phase.label}: published Last Rank cells</h2>
+    <p role="status" className="my-3 text-sm text-ink-soft">{result.numericRows.length} numeric cells shown out of {result.scopedRows} exact course/type rows; {result.dashes} printed dashes withheld. {result.numericRows.length===0?'No numeric value in this scope; absence does not establish eligibility or available seats.':'All matching numeric cells shown.'}</p>
+    <ul aria-label="Published Kerala Medical last rank cells" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{result.numericRows.map(r=><li key={r.page+':'+r.tableRow} className="min-w-0 rounded-xl border border-line bg-card p-4 shadow-card"><h3 className="break-words font-extrabold text-ink">{r.collegeName}</h3><p className="mt-1 text-xs font-semibold text-ink-soft">{r.collegeCode} · Type {r.typeCode} · {r.course} · {result.category}</p><dl className="mt-3 rounded-xl bg-muted p-3"><dt className="text-xs text-ink-soft">Published Last Rank</dt><dd className="font-extrabold tabular-nums">{fmt(Number(r.rankRaw))}</dd></dl><a href={result.phase.source+'#page='+r.page} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline">Official PDF · p. {r.page}, grid row {r.tableRow}<span className="sr-only"> · {r.collegeCode} {result.category}</span></a></li>)}</ul>
+   </section></>}
+   <aside className="rounded-2xl border border-line bg-card p-4 sm:p-6"><h2 className="font-extrabold text-ink">Additional official evidence</h2><Link href="/rank-evidence" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">All official rank evidence →</Link></aside>
+  </div>
+ </>;
+}

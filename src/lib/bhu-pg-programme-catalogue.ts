@@ -1,5 +1,6 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
+import raw2 from '../../data/verified/bhu-pg-programme-catalogue-cohort2-2026-27.json';
 import raw from '../../data/verified/bhu-pg-programme-catalogue-2026-27.json';
 
 export const BHU_PG_PROGRAMME_ROUTE='/official-bhu-pg-programmes';
@@ -27,16 +28,48 @@ export function validateBhuPgProgrammeCatalogue(input:unknown):Snapshot {
     return structuredClone(raw);
 }
 const reviewed=validateBhuPgProgrammeCatalogue(raw);
+const digest2='1d6d4679528a43909ee755d233084aacbc31bfa1f60aabb910178c0b2e461a69';
+function inReviewedPageScope(section:string,p:number){
+    if(section.startsWith('5.2.'))return p>=75&&p<=76;
+    if(section.startsWith('5.3.'))return p>=78&&p<=79;
+    if(section.startsWith('7.'))return p>=91&&p<=97;
+    if(section.startsWith('9.'))return p>=109&&p<=117;
+    if(section.startsWith('10.'))return p>=119&&p<=122;
+    return false;
+}
+export function validateBhuPgProgrammeCatalogue2(input:unknown):typeof raw2 {
+    const serialized=JSON.stringify(input);
+    if(!serialized||createHash('sha256').update(serialized).digest('hex')!==digest2)
+        throw Error('Reviewed BHU programme cohort2 differs');
+    if(raw2.prospectusUrl!==pdf||raw2.admissionsUrl!==admission||raw2.academicCycle!==reviewed.academicCycle||
+        raw2.institution!==reviewed.institution||raw2.prospectusSha256!==reviewed.prospectusSha256||raw2.records.length!==33)
+        throw Error('Reviewed cohort2 source context differs');
+    const codes=new Set(reviewed.records.map(r=>r.code));
+    for(const r of raw2.records){
+        if(codes.has(r.code)||!/^PG(?:[0-9]{4}|A[0-9]{3})S?$/.test(r.code)||r.level!=='Postgraduate'||r.studyMode!==null||
+            !['General Program','Special Program','Professional Program'].includes(r.programmeType)||
+            r.durationYears!==2||r.durationSemesters!==4||
+            r.cuetPgPaperCodes.length<1||new Set(r.cuetPgPaperCodes).size!==r.cuetPgPaperCodes.length||
+            r.cuetPgPaperCodes.some(p=>! /^(?:HUQP|COQP)[0-9]{2}$/.test(p))||
+            r.pdfPages.length<1||r.pdfPages.length>2||new Set(r.pdfPages).size!==r.pdfPages.length||
+            r.pdfPages.some(p=>!inReviewedPageScope(r.section,p)))
+            throw Error('Invalid reviewed BHU cohort2 programme identity');
+        codes.add(r.code);
+    }
+    return structuredClone(raw2);
+}
+const reviewed2=validateBhuPgProgrammeCatalogue2(raw2);
+const records=[...reviewed.records,...reviewed2.records];
 export const bhuPgCatalogueInfo={
     institution:reviewed.institution,academicCycle:reviewed.academicCycle,reviewedOn:reviewed.reviewedOn,
-    prospectusUrl:reviewed.prospectusUrl,admissionsUrl:reviewed.admissionsUrl,total:reviewed.records.length,
+    prospectusUrl:reviewed.prospectusUrl,admissionsUrl:reviewed.admissionsUrl,total:records.length,
 };
 const PAGE_SIZE=12;
 export function getBhuPgProgrammePage(value:unknown){
-    const total=reviewed.records.length,pageCount=Math.ceil(total/PAGE_SIZE);
+    const total=records.length,pageCount=Math.ceil(total/PAGE_SIZE);
     const page=typeof value==='string'&&/^[1-9][0-9]{0,2}$/.test(value)&&Number(value)<=pageCount?Number(value):1;
     const start=(page-1)*PAGE_SIZE;
-    return {page,pageCount,total,first:start+1,last:Math.min(start+PAGE_SIZE,total),records:reviewed.records.slice(start,start+PAGE_SIZE)};
+    return {page,pageCount,total,first:start+1,last:Math.min(start+PAGE_SIZE,total),records:records.slice(start,start+PAGE_SIZE)};
 }
 export function bhuPgPageHref(page:number){
     return page===1?BHU_PG_PROGRAMME_ROUTE:BHU_PG_PROGRAMME_ROUTE+'?page='+page;

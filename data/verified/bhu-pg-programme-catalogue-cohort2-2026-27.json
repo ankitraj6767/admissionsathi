@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "institution": "Banaras Hindu University",
+  "academicCycle": "2026-27",
+  "prospectusUrl": "https://storage.bhu.ac.in/strapi-media/uploads/PG_Bulletin_2026_Final_compressed_51f86ccb53.pdf",
+  "prospectusSha256": "f3f6b3d99cdcff6e74e897ee3d9875ca89614bb39109785f06b783ea32f390ba",
+  "admissionsUrl": "https://admission.bhu.ac.in/",
+  "scope": "Historical 2026–27 PG admission bulletin, 33 additional exact distinct programme codes from Commerce, Education, Performing Arts, Social Sciences and Visual Arts, physical pages 75–79, 91–97, 109–117 and 119–122. Programme type and CUET-PG paper codes are literal; not delivery modes or future admission criteria. Location and fees not inferred; alternate awards within one code counted once.",
+  "records": [
+    {
+      "code": "PG0470",
+      "title": "MASTER OF COMMERCE",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Commerce",
+      "section": "5.2.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP08"
+      ],
+      "pdfPages": [
+        75
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PGA385S",
+      "title": "MASTER OF BUSINESS ADMINISTRATION",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Commerce",
+      "section": "5.2.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP12"
+      ],
+      "pdfPages": [
+        75,
+        76
+      ],
+      "studyMode": null,
+      "eligibilityReference": "One Commerce programme code covers Financial Management, Foreign Trade, and Risk and Insurance; review exact eligibility and option selection. This is not a statement about other BHU MBA admission routes.",
+      "additionalSelection": "The bulletin also specifies group discussion and personal interview; CUET paper alone does not determine selection."
+    },
+    {
+      "code": "PG0390",
+      "title": "MASTER OF EDUCATION",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Education",
+      "section": "5.3.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP15"
+      ],
+      "pdfPages": [
+        78
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0391",
+      "title": "MASTER OF EDUCATION (SPECIAL EDUCATION - V.I.)",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Education",
+      "section": "5.3.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP15"
+      ],
+      "pdfPages": [
+        78
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0701",
+      "title": "MASTER OF ARTS IN EDUCATION",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Education",
+      "section": "5.3.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP16"
+      ],
+      "pdfPages": [
+        79
+      ],
+      "studyMode": null,
+      "eligibilityReference": "This programme code is counted once in the Faculty of Education section; review exact venue and admission conditions rather than infer campus.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0366",
+      "title": "MASTER OF PERFORMING ARTS IN MUSIC - VOCAL MUSIC",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Vocal Music",
+      "section": "7.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP14"
+      ],
+      "pdfPages": [
+        91,
+        92
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "Historical CUET and practical examination at BHU; the paper code alone is not the selection decision."
+    },
+    {
+      "code": "PG0367",
+      "title": "MASTER OF PERFORMING ARTS IN INSTRUMENTAL MUSIC – SITAR",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Instrumental Music",
+      "section": "7.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP14"
+      ],
+      "pdfPages": [
+        92,
+        93
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "Historical CUET and practical examination at BHU; the paper code alone is not the selection decision."
+    },
+    {
+      "code": "PG0369",
+      "title": "MASTER OF PERFORMING ARTS IN INSTRUMENTAL MUSIC – FLUTE",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Instrumental Music",
+      "section": "7.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP14"
+      ],
+      "pdfPages": [
+        93
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "Historical CUET and practical examination at BHU; the paper code alone is not the selection decision."
+    },
+    {
+      "code": "PG0370",
+      "title": "MASTER OF PERFORMING ARTS IN INSTRUMENTAL MUSIC - TABLA",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Instrumental Music",
+      "section": "7.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP25"
+      ],
+      "pdfPages": [
+        94
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "Historical CUET and practical examination at BHU; the paper code alone is not the selection decision."
+    },
+    {
+      "code": "PG0371",
+      "title": "MASTER OF PERFORMING ARTS IN DANCE - KATHAK",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Dance",
+      "section": "7.3",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP05"
+      ],
+      "pdfPages": [
+        94,
+        95
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "Historical CUET and practical examination at BHU; the paper code alone is not the selection decision."
+    },
+    {
+      "code": "PG0372",
+      "title": "MASTER OF PERFORMING ARTS IN DANCE - BHARATANATYAM",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Dance",
+      "section": "7.3",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP05"
+      ],
+      "pdfPages": [
+        95,
+        96
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "Historical CUET and practical examination at BHU; the paper code alone is not the selection decision."
+    },
+    {
+      "code": "PG0373",
+      "title": "MASTER OF PERFORMING ARTS IN MUSICOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Musicology",
+      "section": "7.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP14"
+      ],
+      "pdfPages": [
+        96,
+        97
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "Historical CUET and practical examination at BHU; the paper code alone is not the selection decision."
+    },
+    {
+      "code": "PG0466",
+      "title": "MASTER OF ARTS IN ECONOMICS",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Economics",
+      "section": "9.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP10"
+      ],
+      "pdfPages": [
+        109
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0709S",
+      "title": "MASTER OF ARTS IN ECONOMICS (ENERGY ECONOMICS)",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Economics",
+      "section": "9.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP10"
+      ],
+      "pdfPages": [
+        109,
+        110
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0460",
+      "title": "MASTER OF ARTS IN HISTORY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of History",
+      "section": "9.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP09"
+      ],
+      "pdfPages": [
+        110
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0714S",
+      "title": "MASTER OF ARTS IN HERITAGE MANAGEMENT",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of History",
+      "section": "9.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        110
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0725S",
+      "title": "MASTER OF ARTS IN ARCHIVAL STUDIES AND MANAGEMENT",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of History",
+      "section": "9.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        111
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0461",
+      "title": "MASTER OF ARTS IN POLITICAL SCIENCE",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Political Science",
+      "section": "9.3",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP18"
+      ],
+      "pdfPages": [
+        111
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0464S",
+      "title": "MASTER OF ARTS IN PUBLIC ADMINISTRATION",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Political Science",
+      "section": "9.3",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        112
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0497",
+      "title": "MASTER OF ARTS/SCIENCE IN PSYCHOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Psychology",
+      "section": "9.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP20"
+      ],
+      "pdfPages": [
+        112,
+        113
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The MA/MSc awards under this code are counted together; the alternate non-Psychology pathway is not separately counted here. Review the exact qualification and subject clauses.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0465S",
+      "title": "MASTER OF PERSONNEL MANAGEMENT AND INDUSTRIAL RELATIONS (MPMIR)",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Psychology",
+      "section": "9.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        113,
+        114
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "The bulletin also specifies group discussion and personal interview; CUET paper alone does not determine selection."
+    },
+    {
+      "code": "PG0462",
+      "title": "MASTER OF ARTS IN SOCIOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Sociology",
+      "section": "9.5",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP22"
+      ],
+      "pdfPages": [
+        114
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0463S",
+      "title": "MASTER OF ARTS IN SOCIAL WORK",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Sociology",
+      "section": "9.5",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        115
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "The bulletin mentions GD/PI or practical/physical fitness tests and states a GD/PI composite; consult the precise published wording rather than assume one process."
+    },
+    {
+      "code": "PG0707S",
+      "title": "MASTER OF ARTS IN ANTHROPOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Sociology",
+      "section": "9.5",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        115
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0724S",
+      "title": "MASTERS OF ARTS IN GENDER STUDIES",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Sociology",
+      "section": "9.5",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        115,
+        116
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0467S",
+      "title": "MASTER OF ARTS IN CONFLICT MANAGEMENT AND DEVELOPMENT",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Malaviya Centre for Peace Research",
+      "section": "9.6",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        116
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "The bulletin also specifies group discussion and personal interview; CUET paper alone does not determine selection."
+    },
+    {
+      "code": "PG0703S",
+      "title": "MASTERS OF ARTS IN INTEGRATED RURAL DEVELOPMENT AND MANAGEMENT",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Center for Integrated Rural Development",
+      "section": "9.7",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        117
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0708S",
+      "title": "MASTER OF ARTS IN SOCIAL EXCLUSION AND INCLUSIVE POLICY",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Center for the Study of Social Inclusion",
+      "section": "9.8",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        117
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0361",
+      "title": "MASTER OF FINE ARTS IN APPLIED ARTS",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Applied Arts",
+      "section": "10.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP03"
+      ],
+      "pdfPages": [
+        119,
+        120
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": "The bulletin specifies CUET and a practical test with portfolio/original work presentation and interview; review exact requirements."
+    },
+    {
+      "code": "PG0360",
+      "title": "MASTER OF FINE ARTS IN PAINTING",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Painting",
+      "section": "10.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP15"
+      ],
+      "pdfPages": [
+        119,
+        120
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": "The bulletin specifies CUET and a practical test with portfolio/original work presentation and interview; review exact requirements."
+    },
+    {
+      "code": "PG0364",
+      "title": "MASTER OF FINE ARTS IN TEXTILE DESIGN",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Painting",
+      "section": "10.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP23"
+      ],
+      "pdfPages": [
+        119,
+        121
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": "The bulletin specifies CUET and a practical test with portfolio/original work presentation and interview; review exact requirements."
+    },
+    {
+      "code": "PG0362",
+      "title": "MASTER OF FINE ARTS IN PLASTIC ARTS",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Plastic Arts",
+      "section": "10.3",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP17"
+      ],
+      "pdfPages": [
+        119,
+        121
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": "The bulletin specifies CUET and a practical test with portfolio/original work presentation and interview; review exact requirements."
+    },
+    {
+      "code": "PG0363",
+      "title": "MASTER OF FINE ARTS IN POTTERY AND CERAMICS",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Plastic Arts",
+      "section": "10.3",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP19"
+      ],
+      "pdfPages": [
+        119,
+        122
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": "The bulletin specifies CUET and a practical test with portfolio/original work presentation and interview; review exact requirements."
+    }
+  ]
+}

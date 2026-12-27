@@ -15,7 +15,7 @@ export default async function BhuPgProgrammesPage({searchParams}:{searchParams:P
     const info=bhuPgCatalogueInfo;
     return <>
         <PageHeader variant="directory" eyebrow="Official historical university programme evidence" title="BHU postgraduate programme catalogue"
-            description="2026–27 historical bulletin · 33 reviewed programme codes from the Institute of Science and Faculty of Arts."
+            description="2026–27 historical bulletin · 66 reviewed programme codes across selected Science, Arts, Commerce, Education, Performing Arts, Social Sciences and Visual Arts sections."
             breadcrumbs={[{label:'Home',href:'/'},{label:'Courses',href:'/courses'},{label:'BHU PG programme catalogue',href:BHU_PG_PROGRAMME_ROUTE}]}/>
         <div className="shell space-y-5 py-6">
             <section aria-labelledby="scope" className="rounded-2xl border border-line bg-white p-4 sm:p-5">

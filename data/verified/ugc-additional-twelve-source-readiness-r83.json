@@ -1,0 +1,481 @@
+{
+  "schemaVersion": 1,
+  "mode": "FIXED_TWELVE_SOURCE_ONLY_COLLEGE_READINESS_NOT_IMPORT",
+  "reviewedOn": "2026-12-28",
+  "registrySnapshot": "2026-12-27",
+  "registryManifestSha256": "3561975c306ebe5e56583e8744233f49db35d415326b306aff40a72a8231876f",
+  "sourceRegistryCounts": {
+    "colleges": 1500,
+    "universities": 1307
+  },
+  "sourceOnlyCandidateCount": 12,
+  "completeCanonicalDrafts": 0,
+  "liveComparisonIncluded": false,
+  "noImportOrPublication": true,
+  "candidates": [
+    {
+      "sourceId": "ugc-university-814",
+      "registryName": "A.P.J. Abdul Kalam Technological University",
+      "issuerReviewedName": "APJ Abdul Kalam Technological University",
+      "slugReviewLabel": "a-p-j-abdul-kalam-technological-university-thiruvananthapuram",
+      "registryType": "State",
+      "ownershipSourceMapping": "Government",
+      "postalCity": "Thiruvananthapuram",
+      "state": "Kerala",
+      "listedPostalPin": "695016",
+      "registryListedWebsite": "https://ktu.edu.in/",
+      "officialWebsite": "https://ktu.edu.in/",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "sourceRowSha256": "7f90c6471b8eb21b07ba9e2e43235b7ac1ff72fbb06eede8623dec4a6861b313",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.ktu.edu.in/menu/contactus",
+      "issuerTypeEvidenceUrl": "https://ktu.edu.in/university/about",
+      "issuerEvidenceSummary": "Issuer State Government University, CET campus postal Thiruvananthapuram 695016; former Kerala Technological University explicitly named, preserve alias for review. CET itself remains distinct.",
+      "explicitKnownFormerNameEvidenceUrl": "https://ktu.edu.in/university/about",
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/a-p-j-abdul-kalam-technological-university-thiruvananthapuram",
+          "/colleges/apj-abdul-kalam-technological-university-thiruvananthapuram",
+          "/colleges/kerala-technological-university-thiruvananthapuram"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "A.P.J. Abdul Kalam Technological University",
+          "APJ Abdul Kalam Technological University",
+          "Kerala Technological University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-994",
+      "registryName": "Apex university",
+      "issuerReviewedName": "Apex University",
+      "slugReviewLabel": "apex-university-jaipur",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Jaipur",
+      "state": "Rajasthan",
+      "listedPostalPin": "303002",
+      "registryListedWebsite": "https://www.apexuniversity.co.in/",
+      "officialWebsite": "https://www.apexuniversity.co.in/",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "sourceRowSha256": "ba5d997e8d87b31bedb8541675eaceff5bb3364489479978bb4c0fd0001fc107",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.apexuniversity.co.in/handbook.php",
+      "issuerTypeEvidenceUrl": "https://www.apexuniversity.co.in/Proforma%20for%20submission%20of%20information%20by%20Apex%20University%2C%20Jaipur.pdf#page=1",
+      "issuerEvidenceSummary": "Issuer contact and legal proforma identify Achrol Jaipur 303002 and State Private University. No other Apex group site or office inferred.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/apex-university-jaipur"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Apex university"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-964",
+      "registryName": "Bhabha University",
+      "issuerReviewedName": "Bhabha University",
+      "slugReviewLabel": "bhabha-university-bhopal",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Bhopal",
+      "state": "Madhya Pradesh",
+      "listedPostalPin": "462026",
+      "registryListedWebsite": "https://www.bhabhauniversity.edu.in/",
+      "officialWebsite": "https://www.bhabhauniversity.edu.in/",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "sourceRowSha256": "be20b696481674f60e6b3bffee1cece4398ea6117a0cd231dcc221e00d6f1f80",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.bhabhauniversity.edu.in/upload/media/62748990ff17b7aff3b59466f8bbf5e5.pdf#page=49",
+      "issuerTypeEvidenceUrl": "https://www.bhabhauniversity.edu.in/upload/media/8a5cc8e8a663be0f26243b584eab0a19.pdf#page=2",
+      "issuerEvidenceSummary": "Issuer 2025 contact disclosure and legal proforma identify Jatkhedi, Bhopal 462026 and State Private University; no third-party mirrored site or constituent-college equivalence.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/bhabha-university-bhopal"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Bhabha University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-904",
+      "registryName": "Bhartiya Skill Development University",
+      "issuerReviewedName": "Bhartiya Skill Development University",
+      "slugReviewLabel": "bhartiya-skill-development-university-jaipur",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Jaipur",
+      "state": "Rajasthan",
+      "listedPostalPin": "302037",
+      "registryListedWebsite": "https://ruj-bsdu.in/",
+      "officialWebsite": "https://ruj-bsdu.in/",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "sourceRowSha256": "996892ae7848b9ab94d6d6f32bb3e2612011dba0a110bc09d5eaa513c21403f8",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://ruj-bsdu.in/rujct",
+      "issuerTypeEvidenceUrl": "https://ruj-bsdu.in/public/newsletters/6th-bsdu-newsletter-6673d8139b8ed.pdf#page=3",
+      "issuerEvidenceSummary": "Issuer distinguishes main Jaipur Mahindra World City PIN 302037 from old campus PIN 302042 and city office. Hosted UGC communication establishes Private University under Rajasthan act; no programme approval inferred.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/bhartiya-skill-development-university-jaipur"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Bhartiya Skill Development University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-771",
+      "registryName": "Dada Lakhmi Chand State University of Performing and Visual Arts (SUPVA)",
+      "issuerReviewedName": "Dada Lakhmi Chand State University of Performing and Visual Arts (SUPVA)",
+      "slugReviewLabel": "dada-lakhmi-chand-state-university-of-performing-and-visual-arts-supva-rohtak",
+      "registryType": "State",
+      "ownershipSourceMapping": "Government",
+      "postalCity": "Rohtak",
+      "state": "Haryana",
+      "listedPostalPin": "124001",
+      "registryListedWebsite": "https://dlcsupva.ac.in/",
+      "officialWebsite": "https://dlcsupva.ac.in/",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "sourceRowSha256": "e278bbdc06b98e591cfbcf593daaf36e2198659b5217ea14cd1646b6b4a7bbe9",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://dlcsupva.ac.in/ui/aboutus/reachus.aspx",
+      "issuerTypeEvidenceUrl": "https://dlcsupva.ac.in/Admin/assets/NotificationFile/10748_NotificationFile.pdf#page=1",
+      "issuerEvidenceSummary": "Issuer State University under Haryana Act 24 of 2014, Sector 6 Rohtak 124001. Earlier title Pandit Lakhmi Chand documented by issuer legal material; explicit current full title and SUPVA label retained, not an extra institution.",
+      "explicitKnownFormerNameEvidenceUrl": "https://dlcsupva.ac.in/Assets/PDF/ActandStatutes.pdf#page=3",
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/dada-lakhmi-chand-state-university-of-performing-and-visual-arts-supva-rohtak",
+          "/colleges/dada-lakhmi-chand-state-university-of-performing-and-visual-arts-rohtak",
+          "/colleges/pandit-lakhmi-chand-state-university-of-performing-and-visual-arts-rohtak"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Dada Lakhmi Chand State University of Performing and Visual Arts (SUPVA)",
+          "Dada Lakhmi Chand State University of Performing and Visual Arts",
+          "Pandit Lakhmi Chand State University of Performing and Visual Arts"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-244",
+      "registryName": "Dr. Shakuntala Misra National Rehabilitation University",
+      "issuerReviewedName": "Dr. Shakuntala Misra National Rehabilitation University",
+      "slugReviewLabel": "dr-shakuntala-misra-national-rehabilitation-university-lucknow",
+      "registryType": "State",
+      "ownershipSourceMapping": "Government",
+      "postalCity": "Lucknow",
+      "state": "Uttar Pradesh",
+      "listedPostalPin": "226017",
+      "registryListedWebsite": "https://dsmru.up.nic.in/",
+      "officialWebsite": "https://dsmru.up.nic.in/",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "sourceRowSha256": "8646752768bc37f173ca24c74f67c1d5e8c9965b9758e586c9092372ad6db605",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://dsmru.up.nic.in/main/User/visitor.aspx",
+      "issuerTypeEvidenceUrl": "https://dsmru.up.nic.in/main/User/distinctivef.aspx",
+      "issuerEvidenceSummary": "Issuer current pages name university and PIN 226017, explicitly state-funded by Uttar Pradesh Government on Mohaan Road Lucknow. No campus-access or current admission assertion.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/dr-shakuntala-misra-national-rehabilitation-university-lucknow"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Dr. Shakuntala Misra National Rehabilitation University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-1290",
+      "registryName": "Sports University of Haryana",
+      "issuerReviewedName": "Sports University of Haryana",
+      "slugReviewLabel": "sports-university-of-haryana-sonipat",
+      "registryType": "State",
+      "ownershipSourceMapping": "Government",
+      "postalCity": "Sonipat",
+      "state": "Haryana",
+      "listedPostalPin": "131029",
+      "registryListedWebsite": "https://www.suoh.ac.in/",
+      "officialWebsite": "https://www.suoh.ac.in/",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "sourceRowSha256": "85327005b0621d12cdcee39b7b17f4d40a6278669dcb01112edf975386310f42",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.suoh.ac.in/contact",
+      "issuerTypeEvidenceUrl": "https://www.suoh.ac.in/Admission%20Notice%202026%20PDF.pdf#page=1",
+      "issuerEvidenceSummary": "Issuer current contact distinguishes Rai locality, Sonipat district PIN 131029; dated 2026 notice expressly confirms state government university. Postal city label is not a municipal boundary assertion.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/sports-university-of-haryana-sonipat"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Sports University of Haryana"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-1321",
+      "registryName": "Sreenidhi University",
+      "issuerReviewedName": "Sreenidhi University",
+      "slugReviewLabel": "sreenidhi-university-hyderabad",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Hyderabad",
+      "state": "Telangana",
+      "listedPostalPin": "501301",
+      "registryListedWebsite": "https://suh.edu.in/",
+      "officialWebsite": "https://suh.edu.in/",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "sourceRowSha256": "a11e67647bb172959ab3d67cc33c7f4a8efa76c9ef918b3928b5ba0c731d0d90",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://suh.edu.in/get-in-touch/",
+      "issuerTypeEvidenceUrl": "https://suh.edu.in/wp-content/uploads/2025/08/UGC-Proforma-Sreenidhi-University-3.pdf#page=4",
+      "issuerEvidenceSummary": "Issuer campus postal Yamnampet, Ghatkesar, Hyderabad 501301 and State Private University proforma; city/headquarters 500029 and related institutes excluded.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/sreenidhi-university-hyderabad"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Sreenidhi University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-1134",
+      "registryName": "Sri Aurobindo University",
+      "issuerReviewedName": "Sri Aurobindo University",
+      "slugReviewLabel": "sri-aurobindo-university-indore",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Indore",
+      "state": "Madhya Pradesh",
+      "listedPostalPin": "453555",
+      "registryListedWebsite": "https://www.sriaurobindouniversity.edu.in/",
+      "officialWebsite": "https://www.sriaurobindouniversity.edu.in/",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "sourceRowSha256": "fd235e3ee975d2f30d857e6e34aefc3ae777a5023873fb3360d495346653ff98",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.sriaurobindouniversity.edu.in/contact-admission-cell",
+      "issuerTypeEvidenceUrl": "https://sriaurobindouniversity.edu.in/assets/pdfs/statutes/STATUTES.pdf#page=5",
+      "issuerEvidenceSummary": "Issuer Indore-Ujjain State Highway, Bhawrasla postal Indore 453555; state statutes establish Private University. Sponsoring institute, medical college and other constituents are not auto-matched.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/sri-aurobindo-university-indore"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Sri Aurobindo University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-394",
+      "registryName": "Tamil Nadu Open University",
+      "issuerReviewedName": "Tamil Nadu Open University",
+      "slugReviewLabel": "tamil-nadu-open-university-chennai",
+      "registryType": "State",
+      "ownershipSourceMapping": "Government",
+      "postalCity": "Chennai",
+      "state": "Tamil Nadu",
+      "listedPostalPin": "600015",
+      "registryListedWebsite": "https://www.tnou.ac.in",
+      "officialWebsite": "https://www.tnou.ac.in/",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "sourceRowSha256": "e274a834ad1bf654a5a86feb3afb55353326825c96d5fac811bb460feeca8582",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://tnou.ac.in/Documents/may23/TNOU_SSR.pdf#page=12",
+      "issuerTypeEvidenceUrl": "https://tnou.ac.in/Documents/TAMIL_NADU_OPEN_UNIVERSITY_iiqa.pdf#page=2",
+      "issuerEvidenceSummary": "Issuer institutional profile verifies Saidapet Chennai 600015 and State University. Regional centres not separate university identities; no distance or online programme/mode inference.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/tamil-nadu-open-university-chennai"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Tamil Nadu Open University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-464",
+      "registryName": "The ICFAI University Sikkim",
+      "issuerReviewedName": "The ICFAI University, Sikkim",
+      "slugReviewLabel": "the-icfai-university-sikkim-gangtok",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Gangtok",
+      "state": "Sikkim",
+      "listedPostalPin": "737101",
+      "registryListedWebsite": "https://www.iusikkim.edu.in/",
+      "officialWebsite": "https://www.iusikkim.edu.in/",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "sourceRowSha256": "2050436e0021ae294ad9b68b009e70b22fc5feeab6a6054e23758628470d7944",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.iusikkim.edu.in/contact-us",
+      "issuerTypeEvidenceUrl": "https://www.iusikkim.edu.in/aboutus/about-university",
+      "issuerEvidenceSummary": "Issuer Lower Sichey Gangtok 737101 and Sikkim private university legislation; comma variation and statutory long name explicit, Lingdok skill-infrastructure site and other ICFAI institutions not conflated.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/the-icfai-university-sikkim-gangtok",
+          "/colleges/icfai-university-sikkim-gangtok"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "The ICFAI University Sikkim",
+          "ICFAI University Sikkim"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-1260",
+      "registryName": "The National Law University of Meghalaya",
+      "issuerReviewedName": "The National Law University of Meghalaya",
+      "slugReviewLabel": "the-national-law-university-of-meghalaya-shillong",
+      "registryType": "State",
+      "ownershipSourceMapping": "Government",
+      "postalCity": "Shillong",
+      "state": "Meghalaya",
+      "listedPostalPin": "793014",
+      "registryListedWebsite": "https://www.nlumeg.ac.in/",
+      "officialWebsite": "https://www.nlumeg.ac.in/",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "sourceRowSha256": "4dc779ba08c6c22a93ec7ed2ccfdb5948d851a20fc3d1688a1aea0baeca7c1dd",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://nlumeg.ac.in/contact-us",
+      "issuerTypeEvidenceUrl": "https://api.nlumeg.ac.in/file/cms-contents/content--Y82OS8HSE2.pdf#page=98",
+      "issuerEvidenceSummary": "Issuer Mayurbhanj Complex Nongthymmai Shillong 793014; hosted UGC notice expressly identifies State Public University. Current temporary campus only; no permanent location claimed. Registry www and issuer non-www sources are explicitly same reviewed host root.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/the-national-law-university-of-meghalaya-shillong",
+          "/colleges/national-law-university-of-meghalaya-shillong",
+          "/colleges/national-law-university-meghalaya-shillong"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "The National Law University of Meghalaya",
+          "National Law University of Meghalaya",
+          "National Law University Meghalaya"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "sourceId": "ugc-university-400",
+      "reason": "Tamil Nadu Physical Education and Sports University registry PIN 600006 conflicts with issuer current 600127."
+    },
+    {
+      "sourceId": "ugc-university-1288",
+      "reason": "Sapthagiri NPS University registry PIN 550057 conflicts with issuer current 560057."
+    },
+    {
+      "sourceId": "ugc-university-1292",
+      "reason": "Baba Amte Divyang University registry PIN 303017 not independently corroborated by current issuer location source."
+    },
+    {
+      "sourceId": "ugc-university-1008",
+      "reason": "Dr Abdul Haq Urdu University current exact issuer location and legal type evidence insufficient in this bounded review."
+    }
+  ]
+}
