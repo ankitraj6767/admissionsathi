@@ -1,0 +1,433 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Official institutional doctoral admission instruments, source-pinned 2026 or announced January 2027 examination schedules.",
+  "notes": [
+    "One test family across research domains, papers, schools, examination phases and stages; genuine doctoral assessment routes distinct from general undergraduate admission routes.",
+    "Dates describe published schedules; explicit tentative flags retained. No candidate records, inferred test dates, unsupported canonical course links or active admission claims.",
+    "Dayananda Sagar University doctoral row omitted as exact semantic duplicate of cohort38. All five dates already recorded there; both school-group source PDFs retained on earlier record."
+  ],
+  "exams": [
+    {
+      "slug": "gna-phd-entrance",
+      "name": "GNA University Ph.D. Entrance Examination",
+      "shortName": "GNA PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "GNA University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.gnauniversity.edu.in/",
+      "identitySource": "https://www.gnauniversity.edu.in/phd",
+      "purpose": "Schedule II doctoral examination, one admission family across research methodology and subject paper. No separate phase I identity.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "GNA University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.gnauniversity.edu.in/phd"
+        }
+      ],
+      "events": [
+        {
+          "key": "deadline",
+          "event": "Published last date for receiving applications",
+          "date": "2026-12-20",
+          "sourceUrl": "https://www.gnauniversity.edu.in/phd",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published Schedule II doctoral entrance examination",
+          "date": "2026-12-26",
+          "sourceUrl": "https://www.gnauniversity.edu.in/phd",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sibsagar-suret",
+      "name": "Sibsagar University Research Entrance Test",
+      "shortName": "Sibsagar SURET",
+      "examYear": 2026,
+      "conductingBody": "Sibsagar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://sibsagaruniversity.ac.in/",
+      "identitySource": "https://sibsagaruniversity.ac.in/upload/notice/1793888964.pdf#page=1",
+      "purpose": "Second-phase doctoral research entrance, two papers grouped within one test. Separate from Sibsagar B.Ed entrance.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sibsagar University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://sibsagaruniversity.ac.in/upload/notice/1793888964.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "deadline",
+          "event": "Published application deadline",
+          "date": "2026-11-12",
+          "sourceUrl": "https://sibsagaruniversity.ac.in/upload/notice/1793888964.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published second-phase doctoral entrance test",
+          "date": "2026-11-14",
+          "sourceUrl": "https://sibsagaruniversity.ac.in/upload/notice/1793888964.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Published result date",
+          "date": "2026-11-15",
+          "sourceUrl": "https://sibsagaruniversity.ac.in/upload/notice/1793888964.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sr-warangal-phd-entrance",
+      "name": "SR University Warangal Ph.D. Entrance Examination",
+      "shortName": "SR Warangal PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "SR University, Warangal",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://sru.edu.in/",
+      "identitySource": "https://sru.edu.in/phd-program/",
+      "purpose": "Official admission schedule identifies online written test and interview. SR University Warangal is not Shri Rawatpura Sarkar University, Raipur. No exact individual examination day inferred from joint window.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "SR University, Warangal",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://sru.edu.in/phd-program/"
+        }
+      ],
+      "events": [
+        {
+          "key": "deadline",
+          "event": "Published application deadline",
+          "date": "2026-12-01",
+          "sourceUrl": "https://sru.edu.in/phd-program/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published online written examination and interview window",
+          "date": "2026-12-07",
+          "sourceUrl": "https://sru.edu.in/phd-program/",
+          "tentative": false,
+          "endDate": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "slug": "galgotias-phd-pet",
+      "name": "Galgotias University Ph.D. Entrance Test",
+      "shortName": "Galgotias PhD PET",
+      "examYear": 2027,
+      "conductingBody": "Galgotias University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.galgotiasuniversity.edu.in/",
+      "identitySource": "https://www.galgotiasuniversity.edu.in/p/phd-admission",
+      "purpose": "Separate named doctoral PET for eligible applicants, distinct from general university entrance examination for applicable undergraduate and postgraduate admissions. Exemption provisions apply.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Galgotias University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.galgotiasuniversity.edu.in/p/phd-admission"
+        }
+      ],
+      "events": [
+        {
+          "key": "deadline",
+          "event": "Published last date for application",
+          "date": "2026-12-30",
+          "sourceUrl": "https://www.galgotiasuniversity.edu.in/p/phd-admission",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published Ph.D. entrance examination",
+          "date": "2027-01-16",
+          "sourceUrl": "https://www.galgotiasuniversity.edu.in/p/phd-admission",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Tentative interview date",
+          "date": "2027-01-30",
+          "sourceUrl": "https://www.galgotiasuniversity.edu.in/p/phd-admission",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "icfai-jaipur-rat",
+      "name": "ICFAI University Jaipur Research Aptitude Test",
+      "shortName": "ICFAI Jaipur RAT",
+      "examYear": 2026,
+      "conductingBody": "The ICFAI University, Jaipur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.iujaipur.edu.in/",
+      "identitySource": "https://www.iujaipur.edu.in/programs/doctoralprograms/phd",
+      "purpose": "University doctoral research aptitude test plus interview, distinct from ICFAI Business School MBA/PGPM IBSAT. No separate subject examinations counted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "The ICFAI University, Jaipur",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.iujaipur.edu.in/programs/doctoralprograms/phd"
+        }
+      ],
+      "events": [
+        {
+          "key": "deadline",
+          "event": "Published application deadline",
+          "date": "2026-12-10",
+          "sourceUrl": "https://www.iujaipur.edu.in/programs/doctoralprograms/phd",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published research aptitude test and interview",
+          "date": "2026-12-18",
+          "sourceUrl": "https://www.iujaipur.edu.in/programs/doctoralprograms/phd",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Published last date for result declaration",
+          "date": "2026-12-28",
+          "sourceUrl": "https://www.iujaipur.edu.in/programs/doctoralprograms/phd",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "rimt-phd-entrance",
+      "name": "RIMT University Ph.D. Entrance Test",
+      "shortName": "RIMT PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "RIMT University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://rimt.ac.in/",
+      "identitySource": "https://rimt.ac.in/research/",
+      "purpose": "January 2027 doctoral intake; one online test and subsequent interview, with subject and research methodology components.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "RIMT University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://rimt.ac.in/research/"
+        }
+      ],
+      "events": [
+        {
+          "key": "deadline",
+          "event": "Published application deadline",
+          "date": "2027-01-09",
+          "sourceUrl": "https://rimt.ac.in/research/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published online doctoral entrance test",
+          "date": "2027-01-10",
+          "sourceUrl": "https://rimt.ac.in/research/",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Published entrance result date",
+          "date": "2027-01-11",
+          "sourceUrl": "https://rimt.ac.in/research/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Published interview window",
+          "date": "2027-01-12",
+          "sourceUrl": "https://rimt.ac.in/research/",
+          "tentative": false,
+          "endDate": "2027-01-14"
+        },
+        {
+          "key": "final-result",
+          "event": "Published final result date",
+          "date": "2027-01-15",
+          "sourceUrl": "https://rimt.ac.in/research/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "presidency-bengaluru-phd-entrance",
+      "name": "Presidency University Bengaluru Ph.D. Entrance Test",
+      "shortName": "Presidency Bengaluru PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Presidency University, Bengaluru",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://presidencyuniversity.in/",
+      "identitySource": "https://presidencyuniversity.in/uploads/images/6adae681abbaf1792730753.pdf#page=2",
+      "purpose": "Doctoral entrance for the Bengaluru university, not Kolkata Presidency University PUBDET/PUMDET or PG open quota test. Interview and test are components of one route.",
+      "aliases": [],
+      "additionalSources": [
+        "https://presidencyuniversity.in/academic-research-program"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Presidency University, Bengaluru",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://presidencyuniversity.in/uploads/images/6adae681abbaf1792730753.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "deadline",
+          "event": "Published application deadline",
+          "date": "2026-11-17",
+          "sourceUrl": "https://presidencyuniversity.in/uploads/images/6adae681abbaf1792730753.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published entrance test and interview",
+          "date": "2026-12-12",
+          "sourceUrl": "https://presidencyuniversity.in/uploads/images/6adae681abbaf1792730753.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "nirma-phd-entrance",
+      "name": "Nirma University Ph.D. Entrance Examination",
+      "shortName": "Nirma PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Nirma University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://fdsr.nirmauni.ac.in/",
+      "identitySource": "https://nirmawebsite.s3.ap-south-1.amazonaws.com/wp-content/uploads/sites/27/2026/10/Schedule-of-written-test.docx_.pdf#page=1",
+      "purpose": "Part-time doctoral published tentative written-test/presentation timetable for six faculties, grouped as one doctoral test family. Separate from M.Pharm test and NU-DET. Scope does not imply same dates for full-time admissions.",
+      "aliases": [],
+      "additionalSources": [
+        "https://fdsr.nirmauni.ac.in/admission-aid/doctor-of-philosophy/full-time-phd-program/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Nirma University",
+          "programmes": "Applicable part-time Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://nirmawebsite.s3.ap-south-1.amazonaws.com/wp-content/uploads/sites/27/2026/10/Schedule-of-written-test.docx_.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative part-time written-test and presentation window",
+          "date": "2026-12-16",
+          "sourceUrl": "https://nirmawebsite.s3.ap-south-1.amazonaws.com/wp-content/uploads/sites/27/2026/10/Schedule-of-written-test.docx_.pdf#page=1",
+          "tentative": true,
+          "endDate": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "slug": "dyp-atu-phd-entrance",
+      "name": "D. Y. Patil Agriculture and Technical University Ph.D. Entrance Examination",
+      "shortName": "DYP-ATU PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "D. Y. Patil Agriculture and Technical University, Talsande",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://dyp-atu.edu.in/",
+      "identitySource": "https://dyp-atu.edu.in/a_p-hd-program/",
+      "purpose": "Signed December notice for January examination across doctoral research domains. Different university and route from D. Y. Patil Education Society Kolhapur AICET. Research methodology and domain-specific questions constitute one examination.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "D. Y. Patil Agriculture and Technical University, Talsande",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://dyp-atu.edu.in/a_p-hd-program/"
+        }
+      ],
+      "events": [
+        {
+          "key": "deadline",
+          "event": "Published application deadline",
+          "date": "2026-12-31",
+          "sourceUrl": "https://dyp-atu.edu.in/a_p-hd-program/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published campus Ph.D. entrance examination",
+          "date": "2027-01-07",
+          "sourceUrl": "https://dyp-atu.edu.in/a_p-hd-program/",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Published entrance result date",
+          "date": "2027-01-12",
+          "sourceUrl": "https://dyp-atu.edu.in/a_p-hd-program/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Published campus interview date",
+          "date": "2027-01-18",
+          "sourceUrl": "https://dyp-atu.edu.in/a_p-hd-program/",
+          "tentative": false
+        },
+        {
+          "key": "final-result",
+          "event": "Published selection declaration date",
+          "date": "2027-01-20",
+          "sourceUrl": "https://dyp-atu.edu.in/a_p-hd-program/",
+          "tentative": false
+        },
+        {
+          "key": "admission",
+          "event": "Published last date for admissions",
+          "date": "2027-01-28",
+          "sourceUrl": "https://dyp-atu.edu.in/a_p-hd-program/",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

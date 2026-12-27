@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official institution-administered postgraduate, education, technology, theology and admissions test routes.",
+  "notes": [
+    "Unknown exact dates and modes are left absent. Original historical schedule notices do not prove occurrence. Tentative dates remain tentative.",
+    "Separate distinct entrance mechanisms only; papers, campuses, sittings and selection stages do not increase family counts. No canonical course associations or candidate identifiers.",
+    "No new query-string exceptions."
+  ],
+  "exams": [
+    {
+      "slug": "iitk-online-pg-entrance",
+      "name": "IIT Kanpur Online Postgraduate Entrance Test",
+      "shortName": "IIT Kanpur Online PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Technology Kanpur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.iitk.ac.in/",
+      "identitySource": "https://www.iitk.ac.in/extends-application-deadlines-for-online-pg-programs",
+      "purpose": "Institute-administered online entrance test for eligible non-exempt applicants across online postgraduate programmes. No separate count for each specialization; July 10 concerns entrance-exempt applicants only.",
+      "aliases": [],
+      "additionalSources": [
+        "https://iitk.ac.in/open-admissions-for-online-pg-programs-2026"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Technology Kanpur",
+          "programmes": "Notified online M.Tech., M.Sc. and PG diploma programmes",
+          "sourceUrl": "https://www.iitk.ac.in/extends-application-deadlines-for-online-pg-programs"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Extended test-route application deadline",
+          "date": "2026-07-01",
+          "sourceUrl": "https://www.iitk.ac.in/extends-application-deadlines-for-online-pg-programs",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mse-pg-entrance",
+      "name": "Madras School of Economics Postgraduate Entrance Test",
+      "shortName": "MSE PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Madras School of Economics",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://mse.ac.in/",
+      "identitySource": "https://mse.ac.in/wp-content/uploads/2026/04/MSE-MA-Programs-Advertisement-2026.pdf",
+      "purpose": "One conservative masters entrance-test family: separate notices for MA and MSc Data Science show identical test/application/result dates. GATE route applies only to notified MSc scope; MA counselling dates not extrapolated. Distinct from doctoral written test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://mse.ac.in/wp-content/uploads/2026/04/MSE-Data-Science-Program-Advertisement-2026-28-v2.pdf",
+        "https://mse.ac.in/m-a-programmes-mse/",
+        "https://mse.ac.in/m-sc-ds-admission/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Madras School of Economics",
+          "programmes": "M.A. Economics programmes; M.Sc. Data Science",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/04/MSE-MA-Programs-Advertisement-2026.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original application opening",
+          "date": "2026-04-10",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/04/MSE-MA-Programs-Advertisement-2026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Original application deadline",
+          "date": "2026-05-11",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/04/MSE-MA-Programs-Advertisement-2026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Original admit card schedule",
+          "date": "2026-05-19",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/04/MSE-MA-Programs-Advertisement-2026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Original PG entrance schedule",
+          "date": "2026-05-31",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/04/MSE-MA-Programs-Advertisement-2026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Original scorecard schedule",
+          "date": "2026-06-17",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/04/MSE-MA-Programs-Advertisement-2026.pdf",
+          "tentative": false,
+          "endDate": "2026-06-18"
+        },
+        {
+          "key": "ma-counselling",
+          "event": "Original MA counselling schedule",
+          "date": "2026-07-02",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/04/MSE-MA-Programs-Advertisement-2026.pdf",
+          "tentative": false,
+          "endDate": "2026-07-03"
+        },
+        {
+          "key": "classes",
+          "event": "Original programme commencement",
+          "date": "2026-08-03",
+          "sourceUrl": "https://mse.ac.in/wp-content/uploads/2026/04/MSE-MA-Programs-Advertisement-2026.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "medicaps-musat-mlat",
+      "name": "Medicaps University Scholarship cum Admission Test and Law Admission Test",
+      "shortName": "Medicaps MU-SAT / MLAT",
+      "examYear": 2026,
+      "conductingBody": "Medicaps University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.medicaps.ac.in/",
+      "identitySource": "https://www.medicaps.ac.in/admission/musat",
+      "purpose": "One conservative published combined MU-SAT/MLAT administration for academic admission and scholarships. Law duration/pattern differs, but the same portal publishes a conflicting deadline after purported final test; no exact dates retained and no two identities counted. Separate from doctoral exam.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Medicaps University",
+          "programmes": "Applicable UG, PG and law programmes",
+          "sourceUrl": "https://www.medicaps.ac.in/admission/musat"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dmcte-admission-entrance",
+      "name": "D.M. College of Teacher Education Admission Entrance Test",
+      "shortName": "DMCTE Admission Entrance",
+      "examYear": 2025,
+      "conductingBody": "D.M. College of Teacher Education, Imphal",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://dmcte.ac.in/",
+      "identitySource": "https://dmcte.ac.in/wp-content/uploads/2025/06/pro20252026.pdf#page=20",
+      "purpose": "Historical 2025–26 prospectus describes college-administered B.Ed. and M.Ed. entrance mechanisms with different examination scopes and weights; one conservative institution family, no dated schedule or mode inferred. Not Dhanamanjuri University PGET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "D.M. College of Teacher Education, Imphal",
+          "programmes": "B.Ed.; M.Ed.",
+          "sourceUrl": "https://dmcte.ac.in/wp-content/uploads/2025/06/pro20252026.pdf#page=20"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "devagiri-ma-english-eligibility-test",
+      "name": "St. Joseph’s College Devagiri M.A. English Admission Eligibility Test",
+      "shortName": "Devagiri MA English Test",
+      "examYear": 2026,
+      "conductingBody": "St. Joseph’s College (Autonomous), Devagiri",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://sjdevagiri.ac.in/",
+      "identitySource": "https://sjdevagiri.ac.in/wp-content/uploads/2026/06/PG-Prospectus-2026-27.pdf#page=17",
+      "purpose": "Separate 100-mark literary competency examination specifically required for admission applicants without an English core subject; not the college’s MSW DSEE or MCA test. Prospectus says exact schedule to be announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. Joseph’s College (Autonomous), Devagiri",
+          "programmes": "M.A. English Language and Literature (non-English-core route)",
+          "sourceUrl": "https://sjdevagiri.ac.in/wp-content/uploads/2026/06/PG-Prospectus-2026-27.pdf#page=17"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "sbcollege-msw-entrance",
+      "name": "St. Berchmans College Master of Social Work Entrance Test",
+      "shortName": "SB College MSW Entrance",
+      "examYear": 2026,
+      "conductingBody": "St. Berchmans College, Changanassery",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://sbcollege.ac.in/",
+      "identitySource": "https://sbcollege.ac.in/wp-content/uploads/2026/06/PG-Admission-Schedule.pdf#page=2",
+      "purpose": "Exact standalone MSW entrance schedule covering two application batches; group discussion and interview are stages, not independent tests. Source prints second interview in 2025 despite 2026–27 schedule, so it is omitted rather than corrected.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. Berchmans College, Changanassery",
+          "programmes": "Master of Social Work",
+          "sourceUrl": "https://sbcollege.ac.in/wp-content/uploads/2026/06/PG-Admission-Schedule.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "MSW application opening",
+          "date": "2026-02-20",
+          "sourceUrl": "https://sbcollege.ac.in/wp-content/uploads/2026/06/PG-Admission-Schedule.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "first-batch-exam",
+          "event": "First batch entrance",
+          "date": "2026-05-11",
+          "sourceUrl": "https://sbcollege.ac.in/wp-content/uploads/2026/06/PG-Admission-Schedule.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "first-batch-interview",
+          "event": "First batch interview",
+          "date": "2026-05-12",
+          "sourceUrl": "https://sbcollege.ac.in/wp-content/uploads/2026/06/PG-Admission-Schedule.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-05-13"
+        },
+        {
+          "key": "application-deadline",
+          "event": "MSW registration deadline",
+          "date": "2026-05-30",
+          "sourceUrl": "https://sbcollege.ac.in/wp-content/uploads/2026/06/PG-Admission-Schedule.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "second-batch-exam",
+          "event": "Second batch entrance",
+          "date": "2026-06-03",
+          "sourceUrl": "https://sbcollege.ac.in/wp-content/uploads/2026/06/PG-Admission-Schedule.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "merit-list",
+          "event": "Original merit list schedule",
+          "date": "2026-06-08",
+          "sourceUrl": "https://sbcollege.ac.in/wp-content/uploads/2026/06/PG-Admission-Schedule.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admission",
+          "event": "Original MSW admission schedule",
+          "date": "2026-06-10",
+          "sourceUrl": "https://sbcollege.ac.in/wp-content/uploads/2026/06/PG-Admission-Schedule.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-11"
+        }
+      ]
+    },
+    {
+      "slug": "deccan-college-museology-entrance",
+      "name": "Deccan College Postgraduate Diploma in Museology Entrance Test",
+      "shortName": "Deccan College Museology Test",
+      "examYear": 2026,
+      "conductingBody": "Deccan College Post-Graduate and Research Institute, Pune",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://dcpune.ac.in/",
+      "identitySource": "https://dcpune.ac.in/pgdim.html",
+      "purpose": "Course-specific institutional entrance for regular applicants, with interview-only route for sponsored applicants. Exact entrance date not stated; course assessment mode is not assumed to describe entrance mode.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Deccan College Post-Graduate and Research Institute, Pune",
+          "programmes": "PG Diploma in Museology",
+          "sourceUrl": "https://dcpune.ac.in/pgdim.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed online application date",
+          "date": "2026-04-30",
+          "sourceUrl": "https://dcpune.ac.in/pgdim.html",
+          "tentative": false
+        },
+        {
+          "key": "admission-deadline",
+          "event": "Listed last admission date",
+          "date": "2026-05-31",
+          "sourceUrl": "https://dcpune.ac.in/pgdim.html",
+          "tentative": false
+        },
+        {
+          "key": "classes",
+          "event": "Listed course commencement",
+          "date": "2026-06-20",
+          "sourceUrl": "https://dcpune.ac.in/pgdim.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "serampore-theology-entrance",
+      "name": "Serampore College Faculty of Theology Admission Entrance Test",
+      "shortName": "Serampore Theology Entrance",
+      "examYear": 2027,
+      "conductingBody": "Serampore College, Faculty of Theology",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://theology.seramporecollege.ac.in/",
+      "identitySource": "https://theology.seramporecollege.ac.in/b-d-b-th-admission-2027/",
+      "purpose": "Issuer advertises separate BD and BTh sitting dates in one theology admissions notice; one conservative family, no claim of general UGC degree equivalence. College-conducted entrance distinct from other affiliated colleges.",
+      "aliases": [],
+      "additionalSources": [
+        "https://theology.seramporecollege.ac.in/admission/bachelor-of-divinity/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Serampore College, Faculty of Theology",
+          "programmes": "Bachelor of Divinity; Bachelor of Theology",
+          "sourceUrl": "https://theology.seramporecollege.ac.in/b-d-b-th-admission-2027/"
+        }
+      ],
+      "events": [
+        {
+          "key": "bd-deadline",
+          "event": "BD application receipt deadline",
+          "date": "2026-11-30",
+          "sourceUrl": "https://theology.seramporecollege.ac.in/b-d-b-th-admission-2027/",
+          "tentative": false
+        },
+        {
+          "key": "bd-exam",
+          "event": "BD entrance and interview schedule",
+          "date": "2027-01-06",
+          "sourceUrl": "https://theology.seramporecollege.ac.in/b-d-b-th-admission-2027/",
+          "tentative": false,
+          "endDate": "2027-01-07"
+        },
+        {
+          "key": "bth-deadline",
+          "event": "BTh application receipt deadline",
+          "date": "2027-04-16",
+          "sourceUrl": "https://theology.seramporecollege.ac.in/b-d-b-th-admission-2027/",
+          "tentative": false
+        },
+        {
+          "key": "bth-exam",
+          "event": "BTh entrance and interview schedule",
+          "date": "2027-05-19",
+          "sourceUrl": "https://theology.seramporecollege.ac.in/b-d-b-th-admission-2027/",
+          "tentative": false,
+          "endDate": "2027-05-20"
+        }
+      ]
+    },
+    {
+      "slug": "bishops-college-theology-entrance",
+      "name": "Bishop’s College Theology Admission Entrance Test",
+      "shortName": "Bishops College Theology Entrance",
+      "examYear": 2026,
+      "conductingBody": "Bishop’s College, Kolkata",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://bishopscollege.ac.in/",
+      "identitySource": "https://bishopscollege.ac.in/wp-content/uploads/2025/11/Advertisement_for_Admission_20262027.pdf#page=1",
+      "purpose": "College-specific historical admission notice for theology programmes, separately administered from Serampore College’s own faculty. No claim of UGC degree equivalence or extra identities by programme.",
+      "aliases": [],
+      "additionalSources": [
+        "https://bishopscollege.ac.in/admission-bd/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bishop’s College, Kolkata",
+          "programmes": "Bachelor of Divinity; Bachelor of Theology; Diploma in Clinical Pastoral Counseling (issuer notice)",
+          "sourceUrl": "https://bishopscollege.ac.in/wp-content/uploads/2025/11/Advertisement_for_Admission_20262027.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application receipt deadline",
+          "date": "2026-01-31",
+          "sourceUrl": "https://bishopscollege.ac.in/wp-content/uploads/2025/11/Advertisement_for_Admission_20262027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance and interview schedule",
+          "date": "2026-02-25",
+          "sourceUrl": "https://bishopscollege.ac.in/wp-content/uploads/2025/11/Advertisement_for_Admission_20262027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-02-26"
+        }
+      ]
+    },
+    {
+      "slug": "rungta-rest",
+      "name": "Rungta Eligibility and Scholarship Test",
+      "shortName": "Rungta REST",
+      "examYear": 2026,
+      "conductingBody": "Rungta International Skills University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://rungta.ac.in/",
+      "identitySource": "https://rungta.ac.in/admission-procedure",
+      "purpose": "University admission examination applicable from 2026–27 for listed institutional entry programmes; official eligibility sheet includes REST alongside external exams. Not a scholarship-only identifier; no exact date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://rungta.ac.in/eligibility-criteria/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Rungta International Skills University",
+          "programmes": "Applicable notified university UG and PG programmes",
+          "sourceUrl": "https://rungta.ac.in/admission-procedure"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "st-thomas-thrissur-msw-entrance",
+      "name": "St. Thomas College Thrissur Master of Social Work Entrance Examination",
+      "shortName": "St Thomas Thrissur MSW Entrance",
+      "examYear": 2026,
+      "conductingBody": "St. Thomas College (Autonomous), Thrissur",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://stthomas.ac.in/",
+      "identitySource": "https://stthomas.ac.in/wp-content/uploads/2026/Admission%202026/Prospectus%202026.pdf#page=15",
+      "purpose": "2026–27 college prospectus requires entrance, group discussion and interview alongside qualifying marks for MSW. College syllabus confirms institutional admission assessment. Exact date not inferred from generic PG merit schedule.",
+      "aliases": [],
+      "additionalSources": [
+        "https://stthomas.ac.in/msw-syllabus/",
+        "https://stthomas.ac.in/admission-fee-etc/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St. Thomas College (Autonomous), Thrissur",
+          "programmes": "Master of Social Work",
+          "sourceUrl": "https://stthomas.ac.in/wp-content/uploads/2026/Admission%202026/Prospectus%202026.pdf#page=15"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ibcs-theology-entrance",
+      "name": "India Bible College and Seminary Admission Entrance Test",
+      "shortName": "IBCS Theology Entrance",
+      "examYear": 2026,
+      "conductingBody": "India Bible College and Seminary, Kumbanad",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://ibc.ac.in/",
+      "identitySource": "https://ibc.ac.in/apply-to-ibcs/",
+      "purpose": "Issuer invites 2026–27 admissions and names a written admission assessment in Biblical/general knowledge and, where applicable, English proficiency, followed by interview. Institutional theological programmes; no UGC degree equivalence claim, no date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "India Bible College and Seminary, Kumbanad",
+          "programmes": "Applicable notified theology programmes",
+          "sourceUrl": "https://ibc.ac.in/apply-to-ibcs/"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

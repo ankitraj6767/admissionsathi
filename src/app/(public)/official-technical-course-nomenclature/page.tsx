@@ -77,6 +77,7 @@ export default async function TechnicalNomenclaturePage({searchParams}:{searchPa
                 <h2 className="text-lg font-extrabold text-ink">Find institution-specific evidence next</h2>
                 <div className="mt-3 flex flex-wrap gap-3">
                     <Link href="/official-allied-health-degree-nomenclature" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">UGC allied and healthcare degree names</Link>
+                    <Link href="/official-historical-degree-nomenclature" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Historical UGC degree nomenclature</Link>
                     <Link href="/official-online-distance-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Online and distance programme listings (UGC-DEB)</Link>
                     <Link href="/institution-verification" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Official institution verification</Link>
                     <Link href="/courses" className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Browse course profiles</Link>

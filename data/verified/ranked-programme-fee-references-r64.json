@@ -1,0 +1,603 @@
+{
+  "schemaVersion": 1,
+  "mode": "REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE",
+  "reviewedOn": "2026-12-28",
+  "identityBaselineCommit": "56304933d516f6cd25877a6f69a14ba43597c4ad",
+  "scope": "Four additional exact ranked institutions; issuer-scoped programme and historical/current fee/admission references; no DB or active mappings.",
+  "sourceBytesPolicy": "Primary issuer HTML/PDF text review only. Source file bytes not independently pinned (null); no personal information, bank details or documents copied.",
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0747",
+        "name": "Chandigarh University",
+        "city": "Mohali",
+        "state": "Punjab",
+        "website": "https://www.cuchd.in/",
+        "ownership": "Private",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+        "identityManifest": "nirf-2025-cohort-3.json",
+        "identityManifestBytesSha256": "657e647c7bdd642a8b7d8633e46cd890cb0799ce472c6f85bc1cbc5d9612bf78",
+        "identityRowSha256": "d2ee5273c8dbdc4454f2df8c1efba9a7b3bd8db1c13b5b9f8535a6a2f2ddbea7"
+      },
+      "programmes": [
+        {
+          "title": "B.E. - Computer Science and Engineering",
+          "level": "Undergraduate",
+          "duration": "4 years",
+          "mode": "Punjab campus",
+          "programmeSources": [
+            {
+              "url": "https://www.cuchd.in/admissions/course-fee.php",
+              "scope": "2027–28 Punjab campus course fee portal; Mohali address and separate UP campus navigation",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://cucet.cuchd.in/be-cse/",
+              "scope": "2027 CUCET programme-specific campus admission and fee table; exact INR per semester and 4 years",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–28",
+            "status": "announced",
+            "route": "CUCET 2027; programme page provides eligibility and fee details. Recheck issuer for application status and individual eligibility.",
+            "source": {
+              "url": "https://cucet.cuchd.in/be-cse/",
+              "scope": "2027 CUCET programme-specific campus admission and fee table; exact INR per semester and 4 years",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2027–28",
+              "status": "announced",
+              "source": {
+                "url": "https://cucet.cuchd.in/be-cse/",
+                "scope": "2027 CUCET programme-specific campus admission and fee table; exact INR per semester and 4 years",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "facts": [
+                {
+                  "label": "Programme semester fee",
+                  "amount": 165000,
+                  "currency": "INR",
+                  "basis": "Per semester",
+                  "category": "Published programme fee before scholarship",
+                  "issuerPrintedAggregate": false
+                }
+              ],
+              "note": "Base fee only. Scholarship arithmetic on the same page uses a different amount and is not shown. Other charges have no explicit periodicity; hostel and living costs not included."
+            }
+          ],
+          "note": "Do not substitute another university, campus or B.Tech title. No fee multiplication or scholarship estimate."
+        },
+        {
+          "title": "B.E. - Electrical Engineering",
+          "level": "Undergraduate",
+          "duration": "4 years",
+          "mode": "Punjab campus",
+          "programmeSources": [
+            {
+              "url": "https://www.cuchd.in/admissions/course-fee.php",
+              "scope": "2027–28 Punjab campus course fee portal; Mohali address and separate UP campus navigation",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://cucet.cuchd.in/be-electrical/",
+              "scope": "2027 CUCET programme-specific campus admission and fee table; exact INR per semester and 4 years",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2027–28",
+            "status": "announced",
+            "route": "CUCET 2027; programme page provides eligibility and fee details. Recheck issuer for application status and individual eligibility.",
+            "source": {
+              "url": "https://cucet.cuchd.in/be-electrical/",
+              "scope": "2027 CUCET programme-specific campus admission and fee table; exact INR per semester and 4 years",
+              "reviewMethod": "issuer_html_text_review",
+              "pdfPage": null,
+              "sourceBytesSha256": null
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2027–28",
+              "status": "announced",
+              "source": {
+                "url": "https://cucet.cuchd.in/be-electrical/",
+                "scope": "2027 CUCET programme-specific campus admission and fee table; exact INR per semester and 4 years",
+                "reviewMethod": "issuer_html_text_review",
+                "pdfPage": null,
+                "sourceBytesSha256": null
+              },
+              "facts": [
+                {
+                  "label": "Programme semester fee",
+                  "amount": 125000,
+                  "currency": "INR",
+                  "basis": "Per semester",
+                  "category": "Published programme fee before scholarship",
+                  "issuerPrintedAggregate": false
+                }
+              ],
+              "note": "Base fee only. Scholarship arithmetic on the same page uses a different amount and is not shown. Other charges have no explicit periodicity; hostel and living costs not included."
+            }
+          ],
+          "note": "Do not substitute another university, campus or B.Tech title. No fee multiplication or scholarship estimate."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0207",
+        "name": "National Institute of Technology, Jamshedpur",
+        "city": "Jamshedpur",
+        "state": "Jharkhand",
+        "website": "https://www.nitjsr.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+        "identityManifest": "nirf-2025-cohort-5.json",
+        "identityManifestBytesSha256": "76f3b5a4be8e36311c044b0c0ab3fe811d3459dbd2e4dee6583a69413262ab63",
+        "identityRowSha256": "cff9836f491842532512452a20aa3b88c9b25b5baa60dae02fc2e31c48474c07"
+      },
+      "programmes": [
+        {
+          "title": "Master of Design in Product Design",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "mode": "Full-time; online or offline (online exams on campus)",
+          "programmeSources": [
+            {
+              "url": "https://nitjsr.ac.in/backend/uploads/recruitments/7575cb5e-8d35-4781-bc89-4dd0f9cfad35-Admission%20Notice%20for%20MDes%20Program%202026-27.pdf#page=2",
+              "scope": "2026–27 M.Des Product Design admission, mode, institute test, category application charges and fee table",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 2,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2026–27",
+            "status": "historical",
+            "route": "Institute Admission Test and interview; CEED/GATE/NET qualified candidates exempt from the test, not interview. Prior application processing fee: INR 1,000 for General/OBC-NCL/EWS; INR 500 for SC/ST/PwD (non-refundable). Published application deadline 19 June 2026; no 2027 admission claim.",
+            "source": {
+              "url": "https://nitjsr.ac.in/backend/uploads/recruitments/7575cb5e-8d35-4781-bc89-4dd0f9cfad35-Admission%20Notice%20for%20MDes%20Program%202026-27.pdf#page=2",
+              "scope": "2026–27 M.Des Product Design admission, mode, institute test, category application charges and fee table",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 2,
+              "sourceBytesSha256": null
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2026–27",
+              "status": "historical_for_next_intake",
+              "source": {
+                "url": "https://nitjsr.ac.in/backend/uploads/recruitments/7575cb5e-8d35-4781-bc89-4dd0f9cfad35-Admission%20Notice%20for%20MDes%20Program%202026-27.pdf#page=2",
+                "scope": "2026–27 M.Des Product Design admission, mode, institute test, category application charges and fee table",
+                "reviewMethod": "issuer_pdf_text_review",
+                "pdfPage": 2,
+                "sourceBytesSha256": null
+              },
+              "facts": [
+                {
+                  "label": "Tuition fee",
+                  "amount": 35000,
+                  "currency": "INR",
+                  "basis": "Per semester",
+                  "category": "Other than SC/ST",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Tuition exemption",
+                  "amount": 0,
+                  "currency": "INR",
+                  "basis": "Per semester",
+                  "category": "SC/ST",
+                  "issuerPrintedAggregate": false,
+                  "notes": "Tuition only; other charges not waived by this statement."
+                },
+                {
+                  "label": "Institute fee",
+                  "amount": 12000,
+                  "currency": "INR",
+                  "basis": "Per semester",
+                  "category": "Published programme fee",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "One-time admission fee",
+                  "amount": 32000,
+                  "currency": "INR",
+                  "basis": "At admission; one time",
+                  "category": "Published programme fee",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Hostel fee",
+                  "amount": 15000,
+                  "currency": "INR",
+                  "basis": "Per semester",
+                  "category": "Hostel as applicable",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Mess fee (tentative)",
+                  "amount": 17000,
+                  "currency": "INR",
+                  "basis": "Per semester",
+                  "category": "Mess as applicable",
+                  "issuerPrintedAggregate": false,
+                  "notes": "Issuer explicitly labels tentative; not a guaranteed amount."
+                }
+              ],
+              "note": "Published prior intake only. Hostel and mess not assumed for online mode; application charges are separate from academic fees."
+            }
+          ],
+          "note": "Offline candidates given priority; all online examinations at campus. Stipend eligibility is restricted to offline candidates with specified exam qualifications; no funding amount or guarantee."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0690",
+        "name": "All India Institute of Medical Sciences Raipur",
+        "city": "Raipur",
+        "state": "Chhattisgarh",
+        "website": "https://aiimsraipur.edu.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html",
+        "identityManifest": "nirf-2025-cohort-3.json",
+        "identityManifestBytesSha256": "657e647c7bdd642a8b7d8633e46cd890cb0799ce472c6f85bc1cbc5d9612bf78",
+        "identityRowSha256": "5330a2058d5894c4b20b5ab39928eb30de7c096eaea897c0691b2d83f440e60e"
+      },
+      "programmes": [
+        {
+          "title": "MBBS",
+          "level": "Undergraduate",
+          "duration": "4.5 years course + compulsory rotational internship (historical source: 1 year)",
+          "mode": "Campus clinical programme",
+          "programmeSources": [
+            {
+              "url": "https://www.aiimsraipur.edu.in/upload/admission/6a9e96ba3a04a2nd%20round%20couselling%20General%20Instruction.pdf#page=2",
+              "scope": "2026 MBBS second round institutional reporting, academic and hostel fees and MCC counselling",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 2,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://aiimsraipur.edu.in/upload/anualreport/eng/60657dee37460Annual%20Report%20English%202019-20%20AIIMS%20Raipur-min%20%283%29.pdf#page=18",
+              "scope": "Historical institutional annual report confirms compulsory one-year rotational internship",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 18,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2026",
+            "status": "historical",
+            "route": "NEET UG 2026 allotment through MCC; institute reporting and medical fitness verification in September 2026. This is a prior reporting notice, not current application or seat availability.",
+            "source": {
+              "url": "https://www.aiimsraipur.edu.in/upload/admission/6a9e96ba3a04a2nd%20round%20couselling%20General%20Instruction.pdf#page=2",
+              "scope": "2026 MBBS second round institutional reporting, academic and hostel fees and MCC counselling",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 2,
+              "sourceBytesSha256": null
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2026 MBBS Round 2",
+              "status": "historical_for_next_intake",
+              "source": {
+                "url": "https://www.aiimsraipur.edu.in/upload/admission/6a9e96ba3a04a2nd%20round%20couselling%20General%20Instruction.pdf#page=5",
+                "scope": "2026 MBBS second round domestic fee table; one-time 4.5-year course fee; separate variable mess",
+                "reviewMethod": "issuer_pdf_text_review",
+                "pdfPage": 5,
+                "sourceBytesSha256": null
+              },
+              "facts": [
+                {
+                  "label": "Registration fee",
+                  "amount": 25,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Caution money",
+                  "amount": 100,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Tuition fee",
+                  "amount": 1350,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Laboratory fee",
+                  "amount": 90,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Student union fee",
+                  "amount": 63,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Hostel rent",
+                  "amount": 990,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Gymkhana fee",
+                  "amount": 220,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Pot fund",
+                  "amount": 1320,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Electricity charges",
+                  "amount": 198,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Mess security",
+                  "amount": 500,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false,
+                  "refundable": true
+                },
+                {
+                  "label": "Hostel security",
+                  "amount": 1000,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": false,
+                  "refundable": true
+                },
+                {
+                  "label": "Printed academic subtotal",
+                  "amount": 1628,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": true
+                },
+                {
+                  "label": "Printed hostel and other subtotal",
+                  "amount": 4228,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": true
+                },
+                {
+                  "label": "Printed reporting/admission grand total",
+                  "amount": 5856,
+                  "currency": "INR",
+                  "basis": "One time at admission for stated 4.5-year course period",
+                  "category": "Indian nationals",
+                  "issuerPrintedAggregate": true
+                }
+              ],
+              "note": "Issuer printed total and partial totals overlap. Mess fees are payable separately at actual rates and variable; foreign-national USD tuition and indicative mess estimate withheld. No total cost for internship or all years inferred."
+            }
+          ],
+          "note": "No current admission or 2027 fee assumption."
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-O-U-0027",
+        "name": "Osmania University",
+        "city": "Hyderabad",
+        "state": "Telangana",
+        "website": "https://www.osmania.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+        "identityManifest": "nirf-2025-cohort-5.json",
+        "identityManifestBytesSha256": "76f3b5a4be8e36311c044b0c0ab3fe811d3459dbd2e4dee6583a69413262ab63",
+        "identityRowSha256": "b3863c1b371fe4f24bc776e2454a2c3936cb7160d5377d3f4de53100d75c00b2"
+      },
+      "programmes": [
+        {
+          "title": "MBA (Technology Management) - Evening",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "mode": "Evening programme (full-/part-time classification not asserted)",
+          "programmeSources": [
+            {
+              "url": "https://admissions.osmania.ac.in/Pdf/202512091708_1112nd%20Phase%20Counseling%20Schedule%20for%20Admission%20into%20MBA%28TM%29%20MBA%20%28Evening%29%202%20years-2025.pdf#page=1",
+              "scope": "2025–26 second phase counselling for exact evening MBA programmes at Osmania University campus; separate first-year and two-year fee literals",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://www.osmania.ac.in/Almanacs2026/1143%20Almanac%20for%20MBA%20%28Evening%29%20%26%20MBA%20%28%20Technology%20Management%20-%20Evening%29%20I%20%26%20II%20Semesters%20for%20the%20Academic%20Year%202026-2027.pdf#page=1",
+              "scope": "2026–27 academic almanac, both named evening programmes at University College of Commerce and Business Management",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2025–26",
+            "status": "historical",
+            "route": "Historical counselling notice references TGICET / OUMBACET 2025 hall tickets and rank cards, document verification and fee payment; counselling does not guarantee a seat. 2026–27 almanac confirms classes only, not open admissions.",
+            "source": {
+              "url": "https://admissions.osmania.ac.in/Pdf/202512091708_1112nd%20Phase%20Counseling%20Schedule%20for%20Admission%20into%20MBA%28TM%29%20MBA%20%28Evening%29%202%20years-2025.pdf#page=1",
+              "scope": "2025–26 second phase counselling for exact evening MBA programmes at Osmania University campus; separate first-year and two-year fee literals",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2025–26",
+              "status": "historical_for_next_intake",
+              "source": {
+                "url": "https://admissions.osmania.ac.in/Pdf/202512091708_1112nd%20Phase%20Counseling%20Schedule%20for%20Admission%20into%20MBA%28TM%29%20MBA%20%28Evening%29%202%20years-2025.pdf#page=1",
+                "scope": "2025–26 second phase counselling for exact evening MBA programmes at Osmania University campus; separate first-year and two-year fee literals",
+                "reviewMethod": "issuer_pdf_text_review",
+                "pdfPage": 1,
+                "sourceBytesSha256": null
+              },
+              "facts": [
+                {
+                  "label": "Printed first-year fee including counselling",
+                  "amount": 63000,
+                  "currency": "INR",
+                  "basis": "First year",
+                  "category": "2025–26 intake",
+                  "issuerPrintedAggregate": true
+                },
+                {
+                  "label": "Counselling fee included in first-year fee",
+                  "amount": 3000,
+                  "currency": "INR",
+                  "basis": "At counselling",
+                  "category": "2025–26 intake",
+                  "issuerPrintedAggregate": false
+                }
+              ],
+              "note": "Second-year amount not stated in the reviewed 2025–26 notice; do not infer."
+            }
+          ],
+          "note": "Exact campus programme only; no general MBA/affiliated college attribution. 2026–27 fee not verified."
+        },
+        {
+          "title": "MBA - Evening",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "mode": "Evening programme (full-/part-time classification not asserted)",
+          "programmeSources": [
+            {
+              "url": "https://admissions.osmania.ac.in/Pdf/202512091708_1112nd%20Phase%20Counseling%20Schedule%20for%20Admission%20into%20MBA%28TM%29%20MBA%20%28Evening%29%202%20years-2025.pdf#page=1",
+              "scope": "2025–26 second phase counselling for exact evening MBA programmes at Osmania University campus; separate first-year and two-year fee literals",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            },
+            {
+              "url": "https://www.osmania.ac.in/Almanacs2026/1143%20Almanac%20for%20MBA%20%28Evening%29%20%26%20MBA%20%28%20Technology%20Management%20-%20Evening%29%20I%20%26%20II%20Semesters%20for%20the%20Academic%20Year%202026-2027.pdf#page=1",
+              "scope": "2026–27 academic almanac, both named evening programmes at University College of Commerce and Business Management",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            }
+          ],
+          "admissionReference": {
+            "cycle": "2025–26",
+            "status": "historical",
+            "route": "Historical counselling notice references TGICET / OUMBACET 2025 hall tickets and rank cards, document verification and fee payment; counselling does not guarantee a seat. 2026–27 almanac confirms classes only, not open admissions.",
+            "source": {
+              "url": "https://admissions.osmania.ac.in/Pdf/202512091708_1112nd%20Phase%20Counseling%20Schedule%20for%20Admission%20into%20MBA%28TM%29%20MBA%20%28Evening%29%202%20years-2025.pdf#page=1",
+              "scope": "2025–26 second phase counselling for exact evening MBA programmes at Osmania University campus; separate first-year and two-year fee literals",
+              "reviewMethod": "issuer_pdf_text_review",
+              "pdfPage": 1,
+              "sourceBytesSha256": null
+            }
+          },
+          "feeSchedules": [
+            {
+              "cycle": "2025–26",
+              "status": "historical_for_next_intake",
+              "source": {
+                "url": "https://admissions.osmania.ac.in/Pdf/202512091708_1112nd%20Phase%20Counseling%20Schedule%20for%20Admission%20into%20MBA%28TM%29%20MBA%20%28Evening%29%202%20years-2025.pdf#page=1",
+                "scope": "2025–26 second phase counselling for exact evening MBA programmes at Osmania University campus; separate first-year and two-year fee literals",
+                "reviewMethod": "issuer_pdf_text_review",
+                "pdfPage": 1,
+                "sourceBytesSha256": null
+              },
+              "facts": [
+                {
+                  "label": "Printed two-year fee",
+                  "amount": 73000,
+                  "currency": "INR",
+                  "basis": "Two-year printed total",
+                  "category": "2025–26 intake",
+                  "issuerPrintedAggregate": true
+                },
+                {
+                  "label": "Printed amount payable at counselling",
+                  "amount": 38000,
+                  "currency": "INR",
+                  "basis": "At counselling",
+                  "category": "2025–26 intake",
+                  "issuerPrintedAggregate": true
+                },
+                {
+                  "label": "Tuition portion at counselling",
+                  "amount": 35000,
+                  "currency": "INR",
+                  "basis": "At counselling",
+                  "category": "2025–26 intake",
+                  "issuerPrintedAggregate": false
+                },
+                {
+                  "label": "Counselling portion",
+                  "amount": 3000,
+                  "currency": "INR",
+                  "basis": "At counselling",
+                  "category": "2025–26 intake",
+                  "issuerPrintedAggregate": false
+                }
+              ],
+              "note": "Remaining second-year payment mentioned but not separately stated; do not derive or add overlapping totals."
+            }
+          ],
+          "note": "Exact campus programme only; no general MBA/affiliated college attribution. 2026–27 fee not verified."
+        }
+      ]
+    }
+  ],
+  "withheld": [],
+  "offlineReviewDigest": "9f5dec5078018210bac6b35cab8823e3d0a0da5f0e7168982bbd5309395d1cf9"
+}

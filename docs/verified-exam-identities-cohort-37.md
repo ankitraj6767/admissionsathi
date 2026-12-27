@@ -1,0 +1,17 @@
+# Cohort 37 nonmedical source review (2026-12-28)
+
+14 additional admissions instrument families, 57 exact dated milestones (2 tentative), 14 contextual institution references, 0 canonical course-link guesses. Exact normalized label/name/slug/alias and shared primary identitySource checks passed against check36 (889); issuer/family semantic review applied. Expected cumulative 903 if accepted, no global manifest changes or live database writes.
+
+- **Telangana LPCET:** explicit 2026 technical board ITI-to-second-year engineering diploma test, separate from existing Telangana POLYCET and engineering-degree lateral routes. Relative "within 12 days" result window not converted.
+- **ANU M.Tech. evening test:** one January 2027 self-supporting evening instrument across CE/EEE; primary notification's future test and hall ticket explicitly tentative; issuer admissions page confirms notification. No exact result day inferred from relative window.
+- **IGDTUW MCA CET:** indexed official 2026 brochure gives MCA CET July 6; adjacent M.Tech. entrance test listed NA, not added. Original schedule only; direct PDF fetch via search open unavailable, exact indexed primary text used.
+- **Alagappa University doctoral qualifying entrance:** September 2026 application portal names physical written examination; separate from other issuers, no per-subject identities.
+- **DSVV general entrance:** one 2026 written test and separate UG/PG interview windows. FAQ conflicting mode statements, so unknown mode withheld.
+- **KKHSOU MA Yoga:** own dedicated 2026 non-medical arts-degree entrance portal, distinct from doctoral entrance. Extended application deadline established; test date to be notified, not guessed.
+- **SSSUHE UG:** one scheduled common university UG entrance, BPA/BPES applicable performance stages not separate families.
+- **PGGC Sector 11 Chandigarh:** three separate instruments, with three different prospectus pages and dates: four-year B.P.Ed. scored physical efficiency test (half basic merit), M.P.Ed. written entrance plus qualifying fitness, M.A. English department written test. Different UT pools and fitness stages not extra exam IDs.
+- **Manipur University of Culture:** separate dated BA, MA and Ph.D. entrance notices, institution distinct from Manipur University. BA extension covers 10 July original-batch test; MA extension supersedes earlier schedule. Ph.D. separate applicant category sittings remain one identity. No candidate-result lists accessed or copied.
+- **CRSU:** generic 2026 admission entrance family; issuer notices confirm July 9/10 exams held, original prospectus timetable superseded and programme-specific revised dates unclear, so no structured dates. No physical-test, paper or lateral-entry subgroup counted as additional identity.
+- Withheld: Karnataka Samskrit language prerequisite test not independently established as a general entrance family; MGRDPRU conditional test if vacancies not confirmed administered; IGDTUW M.Tech. explicitly NA; DGT diploma AICET current edition unclear; Manipur University departmental non-CUET variants conservatively covered by existing MUET; other prior university/technical/doctoral routes excluded on same issuer/family evidence.
+
+All exact primary source URLs and date scope are pinned in the manifest. Historical published schedules are not proof of occurrence, live admission availability, eligibility or cutoff estimates. No new query exceptions.

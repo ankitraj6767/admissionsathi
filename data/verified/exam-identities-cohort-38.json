@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Further independently evidenced health, allied health, nursing and academic admission entrance families.",
+  "notes": [
+    "Jointly administered undergraduate/PG, institutional, state and doctoral admission families remain one identity per separately evidenced mechanism; no course, subject, quota, sitting, alias, qualifying-only, recruitment or merit-only inflation.",
+    "Exact published schedule dates remain scheduled or tentative as indicated. Only admission-specific documents and dates retained, no candidate identities, scores, answer content, broad URL exceptions, canonical course links or current admission claims.",
+    "Dayananda Sagar University two school-group notices for the identical December 2026 doctoral route are consolidated into dsu-phd-entrance; both primary PDFs retained, no duplicate dates or institutional references."
+  ],
+  "exams": [
+    {
+      "slug": "niepvd-psychology-entrance",
+      "name": "NIEPVD Clinical and Rehabilitation Psychology Entrance Examination",
+      "shortName": "NIEPVD Psychology Entrance",
+      "examYear": 2026,
+      "conductingBody": "National Institute for the Empowerment of Persons with Visual Disabilities, Dehradun",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://niepvd.nic.in/",
+      "identitySource": "https://niepvd.nic.in/niepvd-mphil-and-rahab-admission-2025-26/",
+      "purpose": "One institute entrance for the two M.Phil. clinical and rehabilitation psychology programmes in academic session 2025–26, scheduled in calendar 2026. Separate from the national rehabilitation-institutes undergraduate CET; course variants are not separate families. No later programme admission or exam occurrence assumed.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute for the Empowerment of Persons with Visual Disabilities, Dehradun",
+          "programmes": "M.Phil. Clinical Psychology and M.Phil. Rehabilitation Psychology",
+          "sourceUrl": "https://niepvd.nic.in/niepvd-mphil-and-rahab-admission-2025-26/"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Official publication date",
+          "date": "2026-05-11",
+          "sourceUrl": "https://niepvd.nic.in/niepvd-mphil-and-rahab-admission-2025-26/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-05-20",
+          "sourceUrl": "https://niepvd.nic.in/niepvd-mphil-and-rahab-admission-2025-26/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test and interview",
+          "date": "2026-05-23",
+          "sourceUrl": "https://niepvd.nic.in/niepvd-mphil-and-rahab-admission-2025-26/",
+          "tentative": false
+        },
+        {
+          "key": "result-admission",
+          "event": "Listed result and admission date",
+          "date": "2026-05-25",
+          "sourceUrl": "https://niepvd.nic.in/niepvd-mphil-and-rahab-admission-2025-26/",
+          "tentative": false
+        },
+        {
+          "key": "classes",
+          "event": "Listed class commencement",
+          "date": "2026-06-01",
+          "sourceUrl": "https://niepvd.nic.in/niepvd-mphil-and-rahab-admission-2025-26/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "calcutta-clinical-psychology-entrance",
+      "name": "University of Calcutta Clinical Psychology Entrance Examination",
+      "shortName": "Calcutta Clinical Psychology Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Calcutta",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.caluniv.ac.in/",
+      "identitySource": "https://www.caluniv-ucsta.net/m_phill/notice-2026/Admission%20notice%20M.clin.psy%202026.pdf#page=1",
+      "purpose": "Separate in-person admission written examination and viva for the 2026–28 M.Clin.Psy (formerly M.Phil. Clinical Psychology). Former course nomenclature is not an extra exam family. Distinct from Calcutta doctoral RET; no actual result or current seat claim.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.caluniv-ucsta.net/m_phill/",
+        "https://www.caluniv-ucsta.net/m_phill/notice-2026/DOWNLOAD%20Hall%20Ticket%20for%20Entrance%20Test%202026.pdf"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Calcutta",
+          "programmes": "Masters in Clinical Psychology (M.Clin.Psy)",
+          "sourceUrl": "https://www.caluniv-ucsta.net/m_phill/notice-2026/Admission%20notice%20M.clin.psy%202026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Listed notification date",
+          "date": "2026-11-06",
+          "sourceUrl": "https://www.caluniv-ucsta.net/m_phill/notice-2026/Admission%20notice%20M.clin.psy%202026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-11-10",
+          "sourceUrl": "https://www.caluniv-ucsta.net/m_phill/notice-2026/Admission%20notice%20M.clin.psy%202026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-12-02",
+          "sourceUrl": "https://www.caluniv-ucsta.net/m_phill/notice-2026/Admission%20notice%20M.clin.psy%202026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Listed hall-ticket download",
+          "date": "2026-12-05",
+          "sourceUrl": "https://www.caluniv-ucsta.net/m_phill/notice-2026/Admission%20notice%20M.clin.psy%202026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance examination",
+          "date": "2026-12-08",
+          "sourceUrl": "https://www.caluniv-ucsta.net/m_phill/notice-2026/Admission%20notice%20M.clin.psy%202026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "hall-ticket-help",
+          "event": "Listed hall-ticket problem deadline",
+          "date": "2026-12-07",
+          "sourceUrl": "https://www.caluniv-ucsta.net/m_phill/notice-2026/DOWNLOAD%20Hall%20Ticket%20for%20Entrance%20Test%202026.pdf",
+          "tentative": false
+        },
+        {
+          "key": "viva",
+          "event": "Scheduled viva-voce window",
+          "date": "2026-12-10",
+          "sourceUrl": "https://www.caluniv-ucsta.net/m_phill/notice-2026/Admission%20notice%20M.clin.psy%202026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "slug": "dsu-phd-entrance",
+      "name": "Dayananda Sagar University Ph.D. Entrance Examination",
+      "shortName": "DSU PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dayananda Sagar University, Bengaluru",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://dsu.edu.in/",
+      "identitySource": "https://dsu.edu.in/uploads/Ph_D_December_2026_Session_2.pdf#page=1",
+      "purpose": "One university doctoral admission test including health sciences and other listed schools. Both December 2026 school-group notices publish the same online-proctored entrance, deadline, interview, selection and admission dates; not separate exams. Distinct from undergraduate DSAT; no January reporting date inferred.",
+      "aliases": [
+        "Dayananda Sagar University Ph.D. Entrance Test",
+        "Dayananda Sagar PhD Entrance"
+      ],
+      "additionalSources": [
+        "https://dsu.edu.in/uploads/Ph_D_December_2026_Session_2.pdf#page=2",
+        "https://dsu.edu.in/uploads/Ph_D_December_2026_Session_1.pdf#page=2",
+        "https://dsu.edu.in/research-innovation/doctoral-research/phd-admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dayananda Sagar University, Bengaluru",
+          "programmes": "Ph.D. programmes, including the school groups listed in both December notices",
+          "sourceUrl": "https://dsu.edu.in/uploads/Ph_D_December_2026_Session_2.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-11-05",
+          "sourceUrl": "https://dsu.edu.in/uploads/Ph_D_December_2026_Session_2.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled proctored online entrance test",
+          "date": "2026-11-14",
+          "sourceUrl": "https://dsu.edu.in/uploads/Ph_D_December_2026_Session_2.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled interview window",
+          "date": "2026-11-17",
+          "sourceUrl": "https://dsu.edu.in/uploads/Ph_D_December_2026_Session_2.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-11-30"
+        },
+        {
+          "key": "selection",
+          "event": "Listed selection announcement",
+          "date": "2026-12-03",
+          "sourceUrl": "https://dsu.edu.in/uploads/Ph_D_December_2026_Session_2.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admission-deadline",
+          "event": "Listed final admission date",
+          "date": "2026-12-30",
+          "sourceUrl": "https://dsu.edu.in/uploads/Ph_D_December_2026_Session_2.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "scon-nursing-entrance",
+      "name": "Symbiosis College of Nursing Written Admission Entrance Examination",
+      "shortName": "SCON Nursing Entrance",
+      "examYear": 2026,
+      "conductingBody": "Symbiosis College of Nursing, Pune (Symbiosis International Deemed University)",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.scon.edu.in/",
+      "identitySource": "https://scon.edu.in/bsc-nursing-admission",
+      "purpose": "Institution-published nursing-specific written entrance calendars, distinct from the general SET and SNAP. The home notice lists a later common September schedule while course pages retain original June dates; recorded milestones explicitly distinguish these published schedules and do not assert that an exam was held. All listed nursing programmes remain one conservative family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.scon.edu.in/msc-nursing-admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis College of Nursing, Pune",
+          "programmes": "B.Sc. Nursing, Post Basic B.Sc. Nursing, M.Sc. Nursing, Nurse Practitioner in Critical Care Post Graduate Residency Programme",
+          "sourceUrl": "https://scon.edu.in/bsc-nursing-admission"
+        }
+      ],
+      "events": [
+        {
+          "key": "bsc-original-exam",
+          "event": "B.Sc. original published written entrance date",
+          "date": "2026-06-12",
+          "sourceUrl": "https://scon.edu.in/bsc-nursing-admission",
+          "tentative": false
+        },
+        {
+          "key": "msc-original-exam",
+          "event": "M.Sc. original published written entrance date",
+          "date": "2026-06-02",
+          "sourceUrl": "https://www.scon.edu.in/msc-nursing-admission",
+          "tentative": false
+        },
+        {
+          "key": "later-application-deadline",
+          "event": "Later listed registration deadline",
+          "date": "2026-09-08",
+          "sourceUrl": "https://www.scon.edu.in/",
+          "tentative": false
+        },
+        {
+          "key": "later-exam",
+          "event": "Later listed offline entrance date",
+          "date": "2026-09-10",
+          "sourceUrl": "https://www.scon.edu.in/",
+          "tentative": false
+        },
+        {
+          "key": "later-result",
+          "event": "Later listed result date",
+          "date": "2026-09-15",
+          "sourceUrl": "https://www.scon.edu.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sgrduhs-ug-nursing-allied-entrance",
+      "name": "SGRDUHS Nursing and Allied Healthcare Undergraduate Admission Entrance Examination",
+      "shortName": "SGRDUHS UG Nursing and Allied Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sri Guru Ram Das University of Health Sciences, Sri Amritsar",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://sgrduhs.in/",
+      "identitySource": "https://sgrduhs.in/web-entrance_test_and_admit_card_notification-Admissions.html",
+      "purpose": "One conservative family for the institutional nursing, allied health bachelor and diploma admissions grouped on the official notification. Streams, programme papers and scheduled dates are not additional families; lateral merit-only routes excluded. The original application deadline is not counted because extensions exist.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admission.sgrduhs.in/storage/01KPX1S37WM3079X45V4JTSWKK.pdf#page=15",
+        "https://admission.sgrduhs.in/storage/01KPX1S37WM3079X45V4JTSWKK.pdf#page=16"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Guru Ram Das University of Health Sciences, Sri Amritsar",
+          "programmes": "B.Sc. Nursing, allied and healthcare bachelor and diploma programmes",
+          "sourceUrl": "https://sgrduhs.in/web-entrance_test_and_admit_card_notification-Admissions.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam-nursing",
+          "event": "Scheduled B.Sc. Nursing entrance",
+          "date": "2026-06-10",
+          "sourceUrl": "https://sgrduhs.in/web-entrance_test_and_admit_card_notification-Admissions.html",
+          "tentative": false
+        },
+        {
+          "key": "exam-allied-bachelor",
+          "event": "Scheduled allied bachelor entrance",
+          "date": "2026-06-12",
+          "sourceUrl": "https://sgrduhs.in/web-entrance_test_and_admit_card_notification-Admissions.html",
+          "tentative": false
+        },
+        {
+          "key": "exam-allied-diploma",
+          "event": "Scheduled allied diploma entrance",
+          "date": "2026-06-13",
+          "sourceUrl": "https://sgrduhs.in/web-entrance_test_and_admit_card_notification-Admissions.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sgrduhs-phd-msc-entrance",
+      "name": "SGRDUHS Ph.D. and M.Sc. Admission Entrance Examination",
+      "shortName": "SGRDUHS PhD and MSc Entrance",
+      "examYear": 2024,
+      "conductingBody": "Sri Guru Ram Das University of Health Sciences, Sri Amritsar",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://sgrduhs.in/",
+      "identitySource": "https://www.sgrduhs.in/web-admit_card_notification__phd_and_msc_courses-Admissions.html",
+      "purpose": "Separate postgraduate and doctoral admission entrance grouped together by the institute, distinct from undergraduate nursing and allied examinations. The notice body is explicitly for 2024–25 despite current navigation links; only the historical 2024 date is recorded.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Guru Ram Das University of Health Sciences, Sri Amritsar",
+          "programmes": "Ph.D. and M.Sc. programmes",
+          "sourceUrl": "https://www.sgrduhs.in/web-admit_card_notification__phd_and_msc_courses-Admissions.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled Ph.D. and M.Sc. admission entrance",
+          "date": "2024-07-10",
+          "sourceUrl": "https://www.sgrduhs.in/web-admit_card_notification__phd_and_msc_courses-Admissions.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dbu-psychology-entrance",
+      "name": "Desh Bhagat University Clinical Psychology Admission Entrance Examination",
+      "shortName": "DBU Clinical Psychology Entrance",
+      "examYear": 2026,
+      "conductingBody": "Desh Bhagat University, Mandi Gobindgarh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://deshbhagatuniversity.in/",
+      "identitySource": "https://deshbhagatuniversity.in/wp-content/uploads/2026/04/B.Sc_.-Hons.-Clinical-Psychology-RCI-Approved-.pdf#page=1",
+      "purpose": "One independently published Clinical Psychology written entrance plus interview, distinct from doctoral PET. The institution names a psychology-specific aptitude route; the dated B.Sc. notice is the exact evidence for this edition, other clinical programmes and sittings are not extra exam families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://deshbhagatuniversity.in/apply-for-education/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Desh Bhagat University, Mandi Gobindgarh",
+          "programmes": "B.Sc. (Hons.) Clinical Psychology",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/04/B.Sc_.-Hons.-Clinical-Psychology-RCI-Approved-.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-04-13",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/04/B.Sc_.-Hons.-Clinical-Psychology-RCI-Approved-.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed regular application deadline",
+          "date": "2026-05-13",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/04/B.Sc_.-Hons.-Clinical-Psychology-RCI-Approved-.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "late-application",
+          "event": "Listed late application window",
+          "date": "2026-05-14",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/04/B.Sc_.-Hons.-Clinical-Psychology-RCI-Approved-.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-17"
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled online entrance examination",
+          "date": "2026-05-20",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/04/B.Sc_.-Hons.-Clinical-Psychology-RCI-Approved-.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Listed result declaration",
+          "date": "2026-05-25",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/04/B.Sc_.-Hons.-Clinical-Psychology-RCI-Approved-.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Listed interview and verification",
+          "date": "2026-05-29",
+          "sourceUrl": "https://deshbhagatuniversity.in/wp-content/uploads/2026/04/B.Sc_.-Hons.-Clinical-Psychology-RCI-Approved-.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bbh-rguhs-clinical-fellowship-entrance",
+      "name": "Bangalore Baptist Hospital RGUHS Clinical Fellowship Written Entrance Examination",
+      "shortName": "BBH Clinical Fellowship Entrance",
+      "examYear": 2026,
+      "conductingBody": "Bangalore Baptist Hospital, Bengaluru",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://bbh.org.in/",
+      "identitySource": "https://bbh.org.in/academics/clinical-post-graduation-programs/clinical-fellowship-rguhs/paediatric-intensive-care/",
+      "purpose": "One hospital-conducted admission written entrance family for RGUHS Paediatric and Neonatal Intensive Care fellowships; identical published dates on both course pages, no specialty padding. The pages label academic year 2025–26 but calendar events explicitly read August–September 2026. No claim of current eligibility, exam occurrence, clinical accreditation or NBEMS FET equivalence.",
+      "aliases": [],
+      "additionalSources": [
+        "https://bbh.org.in/academics/clinical-post-graduation-programs/clinical-fellowship-rguhs/neonatal-intensive-care/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bangalore Baptist Hospital, Bengaluru",
+          "programmes": "RGUHS Clinical Fellowship: Paediatric Intensive Care and Neonatal Intensive Care",
+          "sourceUrl": "https://bbh.org.in/academics/clinical-post-graduation-programs/clinical-fellowship-rguhs/paediatric-intensive-care/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application issue date",
+          "date": "2026-08-06",
+          "sourceUrl": "https://bbh.org.in/academics/clinical-post-graduation-programs/clinical-fellowship-rguhs/paediatric-intensive-care/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed submission deadline",
+          "date": "2026-08-14",
+          "sourceUrl": "https://bbh.org.in/academics/clinical-post-graduation-programs/clinical-fellowship-rguhs/paediatric-intensive-care/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance examination",
+          "date": "2026-08-20",
+          "sourceUrl": "https://bbh.org.in/academics/clinical-post-graduation-programs/clinical-fellowship-rguhs/paediatric-intensive-care/",
+          "tentative": false
+        },
+        {
+          "key": "admission-deadline",
+          "event": "Listed admission deadline",
+          "date": "2026-08-29",
+          "sourceUrl": "https://bbh.org.in/academics/clinical-post-graduation-programs/clinical-fellowship-rguhs/paediatric-intensive-care/",
+          "tentative": false
+        },
+        {
+          "key": "classes",
+          "event": "Listed academic commencement",
+          "date": "2026-09-01",
+          "sourceUrl": "https://bbh.org.in/academics/clinical-post-graduation-programs/clinical-fellowship-rguhs/paediatric-intensive-care/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "smcw-fdmg-entrance",
+      "name": "SMCW Fellowship in Dialysis for Medical Graduates Entrance Examination",
+      "shortName": "SMCW FDMG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Symbiosis Medical College for Women / Symbiosis University Hospital and Research Centre, Pune",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://smcw.edu.in/",
+      "identitySource": "https://smcw.edu.in/assets/uploads/pdf/academics/FDMG_Admission_Process_Website.pdf#page=1",
+      "purpose": "One separate postgraduate academic clinical fellowship selection test at SIU level, distinct from general SET/SNAP and nursing-specific entrance. December 2026 admission test schedule only; the January 2027 academic start is outside the edition calendar and not included.",
+      "aliases": [],
+      "additionalSources": [
+        "https://smcw.edu.in/assets/uploads/pdf/academics/FDMG_Admission_Process_Website.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis Medical College for Women / Symbiosis University Hospital and Research Centre, Pune",
+          "programmes": "Fellowship in Dialysis for Medical Graduates",
+          "sourceUrl": "https://smcw.edu.in/assets/uploads/pdf/academics/FDMG_Admission_Process_Website.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed online application deadline",
+          "date": "2026-11-30",
+          "sourceUrl": "https://smcw.edu.in/assets/uploads/pdf/academics/FDMG_Admission_Process_Website.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination and interview",
+          "date": "2026-12-14",
+          "sourceUrl": "https://smcw.edu.in/assets/uploads/pdf/academics/FDMG_Admission_Process_Website.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "drrmlims-pdcc-entrance",
+      "name": "Dr RMLIMS Post-Doctoral Certificate Course All India Entrance Examination",
+      "shortName": "Dr RMLIMS PDCC Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dr. Ram Manohar Lohia Institute of Medical Sciences, Lucknow",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://drrmlims.ac.in/",
+      "identitySource": "https://drrmlims.ac.in/assets/pages/news/Dr_RMLIMS_Exam_Notification_PDCC_All_India_Entrance_Exam_2026_27_11122026.pdf#page=1",
+      "purpose": "Academic PDCC entrance across listed specialty programmes, not a recruitment or course-completion assessment. PDF fellowships in the joint brochure are interview-only and excluded. Revised application deadline and exact later exam/counselling notice take precedence; inconsistent result timing and January 2027 joining are omitted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://drrmlims.ac.in/Assets/pages/news/Dr_RMLIMS_Revised_Information_Brochure_for_PDCC_and_PDF_Courses_Session_202627.pdf#page=2",
+        "https://drrmlims.ac.in/Assets/pages/news/Dr_RMLIMS_Counselling_Schedule_PDCC_Admission_2026_18122026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. Ram Manohar Lohia Institute of Medical Sciences, Lucknow",
+          "programmes": "Listed Post-Doctoral Certificate Courses",
+          "sourceUrl": "https://drrmlims.ac.in/assets/pages/news/Dr_RMLIMS_Exam_Notification_PDCC_All_India_Entrance_Exam_2026_27_11122026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed PDCC application commencement",
+          "date": "2026-11-03",
+          "sourceUrl": "https://drrmlims.ac.in/Assets/pages/news/Dr_RMLIMS_Revised_Information_Brochure_for_PDCC_and_PDF_Courses_Session_202627.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Revised PDCC application deadline",
+          "date": "2026-12-15",
+          "sourceUrl": "https://drrmlims.ac.in/Assets/pages/news/Dr_RMLIMS_Revised_Information_Brochure_for_PDCC_and_PDF_Courses_Session_202627.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam-notice",
+          "event": "Dated examination notification",
+          "date": "2026-12-11",
+          "sourceUrl": "https://drrmlims.ac.in/assets/pages/news/Dr_RMLIMS_Exam_Notification_PDCC_All_India_Entrance_Exam_2026_27_11122026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled PDCC All India entrance examination",
+          "date": "2026-12-22",
+          "sourceUrl": "https://drrmlims.ac.in/assets/pages/news/Dr_RMLIMS_Exam_Notification_PDCC_All_India_Entrance_Exam_2026_27_11122026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "counselling",
+          "event": "Scheduled in-person counselling",
+          "date": "2026-12-23",
+          "sourceUrl": "https://drrmlims.ac.in/Assets/pages/news/Dr_RMLIMS_Counselling_Schedule_PDCC_Admission_2026_18122026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

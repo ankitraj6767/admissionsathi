@@ -1,12 +1,15 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import raw from '../../data/verified/ranked-programme-fee-references-r61.json';
+import additionalRaw from '../../data/verified/ranked-programme-fee-references-r64.json';
 import n3 from '../../data/verified/nirf-2025-cohort-3.json';
 import n5 from '../../data/verified/nirf-2025-cohort-5.json';
 import { matchesReviewedInstitutionIdentity, rankedSourceMarker } from './reviewed-institution-identity';
 
 const digest='1ca160282c83b3f999fabdbac6282b9f3e77ef704656cdcc920ae266130ad249';
 const allowedIds=new Set(['IR-E-U-0490','IR-M-S-8895','IR-M-S-8937','IR-M-S-87','IR-D-U-0686']);
+const additionalDigest='9f5dec5078018210bac6b35cab8823e3d0a0da5f0e7168982bbd5309395d1cf9';
+const additionalIds=new Set(['IR-E-U-0747','IR-E-U-0207','IR-D-U-0690','IR-O-U-0027']);
 type EvidenceSource={url:string;scope:string;reviewMethod:string;pdfPage:number|null;sourceBytesSha256:null};
 type Fee={label:string;amount:number;currency:string;basis:string;category:string;issuerPrintedAggregate:boolean;refundable?:boolean;notes?:string};
 type Admission={cycle:string;status:string;route:string;source:EvidenceSource;applicationFee?:Fee;tentativeRegistrationOpens?:string;tentativeRegistrationCloses?:string;publishedLastDate?:string};
@@ -22,17 +25,19 @@ function validateSource(source:EvidenceSource,website:string){
         (source.pdfPage!==null?(!/\.pdf$/i.test(u.pathname)||u.hash!=='#page='+source.pdfPage||!Number.isSafeInteger(source.pdfPage)||source.pdfPage<1):!!u.hash))throw new Error('Invalid issuer programme evidence link');
 }
 /** Evidence is a fixed reviewed snapshot, never a runtime import or arbitrary mutable source. */
-export function validateRankedProgrammeFeeReview(value:unknown):Snapshot {
+function validateSnapshot(value:unknown,additional:boolean):Snapshot {
+    const expectedDigest=additional?additionalDigest:digest;
+    const allowed=additional?additionalIds:allowedIds;
     if(!value||typeof value!=='object'||Array.isArray(value))throw new Error('Invalid ranked programme source snapshot');
     const {offlineReviewDigest,...payload}=value as Snapshot;
-    if(offlineReviewDigest!==digest||hash(payload)!==digest)throw new Error('Reviewed ranked programme evidence digest differs');
+    if(offlineReviewDigest!==expectedDigest||hash(payload)!==expectedDigest)throw new Error('Reviewed ranked programme evidence digest differs');
     const m=value as Snapshot;
-    if(m.schemaVersion!==1||m.mode!=='REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE'||m.institutions.length!==5)throw new Error('Invalid ranked source manifest scope');
+    if(m.schemaVersion!==1||m.mode!=='REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE'||m.institutions.length!==allowed.size)throw new Error('Invalid ranked source manifest scope');
     const ids=new Set<string>();let programmes=0,schedules=0,facts=0,appFees=0,aggregates=0;
     for(const group of m.institutions){
         const i=group.identity, rows=i.identityManifest==='nirf-2025-cohort-3.json'?n3.institutions:i.identityManifest==='nirf-2025-cohort-5.json'?n5.institutions:[];
         const matches=rows.filter(row=>row.sourceId===i.sourceId);
-        if(!allowedIds.has(i.sourceId)||ids.has(i.sourceId)||matches.length!==1||hash(matches[0])!==i.identityRowSha256||
+        if(!allowed.has(i.sourceId)||ids.has(i.sourceId)||matches.length!==1||hash(matches[0])!==i.identityRowSha256||
             !matches.every(row=>row.name===i.name&&row.city===i.city&&row.state===i.state&&row.website===i.website&&row.ownership===i.ownership&&row.rankingSource===i.rankingSource))throw new Error('Unreviewed institution identity');
         ids.add(i.sourceId);
         const titles=new Set<string>();
@@ -61,18 +66,23 @@ export function validateRankedProgrammeFeeReview(value:unknown):Snapshot {
         if(!issuer)throw new Error('Unmatched withheld source');
         if(withheld.source)validateSource(withheld.source,issuer.identity.website);
     }
-    if(programmes!==12||schedules!==11||facts!==55||appFees!==4||aggregates!==6||m.withheld.length!==4)throw new Error('Incomplete reviewed programme snapshot');
+    if(additional?(programmes!==6||schedules!==6||facts!==28||appFees!==0||aggregates!==6||m.withheld.length!==0):(programmes!==12||schedules!==11||facts!==55||appFees!==4||aggregates!==6||m.withheld.length!==4))throw new Error('Incomplete reviewed programme snapshot');
     return m;
 }
+export function validateRankedProgrammeFeeReview(value:unknown):Snapshot {return validateSnapshot(value,false);}
+export function validateAdditionalRankedProgrammeFeeReview(value:unknown):Snapshot {return validateSnapshot(value,true);}
 let reviewed:Snapshot|null=null;
+let additionalReviewed:Snapshot|null=null;
 try{reviewed=validateRankedProgrammeFeeReview(raw);}catch{/* fail closed */}
+try{additionalReviewed=validateAdditionalRankedProgrammeFeeReview(additionalRaw);}catch{/* fail closed independently */}
 type College={_id:unknown;name:string;cityName?:string|null;stateName?:string|null;status?:string;isDeleted?:boolean;ownership?:string|null;contact?:{website?:string|null}|null;dataSourceNote?:string|null};
 export const RANKED_PROGRAMME_FEE_REVIEWED_ON=raw.reviewedOn;
 /** Existing active programme rows take precedence; an unavailable read may never be treated as empty. */
 export function matchRankedProgrammeFeeReview(college:College,activeProgrammeCount:number|null){
-    if(!reviewed||activeProgrammeCount!==0||!college._id||college.status!=='published'||college.isDeleted!==false)return null;
-    const matches=reviewed.institutions.filter(({identity:i})=>matchesReviewedInstitutionIdentity(college,i,rankedSourceMarker(i.sourceId,i.rankingSource)));
+    if(activeProgrammeCount!==0||!college._id||college.status!=='published'||college.isDeleted!==false)return null;
+    const snapshots=[reviewed,additionalReviewed].filter((s):s is Snapshot=>s!==null);
+    const matches=snapshots.flatMap(snapshot=>snapshot.institutions.filter(({identity:i})=>matchesReviewedInstitutionIdentity(college,i,rankedSourceMarker(i.sourceId,i.rankingSource))).map(group=>({snapshot,group})));
     if(matches.length!==1)return null;
-    const group=matches[0]!;
-    return {group,withheld:reviewed.withheld.filter(w=>w.sourceId===group.identity.sourceId)};
+    const {snapshot,group}=matches[0]!;
+    return {group,withheld:snapshot.withheld.filter(w=>w.sourceId===group.identity.sourceId)};
 }

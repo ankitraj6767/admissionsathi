@@ -94,6 +94,7 @@ export default async function CoursesPage({
                     <Link href="/official-medical-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">NMC medical PG programme matrix</Link>
                     <Link href="/official-technical-course-nomenclature" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">AICTE technical course names</Link>
                     <Link href="/official-allied-health-degree-nomenclature" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700">UGC allied & healthcare degree names</Link>
+                    <Link href="/official-historical-degree-nomenclature" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">Historical UGC degree names</Link>
                     <Link href="/official-online-distance-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">UGC-DEB programme listings</Link>
                     <Link href="/official-distance-programme-prospectus" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">Official prospectus evidence</Link>
                 </nav>

@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Further independently evidenced health, allied health, nursing and academic admission entrance families.",
+  "notes": [
+    "Jointly administered undergraduate/PG, institutional, state and doctoral admission families remain one identity per separately evidenced mechanism; no course, subject, quota, sitting, alias, qualifying-only, recruitment or merit-only inflation.",
+    "Exact published schedule dates remain scheduled or tentative as indicated. Only admission-specific documents and dates retained, no candidate identities, scores, answer content, broad URL exceptions, canonical course links or current admission claims."
+  ],
+  "exams": [
+    {
+      "slug": "sri-aurobindo-pdf-pdcc-entrance",
+      "name": "Sri Aurobindo University Post Doctoral Fellowship and Certificate Entrance Examination",
+      "shortName": "SAU PDF/PDCC Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sri Aurobindo University, Indore",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://sriaurobindouniversity.edu.in/",
+      "identitySource": "https://sriaurobindouniversity.edu.in/assets/pdfs/fellowship/2025-26/Fellowship_PDCC-Information-Brochure-Jan-2026.pdf#page=2",
+      "purpose": "One academic admission written entrance and interview for the January 2026 postdoctoral fellowships/certificate courses, separately advertised from doctoral Ph.D. admission. Multiple medical specialty courses are not extra exam families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://sriaurobindouniversity.edu.in/assets/pdfs/fellowship/2025-26/Fellowship_PDCC-Information-Brochure-Jan-2026.pdf#page=3",
+        "https://sriaurobindouniversity.edu.in/assets/pdfs/fellowship/2025-26/Fellowship_PDCC-Information-Brochure-Jan-2026.pdf#page=4"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Aurobindo University, Indore",
+          "programmes": "Listed Post Doctoral Fellowships and Certificate Courses",
+          "sourceUrl": "https://sriaurobindouniversity.edu.in/assets/pdfs/fellowship/2025-26/Fellowship_PDCC-Information-Brochure-Jan-2026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2025-12-31",
+          "sourceUrl": "https://sriaurobindouniversity.edu.in/assets/pdfs/fellowship/2025-26/Fellowship_PDCC-Information-Brochure-Jan-2026.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination and interview window",
+          "date": "2026-01-08",
+          "sourceUrl": "https://sriaurobindouniversity.edu.in/assets/pdfs/fellowship/2025-26/Fellowship_PDCC-Information-Brochure-Jan-2026.pdf#page=3",
+          "tentative": true,
+          "endDate": "2026-01-10"
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Listed course fee deadline",
+          "date": "2026-01-15",
+          "sourceUrl": "https://sriaurobindouniversity.edu.in/assets/pdfs/fellowship/2025-26/Fellowship_PDCC-Information-Brochure-Jan-2026.pdf#page=4",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-patna-pdf-entrance",
+      "name": "AIIMS Patna Post-Doctoral Fellowship Common Entrance Test",
+      "shortName": "AIIMS Patna PDF Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Patna",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.aiimspatna.edu.in/",
+      "identitySource": "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=5",
+      "purpose": "The Patna prospectus expressly states AIIMS Patna conducts its own annual common admission test for its two-year academic fellowships, with its own application and written test at Patna. Distinct issuer and selection instrument from AIIMS New Delhi and NBEMS FET, not specialties or stages counted separately.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.aiimspatna.edu.in/admission",
+        "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Patna",
+          "programmes": "Listed Post-Doctoral Fellowship Courses",
+          "sourceUrl": "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=5"
+        }
+      ],
+      "events": [
+        {
+          "key": "announcement",
+          "event": "Listed programme announcement",
+          "date": "2026-05-26",
+          "sourceUrl": "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-open",
+          "event": "Listed online registration opening",
+          "date": "2026-05-30",
+          "sourceUrl": "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed registration deadline",
+          "date": "2026-06-14",
+          "sourceUrl": "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Listed admit-card download date",
+          "date": "2026-06-23",
+          "sourceUrl": "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance examination",
+          "date": "2026-06-28",
+          "sourceUrl": "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Expected result by this date",
+          "date": "2026-07-01",
+          "sourceUrl": "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "course-start",
+          "event": "Listed course start",
+          "date": "2026-07-20",
+          "sourceUrl": "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "admission-deadline",
+          "event": "Listed last admission date",
+          "date": "2026-07-31",
+          "sourceUrl": "https://exams.aiimspatna.edu.in/pdf-july-2026/Documents/Prospectus_PDF_2026_23052026_doc02273020260522120111.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-rishikesh-phd-entrance",
+      "name": "AIIMS Rishikesh Ph.D. Entrance Examination",
+      "shortName": "AIIMS Rishikesh PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Rishikesh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://aiimsrishikesh.edu.in/",
+      "identitySource": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2",
+      "purpose": "Separate autonomous AIIMS Rishikesh doctoral admission via its own July 2026 prospectus, application and written selection at Rishikesh. Distinct from the New Delhi institution and Rishikesh Masters/fellowship routes; Ph.D. stages and research fields remain one instrument.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Rishikesh",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-05-26",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed hardcopy receipt deadline",
+          "date": "2026-06-16",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "correction-deadline",
+          "event": "Listed rejected-application correction deadline",
+          "date": "2026-06-23",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Listed admit-card issue",
+          "date": "2026-06-27",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written test stages I and II",
+          "date": "2026-07-06",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "assessment",
+          "event": "Listed stage III assessment",
+          "date": "2026-07-08",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "final-result",
+          "event": "Listed final result",
+          "date": "2026-07-13",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "joining-deadline",
+          "event": "Listed joining deadline",
+          "date": "2026-08-03",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "stage-result",
+          "event": "Expected stage I/II merit list",
+          "date": "2026-07-07",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Final%20Ph_D_%20prospectus%20July%202026.pdf#page=2",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "aiims-rishikesh-pdf-entrance",
+      "name": "AIIMS Rishikesh Post-Doctoral Fellowship Entrance Examination",
+      "shortName": "AIIMS Rishikesh PDF Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Rishikesh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://aiimsrishikesh.edu.in/",
+      "identitySource": "https://aiimsrishikesh.edu.in/images/userfiles/file/PROSPECTUS%20PDF%282%29.pdf#page=2",
+      "purpose": "Distinct autonomous Rishikesh institute academic fellowship application and examination; the later July examination notice supplies the exact OMR date, not AIIMS New Delhi or Patna admission. No specialty/programme padding.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsrishikesh.edu.in/images/upload_documents/Examination%20Notice%20PDF%20Entrance%20Exam%20July%202026%20%281%29.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Rishikesh",
+          "programmes": "Listed Post-Doctoral Fellowship Courses",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/PROSPECTUS%20PDF%282%29.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application receipt deadline",
+          "date": "2026-06-30",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/PROSPECTUS%20PDF%282%29.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled OMR-based fellowship entrance test",
+          "date": "2026-07-24",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/upload_documents/Examination%20Notice%20PDF%20Entrance%20Exam%20July%202026%20%281%29.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-rishikesh-msc-medical-entrance",
+      "name": "AIIMS Rishikesh Medical M.Sc. Entrance Examination",
+      "shortName": "AIIMS Rishikesh Medical MSc Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Rishikesh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://aiimsrishikesh.edu.in/",
+      "identitySource": "https://aiimsrishikesh.edu.in/images/userfiles/file/Prospectus%20MSc%20August%202026%20%282%29.pdf#page=2",
+      "purpose": "One separate institution-run August 2026 M.Sc. Medical admission exercise with own application and OMR examination, distinct from AIIMS New Delhi M.Sc./M.Biotechnology route and other Rishikesh levels. Listed three specializations remain one family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsrishikesh.edu.in/images/upload_documents/Examination%20Notice%20M.Sc.%20%28Medical%29%20Entrance%20Exams.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Rishikesh",
+          "programmes": "M.Sc. Medical Biochemistry, M.Sc. Medical Pharmacology, M.Sc. Perfusion Technology",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Prospectus%20MSc%20August%202026%20%282%29.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application receipt deadline",
+          "date": "2026-06-29",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Prospectus%20MSc%20August%202026%20%282%29.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled medical M.Sc. OMR entrance test",
+          "date": "2026-07-30",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/upload_documents/Examination%20Notice%20M.Sc.%20%28Medical%29%20Entrance%20Exams.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-rishikesh-mph-entrance",
+      "name": "AIIMS Rishikesh Master of Public Health Entrance Examination",
+      "shortName": "AIIMS Rishikesh MPH Entrance",
+      "examYear": 2027,
+      "conductingBody": "All India Institute of Medical Sciences, Rishikesh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://aiimsrishikesh.edu.in/",
+      "identitySource": "https://aiimsrishikesh.edu.in/images/userfiles/file/Prospectus%20-%20MPH%20Course%20January%202027%20session.pdf#page=5",
+      "purpose": "Independent Rishikesh MPH programme January 2027 admission, with its own November 2026 OMR entrance. Distinct from Rishikesh Medical M.Sc., Ph.D. and PDF admissions, and separate issuing authority from other AIIMS. Prospectus dates labeled as scheduled/latest by rather than occurrence.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsrishikesh.edu.in/images/upload_documents/Exam_Notice_MPH_Entrance_Exam_Nov._2026%209%20nov%202026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Rishikesh",
+          "programmes": "Master of Public Health",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Prospectus%20-%20MPH%20Course%20January%202027%20session.pdf#page=5"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-11-10",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Prospectus%20-%20MPH%20Course%20January%202027%20session.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written MPH OMR entrance",
+          "date": "2026-11-14",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/upload_documents/Exam_Notice_MPH_Entrance_Exam_Nov._2026%209%20nov%202026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "assessment",
+          "event": "Listed departmental assessment by this date",
+          "date": "2026-11-23",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Prospectus%20-%20MPH%20Course%20January%202027%20session.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Listed result by this date",
+          "date": "2026-12-14",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Prospectus%20-%20MPH%20Course%20January%202027%20session.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "session-start",
+          "event": "Listed academic session start",
+          "date": "2027-01-01",
+          "sourceUrl": "https://aiimsrishikesh.edu.in/images/userfiles/file/Prospectus%20-%20MPH%20Course%20January%202027%20session.pdf#page=5",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sctimst-mph-mtech-entrance",
+      "name": "SCTIMST Master of Public Health and Biomedical Engineering Admission Entrance Examination",
+      "shortName": "SCTIMST MPH/MTech Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sree Chitra Tirunal Institute for Medical Sciences and Technology, Thiruvananthapuram",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.sctimst.ac.in/",
+      "identitySource": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-July-2026.pdf#page=4",
+      "purpose": "One conservatively grouped July 2026 institute masters admission instrument named together in a revised notice, distinct from SCTIMST doctoral and diploma tests. Conditional DPH and separate CCMT-mediated seats are not counted. The signed 20 May notice fixes the 30 May OMR date and supersedes CBT/other centres.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/Notice%20-%20Change%20of%20Venue%20and%20mode%20of%20conduct%20of%20Entrance%20Examination%20for%20MTech%20and%20MPH%20-reg.%2C%20dated%2020.05.2026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sree Chitra Tirunal Institute for Medical Sciences and Technology, Thiruvananthapuram",
+          "programmes": "Master of Public Health and applicable M.Tech Biomedical Engineering entrance route",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-July-2026.pdf#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "revised-notice",
+          "event": "Revised examination venue and mode notice",
+          "date": "2026-05-20",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/Notice%20-%20Change%20of%20Venue%20and%20mode%20of%20conduct%20of%20Entrance%20Examination%20for%20MTech%20and%20MPH%20-reg.%2C%20dated%2020.05.2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled OMR-based entrance examination",
+          "date": "2026-05-30",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/Notice%20-%20Change%20of%20Venue%20and%20mode%20of%20conduct%20of%20Entrance%20Examination%20for%20MTech%20and%20MPH%20-reg.%2C%20dated%2020.05.2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-raipur-phd-entrance",
+      "name": "AIIMS Raipur Ph.D. Entrance Examination",
+      "shortName": "AIIMS Raipur PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Raipur",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://aiimsraipur.edu.in/",
+      "identitySource": "https://www.aiimsraipur.edu.in/upload/courses/eng/699d8cd178613Admission%20Programme.pdf#page=1",
+      "purpose": "Independent Raipur institute Ph.D. admission advertisement and examination conducted at Raipur, with separate application and scheduled pen-paper test. Distinct from other AIIMS issuers and Raipur PDCC. Application extension verified from signed corrigendum; stage/subject variations omitted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsraipur.edu.in/upload/courses/eng/69bcf6ef705ceCorrigendum%20-date%20extension%20of%20Application%20Form%20of%20Entrance%20Examination.pdf#page=1",
+        "https://www.aiimsraipur.edu.in/upload/courses/eng/699d8cd178613Admission%20Programme.pdf#page=4"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Raipur",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/courses/eng/699d8cd178613Admission%20Programme.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-02-24",
+          "sourceUrl": "https://aiimsraipur.edu.in/upload/courses/eng/69bcf6ef705ceCorrigendum%20-date%20extension%20of%20Application%20Form%20of%20Entrance%20Examination.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-03-22",
+          "sourceUrl": "https://aiimsraipur.edu.in/upload/courses/eng/69bcf6ef705ceCorrigendum%20-date%20extension%20of%20Application%20Form%20of%20Entrance%20Examination.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Listed admit-card issue date",
+          "date": "2026-03-24",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/courses/eng/699d8cd178613Admission%20Programme.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written examination stages I and II",
+          "date": "2026-04-07",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/courses/eng/699d8cd178613Admission%20Programme.pdf#page=4",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-raipur-pdcc-entrance",
+      "name": "AIIMS Raipur Post Doctoral Certificate Course Entrance Examination",
+      "shortName": "AIIMS Raipur PDCC Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Raipur",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://aiimsraipur.edu.in/",
+      "identitySource": "https://aiimsraipur.edu.in/upload/courses/eng/6a8585249e61cWeb%20Advertisement%20Notice%20of%20PDCC%20Entrance%20Examination%20%202026%20Session.pdf#page=4",
+      "purpose": "One institution-run PDCC written admission test with its own application, at Raipur, distinct from its Ph.D. admission or other AIIMS central/individual instruments. Courses and additional papers remain one family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Raipur",
+          "programmes": "Listed Post Doctoral Certificate Courses",
+          "sourceUrl": "https://aiimsraipur.edu.in/upload/courses/eng/6a8585249e61cWeb%20Advertisement%20Notice%20of%20PDCC%20Entrance%20Examination%20%202026%20Session.pdf#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-08-31",
+          "sourceUrl": "https://aiimsraipur.edu.in/upload/courses/eng/6a8585249e61cWeb%20Advertisement%20Notice%20of%20PDCC%20Entrance%20Examination%20%202026%20Session.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Listed admit-card issue date",
+          "date": "2026-09-08",
+          "sourceUrl": "https://aiimsraipur.edu.in/upload/courses/eng/6a8585249e61cWeb%20Advertisement%20Notice%20of%20PDCC%20Entrance%20Examination%20%202026%20Session.pdf#page=4",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled PDCC written entrance test",
+          "date": "2026-09-18",
+          "sourceUrl": "https://aiimsraipur.edu.in/upload/courses/eng/6a8585249e61cWeb%20Advertisement%20Notice%20of%20PDCC%20Entrance%20Examination%20%202026%20Session.pdf#page=4",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-raipur-post-basic-nursing-entrance",
+      "name": "AIIMS Raipur Post Basic Diploma in Nursing Entrance Examination",
+      "shortName": "AIIMS Raipur Post Basic Nursing Entrance",
+      "examYear": 2027,
+      "conductingBody": "All India Institute of Medical Sciences, Raipur",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://aiimsraipur.edu.in/",
+      "identitySource": "https://www.aiimsraipur.edu.in/upload/admission/6b28bde76fd4eFinal%20Advertisement%20of%20PG%20Diploma%20in%20Nursing%202027%20Session.pdf#page=2",
+      "purpose": "Distinct locally administered 2027 Post Basic Diploma in Nursing admission instrument with its own application and one pen-paper exam, not AIIMS B.Sc./M.Sc. Nursing or other institutions. Specialties are not separate exams. The announced 2027 dates are scheduled, not guaranteed.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Raipur",
+          "programmes": "Post Basic Diploma in Nursing (Critical Care, Palliative Care, Neonatal Nursing)",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/admission/6b28bde76fd4eFinal%20Advertisement%20of%20PG%20Diploma%20in%20Nursing%202027%20Session.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-12-20",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/admission/6b28bde76fd4eFinal%20Advertisement%20of%20PG%20Diploma%20in%20Nursing%202027%20Session.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2027-01-19",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/admission/6b28bde76fd4eFinal%20Advertisement%20of%20PG%20Diploma%20in%20Nursing%202027%20Session.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Listed admit-card issue date",
+          "date": "2027-01-30",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/admission/6b28bde76fd4eFinal%20Advertisement%20of%20PG%20Diploma%20in%20Nursing%202027%20Session.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance examination",
+          "date": "2027-02-10",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/admission/6b28bde76fd4eFinal%20Advertisement%20of%20PG%20Diploma%20in%20Nursing%202027%20Session.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

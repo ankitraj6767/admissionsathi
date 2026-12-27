@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, BarChart3, Compass, GraduationCap, ShieldCheck } from 'lucide-react';
+import { ArrowRight, BarChart3, Compass, GraduationCap, ListChecks, ShieldCheck } from 'lucide-react';
 import { HISTORICAL_RANK_GUIDES } from '@/config/historical-rank-guides';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
@@ -16,6 +16,13 @@ export const metadata: Metadata = buildMetadata({
         'Browse published admissions prediction tools where available and separate official historical rank, merit and mark guides. Historical data is not a guarantee of admission.',
     path: '/predictors',
 });
+
+function TaskLink({ href, label, detail }: { href: string; label: string; detail: string }) {
+    return <Link href={href} className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line p-3 text-sm font-bold text-navy-800 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">
+        <span className="min-w-0">{label} <span className="block text-xs font-normal text-ink-soft">{detail}</span></span>
+        <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0"/>
+    </Link>;
+}
 
 export default async function PredictorsPage() {
     const published = await getPredictorList();
@@ -51,7 +58,7 @@ export default async function PredictorsPage() {
                         <h2 id="predictor-start" className="text-xl font-extrabold text-navy-900">What would you like to do?</h2>
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1.5 text-xs font-bold text-navy-700"><ShieldCheck aria-hidden="true" className="h-4 w-4"/> Source-aware guidance</span>
                     </div>
-                    <div className="grid gap-3 md:grid-cols-2">
+                    <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                         <article className="flex min-w-0 flex-col rounded-2xl border border-navy-100 bg-card p-5 shadow-card sm:p-6">
                             <div className="flex items-center gap-3">
                                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy-700"><BarChart3 aria-hidden="true" className="h-6 w-6"/></span>
@@ -59,8 +66,9 @@ export default async function PredictorsPage() {
                             </div>
                             <p className="mt-3 text-sm leading-relaxed text-ink-soft">Use reviewed score-to-rank evidence only where comparable historical data exists.</p>
                             <ul className="mt-4 space-y-2">
-                                <li><Link href="/rank-evidence" className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line p-3 text-sm font-bold text-navy-800 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"><span>JEE Advanced <span className="block text-xs font-normal text-ink-soft">Historical CRL planning range · held-out 2026 evaluation</span></span><ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0"/></Link></li>
-                                <li><Link href="/neet-ug-score-evidence" className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line p-3 text-sm font-bold text-navy-800 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"><span>NEET UG <span className="block text-xs font-normal text-ink-soft">NTA historical score and AIR bounds</span></span><ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0"/></Link></li>
+                                <li><TaskLink href="/rank-evidence" label="JEE Advanced" detail="Historical CRL planning range · held-out 2026 evaluation"/></li>
+                                <li><TaskLink href="/jee-advanced-category-rank-evidence" label="JEE Advanced category rank evidence" detail="Separate held-out ordinary rank lists; CRL-PwD historical brackets only"/></li>
+                                <li><TaskLink href="/neet-ug-score-evidence" label="NEET UG" detail="NTA historical aggregate score and AIR bounds, not a fitted rank model"/></li>
                             </ul>
                             <p className="mt-auto pt-4 text-xs leading-relaxed text-ink-soft">No current-rank conversion is implied. Other exams need comparable source data before a marks-to-rank estimate can be offered.</p>
                         </article>
@@ -69,19 +77,33 @@ export default async function PredictorsPage() {
                                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-700"><GraduationCap aria-hidden="true" className="h-6 w-6"/></span>
                                 <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-navy-600">I have a scorecard or rank</p><h3 className="text-lg font-extrabold text-navy-900">Compare college cutoffs</h3></div>
                             </div>
-                            <p className="mt-3 text-sm leading-relaxed text-ink-soft">Find the matching counselling route, programme, rank list, category, quota and round. Compare scores or ranks with official records, or check published admission criteria.</p>
+                            <p className="mt-3 text-sm leading-relaxed text-ink-soft">Match the counselling route, programme, rank list, category, quota and round. Compare your result with official historical thresholds.</p>
                             <div className="mt-4 rounded-xl bg-surface p-3">
                                 <p className="text-sm font-bold text-navy-900">{HISTORICAL_RANK_GUIDES.length} historical source guides</p>
                                 <p className="mt-1 text-xs leading-relaxed text-ink-soft">National and state counselling for engineering, medicine, management, design, science and more. Guide count, not a count of predicted seats.</p>
                             </div>
                             <Link href="/historical-admission-ranks" className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-navy-700 px-4 py-2 text-sm font-bold text-white hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Find cutoff guides by exam or state <ArrowRight aria-hidden="true" className="h-4 w-4"/></Link>
-                            <p className="mt-auto pt-4 text-xs leading-relaxed text-ink-soft">Historical comparison is not an admission probability or offer.</p>
+                            <div className="mt-3"><TaskLink href="/josaa-final-stage-backtest" label="JoSAA historical interval audit" detail="Selected NIT CSE final regular stages · separate 2026 holdout, misses and abstentions"/></div>
+                            <p className="mt-auto pt-4 text-xs leading-relaxed text-ink-soft">Historical comparison and its audit are not a future cutoff forecast, admission probability or offer.</p>
+                        </article>
+                        <article className="flex min-w-0 flex-col rounded-2xl border border-navy-100 bg-card p-5 shadow-card sm:p-6 md:col-span-2 lg:col-span-1">
+                            <div className="flex items-center gap-3">
+                                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-600"><ListChecks aria-hidden="true" className="h-6 w-6"/></span>
+                                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-navy-600">I have CAT percentiles</p><h3 className="text-lg font-extrabold text-navy-900">Check admission policy</h3></div>
+                            </div>
+                            <p className="mt-3 text-sm leading-relaxed text-ink-soft">Check published minimum requirements and, where explicitly documented, the institution’s own profile-score formula.</p>
+                            <ul className="mt-4 space-y-2">
+                                <li><TaskLink href="/cat-minimum-percentile-criteria" label="IIM minimum CAT criteria" detail="Exact overall and sectional policy thresholds for reviewed programmes"/></li>
+                                <li><TaskLink href="/iim-guwahati-profile-score" label="IIM Guwahati profile score" detail="MBA 2027–29 · published Stage 2 educational calculation, CAT 2026"/></li>
+                            </ul>
+                            <p className="mt-auto pt-4 text-xs leading-relaxed text-ink-soft">Meeting minimum criteria or calculating a published score does not determine an interview call, selection or admission chance.</p>
                         </article>
                     </div>
                     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-navy-50 p-3 sm:p-4">
-                        <p className="flex min-w-0 items-start gap-2 text-sm text-navy-800"><Compass aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0"/><span><strong>Not sure which test or counselling process?</strong> Look up the official exam information and authority before comparing a result.</span></p>
+                        <p className="flex min-w-0 items-start gap-2 text-sm text-navy-800"><Compass aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0"/><span><strong>Not sure which test or counselling process?</strong> Look up the official exam information and authority before comparing a result. Exam catalogue coverage does not imply a predictor is available.</span></p>
                         <div className="flex flex-wrap gap-x-4 text-sm font-bold text-navy-700">
                             <Link href="/exams" className="inline-flex min-h-11 items-center underline underline-offset-2">Browse exams</Link>
+                            <Link href="/official-exam-catalogue" className="inline-flex min-h-11 items-center underline underline-offset-2">Official exam catalogue</Link>
                             <Link href="/counselling-authorities" className="inline-flex min-h-11 items-center underline underline-offset-2">Official authorities</Link>
                         </div>
                     </div>

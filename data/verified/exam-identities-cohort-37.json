@@ -1,0 +1,784 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official state and institutional admission-test families, covering state lateral-entry engineering, university computing/engineering and distinct institution-administered education, arts and doctoral routes.",
+  "notes": [
+    "Unknown exact dates and modes are left absent. Original historical schedule notices do not prove occurrence. Tentative dates remain tentative.",
+    "Separate distinct entrance mechanisms only; papers, campuses, sittings and selection stages do not increase family counts. No canonical course associations or candidate identifiers.",
+    "No new query-string exceptions."
+  ],
+  "exams": [
+    {
+      "slug": "telangana-lpcet",
+      "name": "Telangana Lateral Entry into Polytechnic Common Entrance Test",
+      "shortName": "Telangana LPCET",
+      "examYear": 2026,
+      "conductingBody": "State Board of Technical Education and Training, Telangana",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.sbtet.telangana.gov.in/",
+      "identitySource": "https://www.sbtet.telangana.gov.in/downloads/Circular/LPCET%202026%20Detailed%20Notification.pdf#page=1",
+      "purpose": "State board test for eligible ITI candidates entering second-year engineering diplomas, independently administered from first-year POLYCET. Relative result window not converted to an invented date.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "State Board of Technical Education and Training, Telangana",
+          "programmes": "Engineering diploma lateral entry (qualified ITI candidates)",
+          "sourceUrl": "https://www.sbtet.telangana.gov.in/downloads/Circular/LPCET%202026%20Detailed%20Notification.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opening",
+          "date": "2026-03-16",
+          "sourceUrl": "https://www.sbtet.telangana.gov.in/downloads/Circular/LPCET%202026%20Detailed%20Notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Regular fee deadline",
+          "date": "2026-04-20T17:00:00+05:30",
+          "sourceUrl": "https://www.sbtet.telangana.gov.in/downloads/Circular/LPCET%202026%20Detailed%20Notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "late-fee-deadline",
+          "event": "Late fee deadline",
+          "date": "2026-04-21T17:00:00+05:30",
+          "sourceUrl": "https://www.sbtet.telangana.gov.in/downloads/Circular/LPCET%202026%20Detailed%20Notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application submission deadline",
+          "date": "2026-04-22T17:00:00+05:30",
+          "sourceUrl": "https://www.sbtet.telangana.gov.in/downloads/Circular/LPCET%202026%20Detailed%20Notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled LPCET",
+          "date": "2026-05-15",
+          "sourceUrl": "https://www.sbtet.telangana.gov.in/downloads/Circular/LPCET%202026%20Detailed%20Notification.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "anu-mtech-evening-entrance",
+      "name": "Acharya Nagarjuna University M.Tech. Regular Evening Entrance Test",
+      "shortName": "ANU Evening M.Tech. Entrance",
+      "examYear": 2027,
+      "conductingBody": "Acharya Nagarjuna University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://nagarjunauniversity.ac.in/",
+      "identitySource": "https://nagarjunauniversity.ac.in/assets/files/doa/M.Tech%20Evening%20Courses%202026-27.pdf#page=1",
+      "purpose": "Self-supporting regular evening engineering admissions test for locally employed applicants in CE/EEE, announced for January 2027 within 2026–27 academic cycle. One exam family across both disciplines; date and hall-ticket explicitly tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.nagarjunauniversity.ac.in/anudoa"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Acharya Nagarjuna University",
+          "programmes": "M.Tech. regular evening Civil Engineering; Electrical Electronics Engineering",
+          "sourceUrl": "https://nagarjunauniversity.ac.in/assets/files/doa/M.Tech%20Evening%20Courses%202026-27.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Offline application opening",
+          "date": "2026-11-30",
+          "sourceUrl": "https://nagarjunauniversity.ac.in/assets/files/doa/M.Tech%20Evening%20Courses%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Regular application deadline",
+          "date": "2026-12-23",
+          "sourceUrl": "https://nagarjunauniversity.ac.in/assets/files/doa/M.Tech%20Evening%20Courses%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "late-fee-deadline",
+          "event": "First late fee deadline",
+          "date": "2026-12-31",
+          "sourceUrl": "https://nagarjunauniversity.ac.in/assets/files/doa/M.Tech%20Evening%20Courses%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "late-fee-final",
+          "event": "Second late fee deadline",
+          "date": "2027-01-12",
+          "sourceUrl": "https://nagarjunauniversity.ac.in/assets/files/doa/M.Tech%20Evening%20Courses%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Tentative hall-ticket issue",
+          "date": "2027-01-18",
+          "sourceUrl": "https://nagarjunauniversity.ac.in/assets/files/doa/M.Tech%20Evening%20Courses%202026-27.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Tentative scheduled entrance test",
+          "date": "2027-01-23",
+          "sourceUrl": "https://nagarjunauniversity.ac.in/assets/files/doa/M.Tech%20Evening%20Courses%202026-27.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "igdtuw-mca-cet",
+      "name": "Indira Gandhi Delhi Technical University for Women MCA Common Entrance Test",
+      "shortName": "IGDTUW MCA CET",
+      "examYear": 2026,
+      "conductingBody": "Indira Gandhi Delhi Technical University for Women",
+      "level": "University",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://www.igdtuw.ac.in/",
+      "identitySource": "https://www.igdtuw.ac.in/IGDTUW/uploads/1849109019.pdf#page=12",
+      "purpose": "2026–27 official brochure explicitly schedules university MCA CET, while M.Tech. entrance test is marked NA on the same page. No extra M.Tech./M.Plan. identity or later vacancy round assumed.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indira Gandhi Delhi Technical University for Women",
+          "programmes": "MCA",
+          "sourceUrl": "https://www.igdtuw.ac.in/IGDTUW/uploads/1849109019.pdf#page=12"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original application opening",
+          "date": "2026-06-01",
+          "sourceUrl": "https://www.igdtuw.ac.in/IGDTUW/uploads/1849109019.pdf#page=12",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Original application deadline",
+          "date": "2026-06-22",
+          "sourceUrl": "https://www.igdtuw.ac.in/IGDTUW/uploads/1849109019.pdf#page=12",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Original MCA CET schedule",
+          "date": "2026-07-06",
+          "sourceUrl": "https://www.igdtuw.ac.in/IGDTUW/uploads/1849109019.pdf#page=12",
+          "tentative": false
+        },
+        {
+          "key": "seat-allotment",
+          "event": "Original rank-wise allotment schedule",
+          "date": "2026-07-17",
+          "sourceUrl": "https://www.igdtuw.ac.in/IGDTUW/uploads/1849109019.pdf#page=12",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "alagappa-phd-qualifying-entrance",
+      "name": "Alagappa University Pre-Registration Qualifying Entrance Examination for Ph.D.",
+      "shortName": "Alagappa PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Alagappa University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.alagappauniversity.ac.in/",
+      "identitySource": "https://web.alagappauniversity.ac.in/ALUPhDAdmission/",
+      "purpose": "University-owned pre-registration entrance for September 2026 doctoral admission, one family across research disciplines. Physical written test and interview scheduled separately; no admission guarantee.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Alagappa University",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://web.alagappauniversity.ac.in/ALUPhDAdmission/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opening",
+          "date": "2026-07-29T10:00:00+05:30",
+          "sourceUrl": "https://web.alagappauniversity.ac.in/ALUPhDAdmission/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-09-07T17:00:00+05:30",
+          "sourceUrl": "https://web.alagappauniversity.ac.in/ALUPhDAdmission/",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Hall-ticket availability",
+          "date": "2026-09-16",
+          "sourceUrl": "https://web.alagappauniversity.ac.in/ALUPhDAdmission/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance",
+          "date": "2026-09-20T10:00:00+05:30",
+          "sourceUrl": "https://web.alagappauniversity.ac.in/ALUPhDAdmission/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled personal interview",
+          "date": "2026-09-20T14:30:00+05:30",
+          "sourceUrl": "https://web.alagappauniversity.ac.in/ALUPhDAdmission/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dsvv-admission-entrance",
+      "name": "Dev Sanskriti Vishwavidyalaya Admission Entrance Examination",
+      "shortName": "DSVV Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dev Sanskriti Vishwavidyalaya",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://dsvv.ac.in/",
+      "identitySource": "https://dsvv.ac.in/important-dates/",
+      "purpose": "Single university written entrance with subsequent graduation and postgraduate interview windows. Programme sections and interview stages not counted separately. FAQ contains conflicting mode wording, so mode omitted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dsvv.ac.in/admission-process/",
+        "https://dsvv.ac.in/wp-content/uploads/2026/04/Prospectus-2026-27-Eng.pdf#page=60"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dev Sanskriti Vishwavidyalaya",
+          "programmes": "Applicable undergraduate, postgraduate and PG diploma programmes",
+          "sourceUrl": "https://dsvv.ac.in/important-dates/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opening",
+          "date": "2026-03-20",
+          "sourceUrl": "https://dsvv.ac.in/important-dates/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2026-06-25",
+          "sourceUrl": "https://dsvv.ac.in/important-dates/",
+          "tentative": false
+        },
+        {
+          "key": "late-deadline",
+          "event": "Late application deadline",
+          "date": "2026-06-30",
+          "sourceUrl": "https://dsvv.ac.in/important-dates/",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card generation window",
+          "date": "2026-07-02",
+          "sourceUrl": "https://dsvv.ac.in/important-dates/",
+          "tentative": false,
+          "endDate": "2026-07-03"
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance",
+          "date": "2026-07-05",
+          "sourceUrl": "https://dsvv.ac.in/important-dates/",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled written examination result",
+          "date": "2026-07-11",
+          "sourceUrl": "https://dsvv.ac.in/important-dates/",
+          "tentative": false
+        },
+        {
+          "key": "pg-interview",
+          "event": "Scheduled postgraduate interview window",
+          "date": "2026-07-13",
+          "sourceUrl": "https://dsvv.ac.in/important-dates/",
+          "tentative": false,
+          "endDate": "2026-07-14"
+        },
+        {
+          "key": "ug-interview",
+          "event": "Scheduled undergraduate interview window",
+          "date": "2026-07-15",
+          "sourceUrl": "https://dsvv.ac.in/important-dates/",
+          "tentative": false,
+          "endDate": "2026-07-16"
+        },
+        {
+          "key": "interview-result",
+          "event": "Scheduled interview results",
+          "date": "2026-07-18",
+          "sourceUrl": "https://dsvv.ac.in/important-dates/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kkhsou-ma-yoga-entrance",
+      "name": "Krishna Kanta Handiqui State Open University M.A. Yoga Entrance Examination",
+      "shortName": "KKHSOU MA Yoga Entrance",
+      "examYear": 2026,
+      "conductingBody": "Krishna Kanta Handiqui State Open University",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://www.kkhsou.ac.in/",
+      "identitySource": "https://adm.kkhsou.ac.in/yoga/public/login",
+      "purpose": "Specifically administered non-medical M.A. Yoga entrance, separate from existing doctoral test. Latest public portal says registration closed September 17 and leaves test/result dates unannounced.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.kkhsou.ac.in/web/admission_january_2026/admission_january2026.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Krishna Kanta Handiqui State Open University",
+          "programmes": "M.A. in Yoga",
+          "sourceUrl": "https://adm.kkhsou.ac.in/yoga/public/login"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-09-17",
+          "sourceUrl": "https://adm.kkhsou.ac.in/yoga/public/login",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sssuhe-ug-entrance",
+      "name": "Sri Sathya Sai University for Human Excellence Undergraduate Entrance Examination",
+      "shortName": "SSSUHE UG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sri Sathya Sai University for Human Excellence",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://sssuhe.ac.in/",
+      "identitySource": "https://sssuhe.ac.in/admissions/ug_-_arts_and_sciences",
+      "purpose": "One scheduled UG written entrance, with arts/sports practical tests for eligible BPA/BPES applicants only. Practical stages and campuses do not establish separate families.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Sathya Sai University for Human Excellence",
+          "programmes": "BA; BSc; BPA; BPES; BA Vedic Studies",
+          "sourceUrl": "https://sssuhe.ac.in/admissions/ug_-_arts_and_sciences"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application submission deadline",
+          "date": "2026-05-02",
+          "sourceUrl": "https://sssuhe.ac.in/admissions/ug_-_arts_and_sciences",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled UG entrance and applicable practical tests",
+          "date": "2026-05-12",
+          "sourceUrl": "https://sssuhe.ac.in/admissions/ug_-_arts_and_sciences",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled interviews begin",
+          "date": "2026-05-13",
+          "sourceUrl": "https://sssuhe.ac.in/admissions/ug_-_arts_and_sciences",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pggc11-bped-pet",
+      "name": "Post Graduate Government College Chandigarh B.P.Ed. Physical Efficiency Entrance Test",
+      "shortName": "PGGC-11 B.P.Ed. PET",
+      "examYear": 2026,
+      "conductingBody": "Post Graduate Government College, Sector 11, Chandigarh",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.gc11.ac.in/",
+      "identitySource": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=75",
+      "purpose": "Four-year B.P.Ed. college-administered scored physical efficiency test contributes half the basic merit; not the separate M.P.Ed. written test. Different UT pools are not additional exam identities.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=78"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Post Graduate Government College, Sector 11, Chandigarh",
+          "programmes": "B.P.Ed. (four-year)",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=75"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Registration opens",
+          "date": "2026-06-15",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=78",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-07-08",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=78",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled UT and outside-UT physical test dates",
+          "date": "2026-07-15",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=78",
+          "tentative": false,
+          "endDate": "2026-07-16"
+        }
+      ]
+    },
+    {
+      "slug": "pggc11-mped-entrance",
+      "name": "Post Graduate Government College Chandigarh M.P.Ed. Entrance Test",
+      "shortName": "PGGC-11 M.P.Ed. Entrance",
+      "examYear": 2026,
+      "conductingBody": "Post Graduate Government College, Sector 11, Chandigarh",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.gc11.ac.in/",
+      "identitySource": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=72",
+      "purpose": "Distinct M.P.Ed. 75-question written admission test and physical efficiency qualifying stage, separate from four-year B.P.Ed. physical merit test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=78",
+        "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=79"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Post Graduate Government College, Sector 11, Chandigarh",
+          "programmes": "M.P.Ed.",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=72"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Registration opens",
+          "date": "2026-06-15",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=78",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-07-08",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=78",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance test",
+          "date": "2026-07-23T10:00:00+05:30",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=78",
+          "tentative": false
+        },
+        {
+          "key": "fitness",
+          "event": "Scheduled outside-UT and UT physical test dates",
+          "date": "2026-07-24",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=79",
+          "tentative": false,
+          "endDate": "2026-07-25"
+        }
+      ]
+    },
+    {
+      "slug": "pggc11-ma-english-entrance",
+      "name": "Post Graduate Government College Chandigarh M.A. English Entrance Test",
+      "shortName": "PGGC-11 M.A. English Entrance",
+      "examYear": 2026,
+      "conductingBody": "Post Graduate Government College, Sector 11, Chandigarh",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://www.gc11.ac.in/",
+      "identitySource": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=80",
+      "purpose": "Separate college English Department written test expressly scheduled for first-year M.A. English admissions, not the college’s physical education selection.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Post Graduate Government College, Sector 11, Chandigarh",
+          "programmes": "M.A. English",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=80"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled English Department entrance test",
+          "date": "2026-07-16T10:30:00+05:30",
+          "sourceUrl": "https://www.gc11.ac.in/uploads/admission/PGGC11_Prospectus2026-27.pdf#page=80",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "muc-ba-entrance",
+      "name": "Manipur University of Culture Bachelor of Arts Entrance Test",
+      "shortName": "MUC BA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Manipur University of Culture",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://muc.ac.in/",
+      "identitySource": "https://muc.ac.in/docs/2026/Extension%20BA%20Admission%202026-27.pdf#page=1",
+      "purpose": "University 26 June extension publishes one BA four-year entrance schedule across degree programmes; separate from M.A. and Ph.D. Later batches not counted separately and no candidate lists used.",
+      "aliases": [],
+      "additionalSources": [
+        "https://muc.ac.in/news.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Manipur University of Culture",
+          "programmes": "B.A. four-year degree programmes",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20BA%20Admission%202026-27.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Extended application submission deadline",
+          "date": "2026-07-08",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20BA%20Admission%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled verification and admit-card issue",
+          "date": "2026-07-08",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20BA%20Admission%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled original-batch entrance test, interview and counselling",
+          "date": "2026-07-10",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20BA%20Admission%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled original-batch result",
+          "date": "2026-07-10",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20BA%20Admission%202026-27.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "muc-ma-entrance",
+      "name": "Manipur University of Culture Master of Arts Entrance Test",
+      "shortName": "MUC MA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Manipur University of Culture",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://muc.ac.in/",
+      "identitySource": "https://muc.ac.in/docs/2026/Extension%20MA%20Admission%202026-27.pdf#page=1",
+      "purpose": "Separate M.A. two-year entrance process; extension notice supersedes original dates. One family across arts programmes and selection stages.",
+      "aliases": [],
+      "additionalSources": [
+        "https://muc.ac.in/docs/2026/MA%20Admission%20August%202026-27.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Manipur University of Culture",
+          "programmes": "M.A. degree programmes",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20MA%20Admission%202026-27.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application form availability",
+          "date": "2026-08-07",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20MA%20Admission%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-08-28",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20MA%20Admission%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled admit-card issue",
+          "date": "2026-08-28T15:00:00+05:30",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20MA%20Admission%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test, interview and counselling",
+          "date": "2026-08-29T10:00:00+05:30",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20MA%20Admission%202026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled entrance and selection result",
+          "date": "2026-08-29",
+          "sourceUrl": "https://muc.ac.in/docs/2026/Extension%20MA%20Admission%202026-27.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "muc-phd-entrance",
+      "name": "Manipur University of Culture Ph.D. Entrance Examination",
+      "shortName": "MUC PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Manipur University of Culture",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://muc.ac.in/",
+      "identitySource": "https://muc.ac.in/docs/2026/phd_entrance_2026.pdf#page=1",
+      "purpose": "Independent doctoral written admission test in 13 March notice. General and supernumerary category sittings use a common admissions framework; one family, no separate IDs by category or subject.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Manipur University of Culture",
+          "programmes": "Ph.D. programmes (notified subject scopes)",
+          "sourceUrl": "https://muc.ac.in/docs/2026/phd_entrance_2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "General-seat application opening",
+          "date": "2026-02-27",
+          "sourceUrl": "https://muc.ac.in/docs/2026/phd_entrance_2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "General-seat application deadline",
+          "date": "2026-03-13",
+          "sourceUrl": "https://muc.ac.in/docs/2026/phd_entrance_2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled general-seat admit-card issue",
+          "date": "2026-03-14",
+          "sourceUrl": "https://muc.ac.in/docs/2026/phd_entrance_2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled general-seat written entrance",
+          "date": "2026-03-16",
+          "sourceUrl": "https://muc.ac.in/docs/2026/phd_entrance_2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "supernumerary-exam",
+          "event": "Scheduled faculty supernumerary written entrance",
+          "date": "2026-03-17",
+          "sourceUrl": "https://muc.ac.in/docs/2026/phd_entrance_2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled synopsis and viva",
+          "date": "2026-03-23",
+          "sourceUrl": "https://muc.ac.in/docs/2026/phd_entrance_2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled provisional final result",
+          "date": "2026-03-23",
+          "sourceUrl": "https://muc.ac.in/docs/2026/phd_entrance_2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "crsu-admission-entrance",
+      "name": "Chaudhary Ranbir Singh University Admission Entrance Test",
+      "shortName": "CRSU Admission Entrance",
+      "examYear": 2026,
+      "conductingBody": "Chaudhary Ranbir Singh University, Jind",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://crsu.ac.in/",
+      "identitySource": "https://crsu.ac.in/wp-content/uploads/2026/05/Propectus-for-Academic-Session-2026-27.pdf#page=7",
+      "purpose": "University administered 2026 entrance across specified test-based programmes, confirmed by issuer archive notices for tests held on July 9 and 10. Original June/July calendar superseded; no specific revised date inferred for individual programme or physical test. Not merit-only admissions or multiple identities by subject.",
+      "aliases": [],
+      "additionalSources": [
+        "https://crsu.ac.in/notices/",
+        "https://crsu.ac.in/wp-content/uploads/2026/05/Propectus-for-Academic-Session-2026-27.pdf#page=61"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chaudhary Ranbir Singh University, Jind",
+          "programmes": "Specified test-based university programmes",
+          "sourceUrl": "https://crsu.ac.in/wp-content/uploads/2026/05/Propectus-for-Academic-Session-2026-27.pdf#page=7"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

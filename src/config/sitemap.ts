@@ -85,6 +85,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/official-medical-pg-programmes', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/official-technical-course-nomenclature', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/official-allied-health-degree-nomenclature', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/official-historical-degree-nomenclature', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/official-online-distance-programmes', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/institution-verification', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/neet-historical-ranks', priority: 0.7, changeFrequency: 'weekly' },

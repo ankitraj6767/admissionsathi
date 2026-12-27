@@ -1,0 +1,933 @@
+{
+  "schemaVersion": 1,
+  "state": "historical-source-only-degree-title-nomenclature-review-not-current-admission-or-course-catalogue",
+  "reviewedOn": "2026-12-28",
+  "sourceIndex": "https://www.ugc.gov.in/regulations/UGC_Regulations_university",
+  "sources": [
+    {
+      "id": "ugc2014",
+      "publisher": "University Grants Commission",
+      "url": "https://www.ugc.gov.in/pdfnews/1061840_specification-of-degrees-july-2014.pdf",
+      "pdfSha256": "edd022ef61b408e98a6468824a611a567a0ab4c181867dba6bb8e8228e9405ad",
+      "byteCount": 1026920,
+      "pdfPageCount": 18,
+      "editionDescription": "F. 5-1/2013 (CPP-II), notification March 2014, Gazette 5 July 2014"
+    },
+    {
+      "id": "ugc2015",
+      "publisher": "University Grants Commission",
+      "url": "https://www.ugc.gov.in/pdfnews/1289236_First-Amendment.pdf",
+      "pdfSha256": "e2d16062a8e50dba9b80aadb7c858a223582afe8c726b696edb6161170d6a716",
+      "byteCount": 891965,
+      "pdfPageCount": 3,
+      "editionDescription": "First Amendment: F. 5-1/2013 (CPP-II), notification 21 July 2015, Gazette 23 July 2015"
+    },
+    {
+      "id": "ugc2016",
+      "publisher": "University Grants Commission",
+      "url": "https://www.ugc.gov.in/pdfnews/7914817_BPES-and-MPES.pdf",
+      "pdfSha256": "162195684f93e383b5b0e9a3936e4880c4d108776179f03a72f9e58b95c4ab25",
+      "byteCount": 1061623,
+      "pdfPageCount": 3,
+      "editionDescription": "Second Amendment: F. 5-1/2015 (CPP-II), notification and Gazette 2 May 2016 (later UGC covering letter 31 May 2016)"
+    },
+    {
+      "id": "ugc2021-22",
+      "publisher": "University Grants Commission",
+      "url": "https://www.ugc.gov.in/pdfnews/9499660_Specification-of-new-degree.pdf",
+      "pdfSha256": "10cffa67b5e2d9118afd35c941b43005943b0d5e421206baab4ad3432dd2ed9f",
+      "byteCount": 484364,
+      "pdfPageCount": 7,
+      "editionDescription": "Combined official UGC packet: Third Amendment 14 October 2021 (Sowa-Rigpa) and Fourth Amendment 3 March 2022 (MCA duration and new degrees)"
+    },
+    {
+      "id": "ugc2026",
+      "publisher": "University Grants Commission",
+      "url": "https://www.ugc.gov.in/pdfnews/3b94684bb3344fd5aa26ee2035ad23c3.pdf",
+      "pdfSha256": "61168d0761fabf181b8b98108e90e8f88d951d06886702405cee491d1d54cbef",
+      "byteCount": 1098175,
+      "pdfPageCount": 12,
+      "editionDescription": "Fifth Amendment 27 August 2026 (NCAHP allied healthcare only, separate source explorer)"
+    },
+    {
+      "id": "ugc2025-standards",
+      "publisher": "University Grants Commission",
+      "url": "https://www.ugc.gov.in/pdfnews/5576784_UG-and-PG-Regulations-2025.pdf",
+      "pdfSha256": "8568c6b508fe41826077da00110db831e555f14d68a3704677ce96db6513e34a",
+      "byteCount": 777746,
+      "pdfPageCount": 14,
+      "editionDescription": "Minimum Standards of Instruction for the Grant of Undergraduate Degree and Postgraduate Degree Regulations 2025, notification 26 March 2025, Gazette 2 April 2025; context only, not a Section 22 title amendment"
+    }
+  ],
+  "scope": "Selected exact English Gazette specified-degree rows from 2014 in humanities, media, education, law, library, arts and sciences, plus six sports rows from the second/fourth amendments and explicit replacements for five base serials. No technical/NCAHP title duplication as a canonical course count; no unnumbered restructuring suggestion counted as a degree.",
+  "counts": {
+    "uniqueGazetteSerials": 40,
+    "printedEditionRows": 45,
+    "original2014Serials": 34,
+    "new2016Serials": 2,
+    "new2022Serials": 4,
+    "explicitlyRevisedSerials": 5,
+    "byDiscipline": {
+      "Journalism/Mass Communication/Media": 4,
+      "Arts/Humanities/Social Sciences": 6,
+      "Education/ Teachers Training": 5,
+      "Law": 3,
+      "Library & Information Sciences": 4,
+      "Fine Arts/Performing Arts/Visual Arts/Applied Arts": 6,
+      "Sciences": 6,
+      "Sports Sciences": 2,
+      "Sports": 4
+    }
+  },
+  "records": [
+    {
+      "serial": 14,
+      "printedDiscipline": "Journalism/Mass Communication/Media",
+      "editionHistory": [
+        {
+          "abbreviated": "BJ",
+          "expanded": "Bachelor of Journalism",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 1,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 11,
+          "printedGazettePage": 2987,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 15,
+      "printedDiscipline": "Journalism/Mass Communication/Media",
+      "editionHistory": [
+        {
+          "abbreviated": "MJ",
+          "expanded": "Master of Journalism",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 1,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 11,
+          "printedGazettePage": 2987,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 16,
+      "printedDiscipline": "Journalism/Mass Communication/Media",
+      "editionHistory": [
+        {
+          "abbreviated": "BA(Journalism)",
+          "expanded": "Bachelor of Arts (Journalism)",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 11,
+          "printedGazettePage": 2987,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 17,
+      "printedDiscipline": "Journalism/Mass Communication/Media",
+      "editionHistory": [
+        {
+          "abbreviated": "MA (Journalism)",
+          "expanded": "Masters of Arts (Journalism)",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 11,
+          "printedGazettePage": 2987,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 18,
+      "printedDiscipline": "Arts/Humanities/Social Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "BA/ B.A. (Hons)",
+          "expanded": "Bachelor of Arts/ Bachelor of Arts (Hons)",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 19,
+      "printedDiscipline": "Arts/Humanities/Social Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "MA",
+          "expanded": "Masters of Arts",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 20,
+      "printedDiscipline": "Arts/Humanities/Social Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "BSW",
+          "expanded": "Bachelor of Social Work",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 21,
+      "printedDiscipline": "Arts/Humanities/Social Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "MSW",
+          "expanded": "Master of Social Work",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 22,
+      "printedDiscipline": "Arts/Humanities/Social Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "BRS",
+          "expanded": "Bachelor of Rural Studies",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 23,
+      "printedDiscipline": "Arts/Humanities/Social Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "MRS",
+          "expanded": "Master of Rural Studies",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 24,
+      "printedDiscipline": "Education/ Teachers Training",
+      "editionHistory": [
+        {
+          "abbreviated": "B. Ed",
+          "expanded": "Bachelor of Education",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 1,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        },
+        {
+          "abbreviated": "B. Ed",
+          "expanded": "Bachelor of Education",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2015",
+          "physicalPdfPage": 2,
+          "printedGazettePage": 2,
+          "editionYear": 2015,
+          "editionRole": "explicit-first-amendment-replacement"
+        }
+      ],
+      "durationInterpretation": "original-one-year-cell-explicitly-replaced-by-two-year-cell-in-2015; historical-not-current-eligibility"
+    },
+    {
+      "serial": 25,
+      "printedDiscipline": "Education/ Teachers Training",
+      "editionHistory": [
+        {
+          "abbreviated": "B. El. Ed",
+          "expanded": "Bachelor of Elementary Education",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 4,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 26,
+      "printedDiscipline": "Education/ Teachers Training",
+      "editionHistory": [
+        {
+          "abbreviated": "M.Ed.",
+          "expanded": "Master of Education",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 1,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        },
+        {
+          "abbreviated": "M.Ed.",
+          "expanded": "Master of Education",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2015",
+          "physicalPdfPage": 2,
+          "printedGazettePage": 2,
+          "editionYear": 2015,
+          "editionRole": "explicit-first-amendment-replacement"
+        }
+      ],
+      "durationInterpretation": "original-one-year-cell-explicitly-replaced-by-two-year-cell-in-2015; historical-not-current-eligibility"
+    },
+    {
+      "serial": 27,
+      "printedDiscipline": "Education/ Teachers Training",
+      "editionHistory": [
+        {
+          "abbreviated": "BPEd",
+          "expanded": "Bachelor of Physical Education",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 1,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        },
+        {
+          "abbreviated": "B.P.Ed.",
+          "expanded": "Bachelor of Physical Education",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2015",
+          "physicalPdfPage": 2,
+          "printedGazettePage": 2,
+          "editionYear": 2015,
+          "editionRole": "explicit-first-amendment-replacement"
+        }
+      ],
+      "durationInterpretation": "original-one-year-cell-explicitly-replaced-by-two-year-cell-in-2015; historical-not-current-eligibility"
+    },
+    {
+      "serial": 28,
+      "printedDiscipline": "Education/ Teachers Training",
+      "editionHistory": [
+        {
+          "abbreviated": "MPEd",
+          "expanded": "Master of Physical Education",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 1,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        },
+        {
+          "abbreviated": "M.P.Ed.",
+          "expanded": "Master of Physical Education",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2015",
+          "physicalPdfPage": 2,
+          "printedGazettePage": 2,
+          "editionYear": 2015,
+          "editionRole": "explicit-first-amendment-replacement"
+        }
+      ],
+      "durationInterpretation": "original-one-year-cell-explicitly-replaced-by-two-year-cell-in-2015; historical-not-current-eligibility"
+    },
+    {
+      "serial": 29,
+      "printedDiscipline": "Law",
+      "editionHistory": [
+        {
+          "abbreviated": "LLB",
+          "expanded": "Bachelor of Law",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 30,
+      "printedDiscipline": "Law",
+      "editionHistory": [
+        {
+          "abbreviated": "LLM",
+          "expanded": "Master of Law",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 31,
+      "printedDiscipline": "Law",
+      "editionHistory": [
+        {
+          "abbreviated": "LLD",
+          "expanded": "Doctor of Law",
+          "level": "Post PhD",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 12,
+          "printedGazettePage": 2988,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 38,
+      "printedDiscipline": "Library & Information Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "B. Lib. Sc.",
+          "expanded": "Bachelor of Library Sciences",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 1,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 13,
+          "printedGazettePage": 2989,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 39,
+      "printedDiscipline": "Library & Information Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "B. Lib. I. Sc",
+          "expanded": "Bachelor of Library & Information Sciences",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 1,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 13,
+          "printedGazettePage": 2989,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 40,
+      "printedDiscipline": "Library & Information Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "M. Lib. Sc",
+          "expanded": "Master of Library Sciences",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 1,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 13,
+          "printedGazettePage": 2989,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 41,
+      "printedDiscipline": "Library & Information Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "M. Lib .I. Sc",
+          "expanded": "Master of Library & Information Sciences",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 1,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 13,
+          "printedGazettePage": 2989,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 42,
+      "printedDiscipline": "Fine Arts/Performing Arts/Visual Arts/Applied Arts",
+      "editionHistory": [
+        {
+          "abbreviated": "BFA",
+          "expanded": "Bachelor of Fine Arts",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 4,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 13,
+          "printedGazettePage": 2989,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 43,
+      "printedDiscipline": "Fine Arts/Performing Arts/Visual Arts/Applied Arts",
+      "editionHistory": [
+        {
+          "abbreviated": "MFA",
+          "expanded": "Master of Fine Arts",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 13,
+          "printedGazettePage": 2989,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 44,
+      "printedDiscipline": "Fine Arts/Performing Arts/Visual Arts/Applied Arts",
+      "editionHistory": [
+        {
+          "abbreviated": "BVA",
+          "expanded": "Bachelor of Visual Arts",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 4,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 13,
+          "printedGazettePage": 2989,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 45,
+      "printedDiscipline": "Fine Arts/Performing Arts/Visual Arts/Applied Arts",
+      "editionHistory": [
+        {
+          "abbreviated": "MVA",
+          "expanded": "Master of Visual Arts",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 13,
+          "printedGazettePage": 2989,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 46,
+      "printedDiscipline": "Fine Arts/Performing Arts/Visual Arts/Applied Arts",
+      "editionHistory": [
+        {
+          "abbreviated": "BPA",
+          "expanded": "Bachelor of Performing Arts",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 4,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 13,
+          "printedGazettePage": 2989,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 47,
+      "printedDiscipline": "Fine Arts/Performing Arts/Visual Arts/Applied Arts",
+      "editionHistory": [
+        {
+          "abbreviated": "MPA",
+          "expanded": "Master of Performing Arts",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 13,
+          "printedGazettePage": 2989,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 54,
+      "printedDiscipline": "Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "B.Sc./B.Sc. (Hons)",
+          "expanded": "Bachelor of Science/Bachelor of Science (Hons)",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 14,
+          "printedGazettePage": 2990,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 55,
+      "printedDiscipline": "Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "M. Sc.",
+          "expanded": "Master of Science",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 14,
+          "printedGazettePage": 2990,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 56,
+      "printedDiscipline": "Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "BCA",
+          "expanded": "Bachelor of Computer Applications",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 14,
+          "printedGazettePage": 2990,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 57,
+      "printedDiscipline": "Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "MCA",
+          "expanded": "Master of Computer Applications",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 14,
+          "printedGazettePage": 2990,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        },
+        {
+          "abbreviated": "MCA",
+          "expanded": "Master of Computer Applications",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2021-22",
+          "physicalPdfPage": 6,
+          "printedGazettePage": 3,
+          "editionYear": 2022,
+          "editionRole": "explicit-fourth-amendment-replacement"
+        }
+      ],
+      "durationInterpretation": "original-three-year-cell-explicitly-replaced-by-two-year-cell-in-2022; historical-not-current-programme-length"
+    },
+    {
+      "serial": 58,
+      "printedDiscipline": "Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "B. Stat",
+          "expanded": "Bachelor of Statistics",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 14,
+          "printedGazettePage": 2990,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 59,
+      "printedDiscipline": "Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "M. Stat",
+          "expanded": "Master of Statistics",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2014",
+          "physicalPdfPage": 14,
+          "printedGazettePage": 2990,
+          "editionYear": 2014,
+          "editionRole": "original-printed-row"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 131,
+      "printedDiscipline": "Sports Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "BPES",
+          "expanded": "Bachelor of Physical Education and Sports",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2016",
+          "physicalPdfPage": 3,
+          "printedGazettePage": 2,
+          "editionYear": 2016,
+          "editionRole": "new-printed-degree-in-amendment"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 132,
+      "printedDiscipline": "Sports Sciences",
+      "editionHistory": [
+        {
+          "abbreviated": "MPES",
+          "expanded": "Master of Physical Education and Sports",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2016",
+          "physicalPdfPage": 3,
+          "printedGazettePage": 2,
+          "editionYear": 2016,
+          "editionRole": "new-printed-degree-in-amendment"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 139,
+      "printedDiscipline": "Sports",
+      "editionHistory": [
+        {
+          "abbreviated": "B.S.M.",
+          "expanded": "Bachelor of Sports Management",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2021-22",
+          "physicalPdfPage": 7,
+          "printedGazettePage": 4,
+          "editionYear": 2022,
+          "editionRole": "new-printed-degree-in-amendment"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 140,
+      "printedDiscipline": "Sports",
+      "editionHistory": [
+        {
+          "abbreviated": "M.S.M.",
+          "expanded": "Masters of Sports Management",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2021-22",
+          "physicalPdfPage": 7,
+          "printedGazettePage": 4,
+          "editionYear": 2022,
+          "editionRole": "new-printed-degree-in-amendment"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 141,
+      "printedDiscipline": "Sports",
+      "editionHistory": [
+        {
+          "abbreviated": "B.S.S.",
+          "expanded": "Bachelor of Sports Science",
+          "level": "BACHELOR’S",
+          "printedMinimumDurationYears": 3,
+          "sourceId": "ugc2021-22",
+          "physicalPdfPage": 7,
+          "printedGazettePage": 4,
+          "editionYear": 2022,
+          "editionRole": "new-printed-degree-in-amendment"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    },
+    {
+      "serial": 142,
+      "printedDiscipline": "Sports",
+      "editionHistory": [
+        {
+          "abbreviated": "M.S.S.",
+          "expanded": "Master of Sports Science",
+          "level": "MASTER’S",
+          "printedMinimumDurationYears": 2,
+          "sourceId": "ugc2021-22",
+          "physicalPdfPage": 7,
+          "printedGazettePage": 4,
+          "editionYear": 2022,
+          "editionRole": "new-printed-degree-in-amendment"
+        }
+      ],
+      "durationInterpretation": "historical-printed-minimum-not-current-programme-length"
+    }
+  ],
+  "editionNotes": [
+    {
+      "sourceId": "ugc2015",
+      "physicalPdfPage": 2,
+      "serials": [
+        24,
+        26,
+        27,
+        28
+      ],
+      "note": "First Amendment replaces four original education/physical-education rows; their printed minima change from one to two years. Serial 25 B.El.Ed is not rewritten by this clause."
+    },
+    {
+      "sourceId": "ugc2016",
+      "physicalPdfPage": 3,
+      "serials": [
+        131,
+        132
+      ],
+      "note": "Second Amendment specifically adds BPES and MPES, and states institutions offering BPE/MPE should restructure to the newly specified sports degrees. Do not treat BPES/MPES as automatic aliases for B.P.Ed./M.P.Ed."
+    },
+    {
+      "sourceId": "ugc2021-22",
+      "physicalPdfPage": 6,
+      "serials": [
+        57
+      ],
+      "note": "Fourth Amendment expressly changes MCA printed minimum from three to two years."
+    },
+    {
+      "sourceId": "ugc2021-22",
+      "physicalPdfPage": 7,
+      "serials": [
+        139,
+        140,
+        141,
+        142
+      ],
+      "note": "Fourth Amendment adds four sports degrees; retain their distinct exact names."
+    },
+    {
+      "sourceId": "ugc2021-22",
+      "physicalPdfPage": 3,
+      "serials": [],
+      "note": "Third Amendment adds Sowa-Rigpa medicine row outside selected subset; no title from that healthcare table counted."
+    },
+    {
+      "sourceId": "ugc2026",
+      "physicalPdfPage": 8,
+      "serials": [],
+      "note": "Fifth Amendment applies to NCAHP allied healthcare degrees, represented by a separate 2026 taxonomy; none included here."
+    }
+  ],
+  "laterStandardsContext": {
+    "sourceId": "ugc2025-standards",
+    "physicalPdfPages": [
+      12,
+      13,
+      14
+    ],
+    "provisions": [
+      "11.0",
+      "11.4",
+      "11.5",
+      "Annexure I"
+    ],
+    "note": "The 2025 minimum-instruction standards describe three- or four-year UG and normally one- or two-year PG routes, including accelerated/extended UG and multi-entry/exit arrangements; they retain UGC Section 22 nomenclature. This is separate from the historical degree title and minimum-duration cells and is not a degree-by-degree current duration adjudication. Professional council and actual institution rules must be checked independently."
+  },
+  "nonClaims": [
+    "These rows are dated source taxonomy, not a current consolidated approved-course list. Even where no replacement appears in the reviewed five amendments, do not assert the old minimum is currently applicable.",
+    "The Gazette gives level/minimum duration, not actual institution course duration or available offerings. No categories, study modes, fees, seats, eligibility, professional recognition, admission status or canonical Course/CollegeCourse/Exam relationships inferred.",
+    "Paired BA/Hons and B.Sc./Hons remain single literal Gazette rows, not duplicated records. Doctor of Law (Post PhD) stays that exact level; no conversion to integrated degree or PhD.",
+    "Unnumbered restructuring references are excluded; no fuzzy aliases or canonical import."
+  ]
+}
