@@ -75,9 +75,9 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
                 {college.accreditation.slice(0, 1).map((item) => <Badge key={item} tone="neutral">{item}</Badge>)}
             </div>}
             <dl className="mt-3 grid min-w-0 grid-cols-2 gap-2 rounded-xl bg-muted/45 p-3 text-xs sm:grid-cols-3">
-                <div className="min-w-0">
+                <div className="col-span-2 min-w-0 border-b border-line pb-2 sm:col-span-1 sm:border-0 sm:pb-0">
                     <dt className="break-words text-ink-soft">Recorded annual fee (from)</dt>
-                    <dd className="mt-1 break-words font-bold text-ink">{amount(college.feeMin, college.feeCurrency ?? '')}</dd>
+                    <dd className="mt-1 break-words text-sm font-extrabold text-ink sm:text-xs sm:font-bold">{amount(college.feeMin, college.feeCurrency ?? '')}</dd>
                 </div>
                 <div className="min-w-0">
                     <dt className="break-words text-ink-soft">Recorded average package</dt>

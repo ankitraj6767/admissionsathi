@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Save } from 'lucide-react';
 import { updateRolePermissionsAction } from '@/actions/admin/role.actions';
@@ -31,12 +31,16 @@ export function RolePermissionEditor({
     const [revision, setRevision] = useState(roles[0]?.revision ?? '');
     const [stale, setStale] = useState(false);
     const [saving, setSaving] = useState(false);
+    const [uncertain, setUncertain] = useState(false);
+    const saveState = useRef<'idle' | 'saving' | 'uncertain'>('idle');
     const [message, setMessage] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
 
     const role = roles.find((item) => item.key === roleKey);
+    const matrixDisabled = !role || saving || stale || uncertain || roleKey === 'super_admin';
 
     const switchRole = (key: string) => {
+        if (saveState.current !== 'idle') return;
         setRoleKey(key);
         const next = roles.find((item) => item.key === key);
         setSelected(next?.permissions ?? []);
@@ -46,31 +50,48 @@ export function RolePermissionEditor({
         setError(null);
     };
 
-    const toggle = (permission: string) =>
+    const toggle = (permission: string) => {
+        if (matrixDisabled || saveState.current !== 'idle') return;
         setSelected((prev) =>
             prev.includes(permission) ? prev.filter((item) => item !== permission) : [...prev, permission],
         );
+    };
 
-    const toggleGroup = (permissions: string[], enable: boolean) =>
+    const toggleGroup = (permissions: string[], enable: boolean) => {
+        if (matrixDisabled || saveState.current !== 'idle') return;
         setSelected((prev) =>
             enable
                 ? Array.from(new Set([...prev, ...permissions]))
                 : prev.filter((item) => !permissions.includes(item)),
         );
+    };
 
     const save = async () => {
-        if (!role || stale || roleKey === 'super_admin') return;
+        if (matrixDisabled || saveState.current !== 'idle') return;
+        saveState.current = 'saving';
         setSaving(true);
         setError(null);
-        const result = await updateRolePermissionsAction({ roleKey, permissions: selected, expectedRevision: revision });
-        setSaving(false);
-        if (result.ok) {
-            setRevision(result.data.revision);
-            setMessage(result.message ?? 'Saved.');
-            router.refresh();
-        } else {
-            setError(result.error);
-            setStale(result.code === 'STALE');
+        setMessage(null);
+        try {
+            const result = await updateRolePermissionsAction({ roleKey, permissions: selected, expectedRevision: revision });
+            if (result.ok) {
+                setRevision(result.data.revision);
+                setMessage(result.message ?? 'Saved.');
+                router.refresh();
+            } else {
+                setError(result.error);
+                setStale(result.code === 'STALE');
+            }
+        } catch {
+            // A lost reply is not proof that a permission edit failed.
+            // Keep the reviewed draft visible and reload before another write.
+            saveState.current = 'uncertain';
+            setUncertain(true);
+            setMessage(null);
+            setError(null);
+        } finally {
+            if (saveState.current === 'saving') saveState.current = 'idle';
+            setSaving(false);
         }
     };
 
@@ -85,7 +106,7 @@ export function RolePermissionEditor({
                         onChange={(e) => switchRole(e.target.value)}
                         options={roles.map((item) => ({ label: item.name, value: item.key }))}
                         aria-label="Select role"
-                        disabled={saving}
+                        disabled={saving || uncertain}
                     />
                 </label>
 
@@ -96,12 +117,18 @@ export function RolePermissionEditor({
                     {role?.isSystem ? <Badge tone="amber" size="lg">System role</Badge> : null}
                 </span>
 
-                <Button className="ml-auto" variant="primary" size="sm" onClick={save} loading={saving} disabled={!role || stale || roleKey === 'super_admin'}>
+                <Button className="ml-auto" variant="primary" size="sm" onClick={save} loading={saving} disabled={matrixDisabled}>
                     <Save className="h-3.5 w-3.5" aria-hidden />
                     Save permissions
                 </Button>
             </div>
 
+            {uncertain ? <div role="alert" className="mb-3 space-y-2 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>The role permission change could not be confirmed. It may already have been saved. Reload and review the current permissions before making another change. Unsaved local choices will be discarded.</p>
+                <Button type="button" variant="outline" size="sm" onClick={() => {
+                    if (window.confirm('Reload role editor and discard unsaved local choices?')) window.location.reload();
+                }}>Reload role editor</Button>
+            </div> : null}
             {message ? (
                 <p role="status" className="mb-3 rounded-[10px] border border-green/30 bg-green-50 px-3 py-2 text-[12.5px] font-semibold text-green">
                     {message}
@@ -119,13 +146,16 @@ export function RolePermissionEditor({
                 {groups.map((group) => {
                     const allSelected = group.permissions.every((permission) => selected.includes(permission));
                     return (
-                        <fieldset key={group.label} disabled={saving || stale || roleKey === 'super_admin'} className="rounded-[12px] border border-line p-3">
+                        <fieldset key={group.label} disabled={matrixDisabled} className="rounded-[12px] border border-line p-3">
                             <legend className="flex items-center gap-2 px-1 text-[11.5px] font-bold uppercase tracking-wide text-navy-700">
                                 {group.label}
                                 <button
                                     type="button"
+                                    // The first legend is exempt from disabled fieldset semantics.
+                                    disabled={matrixDisabled}
+                                    aria-label={(allSelected ? 'Clear ' : 'Select all ') + group.label + ' permissions'}
                                     onClick={() => toggleGroup(group.permissions, !allSelected)}
-                                    className="text-[10px] font-semibold normal-case text-orange hover:underline"
+                                    className="text-[10px] font-semibold normal-case text-orange hover:underline disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     {allSelected ? 'clear' : 'select all'}
                                 </button>

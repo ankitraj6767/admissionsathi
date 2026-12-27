@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "institution": "Banaras Hindu University",
+  "academicCycle": "2026-27",
+  "prospectusUrl": "https://storage.bhu.ac.in/strapi-media/uploads/PG_Bulletin_2026_Final_compressed_51f86ccb53.pdf",
+  "prospectusSha256": "f3f6b3d99cdcff6e74e897ee3d9875ca89614bb39109785f06b783ea32f390ba",
+  "admissionsUrl": "https://admission.bhu.ac.in/",
+  "scope": "Historical 2026–27 PG admission bulletin, 33 exact programme codes from Institute of Science and Faculty of Arts, physical pages 40–50 and 55–62. Programme type and CUET-PG paper codes are literal; not delivery modes or future admission criteria. Location and fees not inferred; alternate awards within one code counted once.",
+  "records": [
+    {
+      "code": "PG0487",
+      "title": "MASTER OF SCIENCE IN BIOCHEMISTRY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Biochemistry",
+      "section": "3.5.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP05"
+      ],
+      "pdfPages": [
+        40
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0485",
+      "title": "MASTER OF SCIENCE IN BOTANY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Botany",
+      "section": "3.5.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP07"
+      ],
+      "pdfPages": [
+        40,
+        41
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0488S",
+      "title": "MASTER OF SCIENCE IN APPLIED MICROBIOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Botany",
+      "section": "3.5.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP03"
+      ],
+      "pdfPages": [
+        41
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0489S",
+      "title": "MASTER OF SCIENCE IN ENVIRONMENTAL SCIENCE",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Botany",
+      "section": "3.5.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP11"
+      ],
+      "pdfPages": [
+        41
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0482",
+      "title": "MASTER OF SCIENCE IN CHEMISTRY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Chemistry",
+      "section": "3.5.3",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP08"
+      ],
+      "pdfPages": [
+        42
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0486",
+      "title": "MASTER OF SCIENCE IN COMPUTER SCIENCE",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Computer Science",
+      "section": "3.5.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP09"
+      ],
+      "pdfPages": [
+        42
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0492",
+      "title": "MASTER OF COMPUTER APPLICATION",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Computer Science",
+      "section": "3.5.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP09"
+      ],
+      "pdfPages": [
+        43
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0498",
+      "title": "MASTER OF ARTS/SCIENCE IN GEOGRAPHY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Geography",
+      "section": "3.5.5",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP08"
+      ],
+      "pdfPages": [
+        43,
+        44
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0483",
+      "title": "MASTER OF SCIENCE IN GEOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Geology",
+      "section": "3.5.6",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP14"
+      ],
+      "pdfPages": [
+        44
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0491",
+      "title": "MASTER OF SCIENCE TECH. IN GEOPHYSICS",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Geophysics",
+      "section": "3.5.7",
+      "durationYears": 3,
+      "durationSemesters": 6,
+      "cuetPgPaperCodes": [
+        "SCQP15"
+      ],
+      "pdfPages": [
+        45
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0494",
+      "title": "MASTER OF ARTS/SCIENCE IN HOME SCIENCE",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Home Science",
+      "section": "3.5.8",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP11"
+      ],
+      "pdfPages": [
+        45,
+        46
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0495",
+      "title": "MASTER OF ARTS/SCIENCE IN MATHEMATICS",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Mathematics",
+      "section": "3.5.9",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP19"
+      ],
+      "pdfPages": [
+        46,
+        47
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0481",
+      "title": "MASTER OF SCIENCE IN PHYSICS",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Physics",
+      "section": "3.5.10",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP24"
+      ],
+      "pdfPages": [
+        47
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0496",
+      "title": "MASTER OF ARTS/SCIENCE IN STATISTICS",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Statistics",
+      "section": "3.5.11",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP27"
+      ],
+      "pdfPages": [
+        47,
+        48
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0484",
+      "title": "MASTER OF SCIENCE IN ZOOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Zoology",
+      "section": "3.5.12",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP28"
+      ],
+      "pdfPages": [
+        48
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0471S",
+      "title": "MASTER OF SCIENCE IN COMPUTATIONAL SCIENCE AND APPLICATIONS",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Centre for Interdisciplinary Mathematical Sciences (CIMS)",
+      "section": "3.5.13",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP09",
+        "SCQP19",
+        "SCQP27"
+      ],
+      "pdfPages": [
+        48,
+        49
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0501S",
+      "title": "MASTER OF SCIENCE IN STATISTICS AND COMPUTING",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Centre for Interdisciplinary Mathematical Sciences (CIMS)",
+      "section": "3.5.13",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP27"
+      ],
+      "pdfPages": [
+        49
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0711S",
+      "title": "MASTER OF SCIENCE IN MATHEMATICS & COMPUTING",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Centre for Interdisciplinary Mathematical Sciences (CIMS)",
+      "section": "3.5.13",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP19"
+      ],
+      "pdfPages": [
+        49,
+        50
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0472S",
+      "title": "MASTER OF SCIENCE IN FORENSIC SCIENCE",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Centre of Forensic Science",
+      "section": "3.5.14",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "SCQP13"
+      ],
+      "pdfPages": [
+        50
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0448",
+      "title": "MASTER OF ARTS IN A.I.H.C. AND ARCHAEOLOGY",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of A.I.H.C. & Archaeology",
+      "section": "5.1.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP01"
+      ],
+      "pdfPages": [
+        55
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0431",
+      "title": "MASTER OF ARTS IN ARABIC",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Arabic",
+      "section": "5.1.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP05"
+      ],
+      "pdfPages": [
+        56
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0439",
+      "title": "MASTER OF ARTS IN BENGALI",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Bengali",
+      "section": "5.1.3",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP07"
+      ],
+      "pdfPages": [
+        56
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0433",
+      "title": "MASTER OF ARTS IN ENGLISH",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of English",
+      "section": "5.1.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP01"
+      ],
+      "pdfPages": [
+        57
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0434",
+      "title": "MASTER OF ARTS IN FRENCH STUDIES",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of French Studies",
+      "section": "5.1.5",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP10"
+      ],
+      "pdfPages": [
+        57,
+        58
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0435",
+      "title": "MASTER OF ARTS IN GERMAN STUDIES",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of German Studies",
+      "section": "5.1.6",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP12"
+      ],
+      "pdfPages": [
+        58
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0440",
+      "title": "Master of Arts in Hindi",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Hindi",
+      "section": "5.1.7",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP02"
+      ],
+      "pdfPages": [
+        58,
+        59
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0454",
+      "title": "MASTER OF ARTS IN PRAYOJANMOOLAK HINDI (Patrakarita)",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Hindi",
+      "section": "5.1.7",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP32"
+      ],
+      "pdfPages": [
+        59
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0449",
+      "title": "MASTER OF ARTS IN HISTORY OF ART",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of History of Art",
+      "section": "5.1.8",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "HUQP10"
+      ],
+      "pdfPages": [
+        59,
+        60
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Separate NEP and non-NEP eligibility clauses in the bulletin; review exact subject, credit and qualification conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0455S",
+      "title": "MASTER OF TOURISM AND TRAVEL MANAGEMENT",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of History of Art",
+      "section": "5.1.8",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP12"
+      ],
+      "pdfPages": [
+        60,
+        61
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "Group discussion and personal interview also specified by the bulletin; CUET paper alone does not determine selection."
+    },
+    {
+      "code": "PG0436",
+      "title": "MASTER OF ARTS IN NEPALI",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Indian Languages",
+      "section": "5.1.9",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "LAQP26"
+      ],
+      "pdfPages": [
+        61
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0452",
+      "title": "MASTER OF ARTS IN MASS COMMUNICATION",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Journalism & Mass Communication",
+      "section": "5.1.10",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        61
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0459S",
+      "title": "MASTERS IN CORPORATE COMMUNICATION MANAGEMENT",
+      "level": "Postgraduate",
+      "programmeType": "Special Program",
+      "department": "Department of Journalism & Mass Communication",
+      "section": "5.1.10",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        62
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": "Group discussion and personal interview also specified by the bulletin; CUET paper alone does not determine selection."
+    },
+    {
+      "code": "PG0456",
+      "title": "MASTER OF LIBRARY & INFORMATION SCIENCE",
+      "level": "Postgraduate",
+      "programmeType": "Professional Program",
+      "department": "Department of Library & Information Science",
+      "section": "5.1.11",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP11"
+      ],
+      "pdfPages": [
+        62
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Refer to exact published programme eligibility and any additional notes.",
+      "additionalSelection": null
+    }
+  ]
+}

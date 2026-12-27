@@ -19,6 +19,11 @@ describe('college directory UX',()=>{
         const college={id:'id',name:'College',slug:'college',cityName:'Delhi',stateName:'Delhi',ownership:'Government',approvals:[],accreditation:[],feeMin:0,feeCurrency:'USD',rating:0,ratingCount:0,nirfRank:12,nirfYear:2025,placementPercentage:0};
         const {rerender,container}=render(<CollegeCard college={college}/>);
         expect(screen.getByText(/US\$0|\$0/)).toBeInTheDocument();
+        const fee=screen.getByText('Recorded annual fee (from)').parentElement!;
+        expect(fee).toHaveClass('col-span-2','sm:col-span-1');
+        expect(fee.querySelector('dd')).toHaveClass('text-sm','sm:text-xs');
+        expect(screen.getByText('Recorded average package').parentElement).not.toHaveClass('col-span-2');
+        expect(screen.getByText('Recorded placement rate').parentElement).not.toHaveClass('col-span-2');
         expect(screen.getByText('0%')).toBeInTheDocument();
         expect(screen.getByText('NIRF Overall #12 · 2025')).toBeInTheDocument();
         expect(container.querySelectorAll('a[href="/colleges/college"]')).toHaveLength(1);
