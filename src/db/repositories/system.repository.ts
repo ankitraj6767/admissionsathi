@@ -24,7 +24,7 @@ import {
     type SearchSynonymDoc,
     type WhatsAppTemplateDoc,
 } from '@/db/models/system.model';
-import { aggregateLean, countDocs, findLean, findOneLean, paginate } from './base.repository';
+import { aggregateLean, countDocs, findLean, findOneLean } from './base.repository';
 import type { Paginated } from '@/types/common';
 import { aiConversationFilter, type AiConversationAccess } from '@/lib/ai-session-access';
 import { activeComparisonShareFilter, comparisonShareRevocationFilter, type ComparisonShareLookup } from '@/lib/comparison-share-access';
@@ -185,21 +185,6 @@ export async function listComparisonsForUser(
 }
 
 /* ----------------------------- notifications ----------------------------- */
-
-export async function paginateNotifications(args: {
-    filter: FilterQuery<NotificationDoc>;
-    page: number;
-    pageSize: number;
-}): Promise<Paginated<NotificationDoc>> {
-    return paginate<NotificationDoc>(Notification, { ...args, sort: { createdAt: -1 } });
-}
-
-export async function notificationStateCounts(): Promise<{ _id: string; count: number }[]> {
-    return aggregateLean<{ _id: string; count: number }>(Notification, [
-        { $group: { _id: '$state', count: { $sum: 1 } } },
-        { $sort: { count: -1 } },
-    ]);
-}
 
 /** The student inbox does not need queued destinations, payloads, dedupe
  * keys, provider receipts, or internal failure/debug information. */

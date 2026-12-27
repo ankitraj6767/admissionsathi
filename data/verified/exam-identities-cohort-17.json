@@ -1,0 +1,798 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Additional independently documented higher-education exam families; source-only reviewed catalogue and dry-run import candidates.",
+  "notes": [
+    "Official cycle-specific evidence; dates may be historical or appointment windows, not confirmation of open applications.",
+    "ATLAS business variants grouped; technical and law are separately documented; XIM distinct undergraduate law, postgraduate law, engineering and psychology tests retained.",
+    "No rounds, campuses or subject papers counted as separate families. No individual candidate information."
+  ],
+  "exams": [
+    {
+      "slug": "ahmedabad-amsom-mba-aptitude",
+      "name": "Ahmedabad University AMSOM Aptitude Test",
+      "shortName": "AMSOM MBA Aptitude Test",
+      "examYear": 2027,
+      "conductingBody": "Ahmedabad University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://ahduni.edu.in/",
+      "identitySource": "https://ahduni.edu.in/admission/graduate-admission/master-of-business-administration/",
+      "purpose": "MBA alternative aptitude test for applicants with bachelor degrees in Arts or Humanities; check current appointment with the issuer.",
+      "aliases": [],
+      "additionalSources": [
+        "https://ahduni.edu.in/admission/graduate-admission/master-of-business-administration/admission-calendar"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://ahduni.edu.in/admission/graduate-admission/master-of-business-administration/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Ahmedabad University",
+          "programmes": "MBA",
+          "sourceUrl": "https://ahduni.edu.in/admission/graduate-admission/master-of-business-administration/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ahmedabad-amsom-economics-test",
+      "name": "Ahmedabad University Graduate Aptitude Test (Economics)",
+      "shortName": "AMSOM Economics Test",
+      "examYear": 2027,
+      "conductingBody": "Ahmedabad University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://ahduni.edu.in/",
+      "identitySource": "https://ahduni.edu.in/admission/graduate-admission/master-of-science-in-economics/admission-calendar",
+      "purpose": "Separate economics graduate admission assessment for applicants without sufficient accepted scores; the named postgraduate test date is published for the 2027 intake.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Ahmedabad University",
+          "programmes": "MS Economics",
+          "sourceUrl": "https://ahduni.edu.in/admission/graduate-admission/master-of-science-in-economics/admission-calendar"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "AMSOM postgraduate admission test",
+          "date": "2027-01-22",
+          "sourceUrl": "https://ahduni.edu.in/admission/graduate-admission/master-of-science-in-economics/admission-calendar",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gmu-admission-test",
+      "name": "Gujarat Maritime University Admission Test",
+      "shortName": "GMU Admission Test",
+      "examYear": 2027,
+      "conductingBody": "Gujarat Maritime University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://gmu.edu.in/",
+      "identitySource": "https://gmu.edu.in/wp-content/uploads/2026/12/PG_Admission_Notification_2027_08122026.pdf#page=12",
+      "purpose": "Online proctored MBA and LLM admission assessment; programme-specific routes, other national exam scores and selection stages apply. Counted as one institutional exam family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://gmu.edu.in/wp-content/uploads/2026/12/PG_Admission_Notification_2027_08122026.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://gmu.edu.in/wp-content/uploads/2026/12/PG_Admission_Notification_2027_08122026.pdf#page=12"
+        },
+        {
+          "slug": "llm",
+          "name": "LLM",
+          "level": "Postgraduate",
+          "sourceUrl": "https://gmu.edu.in/wp-content/uploads/2026/12/PG_Admission_Notification_2027_08122026.pdf#page=12"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Gujarat Maritime University",
+          "programmes": "MBA Maritime Management and LLM",
+          "sourceUrl": "https://gmu.edu.in/wp-content/uploads/2026/12/PG_Admission_Notification_2027_08122026.pdf#page=12"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "Online proctored MBA and LLM admission test",
+          "date": "2027-01-24",
+          "sourceUrl": "https://gmu.edu.in/wp-content/uploads/2026/12/PG_Admission_Notification_2027_08122026.pdf#page=12",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dpu-aie-test",
+      "name": "DPU All India Entrance Test",
+      "shortName": "DPU AIE Test",
+      "examYear": 2027,
+      "conductingBody": "Dr. D. Y. Patil Vidyapeeth, Pune",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://gbsrc.dpu.edu.in/",
+      "identitySource": "https://gbsrc.dpu.edu.in/admissions.aspx",
+      "purpose": "Institutional entrance test for Global Business School and Research Centre programmes in the 2027 admission process; distinct from DPU iDAT design admission.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Dr. D. Y. Patil Vidyapeeth, Pune",
+          "programmes": "MBA programmes",
+          "sourceUrl": "https://gbsrc.dpu.edu.in/admissions.aspx"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nbsat",
+      "name": "Narayana Business School Aptitude Test",
+      "shortName": "NBSAT",
+      "examYear": 2027,
+      "conductingBody": "Narayana Business School",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://nbsat.nbs.edu.in/",
+      "identitySource": "https://nbsat.nbs.edu.in/",
+      "purpose": "Online proctored admission assessment for specified 2027–29 PGDM and MBA+PGP pathways; national exam exemption route and holistic selection may apply.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nbs.edu.in/pgdm-mba-admissions-2027-29/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://nbsat.nbs.edu.in/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Narayana Business School",
+          "programmes": "PGDM and MBA+PGP",
+          "sourceUrl": "https://nbsat.nbs.edu.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "mahindra-mumet",
+      "name": "Mahindra University MBA Entrance Test",
+      "shortName": "MUMET",
+      "examYear": 2027,
+      "conductingBody": "Mahindra University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.mahindrauniversity.edu.in/",
+      "identitySource": "https://www.mahindrauniversity.edu.in/programs/mba/",
+      "purpose": "MBA admission alternative test for applicants without specified accepted exam scores; exact additional scheduling not stated.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.mahindrauniversity.edu.in/programs/mba/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Mahindra University",
+          "programmes": "MBA",
+          "sourceUrl": "https://www.mahindrauniversity.edu.in/programs/mba/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "xim-xlet",
+      "name": "Xavier Law Entrance Test",
+      "shortName": "XIM XLET",
+      "examYear": 2027,
+      "conductingBody": "XIM University",
+      "level": "University",
+      "category": "Law",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://applyug.xim.edu.in/",
+      "identitySource": "https://applyug.xim.edu.in/instruction/BBA-LLB-Hons.html",
+      "purpose": "University law entrance for integrated BA LLB and BBA LLB programmes; admissions and test pattern updates published by the issuer.",
+      "aliases": [],
+      "additionalSources": [
+        "https://xim.edu.in/admission/ba-llb-hons/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "bba-llb",
+          "name": "BBA LLB",
+          "level": "Integrated",
+          "sourceUrl": "https://applyug.xim.edu.in/instruction/BBA-LLB-Hons.html"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "XIM University",
+          "programmes": "BA LLB (Hons.) and BBA LLB (Hons.)",
+          "sourceUrl": "https://applyug.xim.edu.in/instruction/BBA-LLB-Hons.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Integrated law application deadline",
+          "date": "2027-03-31",
+          "sourceUrl": "https://applyug.xim.edu.in/instruction/BBA-LLB-Hons.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "xim-mxlet",
+      "name": "Xavier Law School Master of Laws Entrance Test",
+      "shortName": "XIM M-XLET",
+      "examYear": 2027,
+      "conductingBody": "XIM University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://apply.xim.edu.in/",
+      "identitySource": "https://apply.xim.edu.in/instruction/llm.html",
+      "purpose": "Separate written assessment for shortlisted one-year LLM applicants, followed by personal interview.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "llm",
+          "name": "LLM",
+          "level": "Postgraduate",
+          "sourceUrl": "https://apply.xim.edu.in/instruction/llm.html"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "XIM University",
+          "programmes": "LLM",
+          "sourceUrl": "https://apply.xim.edu.in/instruction/llm.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "LLM application deadline",
+          "date": "2027-03-31",
+          "sourceUrl": "https://apply.xim.edu.in/instruction/llm.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "xim-xeee",
+      "name": "Xavier Engineering Entrance Examination",
+      "shortName": "XIM XEEE",
+      "examYear": 2026,
+      "conductingBody": "XIM University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://pgadmission.xim.edu.in/",
+      "identitySource": "https://pgadmission.xim.edu.in/",
+      "purpose": "XEEE score is listed among shortlisting criteria for 2026 postgraduate engineering studies. Programme-specific criteria apply.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "XIM University",
+          "programmes": "MTech Computer Science and Engineering",
+          "sourceUrl": "https://pgadmission.xim.edu.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "xim-mxlat",
+      "name": "XIM University MSc Psychology Entrance Test (M-XLAT)",
+      "shortName": "XIM M-XLAT",
+      "examYear": 2026,
+      "conductingBody": "XIM University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://pgadmission.xim.edu.in/",
+      "identitySource": "https://pgadmission.xim.edu.in/",
+      "purpose": "Named psychology entrance assessment for eligible applicants to the 2026 MSc Psychology intake; not the law school M-XLET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "XIM University",
+          "programmes": "MSc Psychology",
+          "sourceUrl": "https://pgadmission.xim.edu.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "cnlu-et",
+      "name": "Chanakya National Law University Entrance Test",
+      "shortName": "CNLU ET",
+      "examYear": 2027,
+      "conductingBody": "Chanakya National Law University",
+      "level": "National",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.cnlu.ac.in/",
+      "identitySource": "https://www.cnlu.ac.in/wp-content/uploads/2026/11/10-CNLU-Brochure-for-2027.pdf#page=19",
+      "purpose": "All India entrance route for 3-year LLB (Hons.) as specified in regulations effective 2027–28; no 2027 test date inferred from 2026 instructions.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.cnlu.ac.in/wp-content/uploads/2026/11/10-CNLU-Brochure-for-2027.pdf#page=19"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Chanakya National Law University",
+          "programmes": "3-year LLB (Hons.)",
+          "sourceUrl": "https://www.cnlu.ac.in/wp-content/uploads/2026/11/10-CNLU-Brochure-for-2027.pdf#page=19"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kolhan-llb-entrance",
+      "name": "Kolhan University LLB Admission Entrance Test",
+      "shortName": "Kolhan LLB Entrance",
+      "examYear": 2027,
+      "conductingBody": "Kolhan University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.kolhanuniversity.ac.in/",
+      "identitySource": "https://www.kolhanuniversity.ac.in/storage/notices/1797086757_d6eccf3f3bf84c1f_NotificationregardingLLBadmissionentrancetest2026.pdf#page=1",
+      "purpose": "Issuer labels this the 2026 admission entrance test for 2026–29 three-year LLB at Jamshedpur Co-operative Law College; examination scheduled in January 2027.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.kolhanuniversity.ac.in/storage/notices/1797086757_d6eccf3f3bf84c1f_NotificationregardingLLBadmissionentrancetest2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Kolhan University",
+          "programmes": "3-year LLB at Jamshedpur Co-operative Law College",
+          "sourceUrl": "https://www.kolhanuniversity.ac.in/storage/notices/1797086757_d6eccf3f3bf84c1f_NotificationregardingLLBadmissionentrancetest2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "2026 admission test scheduled January 2027",
+          "date": "2027-01-10",
+          "sourceUrl": "https://www.kolhanuniversity.ac.in/storage/notices/1797086757_d6eccf3f3bf84c1f_NotificationregardingLLBadmissionentrancetest2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "srmlet",
+      "name": "SRM Law Entrance Test",
+      "shortName": "SRMLET",
+      "examYear": 2027,
+      "conductingBody": "SRM Institute of Science and Technology",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://law.srmist.edu.in/",
+      "identitySource": "https://law.srmist.edu.in/LANDING-PAGES/LAW-UG/",
+      "purpose": "Law admissions through continuous centre-based examination appointments in the published window; other programme criteria apply. UG and LLM not split into separate exam identities.",
+      "aliases": [],
+      "additionalSources": [
+        "https://law.srmist.edu.in/LANDING-PAGES/LLM/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "SRM Institute of Science and Technology",
+          "programmes": "Integrated law and LLM programmes",
+          "sourceUrl": "https://law.srmist.edu.in/LANDING-PAGES/LAW-UG/"
+        }
+      ],
+      "events": [
+        {
+          "key": "test-window",
+          "event": "On-demand test availability window",
+          "date": "2027-01-05",
+          "sourceUrl": "https://law.srmist.edu.in/LANDING-PAGES/LAW-UG/",
+          "tentative": false,
+          "endDate": "2027-06-30"
+        }
+      ]
+    },
+    {
+      "slug": "atlas-law-aptitude",
+      "name": "ATLAS Law Aptitude Test",
+      "shortName": "ATLAS Law Aptitude Test",
+      "examYear": 2027,
+      "conductingBody": "ATLAS SkillTech University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://atlasuniversity.edu.in/",
+      "identitySource": "https://atlasuniversity.edu.in/schools/law/law-admissions",
+      "purpose": "Law-specific assessment for the integrated BBA LLB July 2027 intake; distinct from ATLAS design and business aptitude tests.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "bba-llb",
+          "name": "BBA LLB",
+          "level": "Integrated",
+          "sourceUrl": "https://atlasuniversity.edu.in/schools/law/law-admissions"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "ATLAS SkillTech University",
+          "programmes": "BBA LLB",
+          "sourceUrl": "https://atlasuniversity.edu.in/schools/law/law-admissions"
+        }
+      ],
+      "events": [
+        {
+          "key": "test-window",
+          "event": "Listed law aptitude test window",
+          "date": "2026-09-11",
+          "sourceUrl": "https://atlasuniversity.edu.in/schools/law/law-admissions",
+          "tentative": false,
+          "endDate": "2026-11-14"
+        }
+      ]
+    },
+    {
+      "slug": "atlas-business-aptitude",
+      "name": "ATLAS Aptitude Test",
+      "shortName": "ATLAS AAT",
+      "examYear": 2027,
+      "conductingBody": "ATLAS SkillTech University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://atlasuniversity.edu.in/",
+      "identitySource": "https://atlasuniversity.edu.in/schools/isme/admissions/postgraduate/admissions-mba-master-of-business-administration",
+      "purpose": "MBA admission aptitude test; undergraduate business aptitude variant also described as ATLAS Aptitude Test, grouped as one business exam family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://atlasuniversity.edu.in/schools/isme/admissions/undergraduate/admissions-bba-bachelor-of-business-administration"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://atlasuniversity.edu.in/schools/isme/admissions/postgraduate/admissions-mba-master-of-business-administration"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "ATLAS SkillTech University",
+          "programmes": "MBA and applicable business programmes",
+          "sourceUrl": "https://atlasuniversity.edu.in/schools/isme/admissions/postgraduate/admissions-mba-master-of-business-administration"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "atlas-technical-aptitude",
+      "name": "ATLAS Technical Aptitude Test",
+      "shortName": "ATLAS Technical Aptitude Test",
+      "examYear": 2027,
+      "conductingBody": "ATLAS SkillTech University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://atlasuniversity.edu.in/",
+      "identitySource": "https://atlasuniversity.edu.in/schools/isdi/admissions/undergraduate/b-tech",
+      "purpose": "Separately identified technical assessment for BTech applicants in the July 2027 intake, unlike design or law aptitude tests.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://atlasuniversity.edu.in/schools/isdi/admissions/undergraduate/b-tech"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "ATLAS SkillTech University",
+          "programmes": "BTech",
+          "sourceUrl": "https://atlasuniversity.edu.in/schools/isdi/admissions/undergraduate/b-tech"
+        }
+      ],
+      "events": [
+        {
+          "key": "test-window",
+          "event": "Listed technical aptitude test window",
+          "date": "2026-09-11",
+          "sourceUrl": "https://atlasuniversity.edu.in/schools/isdi/admissions/undergraduate/b-tech",
+          "tentative": false,
+          "endDate": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "slug": "vmls-vlat",
+      "name": "Vinayaka Mission’s Law Admissions Test",
+      "shortName": "VMLS VLAT",
+      "examYear": 2027,
+      "conductingBody": "Vinayaka Mission’s Law School",
+      "level": "University",
+      "category": "Law",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://vmls.edu.in/",
+      "identitySource": "https://vmls.edu.in/apply-now",
+      "purpose": "Online law entrance assessment for 2027 intake, including reading and reasoning skills. Test slots vary by applicant.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Vinayaka Mission’s Law School",
+          "programmes": "Law degree programmes",
+          "sourceUrl": "https://vmls.edu.in/apply-now"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "jio-jet",
+      "name": "Jio Institute Entrance Test",
+      "shortName": "Jio JET",
+      "examYear": 2027,
+      "conductingBody": "Jio Institute",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.jioinstitute.edu.in/",
+      "identitySource": "https://www.jioinstitute.edu.in/admissions/jio-institute-entrance-test-jet",
+      "purpose": "Postgraduate programme admission test alternative to accepted national/international scores; not Jain JET.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.jioinstitute.edu.in/admissions"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Jio Institute",
+          "programmes": "PGP programmes",
+          "sourceUrl": "https://www.jioinstitute.edu.in/admissions/jio-institute-entrance-test-jet"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "Online JET dates",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.jioinstitute.edu.in/admissions/jio-institute-entrance-test-jet",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "slug": "sjuet",
+      "name": "St Joseph’s University Entrance Test",
+      "shortName": "SJUET",
+      "examYear": 2027,
+      "conductingBody": "St Joseph’s University, Bengaluru",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.sju.edu.in/",
+      "identitySource": "https://www.sju.edu.in/important-dates",
+      "purpose": "Entrance assessment for programmes with specified entrance tests. Example dates below are programme-specific, not the universal test day.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St Joseph’s University, Bengaluru",
+          "programmes": "Applicable undergraduate and postgraduate programmes",
+          "sourceUrl": "https://www.sju.edu.in/important-dates"
+        }
+      ],
+      "events": [
+        {
+          "key": "ba-test",
+          "event": "BA English Journalism Psychology programme test",
+          "date": "2027-01-24",
+          "sourceUrl": "https://www.sju.edu.in/important-dates",
+          "tentative": false
+        },
+        {
+          "key": "msc-test",
+          "event": "MSc Counselling Psychology programme test",
+          "date": "2027-04-18",
+          "sourceUrl": "https://www.sju.edu.in/important-dates",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sjcc-entrance",
+      "name": "St Joseph’s College of Commerce Admission Entrance Tests",
+      "shortName": "SJCC Admission Tests",
+      "examYear": 2027,
+      "conductingBody": "St Joseph’s College of Commerce, Bengaluru",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.sjcc.edu.in/",
+      "identitySource": "https://www.sjcc.edu.in/admission_procedure.php",
+      "purpose": "Entrance examinations for applicable 2027–28 programmes; programme-specific SMAT, SCAT and SAT-Eng paper names grouped into one institution family. BCom regular and MCom merit-only applicants are not assumed to take an exam.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.sjcc.edu.in/bba_admission_procedure.php",
+        "https://www.sjcc.edu.in/ba_english_admission_procedure.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St Joseph’s College of Commerce, Bengaluru",
+          "programmes": "Applicable undergraduate programmes",
+          "sourceUrl": "https://www.sjcc.edu.in/admission_procedure.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "sage-see",
+      "name": "SAGE Entrance Examination",
+      "shortName": "SAGE SEE",
+      "examYear": 2027,
+      "conductingBody": "SAGE University Bhopal",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://sageuniversity.edu.in/",
+      "identitySource": "https://sageuniversity.edu.in/admission-procedure/",
+      "purpose": "UG/PG admission examination for specified university programmes, not SAGE scholarship-only assessment or separate campus identities.",
+      "aliases": [],
+      "additionalSources": [
+        "https://sageuniversity.edu.in/btech-mtech-admissions"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://sageuniversity.edu.in/admission-procedure/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "SAGE University Bhopal",
+          "programmes": "Applicable UG and PG programmes",
+          "sourceUrl": "https://sageuniversity.edu.in/admission-procedure/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "pdeu-sls-entrance",
+      "name": "Pandit Deendayal Energy University School of Liberal Studies Admission Aptitude Test",
+      "shortName": "PDEU SLS Aptitude Test",
+      "examYear": 2027,
+      "conductingBody": "Pandit Deendayal Energy University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.pdeu.ac.in/",
+      "identitySource": "https://www.pdeu.ac.in/admissions",
+      "purpose": "SLS admissions own aptitude screening alternative to eligible external test scores, distinct from School of Law LACE.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Pandit Deendayal Energy University",
+          "programmes": "School of Liberal Studies undergraduate programmes",
+          "sourceUrl": "https://www.pdeu.ac.in/admissions"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "svsu-nursing-entrance",
+      "name": "Shri Vishwakarma Skill University BSc Nursing Entrance Test",
+      "shortName": "SVSU Nursing Entrance",
+      "examYear": 2026,
+      "conductingBody": "Shri Vishwakarma Skill University",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://mail.svsu.ac.in/",
+      "identitySource": "https://mail.svsu.ac.in/wp-content/uploads/2026/11/Public%20Notice%20for%20Entrance%20Test-2026%20alongwith%20Syllabus.pdf#page=1",
+      "purpose": "November 2026 dedicated BSc Nursing entrance notified after earlier university NEET advisory; this notice does not extend to other proposed health programmes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.svsu.ac.in/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://mail.svsu.ac.in/wp-content/uploads/2026/11/Public%20Notice%20for%20Entrance%20Test-2026%20alongwith%20Syllabus.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Shri Vishwakarma Skill University",
+          "programmes": "BSc Nursing",
+          "sourceUrl": "https://mail.svsu.ac.in/wp-content/uploads/2026/11/Public%20Notice%20for%20Entrance%20Test-2026%20alongwith%20Syllabus.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "BSc Nursing entrance examination",
+          "date": "2026-11-13",
+          "sourceUrl": "https://mail.svsu.ac.in/wp-content/uploads/2026/11/Public%20Notice%20for%20Entrance%20Test-2026%20alongwith%20Syllabus.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

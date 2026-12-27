@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Tech. in Computer Science and Engineering",
+          "title": "B.Tech. in Computer Science and Engineering",
+          "unit": "IIT Delhi Hauz Khas, New Delhi",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026, institute code 104, standard programme code 4110; distinct from separately listed Abu Dhabi campus programmes.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile; JEE Advanced qualification and allocation conditions also apply.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=104",
+              "sha256": "46ac4e6fbfbb65d4d5e09c1b8e715099d2e5f720355d9e0cb4b769a865c1515c",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Portal programme structure: 142 graded credits +8 non-graded units. 24 basic science, 24 general engineering, 15 humanities, 57 department core, 13 department elective and 9 open. Selected course areas include data structures, computing architecture, systems, computation theory and machine learning.",
+          "curriculumSources": [
+            {
+              "url": "https://curriculum.iitd.ac.in/view_program.php?program_code=CS1",
+              "sha256": "7c0e69e6692d9dcda33bea14e145219a39b423cc727d68dd61110786b1f7dcb6",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://home.iitd.ac.in/uploads/UG%20Programme%20Rules/CoS-02025-26__UG-Programme-Rules__03-02-2026.pdf",
+              "sha256": "cc818a72f8a99b44bf85e7cf14dfb5738349b1ba584fbb2534ac7922241023dd",
+              "method": "pdf",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Official individual programme portal CS1 does not label year; 2025–26 UG rules independently confirm overall B.Tech range 142–155 +8 non-graded units. Do not infer a fixed exact 2027 curriculum. Previous July 2026 new-entry tuition circular not repeated."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. in Electrical Engineering",
+          "title": "B.Tech. in Electrical Engineering",
+          "unit": "IIT Delhi Hauz Khas, New Delhi",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026, institute code 104, standard programme code 4111; distinct from separately listed Abu Dhabi campus programmes.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile; JEE Advanced qualification and allocation conditions also apply.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=104",
+              "sha256": "46ac4e6fbfbb65d4d5e09c1b8e715099d2e5f720355d9e0cb4b769a865c1515c",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Portal programme structure: 148 graded credits +8 non-graded units. 24 basic science, 24 general engineering, 15 humanities, 2 sustainability, 62 department core, 12 department elective and 9 open. Selected areas include signals, circuit theory, control, electromagnetics and power systems.",
+          "curriculumSources": [
+            {
+              "url": "https://curriculum.iitd.ac.in/view_program.php?program_code=EE1",
+              "sha256": "14c5a1152a3d34186dc5e921aa93bbaa71e4a45597f39c7860d40a2da9c56d00",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://home.iitd.ac.in/uploads/UG%20Programme%20Rules/CoS-02025-26__UG-Programme-Rules__03-02-2026.pdf",
+              "sha256": "cc818a72f8a99b44bf85e7cf14dfb5738349b1ba584fbb2534ac7922241023dd",
+              "method": "pdf",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Official individual programme portal EE1 does not label year; 2025–26 UG rules independently confirm overall B.Tech range 142–155 +8 non-graded units. Do not infer a fixed exact 2027 curriculum. Previous July 2026 new-entry tuition circular not repeated."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. in Mechanical Engineering",
+          "title": "B.Tech. in Mechanical Engineering",
+          "unit": "IIT Delhi Hauz Khas, New Delhi",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026, institute code 104, standard programme code 4125; distinct from separately listed Abu Dhabi campus programmes.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile; JEE Advanced qualification and allocation conditions also apply.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=104",
+              "sha256": "46ac4e6fbfbb65d4d5e09c1b8e715099d2e5f720355d9e0cb4b769a865c1515c",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Portal programme structure: 154 graded credits +8 non-graded units. 24 basic science, 24 general engineering, 15 humanities, 64 departmental core, 18 department electives and 9 open. Selected areas include solid mechanics, thermodynamics, fluids, manufacturing and design.",
+          "curriculumSources": [
+            {
+              "url": "https://curriculum.iitd.ac.in/view_program.php?program_code=ME1",
+              "sha256": "cc1a00506fdb95dfcd63efad3ab829229cfdf94a90f4cf26982f4c64ef53f009",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://home.iitd.ac.in/uploads/UG%20Programme%20Rules/CoS-02025-26__UG-Programme-Rules__03-02-2026.pdf",
+              "sha256": "cc818a72f8a99b44bf85e7cf14dfb5738349b1ba584fbb2534ac7922241023dd",
+              "method": "pdf",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Official individual programme portal ME1 does not label year; 2025–26 UG rules independently confirm overall B.Tech range 142–155 +8 non-graded units. Do not infer a fixed exact 2027 curriculum. Previous July 2026 new-entry tuition circular not repeated."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "BHM fresh allotment and first-semester hostel charges",
+          "catalogueProgrammeNames": [
+            "B.Tech. in Computer Science and Engineering",
+            "B.Tech. in Electrical Engineering",
+            "B.Tech. in Mechanical Engineering"
+          ],
+          "scope": "IIT Delhi prospectus 2026–27, fresh allotment hostel charges and semester 1 old-hostel mess",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://home.iitd.ac.in/uploads/PROSPECTUS%202026-27.pdf",
+            "sha256": "a4791ff095de2605c228e967265fd1ebc7222055b5f11fc105b6a011fa4dc1a1",
+            "method": "pdf",
+            "pages": [
+              48,
+              49
+            ]
+          },
+          "fees": [
+            {
+              "label": "Seat allotment charge",
+              "amount": 7000,
+              "currency": "INR",
+              "basis": "One-time on each fresh allotment, nonrefundable"
+            },
+            {
+              "label": "Security deposit",
+              "amount": 15000,
+              "currency": "INR",
+              "basis": "One-time on fresh allotment, refundable"
+            },
+            {
+              "label": "Old-hostel mess charge",
+              "amount": 36000,
+              "currency": "INR",
+              "basis": "Tentative semester 1 2026–27, adjusted to actual expenditure"
+            }
+          ],
+          "note": "Separate from institute seat rent and academic tuition. Hostel cannot be guaranteed, and tentatively assessed mess charges may vary. New AC hostel charges are not mapped to these UG programmes."
+        },
+        {
+          "name": "Foreign undergraduate continuing fee components, semester 2",
+          "catalogueProgrammeNames": [
+            "B.Tech. in Computer Science and Engineering",
+            "B.Tech. in Electrical Engineering",
+            "B.Tech. in Mechanical Engineering"
+          ],
+          "scope": "3 December 2026 continuing-student circular: 2022–2026 entry foreign UG (standard B.Tech), second semester 2026–27; not new admission",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://academics.iitd.ac.in/wp-content/uploads/2026/12/Fees-Circular_2nd-Semester-2026-27.pdf",
+            "sha256": "2a8bab34e073b9ddd88bd74cd90e57032be950822778e2983824b472a0a9448f",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Foreign SAARC tuition",
+              "amount": 1000,
+              "currency": "USD",
+              "basis": "Semester 2, SAARC foreign entrants 2022–26, USD"
+            },
+            {
+              "label": "Foreign non-SAARC tuition",
+              "amount": 2000,
+              "currency": "USD",
+              "basis": "Semester 2, non-SAARC foreign entrants 2022–26, USD"
+            },
+            {
+              "label": "Foreign UG other charges",
+              "amount": 5750,
+              "currency": "INR",
+              "basis": "Semester 2, 2022–26 entry, explicit INR"
+            },
+            {
+              "label": "Foreign UG institute residence/hostel seat rent",
+              "amount": 8600,
+              "currency": "INR",
+              "basis": "Semester 2, 2022–26 entry, explicit INR; seat rent nonrefundable"
+            }
+          ],
+          "note": "Published mixed-currency components, not a converted total. Hostel-related mess/AC collected separately. Existing July first-semester fees not repeated; no later or 2027-entry price inferred."
+        }
+      ],
+      "feeReferences": [
+        {
+          "name": "Domestic continuing second-semester institute fee circular",
+          "catalogueProgrammeNames": [
+            "B.Tech. in Computer Science and Engineering",
+            "B.Tech. in Electrical Engineering",
+            "B.Tech. in Mechanical Engineering"
+          ],
+          "scope": "3 December 2026 circular, 2022–26 entry standard B.Tech continuing students",
+          "source": {
+            "url": "https://academics.iitd.ac.in/wp-content/uploads/2026/12/Fees-Circular_2nd-Semester-2026-27.pdf",
+            "sha256": "2a8bab34e073b9ddd88bd74cd90e57032be950822778e2983824b472a0a9448f",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "note": "Domestic table gives income-based tuition and total, but lacks a printed domestic currency unit. Source notes SC/ST/PwD tuition exemption and qualifying SC/ST seat-rent exemption. No numeric domestic tuition or total inferred from that table. See exact issuer circular for applicable fees."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-E-I-1074",
+        "name": "Indian Institute of Technology Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "ownership": "Government",
+        "website": "https://home.iitd.ac.in/",
+        "exactSourceMarker": "(IR-E-I-1074): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html."
+      }
+    }
+  ]
+}

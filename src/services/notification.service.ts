@@ -1,5 +1,4 @@
 import 'server-only';
-import type { FilterQuery } from 'mongoose';
 import {
     claimDueNotifications,
     createNotification,
@@ -10,15 +9,12 @@ import {
     markNotificationCancelled,
     markNotificationReadForUser,
     markNotificationSent,
-    notificationStateCounts,
-    paginateNotifications,
 } from '@/db/repositories/system.repository';
 import { isCurrentLeadFollowUpReminder } from '@/db/repositories/lead-follow-up-delivery.repository';
 import { notificationDeliveryDecision } from '@/lib/notification-preference-policy';
 import { appointmentConfirmationClaimTarget, isAppointmentNoticeEvent, type AppointmentDispatchTicket } from '@/lib/counselling/appointment-notice';
 import { claimAppointmentConfirmationNotice, resolveCurrentAppointmentNotice } from '@/db/repositories/appointment-notice.repository';
 import { findUserContact } from '@/db/repositories/user.repository';
-import { toPlain } from '@/db/repositories/base.repository';
 import { absoluteEmailUrl, renderEmailHtml } from '@/emails/layout';
 import { env } from '@/lib/env';
 import { processMailboxVerificationDeliveries } from '@/services/mailbox-verification.service';
@@ -27,7 +23,6 @@ import { processNewsletterConfirmations } from '@/services/newsletter.service';
 import { logger } from '@/lib/logger';
 import type { NotificationChannel } from '@/config/constants';
 import type { NotificationDoc } from '@/db/models/system.model';
-import type { Paginated } from '@/types/common';
 
 /* ------------------------------------------------------------------ *
  * Channel adapters
@@ -571,41 +566,6 @@ export async function processNotificationQueue(limit = 25): Promise<QueueCounts>
         sent: counts.sent + newsletter.sent + recovery.sent + mailbox.sent,
         failed: counts.failed + newsletter.failed + recovery.failed + mailbox.failed,
         cancelled: counts.cancelled + newsletter.cancelled + recovery.cancelled + mailbox.cancelled };
-}
-
-/* ------------------------------------------------------------------ *
- * Admin queue screen
- * ------------------------------------------------------------------ */
-
-export interface NotificationQueueQuery {
-    state?: string;
-    channel?: string;
-    page?: string;
-}
-
-export interface NotificationQueueData {
-    result: Paginated<NotificationDoc>;
-    counts: { _id: string; count: number }[];
-}
-
-/**
- * Filtered queue page plus the per-state totals rendered as filter chips.
- * Counts are unfiltered on purpose so the chips keep showing every state
- * even while one of them is selected.
- */
-export async function getNotificationQueue(
-    query: NotificationQueueQuery,
-): Promise<NotificationQueueData> {
-    const filter: FilterQuery<NotificationDoc> = {};
-    if (query.state) filter.state = query.state;
-    if (query.channel) filter.channel = query.channel;
-
-    const [result, counts] = await Promise.all([
-        paginateNotifications({ filter, page: Number(query.page) || 1, pageSize: 25 }),
-        notificationStateCounts(),
-    ]);
-
-    return { result: toPlain(result), counts };
 }
 
 export async function listUserNotifications(userId: string, limit = 20) {

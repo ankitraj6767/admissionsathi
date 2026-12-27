@@ -1,5 +1,77 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "AMSOM MBA Aptitude Test": [
+        "ahduni.edu.in"
+    ],
+    "AMSOM Economics Test": [
+        "ahduni.edu.in"
+    ],
+    "GMU Admission Test": [
+        "gmu.edu.in"
+    ],
+    "DPU AIE Test": [
+        "gbsrc.dpu.edu.in"
+    ],
+    "NBSAT": [
+        "nbs.edu.in",
+        "nbsat.nbs.edu.in"
+    ],
+    "MUMET": [
+        "www.mahindrauniversity.edu.in"
+    ],
+    "XIM XLET": [
+        "applyug.xim.edu.in",
+        "xim.edu.in"
+    ],
+    "XIM M-XLET": [
+        "apply.xim.edu.in"
+    ],
+    "XIM XEEE": [
+        "pgadmission.xim.edu.in"
+    ],
+    "XIM M-XLAT": [
+        "pgadmission.xim.edu.in"
+    ],
+    "CNLU ET": [
+        "www.cnlu.ac.in"
+    ],
+    "Kolhan LLB Entrance": [
+        "www.kolhanuniversity.ac.in"
+    ],
+    "SRMLET": [
+        "law.srmist.edu.in"
+    ],
+    "ATLAS Law Aptitude Test": [
+        "atlasuniversity.edu.in"
+    ],
+    "ATLAS AAT": [
+        "atlasuniversity.edu.in"
+    ],
+    "ATLAS Technical Aptitude Test": [
+        "atlasuniversity.edu.in"
+    ],
+    "VMLS VLAT": [
+        "vmls.edu.in"
+    ],
+    "Jio JET": [
+        "www.jioinstitute.edu.in"
+    ],
+    "SJUET": [
+        "www.sju.edu.in"
+    ],
+    "SJCC Admission Tests": [
+        "www.sjcc.edu.in"
+    ],
+    "SAGE SEE": [
+        "sageuniversity.edu.in"
+    ],
+    "PDEU SLS Aptitude Test": [
+        "www.pdeu.ac.in"
+    ],
+    "SVSU Nursing Entrance": [
+        "mail.svsu.ac.in",
+        "www.svsu.ac.in"
+    ],
     "IHBAS MCP Entrance": [
         "ihbas.delhi.gov.in"
     ],
@@ -1533,6 +1605,29 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "ahmedabad-amsom-mba-aptitude": "AMSOM MBA Aptitude Test",
+    "ahmedabad-amsom-economics-test": "AMSOM Economics Test",
+    "gmu-admission-test": "GMU Admission Test",
+    "dpu-aie-test": "DPU AIE Test",
+    "nbsat": "NBSAT",
+    "mahindra-mumet": "MUMET",
+    "xim-xlet": "XIM XLET",
+    "xim-mxlet": "XIM M-XLET",
+    "xim-xeee": "XIM XEEE",
+    "xim-mxlat": "XIM M-XLAT",
+    "cnlu-et": "CNLU ET",
+    "kolhan-llb-entrance": "Kolhan LLB Entrance",
+    "srmlet": "SRMLET",
+    "atlas-law-aptitude": "ATLAS Law Aptitude Test",
+    "atlas-business-aptitude": "ATLAS AAT",
+    "atlas-technical-aptitude": "ATLAS Technical Aptitude Test",
+    "vmls-vlat": "VMLS VLAT",
+    "jio-jet": "Jio JET",
+    "sjuet": "SJUET",
+    "sjcc-entrance": "SJCC Admission Tests",
+    "sage-see": "SAGE SEE",
+    "pdeu-sls-entrance": "PDEU SLS Aptitude Test",
+    "svsu-nursing-entrance": "SVSU Nursing Entrance",
     "ihbas-mcp-entrance": "IHBAS MCP Entrance",
     "aiish-baslp-entrance": "AIISH BASLP Entrance",
     "neigrihms-msc-nursing": "NEIGRIHMS MSc Nursing Test",

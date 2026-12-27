@@ -1,3 +1,4 @@
+import { getRankedCampusLibraryEvidenceCohort7, rankedCampusLibraryEvidenceCohort7ReviewedOn } from '@/lib/ranked-campus-library-evidence-cohort7';
 import { getRankedCampusLibraryEvidenceCohort6, rankedCampusLibraryEvidenceCohort6ReviewedOn } from '@/lib/ranked-campus-library-evidence-cohort6';
 import { getRankedCampusLibraryEvidenceCohort5, rankedCampusLibraryEvidenceCohort5ReviewedOn } from '@/lib/ranked-campus-library-evidence-cohort5';
 import { getRankedCampusLibraryEvidenceCohort4, rankedCampusLibraryEvidenceCohort4ReviewedOn } from '@/lib/ranked-campus-library-evidence-cohort4';
@@ -35,6 +36,7 @@ export default async function CollegeFacilitiesPage({
     const rankedCampusLibrary4 = getRankedCampusLibraryEvidenceCohort4(college);
     const rankedCampusLibrary5 = getRankedCampusLibraryEvidenceCohort5(college);
     const rankedCampusLibrary6 = getRankedCampusLibraryEvidenceCohort6(college);
+    const rankedCampusLibrary7 = getRankedCampusLibraryEvidenceCohort7(college);
     const hasResidenceSource = facilityEvidence?.items.some((item) => item.kind === 'residence');
 
     return (
@@ -53,7 +55,7 @@ export default async function CollegeFacilitiesPage({
                     </ul>
                 ) : facilityEvidence?.items.length ? (
                     <CampusFacilityEvidenceList evidence={facilityEvidence} />
-                ) : (rankedCampusServices.length || rankedCampusLibrary.length || rankedCampusLibrary4.length || rankedCampusLibrary5.length || rankedCampusLibrary6.length) ? (
+                ) : (rankedCampusServices.length || rankedCampusLibrary.length || rankedCampusLibrary4.length || rankedCampusLibrary5.length || rankedCampusLibrary6.length || rankedCampusLibrary7.length) ? (
                     <p className="text-[13px] text-ink-soft">Review the institution-issued campus information below.</p>
                 ) : (
                     <p className="text-[13px] text-ink-soft">Verified facility details are not published on this profile. Check the institution’s official website for campus facilities.</p>
@@ -65,6 +67,7 @@ export default async function CollegeFacilitiesPage({
             <RankedCampusServicesPanel rows={rankedCampusLibrary4} reviewedOn={rankedCampusLibraryEvidenceCohort4ReviewedOn} />
             <RankedCampusServicesPanel rows={rankedCampusLibrary5} reviewedOn={rankedCampusLibraryEvidenceCohort5ReviewedOn} />
             <RankedCampusServicesPanel rows={rankedCampusLibrary6} reviewedOn={rankedCampusLibraryEvidenceCohort6ReviewedOn} />
+            <RankedCampusServicesPanel rows={rankedCampusLibrary7} reviewedOn={rankedCampusLibraryEvidenceCohort7ReviewedOn} />
             <NonrankedStudentSupportReferencesPanel rows={getNonrankedStudentSupportReferences(college,'facility')} />
             <NirfAccessibilityPanel evidence={getNirfAccessibilityEvidence(college)} />
             <SectionCard title="Hostel & accommodation" icon="Home">
