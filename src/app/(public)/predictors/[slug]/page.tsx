@@ -36,7 +36,7 @@ export async function generateMetadata({
     });
 }
 
-/** These six public source tools do not use legacy datasets or collect scorecards. */
+/** These public source tools do not use legacy datasets or collect scorecards. */
 function VerifiedSourcePage({ entry }: { entry: VerifiedPredictorEntrypoint }) {
     return (
         <>
@@ -59,10 +59,12 @@ function VerifiedSourcePage({ entry }: { entry: VerifiedPredictorEntrypoint }) {
                     <p className="rounded-xl bg-navy-50 p-3 text-sm leading-relaxed text-navy-900">
                         Source-specific comparison, not an admission probability or a guarantee. No marks-to-rank conversion is implied.
                     </p>
+                    {entry.exam === "JEE Advanced" ? <p className="text-sm leading-relaxed text-ink-soft">The separate score–CRL planning range uses reviewed 2021–2026 aggregate score and rank evidence, conditional on CRL eligibility. It is not a conversion to a current rank, a category rank, or an IIT seat prediction.</p> : null}
                     <div className="flex flex-wrap items-center gap-3">
                         <Link href={entry.href} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-navy-700 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700">
                             Open official evidence tool
                         </Link>
+                        {entry.exam === "JEE Advanced" ? <Link href="/rank-evidence" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Separate JEE Advanced CRL planning range</Link> : null}
                         {entry.exam === "NEET UG" ? <Link href="/neet-ug-score-evidence" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">NTA historical score and rank bounds</Link> : null}
                         {entry.exam === "CLAT UG" ? <Link href="/clat-pg-historical-ranks" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">CLAT PG LL.M. historical ranks</Link> : null}
                         <Link href="/predictors" className="inline-flex min-h-11 items-center px-3 text-sm font-semibold text-navy-700 hover:underline">

@@ -1,5 +1,98 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "NEET MDS": [
+        "mcc.nic.in",
+        "www.natboard.edu.in"
+    ],
+    "NEET SS": [
+        "mcc.nic.in",
+        "www.natboard.edu.in"
+    ],
+    "DNB PDCET": [
+        "webdisk.natboard.edu.in",
+        "www.natboard.edu.in"
+    ],
+    "NBEMS FET": [
+        "webdisk.natboard.edu.in",
+        "www.natboard.edu.in"
+    ],
+    "NIPER JEE": [
+        "www.niper.gov.in"
+    ],
+    "IGRUA Entrance": [
+        "www.igrua.gov.in"
+    ],
+    "NFAT": [
+        "beta.nfsu.ac.in"
+    ],
+    "Jamia Hamdard MSc Nursing": [
+        "www.jamiahamdard.ac.in"
+    ],
+    "NIFTEM-K Entrance": [
+        "www.niftem.ac.in"
+    ],
+    "NIFTEM-T Entrance": [
+        "niftem-t.ac.in"
+    ],
+    "MGUG CET": [
+        "admission.mgug.ac.in"
+    ],
+    "RUAS AT": [
+        "www.msruas.ac.in"
+    ],
+    "IGNOU PGDRPC Entrance": [
+        "www.ignou.ac.in"
+    ],
+    "GJUST Entrance": [
+        "gjust.ac.in"
+    ],
+    "Nirma M.Pharm Entrance": [
+        "admissions.nirmauni.ac.in"
+    ],
+    "MMMUT MET": [
+        "mmmut.ac.in",
+        "www.mmmut.ac.in"
+    ],
+    "IIT Madras BS Qualifier": [
+        "study.iitm.ac.in"
+    ],
+    "IITG BSc Qualifier": [
+        "iitg.ac.in",
+        "www.iitg.ac.in"
+    ],
+    "MGMU DAT": [
+        "admissions.mgmu.ac.in"
+    ],
+    "MGMU CET": [
+        "www.mgmu.ac.in"
+    ],
+    "DPU iDAT": [
+        "schoolofdesign.dpu.edu.in"
+    ],
+    "ATLAS ISDI DAT": [
+        "www.atlasuniversity.edu.in"
+    ],
+    "NU-DET": [
+        "design.nirmauni.ac.in"
+    ],
+    "VIT DAT": [
+        "admissions.vit.ac.in"
+    ],
+    "PERA CET": [
+        "education.somaiya.edu",
+        "www.peracet.in"
+    ],
+    "MYRA MET": [
+        "myra.ac.in"
+    ],
+    "GAAT": [
+        "admissions.gim.ac.in",
+        "gim.ac.in"
+    ],
+    "SVUET": [
+        "admission.somaiya.edu",
+        "svu-files.somaiya.edu"
+    ],
     "MP PBBSc/MSc Nursing": [
         "esb.mp.gov.in"
     ],
@@ -1112,6 +1205,34 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "neet-mds": "NEET MDS",
+    "neet-ss": "NEET SS",
+    "dnb-pdcet": "DNB PDCET",
+    "nbems-fet": "NBEMS FET",
+    "niper-jee": "NIPER JEE",
+    "igrua-entrance": "IGRUA Entrance",
+    "nfsu-nfat": "NFAT",
+    "jamia-hamdard-msc-nursing": "Jamia Hamdard MSc Nursing",
+    "niftem-k-entrance": "NIFTEM-K Entrance",
+    "niftem-t-entrance": "NIFTEM-T Entrance",
+    "mgug-cet": "MGUG CET",
+    "ruas-at": "RUAS AT",
+    "ignou-pgdrpc-entrance": "IGNOU PGDRPC Entrance",
+    "gjust-entrance": "GJUST Entrance",
+    "nirma-mpharm-entrance": "Nirma M.Pharm Entrance",
+    "mmmut-met": "MMMUT MET",
+    "iit-madras-bs-qualifier": "IIT Madras BS Qualifier",
+    "iit-guwahati-bsc-qualifier": "IITG BSc Qualifier",
+    "mgm-dat": "MGMU DAT",
+    "mgmu-cet": "MGMU CET",
+    "dpu-idat": "DPU iDAT",
+    "atlas-isdi-dat": "ATLAS ISDI DAT",
+    "nirma-nudet": "NU-DET",
+    "vit-dat": "VIT DAT",
+    "pera-cet": "PERA CET",
+    "myra-met": "MYRA MET",
+    "gim-gaat": "GAAT",
+    "somaiya-svuet": "SVUET",
     "mp-postbasic-msc-nursing-selection": "MP PBBSc/MSc Nursing",
     "mp-anmtst": "MP ANMTST",
     "gndu-entrance": "GNDU Entrance",

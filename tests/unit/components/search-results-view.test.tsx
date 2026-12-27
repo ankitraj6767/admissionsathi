@@ -3,8 +3,9 @@ import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { SearchResultsView, SearchScopeNavigation } from '@/components/search/search-results-view';
 import type { SearchResponse } from '@/services/search.service';
+import { publicPrefetchMode } from '@/lib/public-link-prefetch';
 vi.mock('@/components/ui/intent-link', () => ({
-    IntentLink: ({children,href,...props}: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href} {...props}>{children}</a>,
+    IntentLink: ({children,href,...props}: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href} {...props} data-intent-link="true">{children}</a>,
 }));
 const empty = {term:'IIT Delhi',groups:[],total:0,tookMs:10};
 const examples = ['IIT Delhi','IIM Bangalore','B.Tech','NEET UG'];
@@ -56,6 +57,7 @@ describe('search results view', () => {
         const nav = screen.getByRole('navigation', {name:'Jump to displayed result groups'});
         expect(within(nav).getByRole('link',{name:'Editorial suggestions 1'})).toHaveAttribute('href','#search-results-group-0');
         expect(within(nav).getByRole('link',{name:'Colleges 2'})).toHaveAttribute('href','#search-results-group-1');
+        for(const link of within(nav).getAllByRole('link')){expect(link).toHaveAttribute('data-intent-link','true');expect(publicPrefetchMode(link.getAttribute('href'))).toBe('none');}
         expect(screen.getByRole('link',{name:'Search only colleges'})).toHaveAttribute('href','/search?q=JEE+Main&type=college');
         expect(screen.getByRole('link',{name:'JoSAA historical ranks'})).toHaveAttribute('href','/josaa-cutoffs');
     });

@@ -1,0 +1,959 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Official admission exam identities cohort 12; national specialist medical, pharmacy, vocational, postgraduate and design pathways.",
+  "notes": [
+    "NEET-MDS, NEET-SS, PDCET and FET represented with query-free official admission-counselling evidence; no query-bearing NBEMS notice storage or unpinned date. FET retains admission-session year 2025, not calendar-year relabel.",
+    "NIPER correction schedule has inconsistent year and is omitted. NFAT retains historical 2025 dates, not a current admission route claim.",
+    "IIT Madras regular-entry BS qualification grouped across programmes. MGMU design and general entrance explicitly separate. PERA and SVUET sessions grouped. No inferred availability or dates of exams from application dates."
+  ],
+  "exams": [
+    {
+      "slug": "neet-mds",
+      "name": "National Eligibility cum Entrance Test for Master in Dental Surgery",
+      "shortName": "NEET MDS",
+      "examYear": 2026,
+      "conductingBody": "National Board of Examinations in Medical Sciences",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.natboard.edu.in/",
+      "identitySource": "https://mcc.nic.in/mds-counselling/",
+      "purpose": "Government MCC 2026 counselling archive identifies NEET MDS admission. Issuer NBEMS exam overview is query-bearing; this reviewed record uses query-free official counselling and archive evidence. No unsupported exam-day entry.",
+      "aliases": [],
+      "additionalSources": [
+        "https://mcc.nic.in/archive-mds/",
+        "https://www.natboard.edu.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Board of Examinations in Medical Sciences",
+          "programmes": "Applicable MDS programmes",
+          "sourceUrl": "https://mcc.nic.in/mds-counselling/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "neet-ss",
+      "name": "National Eligibility cum Entrance Test for Super Specialty",
+      "shortName": "NEET SS",
+      "examYear": 2025,
+      "conductingBody": "National Board of Examinations in Medical Sciences",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.natboard.edu.in/",
+      "identitySource": "https://mcc.nic.in/super-speciality-counselling/",
+      "purpose": "Official MCC counselling archive identifies 2025 NEET SS session. Historical exam, not current 2026 test schedule; INI routes are separate.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.natboard.edu.in/",
+        "https://mcc.nic.in/about-department/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Board of Examinations in Medical Sciences",
+          "programmes": "Applicable DM/MCh and DrNB super-specialty programmes",
+          "sourceUrl": "https://mcc.nic.in/super-speciality-counselling/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dnb-pdcet",
+      "name": "Diplomate of National Board Post Diploma Centralized Entrance Test",
+      "shortName": "DNB PDCET",
+      "examYear": 2026,
+      "conductingBody": "National Board of Examinations in Medical Sciences",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.natboard.edu.in/",
+      "identitySource": "https://webdisk.natboard.edu.in/natboard-data/publicnotice/Notice_202607087669.pdf#page=5",
+      "purpose": "2026 official NBEMS public notice references PDCET 2026 information bulletin and post diploma DNB admission counselling. No exact entrance date on this query-free source.",
+      "aliases": [],
+      "additionalSources": [
+        "https://webdisk.natboard.edu.in/natboard-data/publicnotice/Notice_202612081444.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Board of Examinations in Medical Sciences",
+          "programmes": "Applicable post-diploma DNB broad-specialty programmes",
+          "sourceUrl": "https://webdisk.natboard.edu.in/natboard-data/publicnotice/Notice_202607087669.pdf#page=5"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nbems-fet",
+      "name": "Fellowship Entrance Test",
+      "shortName": "NBEMS FET",
+      "examYear": 2025,
+      "conductingBody": "National Board of Examinations in Medical Sciences",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.natboard.edu.in/",
+      "identitySource": "https://webdisk.natboard.edu.in/natboard-data/publicnotice/Notice_202608181395.pdf#page=2",
+      "purpose": "Official 2025 FET admission-session counselling notice for international students; issuer overview identifies FNB/FNB-PD admission. One family across domestic and international pathways; no exit exams or inferred calendar year dates.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.natboard.edu.in/deptnotice"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Board of Examinations in Medical Sciences",
+          "programmes": "Notified fellowship programmes",
+          "sourceUrl": "https://webdisk.natboard.edu.in/natboard-data/publicnotice/Notice_202608181395.pdf#page=2"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "niper-jee",
+      "name": "National Institute of Pharmaceutical Education and Research Joint Entrance Examination",
+      "shortName": "NIPER JEE",
+      "examYear": 2026,
+      "conductingBody": "National Institute of Pharmaceutical Education and Research Mohali",
+      "level": "National",
+      "category": "Pharmacy",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.niper.gov.in/",
+      "identitySource": "https://www.niper.gov.in/niperjee2026/dates",
+      "purpose": "2026 official revised dates for Masters and PhD NIPER JEE. Common identity across institutes and papers. Correction table contains inconsistent year, so that interval omitted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.niper.gov.in/niperjee2026/",
+        "https://www.niper.gov.in/niperjee2026/include/Masters_Brochure.pdf#page=36"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Pharmaceutical Education and Research Mohali",
+          "programmes": "Notified Masters and PhD pharmaceutical programmes",
+          "sourceUrl": "https://www.niper.gov.in/niperjee2026/dates"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Extended application deadline",
+          "date": "2026-05-23T23:50:00+05:30",
+          "sourceUrl": "https://www.niper.gov.in/niperjee2026/dates",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "CBT as announced",
+          "date": "2026-06-13",
+          "sourceUrl": "https://www.niper.gov.in/niperjee2026/dates",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "igrua-entrance",
+      "name": "Indira Gandhi Rashtriya Uran Akademi Entrance Examination",
+      "shortName": "IGRUA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Indira Gandhi Rashtriya Uran Akademi",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.igrua.gov.in/",
+      "identitySource": "https://www.igrua.gov.in/igrua-entrance",
+      "purpose": "Official 2026 entrance instructions for professional flying-training admission, not employment selection. Main and clash-date alternative counted as one exam.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.igrua.gov.in/sites/default/files/2026-02/Advertisement%20CPL.pdf#page=1",
+        "https://www.igrua.gov.in/selection-procedure"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indira Gandhi Rashtriya Uran Akademi",
+          "programmes": "Notified commercial pilot training programmes",
+          "sourceUrl": "https://www.igrua.gov.in/igrua-entrance"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Main examination as announced",
+          "date": "2026-05-03",
+          "sourceUrl": "https://www.igrua.gov.in/igrua-entrance",
+          "tentative": false
+        },
+        {
+          "key": "alternative",
+          "event": "Alternative offline examination for eligible exam-clash candidates",
+          "date": "2026-05-04T14:00:00+05:30",
+          "sourceUrl": "https://www.igrua.gov.in/igrua-entrance",
+          "tentative": false,
+          "endDate": "2026-05-04T17:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "nfsu-nfat",
+      "name": "National Forensic Admission Test",
+      "shortName": "NFAT",
+      "examYear": 2025,
+      "conductingBody": "National Forensic Sciences University",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://beta.nfsu.ac.in/",
+      "identitySource": "https://beta.nfsu.ac.in/data/pdfs/admission/Message%20-%2013.06.2025.pdf#page=1",
+      "purpose": "Historical 2025 issuer revised notice specifies exam on June 28–29, superseding earlier schedule. No inference that the exam continues in 2026/27.",
+      "aliases": [],
+      "additionalSources": [
+        "https://beta.nfsu.ac.in/data/pdfs/admission/Programme%20Details.pdf#page=13"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Forensic Sciences University",
+          "programmes": "Applicable notified forensic programmes",
+          "sourceUrl": "https://beta.nfsu.ac.in/data/pdfs/admission/Message%20-%2013.06.2025.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Revised examination days",
+          "date": "2025-06-28",
+          "sourceUrl": "https://beta.nfsu.ac.in/data/pdfs/admission/Message%20-%2013.06.2025.pdf#page=1",
+          "tentative": false,
+          "endDate": "2025-06-29"
+        }
+      ]
+    },
+    {
+      "slug": "jamia-hamdard-msc-nursing",
+      "name": "Jamia Hamdard MSc Nursing Entrance Test",
+      "shortName": "Jamia Hamdard MSc Nursing",
+      "examYear": 2026,
+      "conductingBody": "Jamia Hamdard",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.jamiahamdard.ac.in/",
+      "identitySource": "https://www.jamiahamdard.ac.in/uploads/files/M_Sc__Nursing_revised_notice.pdf#page=1",
+      "purpose": "Official revised 2026–27 M.Sc Nursing admissions entrance notice specifies test. No current 2027 schedule inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-sc-nursing",
+          "name": "M.Sc Nursing",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.jamiahamdard.ac.in/uploads/files/M_Sc__Nursing_revised_notice.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Jamia Hamdard",
+          "programmes": "M.Sc Nursing",
+          "sourceUrl": "https://www.jamiahamdard.ac.in/uploads/files/M_Sc__Nursing_revised_notice.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "niftem-k-entrance",
+      "name": "NIFTEM Kundli Admission Entrance Examination",
+      "shortName": "NIFTEM-K Entrance",
+      "examYear": 2026,
+      "conductingBody": "National Institute of Food Technology Entrepreneurship and Management Kundli",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.niftem.ac.in/",
+      "identitySource": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf#page=22",
+      "purpose": "2026–27 prospectus identifies internal entrance for applicable M.Tech and PhD routes (national fellowship/GATE exceptions); grouped in one institute family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf#page=22"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Food Technology Entrepreneurship and Management Kundli",
+          "programmes": "Applicable M.Tech and doctoral programmes",
+          "sourceUrl": "https://www.niftem.ac.in/storage/admissions/9dPSTnmteV0rn7iEtqmD2AtmY8Q1De1N7u28KgCB.pdf#page=22"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "niftem-t-entrance",
+      "name": "NIFTEM Thanjavur Admission Entrance Examination",
+      "shortName": "NIFTEM-T Entrance",
+      "examYear": 2026,
+      "conductingBody": "National Institute of Food Technology Entrepreneurship and Management Thanjavur",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://niftem-t.ac.in/",
+      "identitySource": "https://niftem-t.ac.in/docs/wspro2627.pdf#page=15",
+      "purpose": "2026–27 official winter-session prospectus names institute entrance examination. Distinct institution from Kundli, grouped across papers.",
+      "aliases": [],
+      "additionalSources": [
+        "https://niftem-t.ac.in/docs/Pattern%20of%20Entrance%20Examination%202025-26.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Food Technology Entrepreneurship and Management Thanjavur",
+          "programmes": "Applicable food technology M.Tech and PhD programmes",
+          "sourceUrl": "https://niftem-t.ac.in/docs/wspro2627.pdf#page=15"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "mgug-cet",
+      "name": "Mahayogi Gorakhnath University Combined Entrance Test",
+      "shortName": "MGUG CET",
+      "examYear": 2026,
+      "conductingBody": "Mahayogi Gorakhnath University Gorakhpur",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://admission.mgug.ac.in/",
+      "identitySource": "https://admission.mgug.ac.in/doc/prospectus_2026_27.pdf#page=8",
+      "purpose": "Official 2026–27 prospectus names combined entrance test for notified nursing/paramedical admission. Do not assume universal test for all courses.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mahayogi Gorakhnath University Gorakhpur",
+          "programmes": "Applicable nursing and allied health programmes",
+          "sourceUrl": "https://admission.mgug.ac.in/doc/prospectus_2026_27.pdf#page=8"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ruas-at",
+      "name": "Ramaiah University of Applied Sciences Admission Test",
+      "shortName": "RUAS AT",
+      "examYear": 2026,
+      "conductingBody": "Ramaiah University of Applied Sciences",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.msruas.ac.in/",
+      "identitySource": "https://www.msruas.ac.in/admissions/admission-process",
+      "purpose": "Official 2026 admissions process identifies RUAS AT and alternative entrance scores for applicable programmes. One family across disciplines.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.msruas.ac.in/admissions/ruas-at"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Ramaiah University of Applied Sciences",
+          "programmes": "Applicable notified UG and PG programmes",
+          "sourceUrl": "https://www.msruas.ac.in/admissions/admission-process"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ignou-pgdrpc-entrance",
+      "name": "IGNOU Post Graduate Diploma in Rehabilitation Psychology Entrance Test",
+      "shortName": "IGNOU PGDRPC Entrance",
+      "examYear": 2026,
+      "conductingBody": "Indira Gandhi National Open University",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ignou.ac.in/",
+      "identitySource": "https://www.ignou.ac.in/viewFile/SED/notification/PGDRPC-Notification.pdf#page=1",
+      "purpose": "Official answer-key notice identifies actual March 2026 entrance date and deadline for challenges. Separate PG diploma family from IGNOU B.Ed and nursing.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Entrance test held",
+          "date": "2026-03-29",
+          "sourceUrl": "https://www.ignou.ac.in/viewFile/SED/notification/PGDRPC-Notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "challenge",
+          "event": "Answer-key query deadline",
+          "date": "2026-04-26T18:00:00+05:30",
+          "sourceUrl": "https://www.ignou.ac.in/viewFile/SED/notification/PGDRPC-Notification.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gjust-entrance",
+      "name": "Guru Jambheshwar University of Science and Technology Entrance Test",
+      "shortName": "GJUST Entrance",
+      "examYear": 2026,
+      "conductingBody": "Guru Jambheshwar University of Science and Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://gjust.ac.in/",
+      "identitySource": "https://gjust.ac.in/portal/upload/University_prospects_final_05May2026_18-36-19-48.pdf#page=103",
+      "purpose": "Official 2026–27 prospectus specifies university entrance for programmes where prescribed; merit or national-score routes differ. One family across disciplines.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Guru Jambheshwar University of Science and Technology",
+          "programmes": "Applicable university teaching department programmes",
+          "sourceUrl": "https://gjust.ac.in/portal/upload/University_prospects_final_05May2026_18-36-19-48.pdf#page=103"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nirma-mpharm-entrance",
+      "name": "Nirma University M.Pharm Entrance Test",
+      "shortName": "Nirma M.Pharm Entrance",
+      "examYear": 2026,
+      "conductingBody": "Nirma University Institute of Pharmacy",
+      "level": "University",
+      "category": "Pharmacy",
+      "mode": [],
+      "officialWebsite": "https://admissions.nirmauni.ac.in/",
+      "identitySource": "https://admissions.nirmauni.ac.in/mpharm.html",
+      "purpose": "Official 2026 M.Pharm page identifies national-level MCQ-based institute entrance alternative to GPAT for specified seats. No universal eligibility promise.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-pharma",
+          "name": "Master of Pharmacy (M.Pharm)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://admissions.nirmauni.ac.in/mpharm.html"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Nirma University Institute of Pharmacy",
+          "programmes": "M.Pharm",
+          "sourceUrl": "https://admissions.nirmauni.ac.in/mpharm.html"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "mmmut-met",
+      "name": "Malaviya Entrance Test",
+      "shortName": "MMMUT MET",
+      "examYear": 2026,
+      "conductingBody": "Madan Mohan Malaviya University of Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://mmmut.ac.in/",
+      "identitySource": "https://mmmut.ac.in/pdf/PGAdmissionBrochure-2026-27.pdf#page=12",
+      "purpose": "2026 PG brochure and spot admission notice identify institute MET where applicable, distinct from Manipal MET and management tests.",
+      "aliases": [],
+      "additionalSources": [
+        "https://mmmut.ac.in/pdf/PGSpotAdmissions13July2026.pdf#page=2",
+        "https://www.mmmut.ac.in/A_PG"
+      ],
+      "courseLinks": [
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://mmmut.ac.in/pdf/PGAdmissionBrochure-2026-27.pdf#page=12"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Madan Mohan Malaviya University of Technology",
+          "programmes": "Applicable notified M.Tech and PG spot admission programmes",
+          "sourceUrl": "https://mmmut.ac.in/pdf/PGAdmissionBrochure-2026-27.pdf#page=12"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iit-madras-bs-qualifier",
+      "name": "IIT Madras Online BS Qualifier Examination",
+      "shortName": "IIT Madras BS Qualifier",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Technology Madras",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://study.iitm.ac.in/",
+      "identitySource": "https://study.iitm.ac.in/ds/admissions.html",
+      "purpose": "IIT Madras official foundation-entry qualifier documented for online BS programmes; grouped across DS, electronic systems and management pathways rather than counted by programme. JEE-based exceptions may apply.",
+      "aliases": [],
+      "additionalSources": [
+        "https://study.iitm.ac.in/es/admissions.html",
+        "https://study.iitm.ac.in/mg/admissions.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Technology Madras",
+          "programmes": "Applicable online BS degree programme qualifiers",
+          "sourceUrl": "https://study.iitm.ac.in/ds/admissions.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "jan-apply",
+          "event": "January term Data Science qualifier application deadline",
+          "date": "2027-01-29",
+          "sourceUrl": "https://study.iitm.ac.in/ds/admissions.html",
+          "tentative": false
+        },
+        {
+          "key": "may-apply",
+          "event": "May term Data Science qualifier application deadline",
+          "date": "2027-05-30",
+          "sourceUrl": "https://study.iitm.ac.in/ds/admissions.html",
+          "tentative": false
+        },
+        {
+          "key": "sep-apply",
+          "event": "September term Data Science qualifier application deadline",
+          "date": "2027-09-26",
+          "sourceUrl": "https://study.iitm.ac.in/ds/admissions.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iit-guwahati-bsc-qualifier",
+      "name": "IIT Guwahati Online BSc Data Science and AI Qualifier Test",
+      "shortName": "IITG BSc Qualifier",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Technology Guwahati",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.iitg.ac.in/",
+      "identitySource": "https://www.iitg.ac.in/oes/odp/bsc/",
+      "purpose": "Institute online degree admission qualifier for candidates not eligible for JEE Advanced direct route. Current term notices distinct from the test day.",
+      "aliases": [],
+      "additionalSources": [
+        "https://iitg.ac.in/oes/",
+        "https://www.iitg.ac.in/oes/notification.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Technology Guwahati",
+          "programmes": "Online BSc Honours Data Science and Artificial Intelligence",
+          "sourceUrl": "https://www.iitg.ac.in/oes/odp/bsc/"
+        }
+      ],
+      "events": [
+        {
+          "key": "may-apply",
+          "event": "May cohort online BSc application deadline as listed",
+          "date": "2027-02-01",
+          "sourceUrl": "https://iitg.ac.in/oes/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mgm-dat",
+      "name": "MGM University Design Aptitude Test",
+      "shortName": "MGMU DAT",
+      "examYear": 2027,
+      "conductingBody": "MGM University Leonardo Da Vinci School of Design",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://admissions.mgmu.ac.in/",
+      "identitySource": "https://admissions.mgmu.ac.in/lsod/",
+      "purpose": "Official 2027–28 dedicated design admission test explicitly distinct from general MGMU CET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://admissions.mgmu.ac.in/lsod/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "MGM University Leonardo Da Vinci School of Design",
+          "programmes": "B.Des and M.Des",
+          "sourceUrl": "https://admissions.mgmu.ac.in/lsod/"
+        }
+      ],
+      "events": [
+        {
+          "key": "opening",
+          "event": "Application opening",
+          "date": "2026-12-14",
+          "sourceUrl": "https://admissions.mgmu.ac.in/lsod/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Design aptitude test",
+          "date": "2027-04-17",
+          "sourceUrl": "https://admissions.mgmu.ac.in/lsod/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mgmu-cet",
+      "name": "MGM University Common Entrance Test",
+      "shortName": "MGMU CET",
+      "examYear": 2027,
+      "conductingBody": "MGM University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.mgmu.ac.in/",
+      "identitySource": "https://www.mgmu.ac.in/admissions/",
+      "purpose": "Official 2027–28 admission page names MGMU CET; separate dedicated design DAT and national scores apply in specified programme pathways.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.mgmu.ac.in/how-to-apply"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "MGM University",
+          "programmes": "Applicable notified UG, PG and diploma programmes",
+          "sourceUrl": "https://www.mgmu.ac.in/admissions/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dpu-idat",
+      "name": "DPU All India Design Aptitude Test",
+      "shortName": "DPU iDAT",
+      "examYear": 2027,
+      "conductingBody": "Dr D Y Patil DPU School of Design",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://schoolofdesign.dpu.edu.in/",
+      "identitySource": "https://schoolofdesign.dpu.edu.in/admissions",
+      "purpose": "Official 2027 admission page names DPU design aptitude test and documents specific B.Des test pattern. No exam day inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://schoolofdesign.dpu.edu.in/admissions"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Dr D Y Patil DPU School of Design",
+          "programmes": "Applicable B.Des programmes",
+          "sourceUrl": "https://schoolofdesign.dpu.edu.in/admissions"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "atlas-isdi-dat",
+      "name": "ATLAS ISDI Design Aptitude Test",
+      "shortName": "ATLAS ISDI DAT",
+      "examYear": 2027,
+      "conductingBody": "ATLAS SkillTech University ISDI",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.atlasuniversity.edu.in/",
+      "identitySource": "https://www.atlasuniversity.edu.in/schools/isdi/admissions/undergraduate/b-des",
+      "purpose": "Official July 2027 B.Des admission cycle calendar identifies DAT and portfolio windows; rounds are not distinct exam families.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.atlasuniversity.edu.in/schools/isdi/admissions/undergraduate/b-des"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "ATLAS SkillTech University ISDI",
+          "programmes": "B.Des",
+          "sourceUrl": "https://www.atlasuniversity.edu.in/schools/isdi/admissions/undergraduate/b-des"
+        }
+      ],
+      "events": [
+        {
+          "key": "first-dat",
+          "event": "Design test and portfolio first window",
+          "date": "2026-09-11",
+          "sourceUrl": "https://www.atlasuniversity.edu.in/schools/isdi/admissions/undergraduate/b-des",
+          "tentative": false,
+          "endDate": "2026-11-05"
+        },
+        {
+          "key": "second-dat",
+          "event": "Design test and portfolio second window",
+          "date": "2026-11-06",
+          "sourceUrl": "https://www.atlasuniversity.edu.in/schools/isdi/admissions/undergraduate/b-des",
+          "tentative": false,
+          "endDate": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "slug": "nirma-nudet",
+      "name": "Nirma University Design Entrance Test",
+      "shortName": "NU-DET",
+      "examYear": 2027,
+      "conductingBody": "Nirma University Institute of Design",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://design.nirmauni.ac.in/",
+      "identitySource": "https://design.nirmauni.ac.in/admission-aid/under-graduate/b-des-admission/",
+      "purpose": "Official 2027 design admission identifies NU-DET, with UCEED route; combined test components not separate identities.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://design.nirmauni.ac.in/admission-aid/under-graduate/b-des-admission/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Nirma University Institute of Design",
+          "programmes": "B.Des",
+          "sourceUrl": "https://design.nirmauni.ac.in/admission-aid/under-graduate/b-des-admission/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "vit-dat",
+      "name": "VIT Design Aptitude Test",
+      "shortName": "VIT DAT",
+      "examYear": 2027,
+      "conductingBody": "Vellore Institute of Technology",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://admissions.vit.ac.in/",
+      "identitySource": "https://admissions.vit.ac.in/bdes-2027-applications/login",
+      "purpose": "Official 2027–28 public admission information names VIT DAT written design test distinct from VITEEE, with UCEED alternate score.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://admissions.vit.ac.in/bdes-2027-applications/login"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Vellore Institute of Technology",
+          "programmes": "B.Des",
+          "sourceUrl": "https://admissions.vit.ac.in/bdes-2027-applications/login"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "pera-cet",
+      "name": "Preeminent Education and Research Association Common Entrance Test",
+      "shortName": "PERA CET",
+      "examYear": 2026,
+      "conductingBody": "Preeminent Education and Research Association Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.peracet.in/",
+      "identitySource": "https://www.peracet.in/peracet-schedule",
+      "purpose": "Official 2026 association schedule, one common admissions test for member universities; no 2027 dates inferred. Exam days as listed.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.peracet.in/pera-cet-guidelines",
+        "https://education.somaiya.edu/en/admission/undergraduate"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Preeminent Education and Research Association Pune",
+          "programmes": "Applicable member-institution UG and PG programmes",
+          "sourceUrl": "https://www.peracet.in/peracet-schedule"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled examination days",
+          "date": "2026-07-14",
+          "sourceUrl": "https://www.peracet.in/peracet-schedule",
+          "tentative": false,
+          "endDate": "2026-07-16"
+        }
+      ]
+    },
+    {
+      "slug": "myra-met",
+      "name": "MYRA School of Business Entrance Test",
+      "shortName": "MYRA MET",
+      "examYear": 2027,
+      "conductingBody": "MYRA School of Business",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://myra.ac.in/",
+      "identitySource": "https://myra.ac.in/admission-process/",
+      "purpose": "Official 2027 PGDM selection process allows MSB’s own entrance test as alternative to external management exam scores. Distinct from Manipal and Malaviya MET.",
+      "aliases": [],
+      "additionalSources": [
+        "https://myra.ac.in/pgdm/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "MYRA School of Business",
+          "programmes": "PGDM",
+          "sourceUrl": "https://myra.ac.in/admission-process/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "gim-gaat",
+      "name": "GIM Analytics Aptitude Test",
+      "shortName": "GAAT",
+      "examYear": 2027,
+      "conductingBody": "Goa Institute of Management",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://gim.ac.in/",
+      "identitySource": "https://gim.ac.in/admission/overview",
+      "purpose": "Official 2027 PGDM Big Data Analytics route requires GAAT in addition to applicable external score. Not a universal GIM admission requirement.",
+      "aliases": [],
+      "additionalSources": [
+        "https://gim.ac.in/admission/admission-process/pgdm-bda",
+        "https://admissions.gim.ac.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Goa Institute of Management",
+          "programmes": "PGDM Big Data Analytics",
+          "sourceUrl": "https://gim.ac.in/admission/overview"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "GAAT examination",
+          "date": "2027-01-31",
+          "sourceUrl": "https://gim.ac.in/admission/overview",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "somaiya-svuet",
+      "name": "Somaiya Vidyavihar University Entrance Test",
+      "shortName": "SVUET",
+      "examYear": 2026,
+      "conductingBody": "Somaiya Vidyavihar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://admission.somaiya.edu/",
+      "identitySource": "https://admission.somaiya.edu/",
+      "purpose": "Official 2026 admissions portal lists multiple dates of one internet-proctored SVUET exam across programmes. No 2027 recurrence dates inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://svu-files.somaiya.edu/Admission-Brochure-2026-27/SSBAS-Brochure-2026.pdf#page=18"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Somaiya Vidyavihar University",
+          "programmes": "Applicable notified UG programmes",
+          "sourceUrl": "https://admission.somaiya.edu/"
+        }
+      ],
+      "events": [
+        {
+          "key": "april",
+          "event": "April test day",
+          "date": "2026-04-18",
+          "sourceUrl": "https://admission.somaiya.edu/",
+          "tentative": false
+        },
+        {
+          "key": "may-first",
+          "event": "May first listed test day",
+          "date": "2026-05-03",
+          "sourceUrl": "https://admission.somaiya.edu/",
+          "tentative": false
+        },
+        {
+          "key": "may-second",
+          "event": "May second listed test day",
+          "date": "2026-05-16",
+          "sourceUrl": "https://admission.somaiya.edu/",
+          "tentative": false
+        },
+        {
+          "key": "june",
+          "event": "June test day",
+          "date": "2026-06-06",
+          "sourceUrl": "https://admission.somaiya.edu/",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

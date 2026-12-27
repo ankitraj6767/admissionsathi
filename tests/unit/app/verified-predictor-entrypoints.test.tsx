@@ -28,6 +28,7 @@ afterEach(() => { cleanup(); vi.resetAllMocks(); });
 
 const expected = [
     ['jee-main-college-predictor', '/jee-main-historical-rank-match'],
+    ['jee-advanced-college-predictor', '/josaa-cutoffs'],
     ['neet-ug-college-predictor', '/neet-ug-mcc-historical-ranks'],
     ['neet-pg-college-predictor', '/neet-pg-mcc-historical-ranks'],
     ['cuet-college-predictor', '/du-cuet-historical-scores'],
@@ -40,6 +41,11 @@ describe('source-native predictor entrypoints', () => {
         const props = { params: Promise.resolve({ slug }) };
         render(await PredictorPage(props));
         expect(screen.getByRole('link', { name: 'Open official evidence tool' })).toHaveAttribute('href', href);
+        const advanced=screen.queryByRole('link',{name:'Separate JEE Advanced CRL planning range'});
+        if(slug==='jee-advanced-college-predictor'){
+            expect(advanced).toHaveAttribute('href','/rank-evidence');
+            expect(screen.getByText(/conditional on CRL eligibility.*not a conversion to a current rank/)).toBeInTheDocument();
+        }else expect(advanced).not.toBeInTheDocument();
         const neet=screen.queryByRole('link',{name:'NTA historical score and rank bounds'});
         const clat=screen.queryByRole('link',{name:'CLAT PG LL.M. historical ranks'});
         if(slug==='neet-ug-college-predictor')expect(neet).toHaveAttribute('href','/neet-ug-score-evidence');
@@ -57,13 +63,13 @@ describe('source-native predictor entrypoints', () => {
         expect([...document.querySelectorAll('a')].every(a => a.getAttribute('href')?.startsWith('/') && !a.getAttribute('href')?.startsWith('//'))).toBe(true);
     });
 
-    it('statically includes exactly the six fallback slugs and deduplicates CMS records', async () => {
+    it('statically includes exactly the seven fallback slugs and deduplicates CMS records', async () => {
         const published = [{ slug: expected[0][0] }, { slug: 'other-published' }];
         mocks.publishedParams.mockResolvedValue(published);
         expect(dynamicParams).toBe(false);
         expect(await generateStaticParams()).toEqual(withVerifiedPredictorParams(published));
         expect(new Set(VERIFIED_PREDICTOR_SLUGS)).toEqual(new Set(expected.map(([slug]) => slug)));
-        expect(withVerifiedPredictorParams(published)).toHaveLength(7);
+        expect(withVerifiedPredictorParams(published)).toHaveLength(8);
     });
 
     it('keeps exact known scopes and rejects unrecognized or suspicious slugs', () => {

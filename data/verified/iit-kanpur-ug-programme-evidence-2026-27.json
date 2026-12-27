@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Tech. in Computer Science and Engineering",
+          "title": "B.Tech. in Computer Science and Engineering",
+          "unit": "IIT Kanpur, Kanpur",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026; IIT Kanpur programme code 4110 in the 2026 institution seat matrix.",
+          "eligibility": "JoSAA 2026 IIT admission rule: Class XII/equivalent pass in at least five subjects, compulsory physics, chemistry and mathematics, with 75% aggregate (65% SC/ST/PwD), or category-wise top 20 percentile. JEE Advanced qualification and applicable allocation rules also required.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=109",
+              "sha256": "f73a6b41fbba9e50f8fe11aa2e21b2da8b56eae6833b29d8a05265109e7753fe",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Department programme structure describes common first-four-semester core and professional courses/projects/electives. Selected course areas include computing mathematics, data structures and algorithms, computer organisation, operating systems, computation theory and compiler design.",
+          "curriculumSources": [
+            {
+              "url": "https://cse.iitk.ac.in/pages/ProgramBTech.html",
+              "sha256": "6c4f43c34aef6885eb789cf08572c9d26c630316b0796239c229d659c2e7361e",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Department page does not date its displayed semester structure; separate Y22+ linked template described there as tentative. Do not infer exact 2026 module schedule. Existing B.Tech fee evidence not repeated."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. in Electrical Engineering",
+          "title": "B.Tech. in Electrical Engineering",
+          "unit": "IIT Kanpur, Kanpur",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026; IIT Kanpur programme code 4111 in the 2026 institution seat matrix.",
+          "eligibility": "JoSAA 2026 IIT admission rule: Class XII/equivalent pass in at least five subjects, compulsory physics, chemistry and mathematics, with 75% aggregate (65% SC/ST/PwD), or category-wise top 20 percentile. JEE Advanced qualification and applicable allocation rules also required.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=109",
+              "sha256": "f73a6b41fbba9e50f8fe11aa2e21b2da8b56eae6833b29d8a05265109e7753fe",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "DOAA January 2025 template index (Senate meeting 30 December 2024) links BT Electrical Engineering: 112 institute core, 42 engineering/science option, 148 department (103 core +45 electives), 54 open electives and 54–58 SCHEME credits, total department requirement 410–414.",
+          "curriculumSources": [
+            {
+              "url": "https://iitk.ac.in/doaa/data/template/EE-template.pdf",
+              "sha256": "f2e5a7c00c239a2866b198b5ef4d3a98fc5e30f492d68de5ed04716f82391167",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://iitk.ac.in/doaa/template-jan-25",
+              "sha256": "626ca52808077fa30c8fb673ed62f6a71cd8a335cadf0cda5f1821c3ed41c43f",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Template for standard BT, not BTH/honours or dual degree; index version context, subject to issuer revision. Existing B.Tech fee evidence not repeated."
+        },
+        {
+          "catalogueProgrammeName": "B.S. in Physics",
+          "title": "B.S. in Physics",
+          "unit": "IIT Kanpur, Kanpur",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026; IIT Kanpur programme code 4204 in the 2026 institution seat matrix.",
+          "eligibility": "JoSAA 2026 IIT admission rule: Class XII/equivalent pass in at least five subjects, compulsory physics, chemistry and mathematics, with 75% aggregate (65% SC/ST/PwD), or category-wise top 20 percentile. JEE Advanced qualification and applicable allocation rules also required.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=109",
+              "sha256": "f73a6b41fbba9e50f8fe11aa2e21b2da8b56eae6833b29d8a05265109e7753fe",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Physics Y25-and-later BS template: 112 institute core, 28 science/engineering option, 149 department (104 core +45 electives), 54 open electives and 54–58 SCHEME credits, total 397–403. Up to three undergraduate projects may count toward graduation. Selected core units include PHY224, PHY211, PHY401, PHY431 and PHY461.",
+          "curriculumSources": [
+            {
+              "url": "https://www.iitk.ac.in/phy/data/BS_Y25_Batch_later-30-03-26.pdf",
+              "sha256": "c99dd785e1dea576d9c409d6ddf55c85645804c6b7afad8df3efc6064f3ff8d0",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            }
+          ],
+          "reportedIntake": 45,
+          "note": "Standard 4-year BS Physics, distinct from BSH, BSM, BS-MS and B.Tech. JoSAA 2026 gender-neutral 36 and female-only 9 supernumerary seats (total 45), historical allocation matrix, not vacancy."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "BS Physics 2026 batch hosteller first-semester fee",
+          "catalogueProgrammeNames": [
+            "B.S. in Physics"
+          ],
+          "scope": "New UG 2026 batch, first semester, hosteller Annexure I explicitly covers B.Tech/BS and other separately named degree routes; here matched only to BS Physics.",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.iitk.ac.in/dosa/data/Fee-Structure-for-New-UG-for-2026-2027-1st-07-07-26.pdf",
+            "sha256": "cf9bc1d868d3b9546f34f774e804b2c84bd383a5148ffbc7593f9c01c8aa6d85",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Admission fees",
+              "amount": 5200,
+              "currency": "INR",
+              "basis": "One-time nonrefundable"
+            },
+            {
+              "label": "Security deposits",
+              "amount": 26000,
+              "currency": "INR",
+              "basis": "One-time refundable"
+            },
+            {
+              "label": "Semester fee",
+              "amount": 13855,
+              "currency": "INR",
+              "basis": "First-semester combined component"
+            },
+            {
+              "label": "Mess establishment charges",
+              "amount": 13360,
+              "currency": "INR",
+              "basis": "First-semester published component"
+            },
+            {
+              "label": "Subtotal excluding tuition",
+              "amount": 58415,
+              "currency": "INR",
+              "basis": "A+B+C+D, not additional charge"
+            },
+            {
+              "label": "Tuition SC/ST/PwD and MEB",
+              "amount": 0,
+              "currency": "INR",
+              "basis": "Explicit tuition waiver; MEB annual family income below ₹1 lakh, proof required"
+            },
+            {
+              "label": "Tuition OEB",
+              "amount": 33333,
+              "currency": "INR",
+              "basis": "Annual family income ₹1–5 lakh, proof required"
+            },
+            {
+              "label": "Tuition General/OBC",
+              "amount": 100000,
+              "currency": "INR",
+              "basis": "Annual family income above ₹5 lakh"
+            },
+            {
+              "label": "Final payable SC/ST/PwD/MEB",
+              "amount": 58415,
+              "currency": "INR",
+              "basis": "First-semester hosteller aggregate"
+            },
+            {
+              "label": "Final payable OEB",
+              "amount": 91748,
+              "currency": "INR",
+              "basis": "First-semester hosteller aggregate"
+            },
+            {
+              "label": "Final payable General/OBC",
+              "amount": 158415,
+              "currency": "INR",
+              "basis": "First-semester hosteller aggregate"
+            },
+            {
+              "label": "Final payable SC/ST with income below ₹6 lakh",
+              "amount": 55915,
+              "currency": "INR",
+              "basis": "Separate first-semester hosteller aggregate; seat rent exemption with proof"
+            }
+          ],
+          "note": "Published first-semester totals already include components. Explicit zero tuition only for printed category/waiver, not zero cost. Mess establishment charge is not a complete meal budget. Later semester and 2027 intake prices not established."
+        }
+      ],
+      "feeReferences": [],
+      "identity": {
+        "sourceId": "IR-E-I-1075",
+        "name": "Indian Institute of Technology Kanpur",
+        "city": "Kanpur",
+        "state": "Uttar Pradesh",
+        "ownership": "Government",
+        "website": "https://www.iitk.ac.in/",
+        "exactSourceMarker": "(IR-E-I-1075): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html."
+      }
+    }
+  ]
+}

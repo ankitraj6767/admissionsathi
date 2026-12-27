@@ -256,7 +256,7 @@ function GroupJumpNavigation({ groups }: { groups: ReturnType<typeof visibleSear
     return <nav aria-label="Jump to displayed result groups" className="mt-3 border-t border-line pt-3">
         <ul className="flex min-w-0 flex-wrap gap-2">
             {groups.map((group, index) => <li key={group.label}>
-                <a href={`#search-results-group-${index}`} className={actionClass}>{group.label === 'Suggested' ? 'Editorial suggestions' : group.label} <span className="rounded-full bg-navy-50 px-2 py-0.5 text-xs tabular-nums">{group.hits.length}</span></a>
+                <Link href={`#search-results-group-${index}`} className={actionClass}>{group.label === 'Suggested' ? 'Editorial suggestions' : group.label} <span className="rounded-full bg-navy-50 px-2 py-0.5 text-xs tabular-nums">{group.hits.length}</span></Link>
             </li>)}
         </ul>
     </nav>;

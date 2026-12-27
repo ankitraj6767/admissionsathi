@@ -1,3 +1,5 @@
+import { NonrankedStudentSupportReferencesPanel } from '@/components/colleges/nonranked-student-support-references';
+import { getNonrankedStudentSupportReferences } from '@/lib/nonranked-student-support-references';
 import { getNonrankedCampusFacilityGap6 } from '@/lib/nonranked-campus-references';
 import { getNonrankedCampusLibraryGap } from '@/lib/nonranked-campus-library-gap';
 import { RankedCampusServicesPanel } from '@/components/colleges/ranked-campus-services';
@@ -51,6 +53,7 @@ export default async function CollegeFacilitiesPage({
             </SectionCard>
 
             <RankedCampusServicesPanel rows={rankedCampusServices} />
+            <NonrankedStudentSupportReferencesPanel rows={getNonrankedStudentSupportReferences(college,'facility')} />
             <NirfAccessibilityPanel evidence={getNirfAccessibilityEvidence(college)} />
             <SectionCard title="Hostel & accommodation" icon="Home">
                 <KeyValueGrid

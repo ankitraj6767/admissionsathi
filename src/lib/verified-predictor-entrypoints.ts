@@ -7,6 +7,13 @@ const ENTRIES = {
         scope: 'Selected NIT, IIIT and GFTI programmes; compare the correct rank list, quota and seat pool.',
         action: 'Compare JoSAA historical ranks',
     },
+    'jee-advanced-college-predictor': {
+        exam: 'JEE Advanced',
+        href: '/josaa-cutoffs',
+        source: 'JoSAA • 2026 Round 5',
+        scope: 'Selected IIT programmes; compare published opening and closing ranks for the exact rank list, seat type, gender pool and All India quota. Preparatory P ranks belong to a separate rank list.',
+        action: 'Review IIT historical opening and closing ranks',
+    },
     'neet-ug-college-predictor': {
         exam: 'NEET UG',
         href: '/neet-ug-mcc-historical-ranks',

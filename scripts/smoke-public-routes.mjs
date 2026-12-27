@@ -34,6 +34,7 @@ const publicChecks = [
     ['/du-cuet-historical-scores', 'University of Delhi'],
     ['/official-distance-programme-prospectus', 'Official programme'],
     ['/rank-evidence', 'JEE Advanced'],
+    ['/predictors/jee-advanced-college-predictor', 'JEE Advanced admission guidance'],
     ['/official-institution-catalogue', 'Explore official higher-education listings'],
     ['/official-online-distance-programmes', 'UGC-DEB'],
     ['/official-medical-pg-programmes', 'NMC'],
