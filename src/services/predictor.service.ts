@@ -1,6 +1,8 @@
 import 'server-only';
 import { cache } from 'react';
-import type { PredictorDoc } from '@/db/models/predictor.model';
+import type { PredictorDoc, PredictorDatasetDoc } from '@/db/models/predictor.model';
+import { ConflictError } from '@/lib/action-helpers';
+import { missingCutoffMappings, validateCutoffRows } from '@/lib/cutoff-import-validation';
 import {
     attachLeadToPredictionSession,
     countPublishedPredictors,
@@ -12,6 +14,7 @@ import {
     deletePredictorDataset,
     findCutoffCandidates,
     findDatasetById,
+    getDatasetRowIntegrity,
     findExistingCollegeNames,
     findLatestDatasetVersion,
     findLatestRolledBackDataset,
@@ -356,11 +359,6 @@ export async function countPredictorsPublished(): Promise<number> {
 
 /* -------------------------- cut-off dataset admin ------------------------- */
 
-export interface CutoffRowIssue {
-    row: number;
-    message: string;
-}
-
 /**
  * Names from an upload that will not link to a College row.
  * Bounded on both sides: at most 500 names are checked and 25 reported, because
@@ -370,13 +368,6 @@ export async function findUnmatchedCollegeNames(names: string[]): Promise<string
     const bounded = names.slice(0, 500);
     const matched = new Set(await findExistingCollegeNames(bounded));
     return bounded.filter((name) => !matched.has(name)).slice(0, 25);
-}
-
-/** Parses a CSV cell into a number, tolerating thousands separators. */
-function numeric(value?: string): number | undefined {
-    if (value === undefined || value === null || value === '') return undefined;
-    const parsed = Number(String(value).replace(/,/g, '').trim());
-    return Number.isFinite(parsed) ? parsed : undefined;
 }
 
 export interface ImportCutoffDatasetInput {
@@ -411,8 +402,10 @@ export async function importCutoffDataset(
     const predictor = await getPredictorById(input.predictorId);
     if (!predictor) return null;
 
+    const missing = missingCutoffMappings(input.columnMapping);
+    if (missing.length) throw new ConflictError('Map these required columns first: ' + missing.join(', '));
+    const validated = validateCutoffRows(input.rows, input.columnMapping);
     const latestVersion = await findLatestDatasetVersion(String(predictor._id));
-
     const dataset = await createPredictorDataset({
         predictor: predictor._id,
         name: input.name,
@@ -420,82 +413,51 @@ export async function importCutoffDataset(
         year: input.year,
         sourceNote: input.sourceNote ?? DEMO_DATA_NOTICE,
         columnMapping: input.columnMapping,
-        state: 'validated',
+        state: 'draft',
         createdBy: input.actorId,
     });
 
-    const collegeDocs = await listCollegeImportIndex();
+    const collegeDocs = validated.rows.length ? await listCollegeImportIndex() : [];
     const collegeByName = new Map(collegeDocs.map((row) => [row.name.toLowerCase(), row]));
 
-    const rows: Record<string, unknown>[] = [];
-    const errors: CutoffRowIssue[] = [];
-
-    input.rows.forEach((row, index) => {
-        const get = (key: string) =>
-            input.columnMapping[key] ? row[input.columnMapping[key]!] : undefined;
-        const collegeName = get('collegeName')?.trim();
-        const branchName = get('branchName')?.trim();
-        const category = get('category')?.trim();
-
-        if (!collegeName || !branchName || !category) {
-            errors.push({ row: index + 2, message: 'Missing required value' });
-            return;
-        }
-
-        const closingRank = numeric(get('closingRank'));
-        const closingPercentile = numeric(get('closingPercentile'));
-        const closingScore = numeric(get('closingScore'));
-        if (closingRank === undefined && closingPercentile === undefined && closingScore === undefined) {
-            errors.push({ row: index + 2, message: 'No closing metric' });
-            return;
-        }
-
-        const college = collegeByName.get(collegeName.toLowerCase());
-
-        rows.push({
+    const rows = validated.rows.map(row => {
+        const college = collegeByName.get(row.collegeName.toLowerCase());
+        return {
+            ...row,
             dataset: dataset._id,
             predictor: predictor._id,
             exam: predictor.exam,
             examShortName: predictor.examShortName,
             year: input.year,
-            round: numeric(get('round')) ?? 1,
             college: college?._id,
-            collegeName,
             collegeSlug: college?.slug,
-            stateName: get('stateName')?.trim() || college?.stateName,
-            cityName: get('cityName')?.trim() || college?.cityName,
-            collegeType: get('collegeType')?.trim() || college?.ownership,
-            branchName,
-            courseName: get('courseName')?.trim(),
-            category,
-            quota: get('quota')?.trim() || 'All India',
-            gender: get('gender')?.trim(),
-            openingRank: numeric(get('openingRank')),
-            closingRank,
-            closingPercentile,
-            closingScore,
-            seats: numeric(get('seats')),
-            annualFee: numeric(get('annualFee')) ?? college?.feeRange?.min,
-            nirfRank: numeric(get('nirfRank')) ?? college?.ranking?.nirfOverall,
+            stateName: row.stateName || college?.stateName,
+            cityName: row.cityName || college?.cityName,
+            collegeType: row.collegeType || college?.ownership,
+            annualFee: row.annualFee ?? college?.feeRange?.min,
+            nirfRank: row.nirfRank ?? college?.ranking?.nirfOverall,
             isPublished: false,
-        });
+        };
     });
-
-    await insertCutoffRows(rows);
+    const inserted = await insertCutoffRows(rows);
+    const integrity = await getDatasetRowIntegrity(dataset);
+    if (inserted !== rows.length || integrity.total !== inserted || integrity.matching !== inserted) {
+        throw new ConflictError('Import row count could not be confirmed. The dataset remains an unpublished draft.');
+    }
 
     await updateDatasetCounts(String(dataset._id), {
         rowCount: input.rows.length,
-        validRowCount: rows.length,
-        invalidRowCount: errors.length,
-        validationErrors: errors.slice(0, 200),
+        validRowCount: inserted,
+        invalidRowCount: validated.invalidRows,
+        validationErrors: validated.issues,
     });
 
     return {
         datasetId: String(dataset._id),
         version: dataset.version,
         predictorName: predictor.name,
-        inserted: rows.length,
-        skipped: errors.length,
+        inserted,
+        skipped: validated.invalidRows,
     };
 }
 
@@ -505,11 +467,28 @@ export interface DatasetStateResult {
     version: number;
 }
 
+/** A version may be activated only after a nonempty, consistent import.
+ * This checks stored counters and actual scoped rows, not source authenticity
+ * or transaction isolation. Archived/rolled-back completed versions continue
+ * to be eligible for reviewed re-publishing. */
+async function assertDatasetReadyForPublication(dataset: PredictorDatasetDoc): Promise<void> {
+    const { rowCount, validRowCount, invalidRowCount } = dataset;
+    if (!['validated', 'published', 'rolled_back', 'archived'].includes(dataset.state)
+        || !Number.isSafeInteger(rowCount) || !Number.isSafeInteger(validRowCount) || !Number.isSafeInteger(invalidRowCount)
+        || validRowCount <= 0 || invalidRowCount < 0 || rowCount !== validRowCount + invalidRowCount) {
+        throw new ConflictError('Dataset is not a completed, nonempty import. Review or re-import it before publishing.');
+    }
+    const integrity = await getDatasetRowIntegrity(dataset);
+    if (integrity.total !== validRowCount || integrity.matching !== validRowCount) {
+        throw new ConflictError('Dataset row count or identity does not match its validated import. Review before publishing.');
+    }
+}
+
 /**
  * Publishes, rolls back or archives a dataset version.
  *
- * Publishing unpublishes every other row for the predictor first so a partially
- * published state is never visible, and rolling back re-publishes the previous
+ * Publishing unpublishes every other row for the predictor first; this is
+ * still the existing multi-write workflow, not an atomic transaction. Rolling back re-publishes the previous
  * version when there is one. Returns `null` when the dataset does not exist.
  */
 export async function applyDatasetState(
@@ -524,6 +503,7 @@ export async function applyDatasetState(
     const predictorId = String(dataset.predictor);
 
     if (action === 'publish') {
+        await assertDatasetReadyForPublication(dataset);
         // Only one published dataset per predictor.
         await rollBackOtherPublishedDatasets(predictorId, id);
         await setCutoffPublishedForPredictor(predictorId, false);
@@ -537,11 +517,15 @@ export async function applyDatasetState(
 
         await setPredictorActiveDataset(predictorId, id);
     } else if (action === 'rollback') {
+        if (dataset.state !== 'published') throw new ConflictError('Only a currently published dataset can be rolled back.');
+        // A rollback is also a publication. Confirm the previous version
+        // before mutating the currently published one.
+        const previous = await findLatestRolledBackDataset(predictorId, id);
+        if (previous) await assertDatasetReadyForPublication(previous);
         await setCutoffPublishedForDataset(id, false);
         await updateDatasetState(id, { state: 'rolled_back' });
 
         // Re-publish the previous published version, if any.
-        const previous = await findLatestRolledBackDataset(predictorId, id);
         if (previous) {
             const previousId = String(previous._id);
             await updateDatasetState(previousId, { state: 'published' });

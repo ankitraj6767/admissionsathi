@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "identity": {
+    "sourceId": "issuer-rani-lakshmi-bai-central-agricultural-university",
+    "name": "Rani Lakshmi Bai Central Agricultural University",
+    "city": "Jhansi",
+    "state": "Uttar Pradesh",
+    "website": "https://rlbcau.ac.in/",
+    "ownership": "Government",
+    "exactSourceMarker": "Official institution identity (issuer-rani-lakshmi-bai-central-agricultural-university): https://icar.gov.in/index.php/hi/node/11674. Campus: https://rlbcau.ac.in/page/university-address/. Rank and other metrics not verified."
+  },
+  "programmes": [
+    {
+      "catalogueProgrammeName": "B.Sc. (Hons.) Agriculture",
+      "title": "B.Sc. (Hons.) Agriculture",
+      "unit": "RLBCAU, Jhansi",
+      "duration": "4 years (institutional programme listing)",
+      "admissionCycle": "2026–27",
+      "route": "CUET (ICAR-UG) 2026 and ICAR counselling: ICAR bulletin states 100% of university seats at RLBCAU Jhansi are within the common route for this session.",
+      "eligibility": "2026 general ICAR requirements: Class XII with at least three core subjects among physics, chemistry, mathematics, biology and agriculture/inter-agriculture; same subjects attempted in CUET. Aggregate 50% for General/OBC-NCL/UPS/EWS, 40% for SC/ST/Third Gender/PwBD; minimum age 16 as of 31 August 2026. Institution-specific conditions apply. Annexure table is headed 2025–26: lists multiple three-subject combinations and upper age 23 for this programme; do not assume that historical condition remains unchanged.",
+      "admissionSources": [
+        {
+          "url": "https://rlbcau.ac.in/admission/academic-programmes/",
+          "sha256": "8d8657ba8947122fbfe8cd50163076b6337579000ebd9ac1c9eb53ca36f3c6a6",
+          "method": "html",
+          "pages": []
+        },
+        {
+          "url": "https://icar.org.in/sites/default/files/Circulars/CUET%20%28ICAR-UG%29%202026_IB_20260114.pdf",
+          "sha256": "c11348510c4b03ec94b1b842f2fce3ee2a5594b9781ae7402457ae0f1b3f1816",
+          "method": "pdf",
+          "pages": [
+            5,
+            12,
+            13,
+            24
+          ]
+        }
+      ],
+      "curriculum": "Published syllabus archive includes agronomy, soil science, plant genetics, entomology, crop production, economics and farm technology. Semester VII lists rural work experience and agro-industry attachment (20 weeks, 20 credit hours); experiential learning modules are listed separately.",
+      "curriculumSources": [
+        {
+          "url": "https://rlbcau.ac.in/wp-content/uploads/2024/11/syllabusug.pdf",
+          "sha256": "8688a1dfb49663245a45d4d6b62a1cba4e95ec5c49f60c7ec1e36b1681414349",
+          "method": "pdf",
+          "pages": [
+            1,
+            4,
+            23,
+            26
+          ]
+        }
+      ],
+      "note": "Institution-linked syllabus PDF resides in a 2024 upload path but has no verified effective-batch label. Treat selected curriculum as an undated archive, not a confirmed 2026/2027 course plan. Annexure tables carry a 2025–26 label; capacity counts intentionally omitted. Existing 2026–27 fee-source panel is separate and not duplicated."
+    },
+    {
+      "catalogueProgrammeName": "B.Sc. (Hons.) Horticulture",
+      "title": "B.Sc. (Hons.) Horticulture",
+      "unit": "RLBCAU, Jhansi",
+      "duration": "4 years (institutional programme listing)",
+      "admissionCycle": "2026–27",
+      "route": "CUET (ICAR-UG) 2026 and ICAR counselling: ICAR bulletin states 100% of university seats at RLBCAU Jhansi are within the common route for this session.",
+      "eligibility": "2026 general ICAR requirements: Class XII with at least three core subjects among physics, chemistry, mathematics, biology and agriculture/inter-agriculture; same subjects attempted in CUET. Aggregate 50% for General/OBC-NCL/UPS/EWS, 40% for SC/ST/Third Gender/PwBD; minimum age 16 as of 31 August 2026. Institution-specific conditions apply. Annexure table is headed 2025–26: lists multiple three-subject combinations and upper age 23 for this programme; do not assume that historical condition remains unchanged.",
+      "admissionSources": [
+        {
+          "url": "https://rlbcau.ac.in/admission/academic-programmes/",
+          "sha256": "8d8657ba8947122fbfe8cd50163076b6337579000ebd9ac1c9eb53ca36f3c6a6",
+          "method": "html",
+          "pages": []
+        },
+        {
+          "url": "https://icar.org.in/sites/default/files/Circulars/CUET%20%28ICAR-UG%29%202026_IB_20260114.pdf",
+          "sha256": "c11348510c4b03ec94b1b842f2fce3ee2a5594b9781ae7402457ae0f1b3f1816",
+          "method": "pdf",
+          "pages": [
+            5,
+            12,
+            13,
+            32
+          ]
+        }
+      ],
+      "curriculum": "Published syllabus archive covers fruit science, nursery management, vegetable crops, nutrition, economics and landscape design. Semester VII lists 20 practical credits and a 24-week rural horticulture work experience schedule; semester VIII lists a separate 20-credit experiential learning component.",
+      "curriculumSources": [
+        {
+          "url": "https://rlbcau.ac.in/wp-content/uploads/2024/11/syllabusug.pdf",
+          "sha256": "8688a1dfb49663245a45d4d6b62a1cba4e95ec5c49f60c7ec1e36b1681414349",
+          "method": "pdf",
+          "pages": [
+            27,
+            28,
+            50
+          ]
+        }
+      ],
+      "note": "Institution-linked syllabus PDF resides in a 2024 upload path but has no verified effective-batch label. Treat selected curriculum as an undated archive, not a confirmed 2026/2027 course plan. Annexure tables carry a 2025–26 label; capacity counts intentionally omitted. Existing 2026–27 fee-source panel is separate and not duplicated."
+    },
+    {
+      "catalogueProgrammeName": "B.Sc. (Hons.) Forestry",
+      "title": "B.Sc. (Hons.) Forestry",
+      "unit": "RLBCAU, Jhansi",
+      "duration": "4 years (institutional programme listing)",
+      "admissionCycle": "2026–27",
+      "route": "CUET (ICAR-UG) 2026 and ICAR counselling: ICAR bulletin states 100% of university seats at RLBCAU Jhansi are within the common route for this session.",
+      "eligibility": "2026 general ICAR requirements: Class XII with at least three core subjects among physics, chemistry, mathematics, biology and agriculture/inter-agriculture; same subjects attempted in CUET. Aggregate 50% for General/OBC-NCL/UPS/EWS, 40% for SC/ST/Third Gender/PwBD; minimum age 16 as of 31 August 2026. Institution-specific conditions apply. Annexure table is headed 2025–26: lists multiple three-subject combinations and upper age 23 for this programme; do not assume that historical condition remains unchanged.",
+      "admissionSources": [
+        {
+          "url": "https://rlbcau.ac.in/admission/academic-programmes/",
+          "sha256": "8d8657ba8947122fbfe8cd50163076b6337579000ebd9ac1c9eb53ca36f3c6a6",
+          "method": "html",
+          "pages": []
+        },
+        {
+          "url": "https://icar.org.in/sites/default/files/Circulars/CUET%20%28ICAR-UG%29%202026_IB_20260114.pdf",
+          "sha256": "c11348510c4b03ec94b1b842f2fce3ee2a5594b9781ae7402457ae0f1b3f1816",
+          "method": "pdf",
+          "pages": [
+            5,
+            12,
+            13,
+            35
+          ]
+        }
+      ],
+      "curriculum": "Published syllabus archive lists silviculture, plant science, wood anatomy, wildlife biology, forest protection, experimental design, forest inventory and fieldwork. Semester VII and VIII each list 23 credit hours, with the seventh-semester table explicitly including three non-credit hours. The printed overall table is 181 hours; no current degree completion total inferred.",
+      "curriculumSources": [
+        {
+          "url": "https://rlbcau.ac.in/wp-content/uploads/2024/11/syllabusug.pdf",
+          "sha256": "8688a1dfb49663245a45d4d6b62a1cba4e95ec5c49f60c7ec1e36b1681414349",
+          "method": "pdf",
+          "pages": [
+            51,
+            54,
+            71
+          ]
+        }
+      ],
+      "note": "Institution-linked syllabus PDF resides in a 2024 upload path but has no verified effective-batch label. Treat selected curriculum as an undated archive, not a confirmed 2026/2027 course plan. Annexure tables carry a 2025–26 label; capacity counts intentionally omitted. Existing 2026–27 fee-source panel is separate and not duplicated."
+    }
+  ]
+}

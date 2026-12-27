@@ -11,7 +11,7 @@ describe('source calendar route',()=>{
         const props={searchParams:Promise.resolve({})};
         const {container}=render(await Page(props));
         expect(screen.getByRole('heading',{name:'Exam source calendar'})).toBeInTheDocument();
-        expect(screen.getByRole('heading',{name:'1–36 of 901 source milestones'})).toBeInTheDocument();
+        expect(screen.getByRole('heading',{name:'1–36 of 922 source milestones'})).toBeInTheDocument();
         expect(container.querySelectorAll('h3')).toHaveLength(36);
         expect(screen.getByText(/not live admission status/)).toBeInTheDocument();
         expect(screen.getByText(/not proof that applications are open/)).toBeInTheDocument();

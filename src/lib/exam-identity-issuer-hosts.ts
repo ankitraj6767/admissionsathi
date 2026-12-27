@@ -1,5 +1,72 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "UOU B.Ed Entrance": [
+        "www.uou.ac.in"
+    ],
+    "BAOU B.Ed Entrance": [
+        "baou.edu.in"
+    ],
+    "Burdwan PG Admission Test": [
+        "www.buruniv.ac.in"
+    ],
+    "Burdwan LLB Entrance": [
+        "www.buruniv.ac.in"
+    ],
+    "RBU Fine Arts Admission Test": [
+        "rbu.ac.in",
+        "www.rbu.ac.in"
+    ],
+    "Calcutta RET": [
+        "caluniv.ac.in"
+    ],
+    "DAVV DET": [
+        "www.dauniv.ac.in"
+    ],
+    "GGU VRET": [
+        "ggu.ac.in"
+    ],
+    "Graphic Era PhD Entrance": [
+        "geu.ac.in"
+    ],
+    "IIS RET": [
+        "iisuniv.ac.in"
+    ],
+    "OSGU RAT": [
+        "www.osgu.ac.in"
+    ],
+    "VURAT": [
+        "www.vivekuniversity.ac.in"
+    ],
+    "KNUB RET": [
+        "www.knub.ac.in"
+    ],
+    "RVR NRI PhD Entrance": [
+        "rvrnriuniversity.edu.in"
+    ],
+    "SOA PhD Entrance": [
+        "www.research.soa.ac.in"
+    ],
+    "AP HORTICET": [
+        "drysrhu.ap.gov.in"
+    ],
+    "SGPGIMS PDAF/PDCC Entrance": [
+        "sgpgims.org.in",
+        "www.sgpgims.org.in"
+    ],
+    "SPU PET": [
+        "www.spuvvn.edu"
+    ],
+    "IAR PhD Entrance": [
+        "iar.ac.in"
+    ],
+    "BRABU PGDCA Entrance": [
+        "brabu.ac.in",
+        "brabuadmin.brabu.ac.in"
+    ],
+    "BRABU M.Ed CET": [
+        "brabu.ac.in",
+        "brabuadmin.brabu.ac.in"
+    ],
     "Khalsa Education Entrance": [
         "khalsauniversity.ac.in"
     ],
@@ -1766,6 +1833,27 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "uou-bed-entrance": "UOU B.Ed Entrance",
+    "baou-bed-entrance": "BAOU B.Ed Entrance",
+    "burdwan-pg-entrance": "Burdwan PG Admission Test",
+    "burdwan-llb-entrance": "Burdwan LLB Entrance",
+    "rbu-fine-arts-entrance": "RBU Fine Arts Admission Test",
+    "calcutta-ret": "Calcutta RET",
+    "davv-det": "DAVV DET",
+    "ggu-vret": "GGU VRET",
+    "geu-phd-entrance": "Graphic Era PhD Entrance",
+    "iis-ret": "IIS RET",
+    "osgu-rat": "OSGU RAT",
+    "vivek-vurat": "VURAT",
+    "knub-ret": "KNUB RET",
+    "rvrnri-phd-entrance": "RVR NRI PhD Entrance",
+    "soa-phd-entrance": "SOA PhD Entrance",
+    "ap-horticet": "AP HORTICET",
+    "sgpgims-pdaf-pdcc-entrance": "SGPGIMS PDAF/PDCC Entrance",
+    "spu-pet": "SPU PET",
+    "iar-phd-entrance": "IAR PhD Entrance",
+    "brabu-pgdca-entrance": "BRABU PGDCA Entrance",
+    "brabu-med-cet": "BRABU M.Ed CET",
     "khalsa-bed-entrance": "Khalsa Education Entrance",
     "mbspsu-bped-cet": "MBSPSU B.P.Ed CET",
     "mdu-pg-entrance": "MDU PG Entrance",

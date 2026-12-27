@@ -5,7 +5,6 @@ import { z } from 'zod';
 import {
     cutoffImportSchema,
     datasetActionSchema,
-    REQUIRED_CUTOFF_COLUMNS,
 } from '@/schemas/predictor.schema';
 import {
     applyDatasetState,
@@ -18,6 +17,7 @@ import { recordAudit } from '@/services/audit.service';
 import { CACHE_TAGS } from '@/lib/cache';
 import { invalidateTags } from '@/lib/revalidate';
 import { NotFoundError, fail, runAction, succeed } from '@/lib/action-helpers';
+import { missingCutoffMappings, validateCutoffRows } from '@/lib/cutoff-import-validation';
 import type { ActionResult } from '@/types/common';
 
 export interface ValidationIssue {
@@ -34,12 +34,6 @@ export interface ImportPreview {
     unmatchedColleges: string[];
 }
 
-const numeric = (value?: string) => {
-    if (value === undefined || value === null || value === '') return undefined;
-    const parsed = Number(String(value).replace(/,/g, '').trim());
-    return Number.isFinite(parsed) ? parsed : undefined;
-};
-
 /**
  * Validates an uploaded CSV against the column mapping without writing anything.
  * The admin sees the issues and a sample before committing.
@@ -49,64 +43,26 @@ export async function validateCutoffImportAction(input: unknown): Promise<Action
         await requirePermission('cutoff.import');
         const data = cutoffImportSchema.parse(input);
 
-        const missing = REQUIRED_CUTOFF_COLUMNS.filter((column) => !data.columnMapping[column]);
+        const missing = missingCutoffMappings(data.columnMapping);
         if (missing.length > 0) {
-            return fail(`Map these required columns first: ${missing.join(', ')}`, 'VALIDATION');
+            return fail('Map these required columns first: ' + missing.join(', '), 'VALIDATION');
         }
-
-        const issues: ValidationIssue[] = [];
-        const sample: Record<string, string | number>[] = [];
-        const collegeNames = new Set<string>();
-        let validRows = 0;
-
-        data.rows.forEach((row, index) => {
-            const rowNumber = index + 2; // account for the header row
-            const get = (key: string) => (data.columnMapping[key] ? row[data.columnMapping[key]!] : undefined);
-
-            const collegeName = get('collegeName')?.trim();
-            const branchName = get('branchName')?.trim();
-            const category = get('category')?.trim();
-            const closingRank = numeric(get('closingRank'));
-            const closingPercentile = numeric(get('closingPercentile'));
-            const closingScore = numeric(get('closingScore'));
-
-            if (!collegeName) issues.push({ row: rowNumber, message: 'College name is empty' });
-            if (!branchName) issues.push({ row: rowNumber, message: 'Branch name is empty' });
-            if (!category) issues.push({ row: rowNumber, message: 'Category is empty' });
-            if (closingRank === undefined && closingPercentile === undefined && closingScore === undefined) {
-                issues.push({ row: rowNumber, message: 'No closing rank, percentile or score provided' });
-            }
-            if (closingPercentile !== undefined && (closingPercentile < 0 || closingPercentile > 100)) {
-                issues.push({ row: rowNumber, message: 'Closing percentile must be between 0 and 100' });
-            }
-
-            const hadIssue = issues.some((issue) => issue.row === rowNumber);
-            if (!hadIssue) {
-                validRows += 1;
-                if (collegeName) collegeNames.add(collegeName);
-                if (sample.length < 8) {
-                    sample.push({
-                        collegeName: collegeName ?? '',
-                        branchName: branchName ?? '',
-                        category: category ?? '',
-                        quota: get('quota') ?? 'All India',
-                        round: numeric(get('round')) ?? 1,
-                        closingRank: closingRank ?? '',
-                        closingPercentile: closingPercentile ?? '',
-                        closingScore: closingScore ?? '',
-                    });
-                }
-            }
-        });
+        const validated = validateCutoffRows(data.rows, data.columnMapping);
+        const collegeNames = new Set(validated.rows.map(row => row.collegeName));
+        const sample = validated.rows.slice(0, 8).map(row => ({
+            collegeName: row.collegeName, branchName: row.branchName, category: row.category,
+            quota: row.quota, round: row.round,
+            closingRank: row.closingRank ?? '', closingPercentile: row.closingPercentile ?? '', closingScore: row.closingScore ?? '',
+        }));
 
         // Which college names will not link to a College document?
         const unmatchedColleges = await findUnmatchedCollegeNames(Array.from(collegeNames));
 
         return succeed({
             totalRows: data.rows.length,
-            validRows,
-            invalidRows: data.rows.length - validRows,
-            issues: issues.slice(0, 100),
+            validRows: validated.rows.length,
+            invalidRows: validated.invalidRows,
+            issues: validated.issues.slice(0, 100),
             sample,
             unmatchedColleges,
         });
@@ -145,7 +101,9 @@ export async function importCutoffDatasetAction(
 
         return succeed(
             { datasetId: result.datasetId, inserted: result.inserted, skipped: result.skipped },
-            `Imported ${result.inserted} row(s) into version ${result.version}. Publish it to make predictions use this data.`,
+            result.inserted > 0
+                ? 'Imported ' + result.inserted + ' row(s) into version ' + result.version + '. Review before publishing.'
+                : 'Version ' + result.version + ' has no valid rows and remains a draft. Correct the file before importing again.',
         );
     });
 }

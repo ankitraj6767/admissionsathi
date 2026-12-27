@@ -23,6 +23,15 @@ describe('exact public programme comparison',()=>{
   expect(result).toMatchObject({id:String(row._id),institution:source.institutionName,programme:programme.programmeName,duration:programme.durationLabel,mode:null,programmeSource:programme.programmeSourceUrl,reviewedOn:programme.retrievedOn});
   expect(JSON.stringify(result)).not.toContain('PRIVATE EDITOR NOTE');expect(JSON.stringify(result)).not.toContain('dataSourceNote');
  });
+ it('distinguishes an exact reviewed snapshot from stored or explicitly empty fee records',()=>{
+  const row=fixture(),reviewed=comparisonProgrammeRecord(row);
+  expect(reviewed?.feeSnapshot).toBe(true);
+  expect(reviewed?.schedules.length).toBeGreaterThan(0);
+  const stored=comparisonProgrammeRecord({...row,feeEvidence:reviewed!.schedules.map(item=>item.schedule)});
+  expect(stored?.feeSnapshot).toBe(false);
+  expect(stored?.schedules).toEqual(reviewed?.schedules);
+  expect(comparisonProgrammeRecord({...row,feeEvidence:[]})).toMatchObject({feeSnapshot:false,schedules:[]});
+ });
  it('withholds archived/mismatched campus, unpublished course, unknown source, changed exact programme or review date',()=>{
   const make=fixture();
   for(const row of [

@@ -4,12 +4,12 @@ import {readFileSync} from 'node:fs';
 import * as lib from '../src/lib/official-exam-catalogue.ts';
 const {readOfficialExamManifests,OFFICIAL_EXAM_COUNTS,OFFICIAL_EXAM_PAGE_SIZE,parseOfficialExamFilters,searchOfficialExamCatalogue,officialExamPageHref,examEditionLabel,formatOfficialExamDate}=lib.default??lib;
 const manifest=n=>JSON.parse(readFileSync(new URL('../data/verified/exam-identities-cohort-'+n+'.json',import.meta.url),'utf8'));
-const all=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].map(manifest);
+const all=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20].map(manifest);
 test('counts distinguish distinct exam family, milestone, course associations and contextual institutions',()=>{
- assert.deepEqual(OFFICIAL_EXAM_COUNTS,{identities:627,events:900,courseCandidates:291,institutionReferences:461,reviewedOn:'2026-12-27'});
+ assert.deepEqual(OFFICIAL_EXAM_COUNTS,{identities:648,events:921,courseCandidates:294,institutionReferences:482,reviewedOn:'2026-12-27'});
  const rows=readOfficialExamManifests(all);
- assert.equal(rows.length,627);
- assert.equal(new Set(rows.map(e=>e.slug)).size,627);
+ assert.equal(rows.length,648);
+ assert.equal(new Set(rows.map(e=>e.slug)).size,648);
  assert.equal(rows.find(e=>e.slug==='bv-jimes').events.length,18);
  assert.equal(rows.find(e=>e.slug==='kerala-bpharm-le').events.length,0);
 });
@@ -29,10 +29,10 @@ test('fail closed on modified/unapproved source host, credential/query URL, dupl
 });
 test('one bounded 24-row server slice and pagination covers every identity without duplicates',()=>{
  const result=searchOfficialExamCatalogue(parseOfficialExamFilters({}));
- assert.equal(result.rows.length,OFFICIAL_EXAM_PAGE_SIZE);assert.equal(result.total,627);assert.equal(result.start,1);assert.equal(result.end,24);
+ assert.equal(result.rows.length,OFFICIAL_EXAM_PAGE_SIZE);assert.equal(result.total,648);assert.equal(result.start,1);assert.equal(result.end,24);
  const pages=Array.from({length:result.pageCount},(_,i)=>searchOfficialExamCatalogue(parseOfficialExamFilters({page:String(i+1)})));
  const allSlugs=pages.flatMap(r=>r.rows.map(e=>e.slug));
- assert.equal(allSlugs.length,627);assert.equal(new Set(allSlugs).size,627);
+ assert.equal(allSlugs.length,648);assert.equal(new Set(allSlugs).size,648);
  assert.equal(searchOfficialExamCatalogue(parseOfficialExamFilters({page:'9999'})).page,result.pageCount);
 });
 test('exact filters, aliases and issuer matching; unsafe URL/search state discarded',()=>{

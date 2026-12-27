@@ -498,8 +498,11 @@ describe('admin/cutoff.actions — cutoff.import and cutoff.publish', () => {
             name: 'JoSAA 2025',
             version: 1,
             year: 2025,
-            state: 'validated',
+            state: 'validated', rowCount: 1, validRowCount: 1, invalidRowCount: 0,
         });
+        await Cutoff.create({ dataset: dataset._id, predictor: predictor._id, year: 2025, round: 1,
+            collegeName: 'Synthetic college', branchName: 'Synthetic branch', category: 'General', quota: 'All India',
+            closingRank: 100, isPublished: false });
         session.actor = PREDICTOR_MANAGER;
 
         const result = await datasetStateAction({

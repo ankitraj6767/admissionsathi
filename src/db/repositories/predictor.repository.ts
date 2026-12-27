@@ -13,6 +13,7 @@ import {
 import { College, type CollegeDoc } from '@/db/models/college.model';
 import { Lead } from '@/db/models/lead.model';
 import { connectToDatabase } from '@/db/connect';
+import { ConflictError } from '@/lib/action-helpers';
 import { DEMO_CUTOFF_DATASET_FINGERPRINT, PUBLIC_COLLEGE_FILTER } from '@/config/demo-catalog';
 import {
     distinctLean,
@@ -468,11 +469,30 @@ export async function findDatasetById(id: string): Promise<PredictorDatasetDoc |
     return findOneLean<PredictorDatasetDoc>(PredictorDataset, { _id: id });
 }
 
-/** Unordered bulk insert so one bad row cannot abort the whole import. */
-export async function insertCutoffRows(rows: Record<string, unknown>[]): Promise<void> {
-    if (rows.length === 0) return;
+/** Rows are already validated. An unexpected insert failure may leave a
+ * partial draft, but must never turn that draft into a validated dataset. */
+export async function insertCutoffRows(rows: Record<string, unknown>[]): Promise<number> {
+    if (rows.length === 0) return 0;
     await connectToDatabase();
-    await Cutoff.insertMany(rows, { ordered: false });
+    const inserted = await Cutoff.insertMany(rows, { ordered: true });
+    return inserted.length;
+}
+
+/** Strict actual count and identity/year match; do not infer success from a
+ * graceful public-read fallback. Includes malformed dataset references matched
+ * by ordinary query equality but rejects them in the exact identity count. */
+export async function getDatasetRowIntegrity(dataset: Pick<PredictorDatasetDoc, '_id' | 'predictor' | 'year'>): Promise<{ total: number; matching: number }> {
+    await connectToDatabase();
+    const [result] = await Cutoff.aggregate<{ total: number; matching: number }>([
+        { $match: { dataset: dataset._id } },
+        { $group: {
+            _id: null, total: { $sum: 1 },
+            matching: { $sum: { $cond: [{ $and: [
+                { $eq: ['$dataset', dataset._id] }, { $eq: ['$predictor', dataset.predictor] }, { $eq: ['$year', dataset.year] },
+            ] }, 1, 0] } },
+        } },
+    ]).option({ maxTimeMS: 8_000 }).exec();
+    return { total: result?.total ?? 0, matching: result?.matching ?? 0 };
 }
 
 export async function updateDatasetCounts(
@@ -485,7 +505,14 @@ export async function updateDatasetCounts(
     },
 ): Promise<void> {
     await connectToDatabase();
-    await PredictorDataset.updateOne({ _id: datasetId }, { $set: counts }).exec();
+    // Publish cannot act on an in-progress draft. Counts and state become
+    // visible together only after the caller confirms actual inserted rows.
+    const result = await PredictorDataset.updateOne(
+        { _id: datasetId, state: 'draft' },
+        { $set: { ...counts, state: counts.validRowCount > 0 ? 'validated' : 'draft' } },
+        { runValidators: true },
+    ).exec();
+    if (!result.acknowledged || result.matchedCount !== 1) throw new ConflictError('Import draft changed or disappeared before finalization. Review the dataset before retrying.');
 }
 
 export async function updateDatasetState(

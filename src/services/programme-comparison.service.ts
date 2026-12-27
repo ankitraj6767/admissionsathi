@@ -10,6 +10,7 @@ import { withHealthyReads, UncacheableRead } from '@/lib/db-read-context';
 export type ProgrammeComparisonRecord = {
  id:string; institution:string; collegeSlug:string; courseSlug:string; programme:string;
  level:string|null; duration:string|null; mode:string|null; programmeSource:string; admissionsSource:string|null; reviewedOn:string;
+ feeSnapshot:boolean;
  schedules:{schedule:StoredProgrammeFeeSchedule; reviewed:boolean}[];
 };
 const clean=(value:unknown,max=220):string|null=>typeof value==='string'&&value.trim()&&value.length<=max?value.trim():null;
@@ -29,9 +30,10 @@ export function comparisonProgrammeRecord(row:ProgrammeComparisonJoined):Program
  const exact=identity?.programmes.filter(p=>p.programmeName===row.courseName&&p.programmeSourceUrl===row.provenance?.programmeSourceUrl&&p.admissionsUrl===row.provenance?.admissionsUrl&&p.retrievedOn===reviewedOn);
  if(identity?.sourceId!==sourceId||exact?.length!==1)return null;
  const duration=clean(row.durationLabel)|| (Number.isInteger(row.durationMonths)&&row.durationMonths!>0&&row.durationMonths!<=120?`${row.durationMonths} months (recorded)`:null);
+ const feeEvidence=resolveProgrammeFeeSchedules(row.institution,row);
  return {id,institution,collegeSlug:row.collegeSlug,courseSlug:row.publishedCourse.slug,programme,
    level:clean(row.level),duration,mode:clean(row.studyMode),programmeSource,admissionsSource,reviewedOn,
-   schedules:resolveProgrammeFeeSchedules(row.institution,row).schedules.map(schedule=>({schedule,reviewed:isReviewedProgrammeFeeEvidence(schedule)}))};
+   feeSnapshot:feeEvidence.snapshot, schedules:feeEvidence.schedules.map(schedule=>({schedule,reviewed:isReviewedProgrammeFeeEvidence(schedule)}))};
 }
 export async function buildProgrammeComparison(ids:readonly string[]){
  const parsed=parseProgrammeComparisonIds(ids.join(','));

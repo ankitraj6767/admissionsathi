@@ -1,0 +1,728 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Additional independently documented higher-education exam families; source-only reviewed catalogue and dry-run import candidates.",
+  "notes": [
+    "Dates transcribed only from official notices and scoped by edition. No extrapolated dates or candidate data.",
+    "Subject papers, repeated test rounds and similarly named but separate providers remain differentiated."
+  ],
+  "exams": [
+    {
+      "slug": "uou-bed-entrance",
+      "name": "Uttarakhand Open University B.Ed Entrance Examination",
+      "shortName": "UOU B.Ed Entrance",
+      "examYear": 2026,
+      "conductingBody": "Uttarakhand Open University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.uou.ac.in/",
+      "identitySource": "https://www.uou.ac.in/sites/default/files/announcement-2026-09/Information-742.pdf#page=1",
+      "purpose": "University B.Ed admission entrance for ODL and special education streams, grouped as one family. Answer-key notice confirms examination date.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.uou.ac.in/sites/default/files/announcement-2026-09/Information-742.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Uttarakhand Open University",
+          "programmes": "B.Ed (ODL) and B.Ed special education",
+          "sourceUrl": "https://www.uou.ac.in/sites/default/files/announcement-2026-09/Information-742.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "Entrance examination recorded by answer-key notice",
+          "date": "2026-09-20",
+          "sourceUrl": "https://www.uou.ac.in/sites/default/files/announcement-2026-09/Information-742.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "objection-deadline",
+          "event": "Answer-key objection deadline",
+          "date": "2026-09-22T23:59:59+05:30",
+          "sourceUrl": "https://www.uou.ac.in/sites/default/files/announcement-2026-09/Information-742.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "baou-bed-entrance",
+      "name": "Dr. Babasaheb Ambedkar Open University B.Ed Entrance Examination",
+      "shortName": "BAOU B.Ed Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dr. Babasaheb Ambedkar Open University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://baou.edu.in/",
+      "identitySource": "https://baou.edu.in/bed-admission",
+      "purpose": "University entrance for education admissions; ordinary and special B.Ed grouped together; only unambiguous ordinary B.Ed test dates recorded.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://baou.edu.in/bed-admission"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Dr. Babasaheb Ambedkar Open University",
+          "programmes": "Ordinary and special B.Ed",
+          "sourceUrl": "https://baou.edu.in/bed-admission"
+        }
+      ],
+      "events": [
+        {
+          "key": "test-window",
+          "event": "Ordinary B.Ed entrance dates listed by issuer",
+          "date": "2026-11-03",
+          "sourceUrl": "https://baou.edu.in/bed-admission",
+          "tentative": false,
+          "endDate": "2026-11-05"
+        }
+      ]
+    },
+    {
+      "slug": "burdwan-pg-entrance",
+      "name": "University of Burdwan Postgraduate Admission Test",
+      "shortName": "Burdwan PG Admission Test",
+      "examYear": 2026,
+      "conductingBody": "University of Burdwan",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.buruniv.ac.in/",
+      "identitySource": "https://www.buruniv.ac.in/Notices/20260370_FCA.pdf#page=11",
+      "purpose": "University postgraduate admission test for two-year NEP programmes in the 2026–28 cohort; qualifying requirements are category-specific.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Burdwan",
+          "programmes": "Applicable two-year postgraduate programmes",
+          "sourceUrl": "https://www.buruniv.ac.in/Notices/20260370_FCA.pdf#page=11"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "burdwan-llb-entrance",
+      "name": "University of Burdwan Three-year LLB Entrance Test",
+      "shortName": "Burdwan LLB Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Burdwan",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.buruniv.ac.in/",
+      "identitySource": "https://www.buruniv.ac.in/Notices/20260994_REG.pdf#page=1",
+      "purpose": "Separate three-year LLB entrance test specified in the Registrar notice; not the general PG test.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.buruniv.ac.in/Notices/20260994_REG.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "University of Burdwan",
+          "programmes": "Three-year LLB",
+          "sourceUrl": "https://www.buruniv.ac.in/Notices/20260994_REG.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "LLB entrance test listed in Registrar notice",
+          "date": "2026-12-04",
+          "sourceUrl": "https://www.buruniv.ac.in/Notices/20260994_REG.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "rbu-fine-arts-entrance",
+      "name": "Rabindra Bharati University Fine Arts Undergraduate Admission Test",
+      "shortName": "RBU Fine Arts Admission Test",
+      "examYear": 2026,
+      "conductingBody": "Rabindra Bharati University",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://rbu.ac.in/",
+      "identitySource": "https://rbu.ac.in/upload/0236d2d4572a244a38d7ae38ae5a8058.pdf#page=1",
+      "purpose": "Four-year undergraduate admission for named fine arts subjects; written and practical parts form one test. June schedule was postponed; no exam date asserted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.rbu.ac.in/upload/569f4c3a6bad5bda860d983eb6b9a0d8.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Rabindra Bharati University",
+          "programmes": "Dance, drama, instrumental music, percussion, vocal music, Rabindra Sangeet and Western classical music",
+          "sourceUrl": "https://rbu.ac.in/upload/0236d2d4572a244a38d7ae38ae5a8058.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "calcutta-ret",
+      "name": "University of Calcutta Research Eligibility Test",
+      "shortName": "Calcutta RET",
+      "examYear": 2026,
+      "conductingBody": "University of Calcutta",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://caluniv.ac.in/",
+      "identitySource": "https://caluniv.ac.in/phd-admission/phd.html",
+      "purpose": "2026 Economics doctoral RET specifically listed in the university PhD notices; department examinations grouped as one family, not all admission streams.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Calcutta",
+          "programmes": "PhD in Economics (documented departmental RET)",
+          "sourceUrl": "https://caluniv.ac.in/phd-admission/phd.html"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "davv-det",
+      "name": "Devi Ahilya Vishwavidyalaya Doctoral Entrance Test",
+      "shortName": "DAVV DET",
+      "examYear": 2026,
+      "conductingBody": "Devi Ahilya Vishwavidyalaya",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.dauniv.ac.in/",
+      "identitySource": "https://www.dauniv.ac.in/public/frontassets/det2026/DET-2026-Brochure%4014-Nov2026.pdf#page=6",
+      "purpose": "December 2026 doctoral admission test for specified offerings; June and December sessions are one family.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.dauniv.ac.in/public/frontassets/det2026/Notification-for-OBJECTION-CALLING-DET-DEC-2026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Devi Ahilya Vishwavidyalaya",
+          "programmes": "PhD programmes named by issuer",
+          "sourceUrl": "https://www.dauniv.ac.in/public/frontassets/det2026/DET-2026-Brochure%4014-Nov2026.pdf#page=6"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "December doctoral entrance confirmed by issuer",
+          "date": "2026-12-10",
+          "sourceUrl": "https://www.dauniv.ac.in/public/frontassets/det2026/DET-2026-Brochure%4014-Nov2026.pdf#page=6",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ggu-vret",
+      "name": "Guru Ghasidas Vishwavidyalaya Research Entrance Test",
+      "shortName": "GGU VRET",
+      "examYear": 2026,
+      "conductingBody": "Guru Ghasidas Vishwavidyalaya",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://ggu.ac.in/",
+      "identitySource": "https://ggu.ac.in/notice/admissions/",
+      "purpose": "Official 2026 doctoral research entrance notice with revised test timetable; exempted routes remain separate eligibility pathways.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Guru Ghasidas Vishwavidyalaya",
+          "programmes": "PhD programmes",
+          "sourceUrl": "https://ggu.ac.in/notice/admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Extended VRET application deadline",
+          "date": "2026-09-15",
+          "sourceUrl": "https://ggu.ac.in/notice/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Revised VRET date",
+          "date": "2026-09-27",
+          "sourceUrl": "https://ggu.ac.in/notice/admissions/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "geu-phd-entrance",
+      "name": "Graphic Era Deemed University PhD Entrance Examination",
+      "shortName": "Graphic Era PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Graphic Era (Deemed to be University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://geu.ac.in/",
+      "identitySource": "https://geu.ac.in/research/phd-admissions",
+      "purpose": "Doctoral written admissions test for January 2027 intake, physically scheduled in December 2026; distinct from GECET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Graphic Era (Deemed to be University)",
+          "programmes": "PhD programmes",
+          "sourceUrl": "https://geu.ac.in/research/phd-admissions"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Revised application deadline",
+          "date": "2026-12-07",
+          "sourceUrl": "https://geu.ac.in/research/phd-admissions",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Scheduled online doctoral written test",
+          "date": "2026-12-19",
+          "sourceUrl": "https://geu.ac.in/research/phd-admissions",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iis-ret",
+      "name": "IIS Deemed University Research Entrance Test",
+      "shortName": "IIS RET",
+      "examYear": 2026,
+      "conductingBody": "IIS (Deemed to be University), Jaipur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://iisuniv.ac.in/",
+      "identitySource": "https://iisuniv.ac.in/pages/programmes/research-programmes/phd.html",
+      "purpose": "Research entrance admission path for 2026–27 PhD programmes; NET-qualified candidates exempt as specified.",
+      "aliases": [],
+      "additionalSources": [
+        "https://iisuniv.ac.in/images/IISU%20Prospectus%202026-27.pdf#page=40"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "IIS (Deemed to be University), Jaipur",
+          "programmes": "PhD programmes",
+          "sourceUrl": "https://iisuniv.ac.in/pages/programmes/research-programmes/phd.html"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "osgu-rat",
+      "name": "Om Sterling Global University Research Aptitude Test",
+      "shortName": "OSGU RAT",
+      "examYear": 2026,
+      "conductingBody": "Om Sterling Global University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.osgu.ac.in/",
+      "identitySource": "https://www.osgu.ac.in/research-programmes/",
+      "purpose": "2026–27 research admissions schedule lists entrance and interview; academic admission procedure names RAT.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.osgu.ac.in/admission-procedure-m-phil-ph-d/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Om Sterling Global University",
+          "programmes": "PhD programmes",
+          "sourceUrl": "https://www.osgu.ac.in/research-programmes/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "vivek-vurat",
+      "name": "Vivek University Research Aptitude Test",
+      "shortName": "VURAT",
+      "examYear": 2027,
+      "conductingBody": "Vivek University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.vivekuniversity.ac.in/",
+      "identitySource": "https://www.vivekuniversity.ac.in/admission-notif-2026-27-winter",
+      "purpose": "Winter academic session 2026–27 doctoral research aptitude test scheduled in January 2027; distinct from veterinary entrance.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Vivek University",
+          "programmes": "PhD programmes",
+          "sourceUrl": "https://www.vivekuniversity.ac.in/admission-notif-2026-27-winter"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline announced by issuer",
+          "date": "2027-01-07",
+          "sourceUrl": "https://www.vivekuniversity.ac.in/admission-notif-2026-27-winter",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Scheduled January VURAT",
+          "date": "2027-01-10",
+          "sourceUrl": "https://www.vivekuniversity.ac.in/admission-notif-2026-27-winter",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "knub-ret",
+      "name": "Kashi Naresh University Research Entrance Test",
+      "shortName": "KNUB RET",
+      "examYear": 2026,
+      "conductingBody": "Kashi Naresh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.knub.ac.in/",
+      "identitySource": "https://www.knub.ac.in/public/assets/content/research/admissions/Brochure.pdf#page=2",
+      "purpose": "University-specific 2026–27 doctoral research entrance test; uses adopted research ordinances but is conducted by KNUB. Test date not included in brochure.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.knub.ac.in/public/assets/content/research/admissions/APPLICABILITY-OF-MGKVP.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kashi Naresh University",
+          "programmes": "PhD programmes",
+          "sourceUrl": "https://www.knub.ac.in/public/assets/content/research/admissions/Brochure.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-window",
+          "event": "Application and fee window in original brochure",
+          "date": "2026-10-20",
+          "sourceUrl": "https://www.knub.ac.in/public/assets/content/research/admissions/Brochure.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-11-15"
+        }
+      ]
+    },
+    {
+      "slug": "rvrnri-phd-entrance",
+      "name": "RVR NRI Institute of Technology PhD Entrance Examination",
+      "shortName": "RVR NRI PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dr. RVR NRI Institute of Technology (Deemed to be University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://rvrnriuniversity.edu.in/",
+      "identitySource": "https://rvrnriuniversity.edu.in/phd-admissions.html",
+      "purpose": "Doctoral examination route in 2026–27 admissions; issuer expressly marks all dates tentative.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. RVR NRI Institute of Technology (Deemed to be University)",
+          "programmes": "PhD programmes",
+          "sourceUrl": "https://rvrnriuniversity.edu.in/phd-admissions.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-window",
+          "event": "Tentative application window",
+          "date": "2026-11-10",
+          "sourceUrl": "https://rvrnriuniversity.edu.in/phd-admissions.html",
+          "tentative": true,
+          "endDate": "2026-12-15"
+        },
+        {
+          "key": "test",
+          "event": "Tentative written entrance date",
+          "date": "2026-12-17",
+          "sourceUrl": "https://rvrnriuniversity.edu.in/phd-admissions.html",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Tentative entrance result date",
+          "date": "2026-12-26",
+          "sourceUrl": "https://rvrnriuniversity.edu.in/phd-admissions.html",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "soa-phd-entrance",
+      "name": "Siksha O Anusandhan Doctoral Entrance Test",
+      "shortName": "SOA PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Siksha O Anusandhan (Deemed to be University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.research.soa.ac.in/",
+      "identitySource": "https://www.research.soa.ac.in/admission-pages-emerging-areas",
+      "purpose": "December 2026 research admission entrance for documented emerging-area PhD pathways; independent of SAAT undergraduate admissions.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.research.soa.ac.in/selection-process"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Siksha O Anusandhan (Deemed to be University)",
+          "programmes": "PhD emerging areas",
+          "sourceUrl": "https://www.research.soa.ac.in/admission-pages-emerging-areas"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ap-horticet",
+      "name": "Andhra Pradesh Horticulture Common Entrance Test",
+      "shortName": "AP HORTICET",
+      "examYear": 2026,
+      "conductingBody": "Dr. Y.S.R. Horticultural University",
+      "level": "State",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://drysrhu.ap.gov.in/",
+      "identitySource": "https://drysrhu.ap.gov.in/Notifications/Admissions/HORTICET-2026%20Application%20form%20and%20informatin%20brochure.pdf",
+      "purpose": "Entrance for diploma holders seeking BSc Hons Horticulture in 2026–27. Earlier tentative test date not treated as final.",
+      "aliases": [],
+      "additionalSources": [
+        "https://drysrhu.ap.gov.in/Notifications/Admissions/Horticet%20Counselling%20Notification%202026-27.pdf"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. Y.S.R. Horticultural University",
+          "programmes": "B.Sc. (Hons.) Horticulture",
+          "sourceUrl": "https://drysrhu.ap.gov.in/Notifications/Admissions/HORTICET-2026%20Application%20form%20and%20informatin%20brochure.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "counselling",
+          "event": "Counselling date in October notice",
+          "date": "2026-10-28T10:00:00+05:30",
+          "tentative": false,
+          "sourceUrl": "https://drysrhu.ap.gov.in/Notifications/Admissions/Horticet%20Counselling%20Notification%202026-27.pdf"
+        }
+      ]
+    },
+    {
+      "slug": "sgpgims-pdaf-pdcc-entrance",
+      "name": "Sanjay Gandhi PGIMS PDAF and PDCC Entrance Examination",
+      "shortName": "SGPGIMS PDAF/PDCC Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sanjay Gandhi Postgraduate Institute of Medical Sciences",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://sgpgims.org.in/",
+      "identitySource": "https://sgpgims.org.in/Home/er/2026/12.03.2026_Information%20Brochure%20for%20PDCC_PDAF_SRHS%20etc%202026.pdf#page=2",
+      "purpose": "Academic postgraduate specialty certificate and advanced fellowship admission exam, only academic pathways included, excluding employment posts sharing the advertisement.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.sgpgims.org.in/Home/Examination.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sanjay Gandhi Postgraduate Institute of Medical Sciences",
+          "programmes": "Post-Doctoral Advanced Fellowship and Post-Doctoral Certificate Course",
+          "sourceUrl": "https://sgpgims.org.in/Home/er/2026/12.03.2026_Information%20Brochure%20for%20PDCC_PDAF_SRHS%20etc%202026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-window",
+          "event": "Original registration and fee submission window",
+          "date": "2026-03-12",
+          "sourceUrl": "https://sgpgims.org.in/Home/er/2026/12.03.2026_Information%20Brochure%20for%20PDCC_PDAF_SRHS%20etc%202026.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-04-02"
+        }
+      ]
+    },
+    {
+      "slug": "spu-pet",
+      "name": "Sardar Patel University PhD Entrance Test",
+      "shortName": "SPU PET",
+      "examYear": 2026,
+      "conductingBody": "Sardar Patel University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.spuvvn.edu/",
+      "identitySource": "https://www.spuvvn.edu/orbit-cdn/uploads/Admission/2026-27/Phd-2026/PhD-2026-27-Prospectus.pdf#page=6",
+      "purpose": "First-session 2026–27 doctoral entrance test; programme availability and exemptions follow prospectus.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sardar Patel University",
+          "programmes": "PhD programmes",
+          "sourceUrl": "https://www.spuvvn.edu/orbit-cdn/uploads/Admission/2026-27/Phd-2026/PhD-2026-27-Prospectus.pdf#page=6"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "First-session entrance test in prospectus",
+          "date": "2026-07-10",
+          "sourceUrl": "https://www.spuvvn.edu/orbit-cdn/uploads/Admission/2026-27/Phd-2026/PhD-2026-27-Prospectus.pdf#page=6",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iar-phd-entrance",
+      "name": "Institute of Advanced Research PhD Entrance Test",
+      "shortName": "IAR PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Institute of Advanced Research",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://iar.ac.in/",
+      "identitySource": "https://iar.ac.in/wp-content/uploads/2026/12/Notice_Revised-Admission-Dates_Ph.D.-Program-2026%E2%80%9327-January-2027-Intake.pdf#page=1",
+      "purpose": "Revised December 2026 PhD examination for January 2027 intake; future interviews in 2027 not added to this examination year.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Advanced Research",
+          "programmes": "PhD programmes",
+          "sourceUrl": "https://iar.ac.in/wp-content/uploads/2026/12/Notice_Revised-Admission-Dates_Ph.D.-Program-2026%E2%80%9327-January-2027-Intake.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Revised last date for applications",
+          "date": "2026-12-14",
+          "sourceUrl": "https://iar.ac.in/wp-content/uploads/2026/12/Notice_Revised-Admission-Dates_Ph.D.-Program-2026%E2%80%9327-January-2027-Intake.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Revised offline written test date",
+          "date": "2026-12-23",
+          "sourceUrl": "https://iar.ac.in/wp-content/uploads/2026/12/Notice_Revised-Admission-Dates_Ph.D.-Program-2026%E2%80%9327-January-2027-Intake.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Tentative written test results",
+          "date": "2026-12-28",
+          "sourceUrl": "https://iar.ac.in/wp-content/uploads/2026/12/Notice_Revised-Admission-Dates_Ph.D.-Program-2026%E2%80%9327-January-2027-Intake.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "brabu-pgdca-entrance",
+      "name": "Babasaheb Bhimrao Ambedkar Bihar University PGDCA Entrance Examination",
+      "shortName": "BRABU PGDCA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Babasaheb Bhimrao Ambedkar Bihar University",
+      "level": "University",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://brabu.ac.in/",
+      "identitySource": "https://brabu.ac.in/home/latestupdate",
+      "purpose": "Admission examination for vocational PGDCA in 2026; separate from the university law entrance. Official archive lists admit-card and entrance-exam merit notices.",
+      "aliases": [],
+      "additionalSources": [
+        "https://brabuadmin.brabu.ac.in/uploads/639256972011317644_notificationFile_.pdf"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Babasaheb Bhimrao Ambedkar Bihar University",
+          "programmes": "Postgraduate Diploma in Computer Applications",
+          "sourceUrl": "https://brabu.ac.in/home/latestupdate"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "brabu-med-cet",
+      "name": "Babasaheb Bhimrao Ambedkar Bihar University M.Ed Combined Entrance Test",
+      "shortName": "BRABU M.Ed CET",
+      "examYear": 2026,
+      "conductingBody": "Babasaheb Bhimrao Ambedkar Bihar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://brabu.ac.in/",
+      "identitySource": "https://brabu.ac.in/home/latestupdate",
+      "purpose": "Official university archive names combined entrance test for M.Ed session 2026–28. No examination date extracted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://brabuadmin.brabu.ac.in/uploads/639288004146379076_notificationFile_.pdf"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Babasaheb Bhimrao Ambedkar Bihar University",
+          "programmes": "M.Ed",
+          "sourceUrl": "https://brabu.ac.in/home/latestupdate"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

@@ -87,27 +87,39 @@ export function CutoffImport({
     const [busy, setBusy] = useState(false);
     const [pending, startTransition] = useTransition();
 
+    const invalidatePreview = () => setPreview(null);
     const onFile = async (file: File) => {
         setError(null);
-        setPreview(null);
-        const text = await file.text();
-        const parsed = parseCsv(text);
-        setHeaders(parsed.headers);
-        setRows(parsed.rows);
-        if (!name) setName(`${file.name.replace(/\.csv$/i, '')} import`);
+        invalidatePreview();
+        setRows([]);
+        setHeaders([]);
+        setMapping({});
+        setBusy(true);
+        try {
+            const text = await file.text();
+            const parsed = parseCsv(text);
+            setHeaders(parsed.headers);
+            setRows(parsed.rows);
+            if (!name) setName(file.name.replace(/\.csv$/i, '') + ' import');
 
-        // Auto-map columns whose header resembles a known field.
-        const auto: Record<string, string> = {};
-        ALL_COLUMNS.forEach((column) => {
-            const match = parsed.headers.find(
-                (header) => header.toLowerCase().replace(/[^a-z]/g, '') === column.toLowerCase().replace(/[^a-z]/g, ''),
-            );
-            if (match) auto[column] = match;
-        });
-        setMapping(auto);
+            // Auto-map columns whose header resembles a known field.
+            const auto: Record<string, string> = {};
+            ALL_COLUMNS.forEach((column) => {
+                const match = parsed.headers.find(
+                    (header) => header.toLowerCase().replace(/[^a-z]/g, '') === column.toLowerCase().replace(/[^a-z]/g, ''),
+                );
+                if (match) auto[column] = match;
+            });
+            setMapping(auto);
+        } catch {
+            setError('The CSV could not be read. Select the file again.');
+        } finally {
+            setBusy(false);
+        }
     };
 
     const validate = async () => {
+        invalidatePreview();
         setBusy(true);
         setError(null);
         const result = await validateCutoffImportAction({
@@ -124,6 +136,7 @@ export function CutoffImport({
     };
 
     const commit = async () => {
+        if (!preview || preview.validRows <= 0 || busy) return;
         setBusy(true);
         setError(null);
         const result = await importCutoffDatasetAction({
@@ -170,17 +183,18 @@ export function CutoffImport({
                             id="ci-predictor"
                             options={predictors}
                             value={predictorId}
-                            onChange={(e) => setPredictorId(e.target.value)}
+                            disabled={busy}
+                            onChange={(e) => { invalidatePreview(); setPredictorId(e.target.value); }}
                         />
                     </Field>
                     <Field label="Dataset name" htmlFor="ci-name" required>
-                        <Input id="ci-name" value={name} onChange={(e) => setName(e.target.value)} />
+                        <Input id="ci-name" value={name} disabled={busy} onChange={(e) => { invalidatePreview(); setName(e.target.value); }} />
                     </Field>
                     <Field label="Data year" htmlFor="ci-year" required>
-                        <Input id="ci-year" type="number" value={year} onChange={(e) => setYear(Number(e.target.value))} />
+                        <Input id="ci-year" type="number" value={year} disabled={busy} onChange={(e) => { invalidatePreview(); setYear(Number(e.target.value)); }} />
                     </Field>
                     <Field label="Source note" htmlFor="ci-source" hint="Where this data came from">
-                        <Input id="ci-source" value={sourceNote} onChange={(e) => setSourceNote(e.target.value)} />
+                        <Input id="ci-source" value={sourceNote} disabled={busy} onChange={(e) => { invalidatePreview(); setSourceNote(e.target.value); }} />
                     </Field>
                 </div>
 
@@ -194,6 +208,7 @@ export function CutoffImport({
                         id="ci-file"
                         type="file"
                         accept=".csv,text/csv"
+                        disabled={busy}
                         onChange={(e) => {
                             const file = e.target.files?.[0];
                             if (file) void onFile(file);
@@ -216,7 +231,8 @@ export function CutoffImport({
                                     ) : null}
                                     <select
                                         value={mapping[column] ?? ''}
-                                        onChange={(e) => setMapping((prev) => ({ ...prev, [column]: e.target.value }))}
+                                        disabled={busy}
+                                        onChange={(e) => { invalidatePreview(); setMapping((prev) => ({ ...prev, [column]: e.target.value })); }}
                                         className="mt-1 h-9 w-full rounded-[8px] border border-line bg-white px-2 text-[12px] font-normal outline-none focus:border-navy-300"
                                     >
                                         <option value="">— not mapped —</option>
@@ -377,15 +393,18 @@ export function CutoffImport({
                                         </td>
                                         <td className="px-3 py-2.5">
                                             <span className="flex justify-end gap-1.5">
-                                                {dataset.state !== 'published' ? (
-                                                    <Button variant="primary" size="xs" onClick={() => changeState(dataset.id, 'publish')}>
-                                                        Publish
-                                                    </Button>
-                                                ) : (
+                                                {dataset.state === 'published' ? (
                                                     <Button variant="outline" size="xs" onClick={() => changeState(dataset.id, 'rollback')}>
                                                         Roll back
                                                     </Button>
-                                                )}
+                                                ) : ['validated', 'rolled_back', 'archived'].includes(dataset.state)
+                                                    && Number.isSafeInteger(dataset.validRowCount) && dataset.validRowCount > 0
+                                                    && Number.isSafeInteger(dataset.invalidRowCount) && dataset.invalidRowCount >= 0
+                                                    && dataset.rowCount === dataset.validRowCount + dataset.invalidRowCount ? (
+                                                    <Button variant="primary" size="xs" onClick={() => changeState(dataset.id, 'publish')}>
+                                                        Publish
+                                                    </Button>
+                                                ) : <span className="self-center text-xs text-ink-soft">Not ready</span>}
                                                 <Button variant="ghost" size="xs" onClick={() => changeState(dataset.id, 'archive')}>
                                                     Archive
                                                 </Button>

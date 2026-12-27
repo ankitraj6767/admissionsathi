@@ -234,7 +234,11 @@ describe('runPrediction', () => {
         expect(session).not.toBeNull();
         expect(session?.predictorSlug).toBe('jee-main-college-predictor');
         expect(session?.resultCount).toBe(1);
-        expect(session?.anonymousId).toBe('anon-123');
+        // Scoped guest proofs replaced caller-supplied anonymous browser IDs.
+        // Do not persist the identifier either at top level or inside inputs.
+        expect(session?.anonymousId).toBeUndefined();
+        expect(session?.inputs).not.toHaveProperty('anonymousId');
+        expect(JSON.stringify(session)).not.toContain('anon-123');
         expect(session?.completedAt).toBeInstanceOf(Date);
         expect(result?.guestProof).toMatch(/^[A-Za-z0-9_-]{43}$/);
         expect(session?.guestProofHash).toBeUndefined();
@@ -364,7 +368,7 @@ describe('importCutoffDataset', () => {
         const dataset = await PredictorDataset.findById(result?.datasetId).lean();
         expect(dataset).toMatchObject({ rowCount: 2, validRowCount: 1, invalidRowCount: 1 });
         // Row 3 is the second data row: the header occupies row 1.
-        expect(dataset?.validationErrors).toEqual([{ row: 3, message: 'Missing required value' }]);
+        expect(dataset?.validationErrors).toEqual([{ row: 3, message: 'College name is empty' }]);
     });
 
     it('skips a row that carries no closing metric at all', async () => {
@@ -382,6 +386,7 @@ describe('importCutoffDataset', () => {
         expect(result).toMatchObject({ inserted: 0, skipped: 1 });
         const dataset = await PredictorDataset.findById(result?.datasetId).lean();
         expect(dataset?.validationErrors).toEqual([{ row: 2, message: 'No closing metric' }]);
+        expect(dataset?.state).toBe('draft');
     });
 
     it('links a row to an existing college by name', async () => {
@@ -440,7 +445,7 @@ describe('applyDatasetState', () => {
 
     it('publishes a version, its rows and the predictor pointer', async () => {
         const predictor = await seedPredictor();
-        const dataset = await seedDataset(predictor._id, { state: 'validated' });
+        const dataset = await seedDataset(predictor._id, { state: 'validated', rowCount: 1, validRowCount: 1, invalidRowCount: 0 });
         await seedCutoff(predictor._id, dataset._id, { isPublished: false });
 
         const result = await applyDatasetState(String(dataset._id), 'publish', ACTOR_ID);
@@ -458,11 +463,11 @@ describe('applyDatasetState', () => {
 
     it('leaves exactly one published dataset per predictor', async () => {
         const predictor = await seedPredictor();
-        const first = await seedDataset(predictor._id, { version: 1, state: 'published' });
+        const first = await seedDataset(predictor._id, { version: 1, state: 'published', rowCount: 1, validRowCount: 1, invalidRowCount: 0 });
         const second = await seedDataset(predictor._id, {
             version: 2,
             name: 'JoSAA 2026',
-            state: 'validated',
+            state: 'validated', rowCount: 1, validRowCount: 1, invalidRowCount: 0,
         });
         await seedCutoff(predictor._id, first._id, { isPublished: true });
         await seedCutoff(predictor._id, second._id, {
@@ -482,11 +487,11 @@ describe('applyDatasetState', () => {
 
     it('re-publishes the previous version on rollback', async () => {
         const predictor = await seedPredictor();
-        const first = await seedDataset(predictor._id, { version: 1, state: 'published' });
+        const first = await seedDataset(predictor._id, { version: 1, state: 'published', rowCount: 1, validRowCount: 1, invalidRowCount: 0 });
         const second = await seedDataset(predictor._id, {
             version: 2,
             name: 'JoSAA 2026',
-            state: 'validated',
+            state: 'validated', rowCount: 1, validRowCount: 1, invalidRowCount: 0,
         });
         await seedCutoff(predictor._id, first._id, { isPublished: true });
         await seedCutoff(predictor._id, second._id, {
