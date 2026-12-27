@@ -17,7 +17,12 @@ afterEach(cleanup);
 describe('homepage source-aware predictor shortcuts', () => {
     it('shows marks and cutoff sources independently of CMS catalogue rows', () => {
         const {container}=render(<PredictorStrip section={section()} predictors={[]}/>);
-        expect(screen.getByRole('heading',{name:'Rank & college predictors'})).toBeInTheDocument();
+        const heading=screen.getByRole('heading',{name:'Rank & college predictors'});
+        expect(heading).toBeInTheDocument();
+        // Global heading colors are explicit, not inherited from navy strip.
+        expect(heading).toHaveClass('text-white');
+        expect(heading.parentElement?.parentElement).toHaveClass('flex-col','sm:flex-row');
+        expect(screen.getByRole('link',{name:/More Predictors/})).toHaveClass('self-start');
         expect(screen.getByRole('link',{name:/JEE Advanced rank evidence/})).toHaveAttribute('href','/rank-evidence');
         expect(screen.getByRole('link',{name:/NEET UG score evidence/})).toHaveAttribute('href','/neet-ug-score-evidence');
         expect(screen.getByRole('link',{name:/Compare college cutoffs/})).toHaveAttribute('href','/historical-admission-ranks');

@@ -81,6 +81,7 @@ export default async function NeetPgMccHistoricalRanksPage({searchParams}:{searc
                     </>}
             </section>
             <Link href="/neet-ug-mcc-historical-drift" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Compare 2025–2026 verified MBBS rank reliability →</Link>
+            <Link href="/neet-ug-mcc-second-special-stray-ranks" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Separate 2026 second special stray MBBS evidence →</Link>
             <Link href="/rank-evidence" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Back to official rank and score evidence →</Link>
         </div>
     </>;

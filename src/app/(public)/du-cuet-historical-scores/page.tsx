@@ -76,7 +76,7 @@ export default async function DuCuetHistoricalScoresPage({searchParams}:{searchP
                     result.total===0 ? <p role="status" className="mt-3 rounded-xl bg-muted p-3 text-sm text-ink-soft">No college/programme records match those exact filters. Select a different college or programme.</p> : <>
                         <p role="status" className="mb-4 mt-2 text-sm text-ink-soft">{format(result.total)} matching college/programme rows · {format(result.listed)} listed {filters.category} scores · page {result.page} of {result.pageCount}</p>
                         {!filters.programme && filters.sort!=='issuer' && <p className="mb-4 text-xs text-ink-soft">Issuer order is retained until you select one exact programme; scores across different programme bases are not ranked together.</p>}
-                        <DuCuetScoreRows key={filters.programme+'|'+filters.category} rows={result.rows} category={filters.category} programme={filters.programme} sourceUrl={DU_ROUND_ONE_SOURCE}/>
+                        <DuCuetScoreRows key={filters.programme+'|'+filters.category} rows={result.rows} category={filters.category} programme={filters.programme} sourceUrl={DU_ROUND_ONE_SOURCE} sourceTotal={result.total} collegeFilter={filters.college}/>
                         {result.pageCount>1 && <nav aria-label="Historical records pages" className="mt-4 flex items-center justify-between gap-3">
                             {result.page>1?<Link href={duScoresHref(filters,result.page-1)} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700">← Previous</Link>:<span/>}
                             <span className="text-xs text-ink-soft">Page {result.page} of {result.pageCount}</span>

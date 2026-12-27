@@ -60,3 +60,22 @@ test('exact numeric rank comparisons preserve marker nulls, reject zero and neve
  assert.equal(compareClatRank('1','**'),'deemed-fulfilled');assert.equal(compareClatRank('1',null),'not-listed');assert.equal(compareClatRank('1','-'),'not-listed');
  for(const input of ['0','-1','1.2','1e3','', 'NaN','10000000'])assert.equal(compareClatRank(input,'100'),'invalid');
 });
+
+test('bounded exact PG reservation pool includes all 26 General lists and preserves PWD markers',()=>{
+ const exact=queryClatRows(parseClatFilters({reservation:'vertical|General (General)'}));
+ assert.equal(exact.total,26);assert.equal(exact.rows.length,26);assert.equal(exact.pageCount,1);
+ assert.equal(new Set(exact.rows.map(r=>r.entryId)).size,26);
+ assert.equal(exact.rows.filter(r=>compareClatRank('1000',r.air)==='at-or-better').length,13);
+ assert.equal(exact.rows.filter(r=>compareClatRank('1000',r.air)==='beyond').length,13);
+ const pwd=queryClatRows(parseClatFilters({reservation:'horizontal|Person With Disability (PWD)'}));
+ assert.equal(pwd.total,24);
+ assert.equal(pwd.rows.filter(r=>compareClatRank('1000',r.air)==='at-or-better').length,21);
+ assert.equal(pwd.rows.filter(r=>compareClatRank('1000',r.air)==='deemed-fulfilled').length,3);
+ assert(CLAT_RESERVATIONS.some(option=>option.key.length>220));
+ assert(parseClatFilters({reservation:'x'.repeat(513)}).invalid);
+ for(const option of CLAT_RESERVATIONS){
+  const result=queryClatRows(parseClatFilters({reservation:option.key}));
+  assert.equal(result.total,result.rows.length);
+  assert(result.rows.every(row=>row.type+'|'+row.reservation===option.key));
+ }
+});

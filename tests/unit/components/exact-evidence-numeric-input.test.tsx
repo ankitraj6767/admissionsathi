@@ -33,7 +33,7 @@ describe('Exact numeric inputs for historical and policy comparisons',()=>{
     });
     it.each([ClatRankSummaryRows,ClatPgRankSummaryRows])('rejects entire malformed ranks and clears stale category-list confirmation',Component=>{
         const row:ClatRankRow={entryId:1,programme:'Exact programme',reservation:'General',type:'vertical',seats:12,air:'1234567',categoryRank:'1234567',sourceUrl:'https://example.edu/official.pdf',sourcePage:3};
-        render(<Component rows={[row]} entryId={1} reservation="vertical|General"/>);
+        render(<Component rows={[row]} sourceTotal={1} entryId={1} reservation="vertical|General"/>);
         const rank=screen.getByLabelText(/Your compatible AIR/);
         fireEvent.change(rank,{target:{value:'12345678'}});
         expect(rank).toHaveValue('12345678');
@@ -61,7 +61,7 @@ describe('Exact numeric inputs for historical and policy comparisons',()=>{
         const mismatchedProgramme={...first,serial:2000,programme:'Unmatched programme',college:'Other programme'};
         const mismatchedCategory={...first,serial:2001,category:'SC' as const,college:'Other category'};
         const blank={...first,serial:2002,score:null,college:'Blank evidence'};
-        const props={rows:[first,mismatchedProgramme,mismatchedCategory,blank],programme,category:category as 'UR',sourceUrl:DU_ROUND_ONE_SOURCE};
+        const props={rows:[first,mismatchedProgramme,mismatchedCategory,blank],sourceTotal:4,programme,category:category as 'UR',sourceUrl:DU_ROUND_ONE_SOURCE};
         const {container,rerender}=render(<DuCuetScoreRows {...props}/>);
         const input=screen.getByLabelText(/Your exact programme-specific CUET score/);
         const confirm=screen.getByRole('checkbox');

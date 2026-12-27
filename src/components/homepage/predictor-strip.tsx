@@ -50,17 +50,17 @@ export function PredictorStrip({
             aria-labelledby="predictor-heading"
             className="rounded-panel border border-navy-700 bg-linear-to-br from-navy-900 to-navy-700 p-4 text-white shadow-raised sm:p-5"
         >
-            <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
-                <div className="min-w-0 flex-1">
+            <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
+                <div className="min-w-0 sm:flex-1">
                     <p className="text-xs font-bold uppercase tracking-wide text-orange-200">Plan with official evidence</p>
-                    <h2 id="predictor-heading" className="mt-1 break-words font-display text-xl font-extrabold leading-tight sm:text-2xl">
+                    <h2 id="predictor-heading" className="mt-1 break-words font-display text-xl font-extrabold leading-tight text-white sm:text-2xl">
                         {section.heading ?? 'Rank & college predictors'}
                     </h2>
                     {section.description ? (
                         <p className="mt-2 text-sm leading-relaxed text-navy-50">{replaceLegacyHomepageCopy(section.description)}</p>
                     ) : null}
                 </div>
-                <Link href={moreHref} className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-3 py-2 text-sm font-bold text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                <Link href={moreHref} className="inline-flex min-h-11 max-w-full items-center gap-2 self-start rounded-xl border border-white/30 bg-white/10 px-3 py-2 text-sm font-bold text-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                     <span className="break-words">{section.ctaLabel || config.moreCardLabel}{!section.ctaLabel && config.moreCardCtaLabel ? <span className="block text-xs text-navy-50">{config.moreCardCtaLabel}</span> : null}</span><HomeArrow />
                 </Link>
             </div>

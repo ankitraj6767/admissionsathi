@@ -36,7 +36,9 @@ export default async function CourseAdmissionPage({
 
                 return (
                     <>
-                        <SectionCard title="Eligibility" icon="ShieldCheck" description="General course guidance only. Exact entry qualifications and selection criteria depend on the institution and admission cycle.">
+                        <CourseProgrammeSourceExamples rows={colleges} courseSlug={course.slug} kind="admission" />
+
+                        <SectionCard id="course-eligibility" title="Eligibility" icon="ShieldCheck" description="General course guidance only. Exact entry qualifications and selection criteria depend on the institution and admission cycle.">
                             <GuideContent html={course.eligibility} missing="Eligibility requirements are not recorded. Confirm qualifications, required subjects and category criteria directly with each institution." />
                         </SectionCard>
 
@@ -66,8 +68,6 @@ export default async function CourseAdmissionPage({
                         ) : null}
 
                         <CourseOfficialExamContext course={{slug:course.slug,name:course.name,level:course.level}} />
-
-                        <CourseProgrammeSourceExamples rows={colleges} courseSlug={course.slug} kind="admission" />
 
                         <SectionCard title="Find the current official requirements" icon="Landmark" description="Check actual institution notices and designated counselling authorities; a course overview is not an application portal.">
                             <div className="grid gap-2 sm:grid-cols-2">

@@ -1,0 +1,7 @@
+# MCC NEET PG 2026 Round 2 final result: source reference only
+
+[MCC final Round 2 result notice](https://mcc.nic.in/document/final-allotment-result-for-pg-2026-round-2/) links the [official final result PDF](https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/11/202611202051238408.pdf). Also listed by MCC [current PG events](https://mcc.nic.in/current-events-pg/), distinct from the archived provisional result. Reviewed 28 December 2026 IST. PDFInfo: 1,709 pages, 9,345,364 bytes; SHA-256 `e869568f6d3e823b17e24f5db3c15807300b35dd7000575156cf453165450fa9`.
+
+The PDF title explicitly identifies NEET-PG Counselling Seats Allotment -2026 Round 2. The table includes distinct Round 1 and Round 2 columns, including remarks and allotted quota, institute, course and allotted category. The document includes candidate roll numbers and candidate category; no candidate rows or identifiers are transcribed or stored in this project.
+
+This is a source link only. Round 2 rank groups, row counts and remarks have not been fully parsed or reviewed, and the document is not included in the Round 1 aggregate comparison. A future complete aggregate extraction must validate the literal Round 2 scope and every status/remark, distinguish retained/upgraded/fresh outcomes where the source establishes them, remove candidate data, and reconcile all serial/rank references independently. Never combine Round 1 fields with Round 2 fields. The current events listing of Round 3 seat/vacancy documents is not a final Round 3 result.

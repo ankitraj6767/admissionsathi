@@ -1,4 +1,5 @@
 import 'server-only';
+import {historicalComparisonPageSize} from './historical-comparison-page-size';
 import data from '../../data/verified/du-cuet-2026-round1-scores.json';
 
 export const DU_ROUND_ONE_SOURCE = data.sourceUrl;
@@ -71,9 +72,10 @@ export function queryDuScores(filters: DuFilters) {
         const diff=Number(a.score)-Number(b.score);
         return (filters.sort==='score-desc'?-diff:diff)||a.serial-b.serial;
     });
-    const pageCount = Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));
+    const pageSize=historicalComparisonPageSize(Boolean(filters.programme),filtered.length,PAGE_SIZE);
+    const pageCount = Math.max(1,Math.ceil(filtered.length/pageSize));
     const page=Math.min(Math.max(1,filters.page),pageCount);
-    return { rows:filtered.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE),total:filtered.length,
+    return { rows:filtered.slice((page-1)*pageSize,page*pageSize),total:filtered.length,
         listed:filtered.filter(x=>x.score!==null).length,page,pageCount };
 }
 export function duScoresHref(filters: DuFilters, page: number) {

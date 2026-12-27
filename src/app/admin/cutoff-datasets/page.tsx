@@ -1,5 +1,9 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { AdminPageHeader } from '@/components/admin/admin-page-header';
+import { AdminContentLoading } from '@/components/admin/admin-content-loading';
+import { HistoricalRankInventorySection } from '@/components/admin/historical-rank-inventory-panel';
+import { can } from '@/lib/auth/rbac';
 import { CutoffImport, type DatasetRow } from '@/components/admin/cutoff-import';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { getCutoffDatasetScreenData } from '@/services/predictor.service';
@@ -10,7 +14,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Cut-off datasets' };
 
 export default async function AdminCutoffDatasetsPage() {
-    await requirePermissionPage('cutoff.import');
+    const actor = await requirePermissionPage('cutoff.import');
 
     const { predictors, datasets } = await getCutoffDatasetScreenData();
     const rows: DatasetRow[] = datasets;
@@ -23,6 +27,12 @@ export default async function AdminCutoffDatasetsPage() {
                 icon="Database"
                 breadcrumbs={[{ label: 'Cut-off datasets' }]}
             />
+
+            {can(actor, 'predictor.read') ? <div id="historical-evidence-inventory" tabIndex={-1} className="scroll-mt-24">
+                <Suspense fallback={<AdminContentLoading label="Checking historical source evidence inventory" height="h-24" />}>
+                    <HistoricalRankInventorySection actor={actor} />
+                </Suspense>
+            </div> : null}
 
             <CutoffImport predictors={predictors} datasets={rows} />
 

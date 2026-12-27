@@ -1,0 +1,17 @@
+# CCMT 2026 exact regular-round observed minimum GATE score movement
+
+Official [CCMT opening/closing score archive](https://ccmt.admissions.nic.in/or-cr/) identifies separate 2026 and 2025 editions. [2026 official aggregate](https://admissions.nic.in/CCMT/Applicant/report/orcrreport.aspx?enc=Nm7QwHILXclJQSv2YVS+7hkjtb+BA6IrXvgE0h+kRTL3bpk/0+kbOxNpu5D9SRDa). Direct source independently retrieved again 2026-12-28 IST: HTTP 200, 10,574 aggregate data rows, eight exact columns `Sr.No | Round | Institute | PG Program | Group | Category | Max GATE Score | Min GATE Score`. Decode HTML entities and collapse rendered whitespace only; preserve literal source data and order. Canonical SHA256 of compact UTF-8 JSON array of all eight-cell data rows, excluding header: `2967cb31fd4499ff56d8c08a7c0c62edcb26839273bfdbaf29127ce720ab2d2b` — identical to both existing pinned official manifests. All 6,648 regular-round pinned source rows independently verified cell-for-cell against this direct table, zero differences after normal HTML whitespace rendering.
+
+Existing server-only manifests: `data/verified/ccmt-2026-round1-2-gate-scores.json` and its eight source-pinned chunk files; `data/verified/ccmt-2026-round3-gate-scores.json`. Source reviewed originally 2026-12-26 IST. Existing exact source validation and chunk hashes unchanged. No raw HTML, candidate data or new source data copied into the production patch.
+
+Round 1 = 3,177, Round 2 = 2,196, Round 3 = 1,275 numeric aggregate rows. R1 group labels are G1–G5, later rounds Group 1–Group 5. Exact group intersection with R1 is zero, therefore no R1 comparisons or code normalization. For R2→R3: 1,220/1,275 exact target matches; 55 without exact prior, 976 prior-only; zero duplicate exact scope keys or malformed score pairs. Each match requires identical institute, exact programme, group and category. Signed change = later minimum score minus earlier minimum score. No averaging scores across institutes, programme labels, groups or categories. Missing later results do not imply vacancies or ineligibility.
+
+- NIT Tiruchirappalli Computer Science & Engineering Group 1 OPEN: R2 serial 4415 min 758 → R3 serial 6389 min 758, change 0.
+- IIIT Tiruchirappalli Computer Science & Engineering Group 1 OPEN: R2 serial 4887 min 530 → R3 serial 5387 min 520, change -10.
+- NIT Tiruchirappalli Group 1 OPEN (all programmes displayed as separate exact rows): 15/15 later matched and 10 earlier-only, 25 cards bounded to 24 per page.
+
+Official [programme and GATE paper/qualifying-degree mapping](https://ccmt.admissions.nic.in/document/view-mapping-of-institute-department-pg-program-vs-gate-paper-qualifying-degree/) is explicitly linked; group names alone are not proof of paper or degree eligibility. 2025 historical result index links a public SPA, and year-specific programme/group mapping was not independently verified across years. No year-over-year group equivalence or forecast claimed. Official source notes special/spot round scores have a different new-seat/upgrade scope; excluded.
+
+The route `/ccmt-gate-round-movement` is server-rendered, noindex, contains only bounded exact-scope cards, no personal rank or score input and no runtime external fetch. Earlier-only records have separate status. Existing historical score explorer links to it. No score-to-rank or marks conversion, no admission probability or guarantee.
+
+Focused tests: `tests/unit/lib/ccmt-gate-round-movement.test.ts` and `tests/unit/app/ccmt-gate-round-movement-page.test.tsx`.

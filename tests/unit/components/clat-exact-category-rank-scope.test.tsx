@@ -11,7 +11,7 @@ const matched='At or better than historical cutoff';
 afterEach(cleanup);
 describe('CLAT category-rank local comparison scope',()=>{
     it.each([['UG',ClatRankSummaryRows],['PG',ClatPgRankSummaryRows]] as const)('disables category rank across multiple programme lists and leaves matching AIR available (%s)',(_,Component)=>{
-        const {container}=render(<Component rows={[row,second]} reservation={reservation} entryId={null}/>);
+        const {container}=render(<Component rows={[row,second]} sourceTotal={2} reservation={reservation} entryId={null}/>);
         expect(screen.getByRole('option',{name:/Exact reservation category rank/})).toBeDisabled();
         expect(screen.getByText(/Category rank comparison requires one exact/)).toBeInTheDocument();
         expect(screen.getByText('100')).toBeInTheDocument();
@@ -22,7 +22,7 @@ describe('CLAT category-rank local comparison scope',()=>{
         expect(screen.getByLabelText(/Your compatible AIR/)).not.toHaveAttribute('name');
     });
     it.each([['UG',ClatRankSummaryRows],['PG',ClatPgRankSummaryRows]] as const)('requires exact selected programme plus explicit matching basis; remounts state when list/reservation changes (%s)',(_,Component)=>{
-        const {rerender}=render(<Component rows={[row]} reservation={reservation} entryId={1}/>);
+        const {rerender}=render(<Component rows={[row]} sourceTotal={1} reservation={reservation} entryId={1}/>);
         fireEvent.change(screen.getByLabelText('Choose exact rank type'),{target:{value:'categoryRank'}});
         fireEvent.change(screen.getByLabelText(/Your compatible exact category rank/),{target:{value:'1'}});
         expect(screen.queryByText(matched)).not.toBeInTheDocument();
@@ -32,17 +32,17 @@ describe('CLAT category-rank local comparison scope',()=>{
         fireEvent.click(screen.getByRole('checkbox',{name:/I checked the issuer source/}));
         expect(screen.queryByText(matched)).not.toBeInTheDocument();
         fireEvent.click(screen.getByRole('checkbox',{name:/I checked the issuer source/}));
-        rerender(<Component rows={[second]} reservation={reservation} entryId={2}/>);
+        rerender(<Component rows={[second]} sourceTotal={1} reservation={reservation} entryId={2}/>);
         expect(screen.getByLabelText('Choose exact rank type')).toHaveValue('air');
         expect(screen.getByLabelText(/Your compatible AIR/)).toHaveValue('');
         expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
         expect(screen.queryByText(matched)).not.toBeInTheDocument();
         fireEvent.change(screen.getByLabelText(/Your compatible AIR/),{target:{value:'1'}});
-        rerender(<Component rows={[]} reservation="vertical|Scheduled Caste (SC)" entryId={2}/>);
+        rerender(<Component rows={[]} sourceTotal={0} reservation="vertical|Scheduled Caste (SC)" entryId={2}/>);
         expect(screen.getByLabelText(/Your compatible AIR/)).toHaveValue('');
     });
     it('never compares a different programme/reservation row in a selected scope and preserves source markers',()=>{
-        render(<ClatRankSummaryRows rows={[row,second,{...row,entryId:3,air:'**',categoryRank:'-'}]} reservation={reservation} entryId={1}/>);
+        render(<ClatRankSummaryRows rows={[row,second,{...row,entryId:3,air:'**',categoryRank:'-'}]} sourceTotal={3} reservation={reservation} entryId={1}/>);
         fireEvent.change(screen.getByLabelText('Choose exact rank type'),{target:{value:'categoryRank'}});
         fireEvent.change(screen.getByLabelText(/Your compatible exact category rank/),{target:{value:'1'}});
         fireEvent.click(screen.getByRole('checkbox',{name:/I checked the issuer source/}));

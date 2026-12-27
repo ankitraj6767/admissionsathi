@@ -21,6 +21,7 @@ describe('predictor readiness presentation', () => {
         expect(screen.getByRole('region', { name: 'Predictor data readiness' })).toBeInTheDocument();
         expect(screen.getByText(title)).toBeInTheDocument();
         expect(screen.getByRole('link', { name: 'Open cutoff dataset management' })).toHaveAttribute('href', '/admin/cutoff-datasets');
+        expect(screen.getByRole('link', { name: 'Review separate historical source inventory' })).toHaveAttribute('href', '/admin/cutoff-datasets#historical-evidence-inventory');
         expect(screen.queryByText(/Dataset year/)).not.toBeInTheDocument();
     });
 

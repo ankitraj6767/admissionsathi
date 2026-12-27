@@ -141,6 +141,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                                     ))}
                                 </div>
                             ) : null}
+                            <Link href={`/courses/${course.slug}/admission#course-institution-admission-sources`} className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Review linked institution admission sources →</Link>
                         </SectionCard>
 
                         <SectionCard title="Recorded course fee range" icon="IndianRupee" description="Indicative catalogue amounts, not a current institutional fee quote. Verify the applicable academic cycle, fee basis and category.">

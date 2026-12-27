@@ -25,7 +25,10 @@ export function PredictorReadinessPanel({ report }: { report: PredictorReadiness
         {'year' in report ? <p className="mt-1 text-xs font-semibold text-ink-soft">Dataset year {report.year} · Version {report.version} · Closing {report.metric}</p> : null}
         <p className="mt-1 text-sm leading-relaxed text-ink-soft">{status.detail}</p>
         <p className="mt-2 text-xs leading-relaxed text-ink-soft">Separate public historical source guides may still be available. This check concerns the configurable predictor and its cutoff dataset only; it neither runs a prediction nor verifies future admission chances.</p>
-        <Link href="/admin/cutoff-datasets" className="mt-2 inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Open cutoff dataset management</Link>
+        <div className="mt-2 flex flex-wrap gap-2">
+            <Link href="/admin/cutoff-datasets" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Open cutoff dataset management</Link>
+            <Link href="/admin/cutoff-datasets#historical-evidence-inventory" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Review separate historical source inventory</Link>
+        </div>
     </section>;
 }
 

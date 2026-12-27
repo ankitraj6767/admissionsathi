@@ -68,7 +68,7 @@ export default async function ClatPgHistoricalRanksPage({searchParams}:{searchPa
                 {!result?<p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">An unrecognised or repeated filter was supplied. Reset or choose listed values.</p>:
                     result.total===0?<p role="status" className="mt-3 rounded-xl bg-muted p-3 text-sm text-ink-soft">No exact reservation and programme match. Review the institution’s published reservation categories.</p>:<>
                         <p role="status" className="mb-4 mt-2 text-sm text-ink-soft">{fmt(result.total)} matching cutoff rows · {fmt(result.numeric)} numeric AIR cutoffs · page {result.page} of {result.pageCount}</p>
-                        <ClatPgRankSummaryRows key={JSON.stringify([filters.entryId,filters.reservation])} rows={result.rows} reservation={filters.reservation} entryId={filters.entryId}/>
+                        <ClatPgRankSummaryRows key={JSON.stringify([filters.entryId,filters.reservation])} rows={result.rows} reservation={filters.reservation} entryId={filters.entryId} sourceTotal={result.total}/>
                         {result.pageCount>1&&<nav aria-label="Historical rank records pages" className="mt-4 flex items-center justify-between gap-3">
                             {result.page>1?<Link href={clatHref(filters,result.page-1)} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700">← Previous</Link>:<span/>}
                             <span className="text-xs text-ink-soft">Page {result.page} of {result.pageCount}</span>

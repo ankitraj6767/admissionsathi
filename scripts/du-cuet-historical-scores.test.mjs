@@ -23,7 +23,7 @@ test('issuer table covers all 58 source pages, unique consecutive serials, exact
  assert.deepEqual(data.continuations,[{serial:1276,fromPage:53,toPage:54}]);
  assert(data.rows[1275][3].endsWith('(Economics/History/Political Science/Philosophy))'));
 });
-test('server returns at most 24 rows and one selected score per record, preserving filter and page total',()=>{
+test('unscoped server returns at most 24 rows and one selected score per record, preserving filter and page total',()=>{
  const start=queryDuScores(parseDuFilters({}));
  assert.equal(start.total,data.rows.length);assert.equal(start.rows.length,PAGE_SIZE);
  assert.deepEqual(Object.keys(start.rows[0]).sort(),['category','college','programme','score','serial','sourceEndPage','sourcePage']);
@@ -56,4 +56,25 @@ test('decimal comparison is exact, browser-local semantics distinguish below and
  assert.equal(compareHistoricalScore('0',null),'not-listed');
  assert.equal(compareHistoricalScore('-1.2','-1.2001'),'at-or-above');
  for(const v of ['1e3','abc','1.12345','NaN','10000',''])assert.equal(compareHistoricalScore(v,'10'),'invalid');
+});
+
+test('all exact reviewed DU programme pools fit 64 rows and preserve each category-column score and blanks',()=>{
+ const programmes=new Set(data.rows.map(x=>x[3]));
+ assert.equal(programmes.size,221);
+ for(const programme of programmes){
+  for(const category of DU_ROUND_ONE_CATEGORIES){
+   const results=queryDuScores(parseDuFilters({programme,category}));
+   assert.equal(results.total,results.rows.length);
+   assert(results.total<=55&&results.rows.every(row=>row.programme===programme&&row.category===category));
+   assert.equal(new Set(results.rows.map(row=>row.college)).size,results.total);
+   for(const row of results.rows)assert.equal(row.score,data.rows[row.serial-1][4+DU_ROUND_ONE_CATEGORIES.indexOf(category)]);
+  }
+ }
+ for(const [category,above,below,blank] of [['UR',14,41,0],['OBC-NCL',37,13,5],['SIKH',4,0,51]]){
+  const results=queryDuScores(parseDuFilters({programme:'B.Com. (Hons.)',category}));
+  assert.equal(results.total,55);
+  assert.equal(results.rows.filter(r=>compareHistoricalScore('700',r.score)==='at-or-above').length,above);
+  assert.equal(results.rows.filter(r=>compareHistoricalScore('700',r.score)==='below').length,below);
+  assert.equal(results.rows.filter(r=>compareHistoricalScore('700',r.score)==='not-listed').length,blank);
+ }
 });

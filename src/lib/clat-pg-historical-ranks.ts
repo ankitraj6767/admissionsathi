@@ -1,4 +1,5 @@
 import 'server-only';
+import {historicalComparisonPageSize} from './historical-comparison-page-size';
 import data from '../../data/verified/clat-2026-pg-round1-cutoffs.json';
 
 export const CLAT_ROUND_SOURCE=data.sourceIndex;
@@ -25,10 +26,12 @@ export const CLAT_COUNTS={
 };
 type Query=Record<string,string|string[]|undefined>;
 type Filters={entryId:number|null;reservation:string;type:ReservationType|'';page:number;invalid:boolean};
-const one=(value:Query[string])=>typeof value==='string'&&value.length<=220?value:'';
+const one=(value:Query[string],maxLength=220)=>typeof value==='string'&&value.length<=maxLength?value:'';
 export const CLAT_PAGE_SIZE=24;
 export function parseClatFilters(query:Query):Filters{
-    const entry=one(query.programme),reservation=one(query.reservation),type=one(query.type),page=one(query.page);
+    // Some literal issuer reservation keys exceed 220 characters (up to 245 in the current table).
+    // The larger bound applies only to that field; exact allowlist validation still follows.
+    const entry=one(query.programme),reservation=one(query.reservation,512),type=one(query.type),page=one(query.page);
     const selection=CLAT_PROGRAMMES.find(x=>String(x.id)===entry);
     return {
         entryId:selection?.id??null,
@@ -46,9 +49,10 @@ export function queryClatRows(filters:Filters){
     const filtered=allRows.filter(row=>(filters.entryId===null||row.entryId===filters.entryId)&&
         (!filters.reservation||reservationKey(row.type,row.reservation)===filters.reservation)&&
         (!filters.type||row.type===filters.type));
-    const pageCount=Math.max(1,Math.ceil(filtered.length/CLAT_PAGE_SIZE));
+    const pageSize=historicalComparisonPageSize(Boolean(filters.reservation),filtered.length,CLAT_PAGE_SIZE);
+    const pageCount=Math.max(1,Math.ceil(filtered.length/pageSize));
     const page=Math.min(Math.max(1,filters.page),pageCount);
-    return {rows:filtered.slice((page-1)*CLAT_PAGE_SIZE,page*CLAT_PAGE_SIZE),total:filtered.length,page,pageCount,
+    return {rows:filtered.slice((page-1)*pageSize,page*pageSize),total:filtered.length,page,pageCount,
         numeric:filtered.filter(x=>x.air!==null&&/^\d+$/.test(x.air)).length};
 }
 export function clatHref(filters:Filters,page:number){

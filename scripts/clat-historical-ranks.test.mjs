@@ -60,3 +60,20 @@ test('exact numeric rank comparisons preserve marker nulls, reject zero and neve
  assert.equal(compareClatRank('1','**'),'deemed-fulfilled');assert.equal(compareClatRank('1',null),'not-listed');assert.equal(compareClatRank('1','-'),'not-listed');
  for(const input of ['0','-1','1.2','1e3','', 'NaN','10000000'])assert.equal(compareClatRank(input,'100'),'invalid');
 });
+
+test('bounded exact UG reservation pool includes all 37 reviewed General lists; markers remain abstentions',()=>{
+ const exact=queryClatRows(parseClatFilters({reservation:'vertical|General (General)'}));
+ assert.equal(exact.total,37);assert.equal(exact.rows.length,37);assert.equal(exact.pageCount,1);
+ assert.equal(new Set(exact.rows.map(r=>r.entryId)).size,37);
+ assert.equal(exact.rows.filter(r=>compareClatRank('1000',r.air)==='at-or-better').length,23);
+ assert.equal(exact.rows.filter(r=>compareClatRank('1000',r.air)==='beyond').length,14);
+ const women=queryClatRows(parseClatFilters({reservation:'horizontal|Women (W)'}));
+ assert.equal(women.total,17);assert.equal(women.rows.filter(r=>compareClatRank('1000',r.air)==='deemed-fulfilled').length,17);
+ assert(CLAT_RESERVATIONS.some(option=>option.key.length>220));
+ assert(parseClatFilters({reservation:'x'.repeat(513)}).invalid);
+ for(const option of CLAT_RESERVATIONS){
+  const result=queryClatRows(parseClatFilters({reservation:option.key}));
+  assert.equal(result.total,result.rows.length);
+  assert(result.rows.every(row=>row.type+'|'+row.reservation===option.key));
+ }
+});

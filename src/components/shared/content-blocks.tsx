@@ -50,7 +50,7 @@ export function DataNotice({ note, className }: { note?: string; className?: str
     return (
         <p
             className={cn(
-                'rounded-[10px] border border-orange-100 bg-orange-50 px-3 py-2 text-[11.5px] leading-relaxed text-orange-700',
+                'min-w-0 [overflow-wrap:anywhere] rounded-[10px] border border-orange-100 bg-orange-50 px-3 py-2 text-[11.5px] leading-relaxed text-orange-700',
                 className,
             )}
         >
