@@ -24,6 +24,7 @@ export default async function ProspectusDirectoryPage({searchParams}:{searchPara
             </nav>
             <InstitutionProspectusSection group={group} view="courses" standalone/>
             <div className="flex flex-wrap gap-x-4">
+                <Link href="/official-distance-programme-prospectus/ignou-pg-diplomas" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Explore 39 additional IGNOU postgraduate diploma references →</Link>
                 <Link href="/official-distance-programme-prospectus/ignou-certificates" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Explore 32 additional IGNOU certificate references →</Link>
             <Link href="/official-online-distance-programmes" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Browse the wider UGC-DEB programme listing snapshot →</Link>
             </div>

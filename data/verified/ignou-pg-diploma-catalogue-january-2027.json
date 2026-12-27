@@ -1,0 +1,794 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "institution": "Indira Gandhi National Open University",
+  "academicCycle": "January 2027",
+  "prospectusUrl": "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf",
+  "prospectusSha256": "2118c7f0722af8873f6f51dedb358dfa0be4d476587c294a13ec9a2cc309c087",
+  "odlCatalogueUrl": "https://www.ignou.ac.in/schools/ODL/programmes/0",
+  "odlCatalogueHtmlSha256": "e68b1ea45dcf211433d8fe6341838969ffecc9ca59ef7430e87185e7c9945917",
+  "scope": "39 independently reviewed postgraduate diploma programme codes in January 2027 common prospectus physical pages 55–59 and exact ODL catalogue code links. Excludes prior prospectus codes, climate-change DEB overlap, Tamil variant and other out-of-scope rows. No canonical or recognition assertion.",
+  "records": [
+    {
+      "sourceSerial": 136,
+      "pdfPages": [
+        55
+      ],
+      "code": "PGDESD",
+      "title": "Post Graduate Diploma in Environment and Sustainable Development",
+      "award": "Postgraduate diploma",
+      "school": "SOS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduate of a recognised institution or university",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Environment and Sustainable Development(PGDESD)"
+    },
+    {
+      "sourceSerial": 137,
+      "pdfPages": [
+        55
+      ],
+      "code": "PGDAC",
+      "title": "Post Graduate Diploma in Analytical Chemistry",
+      "award": "Postgraduate diploma",
+      "school": "SOS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Science graduate with Chemistry, or a B.Pharma. or B.Tech. degree",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Analytical Chemistry(PGDAC)"
+    },
+    {
+      "sourceSerial": 138,
+      "pdfPages": [
+        55
+      ],
+      "code": "PGDGI",
+      "title": "Post Graduation Diploma in Geo-informatics",
+      "award": "Postgraduate diploma",
+      "school": "SOS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Geoinformatics(PGDGI)"
+    },
+    {
+      "sourceSerial": 139,
+      "pdfPages": [
+        55
+      ],
+      "code": "PGDLAN",
+      "title": "Post Graduate Diploma in Library Automation and Networking",
+      "award": "Postgraduate diploma",
+      "school": "SOSS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree in Library and Information Science",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post-Graduate Diploma in Library Automation and Networking(PGDLAN)"
+    },
+    {
+      "sourceSerial": 140,
+      "pdfPages": [
+        55
+      ],
+      "code": "PGDGPS",
+      "title": "Post Graduate Diploma in Gandhi and Peace Studies",
+      "award": "Postgraduate diploma",
+      "school": "SOSS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Gandhi and Peace Studies(PGDGPS)"
+    },
+    {
+      "sourceSerial": 141,
+      "pdfPages": [
+        55
+      ],
+      "code": "PGDDRRM",
+      "title": "Post Graduate Diploma in Disaster Risk Reduction and Management",
+      "award": "Postgraduate diploma",
+      "school": "SOSS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree in any discipline",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Disaster Risk Reduction and Management(PGDDRRM)"
+    },
+    {
+      "sourceSerial": 143,
+      "pdfPages": [
+        55
+      ],
+      "code": "PGDHE",
+      "title": "Post Graduate Diploma in Higher Education",
+      "award": "Postgraduate diploma",
+      "school": "SOE",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Teacher at a higher-education institution, or postgraduate degree holder in any subject (including professional degrees)",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Higher Education(PGDHE)"
+    },
+    {
+      "sourceSerial": 144,
+      "pdfPages": [
+        55
+      ],
+      "code": "PGDET",
+      "title": "Post Graduate Diploma in Educational Technology",
+      "award": "Postgraduate diploma",
+      "school": "SOE",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduate of a recognised university",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Educational Technology(PGDET)"
+    },
+    {
+      "sourceSerial": 145,
+      "pdfPages": [
+        55
+      ],
+      "code": "PGDSLM",
+      "title": "Post Graduate Diploma in School Leadership and Management",
+      "award": "Postgraduate diploma",
+      "school": "SOE",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduate or postgraduate teachers",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in School Leadership and Management(PGDSLM)"
+    },
+    {
+      "sourceSerial": 146,
+      "pdfPages": [
+        55
+      ],
+      "code": "PGDEMA",
+      "title": "Post Graduate Diploma in Educational Management and Administration",
+      "award": "Postgraduate diploma",
+      "school": "SOE",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Educational Management and Administartion(PGDEMA)"
+    },
+    {
+      "sourceSerial": 147,
+      "pdfPages": [
+        56
+      ],
+      "code": "PGDPPED",
+      "title": "Post Graduate Diploma in Pre Primary Education",
+      "award": "Postgraduate diploma",
+      "school": "SOE",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Pre Primary Education(PGDPPED)"
+    },
+    {
+      "sourceSerial": 148,
+      "pdfPages": [
+        56
+      ],
+      "code": "PGDUPDL",
+      "title": "Post Graduate Diploma in Urban Planning and Development",
+      "award": "Postgraduate diploma",
+      "school": "SOEDS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Urban Planning and Development(PGDUPDL)"
+    },
+    {
+      "sourceSerial": 149,
+      "pdfPages": [
+        56
+      ],
+      "code": "PGDDVS",
+      "title": "Post Graduate Diploma in Development Studies",
+      "award": "Postgraduate diploma",
+      "school": "SOEDS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post GraduateDiploma in Development Studies(PGDDVS)"
+    },
+    {
+      "sourceSerial": 150,
+      "pdfPages": [
+        56
+      ],
+      "code": "PGDCSR",
+      "title": "Post Graduate Diploma in Corporate Social Responsibility",
+      "award": "Postgraduate diploma",
+      "school": "SOEDS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Corporate Social Responsibility(PGDCSR)"
+    },
+    {
+      "sourceSerial": 151,
+      "pdfPages": [
+        56
+      ],
+      "code": "PGJMC",
+      "title": "Post Graduate Diploma in Journalism and Mass Communication",
+      "award": "Postgraduate diploma",
+      "school": "SOJNMS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree in any subject; working computer knowledge (office/basic software) and internet access",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Journalism and Mass Communication(PGJMC)"
+    },
+    {
+      "sourceSerial": 152,
+      "pdfPages": [
+        56
+      ],
+      "code": "PGDIDM",
+      "title": "Post Graduate Diploma in Digital Media",
+      "award": "Postgraduate diploma",
+      "school": "SOJNMS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Digital Media(PGDIDM)"
+    },
+    {
+      "sourceSerial": 153,
+      "pdfPages": [
+        56
+      ],
+      "code": "PGDDC",
+      "title": "Post Graduate Diploma in Development Communication",
+      "award": "Postgraduate diploma",
+      "school": "SOJNMS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Development Communication(PGDDC)"
+    },
+    {
+      "sourceSerial": 154,
+      "pdfPages": [
+        56
+      ],
+      "code": "PGDEME",
+      "title": "Post Graduate Diploma in Electronic Media",
+      "award": "Postgraduate diploma",
+      "school": "SOJNMS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Electronic Media(PGDEME)"
+    },
+    {
+      "sourceSerial": 155,
+      "pdfPages": [
+        56
+      ],
+      "code": "PGDAIC",
+      "title": "Post Graduate Diploma in Advertising and Integrated Communication",
+      "award": "Postgraduate diploma",
+      "school": "SOJNMS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Adveritising Integrated Communication(PGDAIC)"
+    },
+    {
+      "sourceSerial": 157,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDAB",
+      "title": "Post Graduate Diploma in Agribusiness",
+      "award": "Postgraduate diploma",
+      "school": "SOA",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "PG Diploma in Agribusiness(PGDAB)"
+    },
+    {
+      "sourceSerial": 158,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDIS",
+      "title": "Post Graduate Diploma in Information Security",
+      "award": "Postgraduate diploma",
+      "school": "SOVET",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree in any discipline or equivalent from a recognised institution or university",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Information Security(PGDIS)"
+    },
+    {
+      "sourceSerial": 159,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDPSM",
+      "title": "Post Graduate Diploma in Pharmaceutical Sales Management",
+      "award": "Postgraduate diploma",
+      "school": "SOVET",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduate with science at class XII; or graduate without science at class XII who has two years of pharmaceutical-industry work as a medical representative",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post-Graduate Diploma in Pharmaceutical Sales Management(PGDPSM)"
+    },
+    {
+      "sourceSerial": 160,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDIPR",
+      "title": "Post Graduate Diploma in Intellectual Property Rights",
+      "award": "Postgraduate diploma",
+      "school": "SOL",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "PG Diploma in Intellectual Property Rights(PGDIPR)"
+    },
+    {
+      "sourceSerial": 162,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDENOH",
+      "title": "Post Graduate Diploma in (Environmental and Occupational Health)",
+      "award": "Postgraduate diploma",
+      "school": "SOITS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma (Environmental and Occupational Health)(PGDENOH)"
+    },
+    {
+      "sourceSerial": 163,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDFCS",
+      "title": "Post Graduate Diploma in Folklore and Culture Studies",
+      "award": "Postgraduate diploma",
+      "school": "SOITS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma (Folklore and Culture Studies)(PGDFCS)"
+    },
+    {
+      "sourceSerial": 164,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDSS",
+      "title": "Post Graduate Diploma in Sustainability Science",
+      "award": "Postgraduate diploma",
+      "school": "SOITS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree from a recognised university",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma (Sustainability Science)(PGDSS)"
+    },
+    {
+      "sourceSerial": 165,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDMIDI",
+      "title": "Post Graduate Diploma in Migration and Diaspora",
+      "award": "Postgraduate diploma",
+      "school": "SOITS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree from a recognised university",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Migration and Diaspora(PGDMIDI)"
+    },
+    {
+      "sourceSerial": 166,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDEML",
+      "title": "Post Graduate Diploma in Environmental Management & Law",
+      "award": "Postgraduate diploma",
+      "school": "SOITS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree from a recognised university",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma (Environmental Management & Law)(PGDEML)"
+    },
+    {
+      "sourceSerial": 167,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDEVS",
+      "title": "Post Graduate Diploma in Environmental Studies",
+      "award": "Postgraduate diploma",
+      "school": "SOITS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any subject at a recognised university",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma (Environmental Studies)(PGDEVS)"
+    },
+    {
+      "sourceSerial": 168,
+      "pdfPages": [
+        57
+      ],
+      "code": "PGDWAM",
+      "title": "Post Graduate Diploma in Waste Management",
+      "award": "Postgraduate diploma",
+      "school": "SOITS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma (Waste Management)(PGDWAM)"
+    },
+    {
+      "sourceSerial": 170,
+      "pdfPages": [
+        58
+      ],
+      "code": "PGDHUE",
+      "title": "Post Graduate Diploma in Human Values and Ethics",
+      "award": "Postgraduate diploma",
+      "school": "SOITS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Graduation in any discipline",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in in Human Values and Ethics(PGDHUE)"
+    },
+    {
+      "sourceSerial": 171,
+      "pdfPages": [
+        58
+      ],
+      "code": "PGDWGSR",
+      "title": "Post Graduate Diploma in Women’s & Gender Studies",
+      "award": "Postgraduate diploma",
+      "school": "SOGDS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree from a recognised university",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Postgraduate Diploma in Women’s and Gender Studies(PGDWGSR)"
+    },
+    {
+      "sourceSerial": 172,
+      "pdfPages": [
+        58
+      ],
+      "code": "PGDBP",
+      "title": "Post Graduate Diploma in Book Publishing",
+      "award": "Postgraduate diploma",
+      "school": "SOH",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Bachelor’s degree and knowledge of English and word processing",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "POST GRADUATE DIPLOMA IN BOOK PUBLISHING(PGDBP)"
+    },
+    {
+      "sourceSerial": 184,
+      "pdfPages": [
+        58,
+        59
+      ],
+      "code": "PGDCA_NEW",
+      "title": "Post Graduate Diploma in Computer Applications",
+      "award": "Postgraduate diploma",
+      "school": "SOCIS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "At least three-year bachelor’s degree from a recognised university; Mathematics at class XII or graduation level, or completion of required bridge course BCS-012 if neither level included Mathematics",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Computer Applications(PGDCA_NEW)"
+    },
+    {
+      "sourceSerial": 186,
+      "pdfPages": [
+        59
+      ],
+      "code": "PGDIHRM",
+      "title": "Post Graduate Diploma in Human Resource Management",
+      "award": "Postgraduate diploma",
+      "school": "SOMS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Any graduate, including CA, cost accountancy or company secretaryship; 50% for general category or 45% for reserved category under government rules",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Human Resources Management (PGDIHRM)"
+    },
+    {
+      "sourceSerial": 187,
+      "pdfPages": [
+        59
+      ],
+      "code": "PGDIFM",
+      "title": "Post Graduate Diploma in Financial Management",
+      "award": "Postgraduate diploma",
+      "school": "SOMS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Any graduate, including CA, cost accountancy or company secretaryship; 50% for general category or 45% for reserved category under government rules",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Financial Management (PGDIFM)"
+    },
+    {
+      "sourceSerial": 188,
+      "pdfPages": [
+        59
+      ],
+      "code": "PGDIOM",
+      "title": "Post Graduate Diploma in Operations Management",
+      "award": "Postgraduate diploma",
+      "school": "SOMS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Any graduate, including CA, cost accountancy or company secretaryship; 50% for general category or 45% for reserved category under government rules",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Operations Management (PGDIOM)"
+    },
+    {
+      "sourceSerial": 189,
+      "pdfPages": [
+        59
+      ],
+      "code": "PGDIMM",
+      "title": "Post Graduate Diploma in Marketing Management",
+      "award": "Postgraduate diploma",
+      "school": "SOMS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Any graduate, including CA, cost accountancy or company secretaryship; 50% for general category or 45% for reserved category under government rules",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Marketing Management (PGDIMM)"
+    },
+    {
+      "sourceSerial": 190,
+      "pdfPages": [
+        59
+      ],
+      "code": "PGDISM",
+      "title": "Post Graduate Diploma in Services Management",
+      "award": "Postgraduate diploma",
+      "school": "SOMS",
+      "studyMode": "ODL",
+      "minimumMonths": 12,
+      "maximumMonths": 36,
+      "eligibilitySummary": "Any graduate, including CA, cost accountancy or company secretaryship; 50% for general category or 45% for reserved category under government rules",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Post Graduate Diploma in Services Management(PGDISM)"
+    }
+  ]
+}

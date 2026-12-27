@@ -1,0 +1,397 @@
+{
+  "schemaVersion": 1,
+  "mode": "FIXED_TEN_SOURCE_ONLY_COLLEGE_READINESS_NOT_IMPORT",
+  "reviewedOn": "2026-12-28",
+  "registrySnapshot": "2026-12-27",
+  "registryManifestSha256": "3561975c306ebe5e56583e8744233f49db35d415326b306aff40a72a8231876f",
+  "sourceRegistryCounts": {
+    "colleges": 1500,
+    "universities": 1307
+  },
+  "sourceOnlyCandidateCount": 10,
+  "completeCanonicalDrafts": 0,
+  "liveComparisonIncluded": false,
+  "noImportOrPublication": true,
+  "candidates": [
+    {
+      "sourceId": "ugc-university-709",
+      "registryName": "Cotton University",
+      "issuerReviewedName": "Cotton University",
+      "slugReviewLabel": "cotton-university-guwahati",
+      "registryType": "State",
+      "ownershipSourceMapping": "Government",
+      "postalCity": "Guwahati",
+      "state": "Assam",
+      "listedPostalPin": "781001",
+      "registryListedWebsite": "https://cottonuniversity.ac.in/",
+      "officialWebsite": "https://cottonuniversity.ac.in/",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "sourceRowSha256": "2ee6c0230b880caf7b04f8d6bb3390d778a6eb63e457c6d10cec51eea352d04f",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://cottonuniversity.ac.in/index_contact_us",
+      "issuerTypeEvidenceUrl": "https://cottonuniversity.ac.in/",
+      "issuerEvidenceSummary": "Issuer expressly identifies current public State University; Panbazar postal Guwahati 781001. Former Cotton College and Cotton College State University are explicit predecessor labels, not new identities.",
+      "explicitKnownFormerNameEvidenceUrl": "https://cottonuniversity.ac.in/storage/uploads/pdf/4d992181b9fa0d51d6e7b510153beb71.pdf#page=1",
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/cotton-university-guwahati",
+          "/colleges/cotton-college-guwahati",
+          "/colleges/cotton-college-state-university-guwahati"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Cotton University",
+          "Cotton College",
+          "Cotton College State University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-1038",
+      "registryName": "Silver Oak University",
+      "issuerReviewedName": "Silver Oak University",
+      "slugReviewLabel": "silver-oak-university-ahmedabad",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Ahmedabad",
+      "state": "Gujarat",
+      "listedPostalPin": "382481",
+      "registryListedWebsite": "https://www.silveroakuni.ac.in",
+      "officialWebsite": "https://www.silveroakuni.ac.in/",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "sourceRowSha256": "e2ae4511bc243bd0611a0831e2689c9e6697a5e03f631d1c0795d98ac0bdb5d0",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://socat.silveroakuni.ac.in/contact-us",
+      "issuerTypeEvidenceUrl": "https://sapiou.silveroakuni.ac.in/colleges/common/pdfs/Prospectus_sou.pdf#page=12",
+      "issuerEvidenceSummary": "Issuer campus and historical prospectus corroborate Ahmedabad 382481 and State Private University designation under Gujarat private university act; distinguish named group institutes.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/silver-oak-university-ahmedabad"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Silver Oak University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-879",
+      "registryName": "St. Xavier's University, Kolkata",
+      "issuerReviewedName": "St. Xavier's University, Kolkata",
+      "slugReviewLabel": "st-xavier-s-university-kolkata-kolkata",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Kolkata",
+      "state": "West Bengal",
+      "listedPostalPin": "700160",
+      "registryListedWebsite": "https://sxuk.edu.in/default.htm",
+      "officialWebsite": "https://sxuk.edu.in/default.htm",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "sourceRowSha256": "32fedb4bb0384c6090d0151da306694d565bd45e2e65cea20b0f584a2564bf0a",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://sxuk.edu.in/contact",
+      "issuerTypeEvidenceUrl": "https://www.sxuk.edu.in/index.php/about_university",
+      "issuerEvidenceSummary": "Issuer exact private Jesuit university and New Town Kolkata 700160 campus; city office and St. Xavier’s College remain distinct. The extra Kolkata in existing source slug calculation is a review label, not a reserved slug.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/st-xavier-s-university-kolkata-kolkata"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "St. Xavier's University, Kolkata",
+          "St Xavier's University Kolkata"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-1255",
+      "registryName": "DES Pune University",
+      "issuerReviewedName": "DES Pune University",
+      "slugReviewLabel": "des-pune-university-pune",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Pune",
+      "state": "Maharashtra",
+      "listedPostalPin": "411004",
+      "registryListedWebsite": "https://despu.edu.in/",
+      "officialWebsite": "https://despu.edu.in/",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "sourceRowSha256": "c464486448993299c736383249f8e8e5ce682adcbb64dc0989c27161dc76be0c",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://vunet.despu.edu.in/contact-us",
+      "issuerTypeEvidenceUrl": "https://despu.edu.in/assets/front/pdf/UGC%202%28f%29%20Proforma.pdf#page=129",
+      "issuerEvidenceSummary": "Issuer identifies State Private University, campus at Mukunddas Lohia Academic Complex behind BMCC, Pune 411004. Distinct from Deccan Education Society and other colleges.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/des-pune-university-pune"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "DES Pune University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-696",
+      "registryName": "Swami Rama Himalayan University",
+      "issuerReviewedName": "Swami Rama Himalayan University",
+      "slugReviewLabel": "swami-rama-himalayan-university-dehradun",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Dehradun",
+      "state": "Uttarakhand",
+      "listedPostalPin": "248016",
+      "registryListedWebsite": "https://www.srhu.edu.in/",
+      "officialWebsite": "https://www.srhu.edu.in/",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "sourceRowSha256": "019993424200c7f00c5c142c77e1b7b530e854683ee84f6cae1e18095bf696e2",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://srhu.edu.in/contact/",
+      "issuerTypeEvidenceUrl": "https://srhu.edu.in/mission-vision-values/",
+      "issuerEvidenceSummary": "Issuer contact identifies Jolly Grant postal Dehradun 248016; private university legislation separately stated. Do not infer Dehradun municipal limits or separate hospital/constituent profiles.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/swami-rama-himalayan-university-dehradun"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Swami Rama Himalayan University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-789",
+      "registryName": "G.L.S. University",
+      "issuerReviewedName": "GLS University",
+      "slugReviewLabel": "g-l-s-university-ahmedabad",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Ahmedabad",
+      "state": "Gujarat",
+      "listedPostalPin": "380006",
+      "registryListedWebsite": "https://www.glsuniversity.ac.in/",
+      "officialWebsite": "https://www.glsuniversity.ac.in/",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "sourceRowSha256": "936794e99677841b023fcb07dd16a058c79a6976a9d3f8c65aaa9d94818d4e3d",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.glsuniversity.ac.in/contact-us.html",
+      "issuerTypeEvidenceUrl": "https://www.glsuniversity.ac.in/about-us.html",
+      "issuerEvidenceSummary": "Issuer campus Ahmedabad 380006 and Gujarat private-university act; official GLS spelling and dotted registry spelling retained as exact typographic variations. No group-school equivalence.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/g-l-s-university-ahmedabad",
+          "/colleges/gls-university-ahmedabad"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "G.L.S. University",
+          "GLS University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-687",
+      "registryName": "Uttaranchal University",
+      "issuerReviewedName": "Uttaranchal University",
+      "slugReviewLabel": "uttaranchal-university-dehradun",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Dehradun",
+      "state": "Uttarakhand",
+      "listedPostalPin": "248007",
+      "registryListedWebsite": "https://www.uudoon.in/",
+      "officialWebsite": "https://www.uudoon.in/",
+      "registryFile": "universities-09.json",
+      "registryFileSha256": "d267cf65affdfc58eed9e33f049e1c9ebea445327e0d955ca2b006ed411578b7",
+      "sourceRowSha256": "ca99a462e66a1d0c978262771fc0c03c8817a5b04a129ba87909ba3915a682d7",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://uudoon.in/contact/",
+      "issuerTypeEvidenceUrl": "https://uudoon.in/",
+      "issuerEvidenceSummary": "Issuer identifies Premnagar campus Dehradun 248007 and private university. Outstation admission offices excluded.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/uttaranchal-university-dehradun"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Uttaranchal University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-1057",
+      "registryName": "C. V. Raman Global University",
+      "issuerReviewedName": "C.V.Raman Global University",
+      "slugReviewLabel": "c-v-raman-global-university-bhubaneswar",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Bhubaneswar",
+      "state": "Odisha",
+      "listedPostalPin": "752054",
+      "registryListedWebsite": "https://cgu-odisha.ac.in/",
+      "officialWebsite": "https://cgu-odisha.ac.in/",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "sourceRowSha256": "dcd8840f393cb80f0c286b6ee93f50bafffaae0f478f77502e330009913473d0",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://cgu-odisha.ac.in/contact-us/",
+      "issuerTypeEvidenceUrl": "https://cgu-odisha.ac.in/wp-content/uploads/2025/05/2f-recognition-for-C.-V.-Raman-Global-University-Bhubaneswar-Odisha-1_compressed.pdf#page=1",
+      "issuerEvidenceSummary": "Issuer campus Bhubaneswar 752054 and hosted UGC legal establishment letter identify State Private University. Retain exact punctuation/spacing variations; no other Raman college equivalence.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/c-v-raman-global-university-bhubaneswar",
+          "/colleges/cv-raman-global-university-bhubaneswar"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "C. V. Raman Global University",
+          "CV Raman Global University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-839",
+      "registryName": "Bhupal Nobles University",
+      "issuerReviewedName": "Bhupal Nobles' University",
+      "slugReviewLabel": "bhupal-nobles-university-udaipur",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Udaipur",
+      "state": "Rajasthan",
+      "listedPostalPin": "313001",
+      "registryListedWebsite": "https://www.bnuniversity.ac.in",
+      "officialWebsite": "https://www.bnuniversity.ac.in/",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "sourceRowSha256": "01a57b80605b636fa0fa494345faf077e1a11f9d590fa07470684d8032ff0476",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.bnuniversity.ac.in/contactUs",
+      "issuerTypeEvidenceUrl": "https://www.bnuniversity.ac.in/Features",
+      "issuerEvidenceSummary": "Issuer identifies private university, Udaipur campus 313001. Registry name omits apostrophe; both literal forms retained. Do not merge historical constituent colleges.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/bhupal-nobles-university-udaipur"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Bhupal Nobles University",
+          "Bhupal Nobles' University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-896",
+      "registryName": "Vishwakarma University",
+      "issuerReviewedName": "Vishwakarma University",
+      "slugReviewLabel": "vishwakarma-university-pune",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Pune",
+      "state": "Maharashtra",
+      "listedPostalPin": "411048",
+      "registryListedWebsite": "https://www.vupune.ac.in/",
+      "officialWebsite": "https://www.vupune.ac.in/",
+      "registryFile": "universities-09.json",
+      "registryFileSha256": "d267cf65affdfc58eed9e33f049e1c9ebea445327e0d955ca2b006ed411578b7",
+      "sourceRowSha256": "6672315f1326c4909e7d4bf070f67a0e5786cd50d8782a2a40c5400ff1e9c91c",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.vupune.ac.in/contact-us",
+      "issuerTypeEvidenceUrl": "https://www.vupune.ac.in/about-us/about-vishwakarma-university",
+      "issuerEvidenceSummary": "Issuer registered office and campus postal Pune 411048; separately identifies Maharashtra State Private University. Other group institutes and the admissions office PIN 411037 are not the same location.",
+      "explicitKnownFormerNameEvidenceUrl": null,
+      "publicRouteObservation": {
+        "paths": [
+          "/colleges/vishwakarma-university-pune"
+        ],
+        "pathHttpStatus": 404,
+        "directoryNameFilters": [
+          "Vishwakarma University"
+        ],
+        "directoryHttpStatus": 200,
+        "matchingRenderedInstitutionAnchorObserved": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "sourceId": "ugc-university-367",
+      "reason": "Ravenshaw issuer uses Kataka while registry uses Cuttack; exact postal locality bridge held for separate review."
+    },
+    {
+      "sourceId": "ugc-university-368",
+      "reason": "Rayalaseema current exact issuer city/PIN and state-type proof not sufficiently refreshed in bounded review."
+    }
+  ]
+}

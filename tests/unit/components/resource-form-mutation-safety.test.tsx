@@ -1,0 +1,76 @@
+// @vitest-environment jsdom
+import {fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {beforeEach,describe,expect,it,vi} from 'vitest';
+const mocks=vi.hoisted(()=>({create:vi.fn(),update:vi.fn(),remove:vi.fn(),push:vi.fn(),refresh:vi.fn()}));
+vi.mock('@/actions/admin/crud.actions',()=>({createResourceAction:mocks.create,updateResourceAction:mocks.update,deleteResourceAction:mocks.remove}));
+vi.mock('@/actions/admin/publication-preflight.actions',()=>({previewPublicationAction:vi.fn()}));
+vi.mock('next/navigation',()=>({useRouter:()=>({push:mocks.push,refresh:mocks.refresh})}));
+import {ResourceForm} from '@/components/admin/resource-form';
+const resource={key:'news',label:'News',labelSingular:'News',titleField:'title',fields:[{name:'title',label:'Title',type:'text' as const,required:true}]};
+const id='507f1f77bcf86cd799439011';
+const fixture=(mode:'edit'|'create'='edit')=>render(<ResourceForm resource={resource} mode={mode} docId={mode==='edit'?id:undefined} initialValues={{title:'Initial'}} referenceOptions={{}} canDelete={mode==='edit'}/>);
+beforeEach(()=>{vi.resetAllMocks();mocks.update.mockResolvedValue({ok:true,data:{id}});mocks.remove.mockResolvedValue({ok:true,data:{id}});mocks.create.mockResolvedValue({ok:true,data:{id}});});
+describe('generic admin record form mutation boundary',()=>{
+    it('cancelled Delete is not form submission; confirmed Delete exclusively invokes deletion',async()=>{
+        const confirm=vi.spyOn(window,'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+        fixture();
+        fireEvent.change(screen.getByRole('textbox',{name:'Title'}),{target:{value:'Unsaved title'}});
+        const remove=screen.getByRole('button',{name:'Delete'});
+        expect(remove).toHaveAttribute('type','button');
+        fireEvent.click(remove);
+        expect(mocks.update).not.toHaveBeenCalled();expect(mocks.remove).not.toHaveBeenCalled();
+        fireEvent.click(remove);
+        await waitFor(()=>expect(mocks.remove).toHaveBeenCalledExactlyOnceWith('news',id));
+        expect(mocks.update).not.toHaveBeenCalled();
+        expect(mocks.push).toHaveBeenCalledWith('/admin/news');
+        confirm.mockRestore();
+    });
+    it('mutually excludes overlapping save and delete, retains typed server errors as retryable',async()=>{
+        let resolve!:(value:{ok:false;error:string})=>void;
+        mocks.update.mockReturnValueOnce(new Promise(result=>{resolve=result;}));
+        const confirm=vi.spyOn(window,'confirm').mockReturnValue(true);
+        const {container}=fixture();
+        const form=container.querySelector('form')!;
+        fireEvent.submit(form);fireEvent.submit(form);
+        await waitFor(()=>expect(mocks.update).toHaveBeenCalledOnce());
+        const remove=screen.getByRole('button',{name:'Delete'});
+        expect(remove).toBeDisabled();
+        fireEvent.click(remove);expect(mocks.remove).not.toHaveBeenCalled();
+        resolve({ok:false,error:'Record was protected'});
+        await waitFor(()=>expect(screen.getByRole('alert')).toHaveTextContent('Record was protected'));
+        await waitFor(()=>expect(screen.getByRole('button',{name:'Save changes'})).not.toBeDisabled());
+        expect(screen.queryByRole('button',{name:'Review current records'})).not.toBeInTheDocument();
+        fireEvent.click(remove);
+        await waitFor(()=>expect(mocks.remove).toHaveBeenCalledOnce());
+        confirm.mockRestore();
+    });
+    it.each(['edit','create'] as const)('preserves local draft and blocks retry after ambiguous %s response',async mode=>{
+        (mode==='edit'?mocks.update:mocks.create).mockRejectedValueOnce(new Error('Private response detail'));
+        const {container}=fixture(mode);
+        const input=screen.getByRole('textbox',{name:'Title'});
+        fireEvent.change(input,{target:{value:'Local draft'}});
+        fireEvent.click(screen.getByRole('button',{name:mode==='edit'?'Save changes':'Create news'}));
+        await waitFor(()=>expect(screen.getByRole('alert')).toHaveTextContent('may already have been saved or deleted'));
+        expect(input).toHaveValue('Local draft');
+        expect(screen.getByRole('alert')).not.toHaveTextContent('Private response detail');
+        expect(screen.getByRole('button',{name:'Review current records'})).toBeInTheDocument();
+        expect(screen.getByRole('button',{name:mode==='edit'?'Save changes':'Create news'})).toBeDisabled();
+        if(mode==='edit')expect(screen.getByRole('button',{name:'Delete'})).toBeDisabled();
+        fireEvent.submit(container.querySelector('form')!);
+        expect(mode==='edit'?mocks.update:mocks.create).toHaveBeenCalledOnce();
+        expect(mocks.refresh).not.toHaveBeenCalled();expect(mocks.push).not.toHaveBeenCalled();
+        const confirm=vi.spyOn(window,'confirm').mockReturnValue(false);
+        fireEvent.click(screen.getByRole('button',{name:'Review current records'}));
+        expect(confirm).toHaveBeenCalledWith(expect.stringContaining('unsaved local edits will be discarded'));
+        expect(input).toHaveValue('Local draft');confirm.mockRestore();
+    });
+    it('ambiguous delete blocks subsequent save without triggering an edit submission',async()=>{
+        mocks.remove.mockRejectedValueOnce(new Error('Interrupted'));
+        const confirm=vi.spyOn(window,'confirm').mockReturnValue(true);
+        fixture();fireEvent.click(screen.getByRole('button',{name:'Delete'}));
+        await waitFor(()=>expect(screen.getByRole('alert')).toHaveTextContent('could not be confirmed'));
+        expect(screen.getByRole('button',{name:'Save changes'})).toBeDisabled();
+        expect(mocks.update).not.toHaveBeenCalled();expect(mocks.remove).toHaveBeenCalledOnce();
+        confirm.mockRestore();
+    });
+});

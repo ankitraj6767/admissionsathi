@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState, useTransition } from 'react';
+import { useMemo, useRef, useState, useTransition } from 'react';
 import dynamic from 'next/dynamic';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
@@ -138,7 +138,9 @@ export function ResourceForm({
     const router = useRouter();
     const [message, setMessage] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const [pending, startTransition] = useTransition();
+    const mutationState = useRef<'idle' | 'busy' | 'uncertain'>('idle');
+    const [mutationKind, setMutationKind] = useState<'save' | 'delete' | null>(null);
+    const [uncertain, setUncertain] = useState(false);
     const [preview, setPreview] = useState<PublicationReport | null>(null);
     const [previewError, setPreviewError] = useState<string | null>(null);
     const [previewPending, startPreview] = useTransition();
@@ -186,7 +188,29 @@ export function ResourceForm({
         });
     };
 
+    // Form submission and delete share one synchronous mutation lock. In
+    // particular, a pending save must not race a delete (or a second create).
+    const runMutation = async (kind: 'save' | 'delete', operation: () => Promise<void>) => {
+        if (mutationState.current !== 'idle') return;
+        mutationState.current = 'busy';
+        setMutationKind(kind);
+        try {
+            await operation();
+        } catch {
+            // An interrupted response cannot establish whether the server
+            // committed. Retain drafts and require explicit record review.
+            mutationState.current = 'uncertain';
+            setUncertain(true);
+            setError(null);
+            setMessage(null);
+        } finally {
+            if (mutationState.current === 'busy') mutationState.current = 'idle';
+            setMutationKind(null);
+        }
+    };
+
     const onSubmit = async (values: Record<string, unknown>) => {
+        if (mutationState.current !== 'idle') return;
         setError(null);
         setMessage(null);
         setPreview(null);
@@ -195,30 +219,34 @@ export function ResourceForm({
         if (requiredRestricted) { setError('A required relationship is restricted. Ask an appropriately authorized administrator to create this record.'); return; }
         const payload = toFlatPayload(resource.fields, values, lockedReferenceFields, mode === 'edit' ? defaults : undefined);
 
-        const result =
-            mode === 'create'
-                ? await createResourceAction(resource.key, payload)
-                : await updateResourceAction(resource.key, docId!, payload);
+        await runMutation('save', async () => {
+            const result =
+                mode === 'create'
+                    ? await createResourceAction(resource.key, payload)
+                    : await updateResourceAction(resource.key, docId!, payload);
 
-        if (result.ok) {
-            setMessage(result.message ?? 'Saved.');
-            if (mode === 'create') router.push(`/admin/${resource.key}/${result.data.id}`);
-            else router.refresh();
-            return;
-        }
+            if (result.ok) {
+                setMessage(result.message ?? 'Saved.');
+                if (mode === 'create') router.push(`/admin/${resource.key}/${result.data.id}`);
+                else router.refresh();
+                return;
+            }
 
-        if (result.fieldErrors) {
-            Object.entries(result.fieldErrors).forEach(([field, messages]) =>
-                setFieldError(field, { message: messages[0] }),
-            );
-        }
-        setError(result.error);
+            if (result.fieldErrors) {
+                Object.entries(result.fieldErrors).forEach(([field, messages]) =>
+                    setFieldError(field, { message: messages[0] }),
+                );
+            }
+            setError(result.error);
+        });
     };
 
     const onDelete = () => {
-        if (!docId) return;
+        if (!docId || !canDelete || mode !== 'edit' || mutationState.current !== 'idle') return;
         if (!window.confirm(`Delete this ${resource.labelSingular.toLowerCase()}?`)) return;
-        startTransition(async () => {
+        setError(null);
+        setMessage(null);
+        void runMutation('delete', async () => {
             const result = await deleteResourceAction(resource.key, docId);
             if (result.ok) router.push(`/admin/${resource.key}`);
             else setError(result.error);
@@ -473,7 +501,18 @@ export function ResourceForm({
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+        <form onSubmit={(event) => { void handleSubmit(onSubmit)(event); }} className="space-y-4" noValidate>
+            {uncertain ? <div role="alert" className="space-y-2 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>The last record change could not be confirmed. It may already have been saved or deleted. Review the current records before trying again. Your local draft remains here; leaving or reloading will discard unsaved edits.</p>
+                <div className="flex flex-wrap gap-2">
+                    <Button type="button" variant="outline" size="sm" onClick={() => {
+                        if (window.confirm('Review records? Any unsaved local edits will be discarded.')) window.location.assign(`/admin/${resource.key}`);
+                    }}>Review current records</Button>
+                    {mode === 'edit' ? <Button type="button" variant="outline" size="sm" onClick={() => {
+                        if (window.confirm('Reload this record? Any unsaved local edits will be discarded.')) window.location.reload();
+                    }}>Reload current record</Button> : null}
+                </div>
+            </div> : null}
             {message ? (
                 <p role="status" className="flex items-center gap-2 rounded-[10px] border border-green/30 bg-green-50 px-3 py-2 text-[12.5px] font-semibold text-green">
                     <CheckCircle2 className="h-4 w-4" aria-hidden />
@@ -489,7 +528,7 @@ export function ResourceForm({
             {requiredRestricted ? <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-ink">Creation requires access to the restricted required relationship. Ask an appropriately authorized administrator.</p> : null}
 
             {previewEnabled ? <div className="space-y-2">
-                <Button type="button" variant="outline" loading={previewPending} disabled={isSubmitting} onClick={runPreview}>Review unsaved form</Button>
+                <Button type="button" variant="outline" loading={previewPending} disabled={isSubmitting || mutationKind !== null || uncertain} onClick={runPreview}>Review unsaved form</Button>
                 <p className="text-xs text-muted-foreground">Checks a snapshot of the current form without saving. Rerun after making any edits.</p>
                 {previewError ? <p role="alert" className="text-sm text-red-alert">{previewError}</p> : null}
                 {preview ? <PublicationPreflightPanel report={preview} editable /> : null}
@@ -503,7 +542,7 @@ export function ResourceForm({
             ))}
 
             <div className="sticky bottom-0 flex flex-wrap items-center gap-2 rounded-panel border border-line bg-white/95 p-3 shadow-raised backdrop-blur">
-                <Button type="submit" variant="primary" disabled={requiredRestricted} loading={isSubmitting} loadingText="Saving…">
+                <Button type="submit" variant="primary" disabled={requiredRestricted || isSubmitting || mutationKind !== null || uncertain} loading={isSubmitting || mutationKind === 'save'} loadingText="Saving…">
                     <Save className="h-4 w-4" aria-hidden />
                     {mode === 'create' ? `Create ${resource.labelSingular.toLowerCase()}` : 'Save changes'}
                 </Button>
@@ -522,7 +561,7 @@ export function ResourceForm({
                 ) : null}
 
                 {mode === 'edit' && canDelete ? (
-                    <Button variant="danger" className="ml-auto" onClick={onDelete} disabled={pending}>
+                    <Button type="button" variant="danger" className="ml-auto" onClick={onDelete} disabled={isSubmitting || mutationKind !== null || uncertain}>
                         <Trash2 className="h-4 w-4" aria-hidden />
                         Delete
                     </Button>

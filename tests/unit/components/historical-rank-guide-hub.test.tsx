@@ -10,7 +10,10 @@ describe('historical rank guide hub',()=>{
         expect(new Set(HISTORICAL_RANK_GUIDES.map(guide=>guide.href)).size).toBe(HISTORICAL_RANK_GUIDES.length);
         expect(HISTORICAL_RANK_GUIDES.every(guide=>guide.href.startsWith('/')&&!guide.href.startsWith('//')&&guide.metric&&guide.scope)).toBe(true);
         const crawlerUrls=new Set(getStaticSitemapEntries().map(entry=>entry.url));
-        expect(HISTORICAL_RANK_GUIDES.slice(12).filter(guide=>!crawlerUrls.has(guide.href))).toEqual([]);
+        // These three historical movement/interval audit pages deliberately declare noIndex.
+        // Check exact route names instead of a positional exemption which drifts when guides are added.
+        const intentionallyNoIndex = ['/ccmt-gate-round-movement','/josaa-final-stage-backtest','/nift-ug-round-movement'].sort();
+        expect(HISTORICAL_RANK_GUIDES.filter(guide=>!crawlerUrls.has(guide.href)).map(guide=>guide.href).sort()).toEqual(intentionallyNoIndex);
         expect(matchingHistoricalGuides('vocational','Tamil Nadu')).toHaveLength(1);
         expect(matchingHistoricalGuides('gujcet','Gujarat')[0]?.href).toBe('/gujarat-acpc-cutoffs');
     });
