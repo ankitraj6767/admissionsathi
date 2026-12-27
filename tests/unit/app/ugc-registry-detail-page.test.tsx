@@ -167,3 +167,64 @@ describe('third independent registry source programme cohort',()=>{
         }
     });
 });
+
+describe('fourth independent registry source programme cohort',()=>{
+    it('renders 26 additional references only in twelve exact detail routes; preserves noindex',async()=>{
+        const expected=[['767',2],['1076',1],['538',3],['922',2],['1034',2],['173',3],['855',3],['744',2],['1084',2],['630',2],['643',1],['461',3]] as const;
+        for(const [id,count] of expected){
+            const props={params:Promise.resolve({kind:'university',sourceId:'ugc-university-'+id})};
+            const {container}=render(await SourceInstitutionPage(props));
+            const section=container.querySelector('#reviewed-university-programme-references') as HTMLElement;
+            expect(section).toBeInTheDocument();expect(section.querySelectorAll('details')).toHaveLength(count);
+            expect(within(section).getByText(/not a complete course catalogue or a published Admissionsathi college profile/)).toBeInTheDocument();
+            expect(within(section).getByText(/2027 intake references are issuer-announced/)).toBeInTheDocument();
+            expect(section.querySelector('a[href^="/colleges/"],a[href^="/courses/"],a[href^="/exams/"]')).toBeNull();
+            for(const link of section.querySelectorAll('a')){
+                expect(link.href.startsWith('https://')).toBe(true);
+                expect(link).toHaveAttribute('rel','noopener noreferrer');
+            }
+            expect((await generateMetadata(props)).robots).toMatchObject({index:false,follow:true});
+            expect(container.innerHTML.length).toBeLessThan(45000);
+            if(id==='744')expect(within(section).getByText('February 2027')).toBeInTheDocument();
+            if(id==='1084')expect(within(section).getByText('2027–29')).toBeInTheDocument();
+            cleanup();
+        }
+    });
+    it('links exact Bennett source card and withholds unresolved BBMKU registry row',async()=>{
+        render(await CataloguePage({searchParams:Promise.resolve({kind:'university',q:'Bennett University'})}));
+        expect(screen.getByRole('link',{name:'3 reviewed programme references'})).toHaveAttribute('href','/official-institution-catalogue/university/ugc-university-855#reviewed-university-programme-references');
+        cleanup();
+        render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-951'})}));
+        expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
+    });
+});
+
+describe('fifth independent registry source programme cohort',()=>{
+    it('renders 23 additional references only on eleven exact source detail routes, with noindex',async()=>{
+        const expected=[['452',3],['1080',1],['1003',1],['887',3],['786',2],['1346',1],['246',2],['993',2],['1093',3],['262',3],['186',2]] as const;
+        for(const [id,count] of expected){
+            const props={params:Promise.resolve({kind:'university',sourceId:'ugc-university-'+id})};
+            const {container}=render(await SourceInstitutionPage(props));
+            const section=container.querySelector('#reviewed-university-programme-references') as HTMLElement;
+            expect(section).toBeInTheDocument();expect(section.querySelectorAll('details')).toHaveLength(count);
+            expect(within(section).getByText(/not a complete course catalogue or a published Admissionsathi college profile/)).toBeInTheDocument();
+            expect(section.querySelector('a[href^="/colleges/"],a[href^="/courses/"],a[href^="/exams/"]')).toBeNull();
+            for(const link of section.querySelectorAll('a')){
+                expect(link.href.startsWith('https://')).toBe(true);
+                expect(link).toHaveAttribute('rel','noopener noreferrer');
+            }
+            expect((await generateMetadata(props)).robots).toMatchObject({index:false,follow:true});
+            expect(container.innerHTML.length).toBeLessThan(45000);
+            if(id==='262')expect(within(section).getByText(/not Vadali or affiliated colleges/)).toBeInTheDocument();
+            if(id==='1093')expect(within(section).getByText(/only SSPU programmes included/)).toBeInTheDocument();
+            cleanup();
+        }
+    });
+    it('links exact Jaipur National University card and withholds Atmiya source row without cycle evidence',async()=>{
+        render(await CataloguePage({searchParams:Promise.resolve({kind:'university',q:'Jaipur National University'})}));
+        expect(screen.getByRole('link',{name:'3 reviewed programme references'})).toHaveAttribute('href','/official-institution-catalogue/university/ugc-university-452#reviewed-university-programme-references');
+        cleanup();
+        render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-958'})}));
+        expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
+    });
+});

@@ -1,0 +1,18 @@
+# COMEDK 2026 engineering counselling historical cutoff evidence
+Reviewed 28 December 2026 (India). Official [COMEDK counselling archive](https://www.comedk.org/counselling-document-2026) links both public aggregate cutoff PDFs. No candidate-level data fetched.
+
+- [Round 1 after allotment, notified 27 July 2026](https://comedk.org/uploads/Engineering_Round-1_Cutoff_Ranks.%20Notified_on_27.07.2026.pdf): 160 pages, SHA-256 `63882516ef715cd5c8b1a0d3b962526364b264e9a60fa91473b859f7acd2188e`. 151 exact college codes ×76 branch codes ×2 seat categories (GM, KKR) = 22,952 matrix cells. GM 877 numeric, 10,599 blanks; KKR 314 numeric, 11,162 blanks.
+- [Round 4 after allotment, notified 1 September 2026](https://www.comedk.org/uploads/Engineering-Cut-Off-Ranks-after-Round-4-Allotment-Notified-on%20-01.09.2026.pdf): 117 pages, SHA-256 `4a459d6a1b8c43de54d718913cebc737fad09254e0d9eb72944a8ffbdbf5f6a8`. 151×76×GM only = 11,476 cells: 368 numeric, 11,108 blanks. All page issue titles/dates verified.
+- Round schedule in official archive: Round 2 HKR/KKR-only, Round 3 GM-only. No Round 4 KKR numeric source; never substitute GM for KKR or infer category conversion, identical seat inventory, or admission likelihood. Source names the metric cutoff rank; no opening/closing split or exam rank conversion inferred. Engineering counselling includes explicitly labelled design/planning and other courses; do not rename all as B.Tech.
+
+## Exact extraction and scope
+All 277 page tables extracted by PyMuPDF cell grids; independently checked each of 34,428 rank-column cells against Poppler bbox word centers. All 1,559 positive numeric cells exactly one matching number and all 32,869 blanks exactly empty; no duplicate identity, invalid rank, mismatched cell or unparsed page. College Code, College Name, Seat Category, and branch code-title column headers are literal source facts, with whitespace-only flattening for presentation. Numeric rows pin physical PDF page, table row (header row=1), and column.
+
+All 368 R4 GM numeric code keys occur in R1 GM. 299 match exact college code AND flattened source college label AND branch code AND flattened source branch label. 69 excluded from movement because labels differ; seven college codes and five branch codes have literal label differences across the PDFs (some line-wrap hyphenation, one shortened college label). No normalization into matching beyond whitespace flattening. 509 of 877 R1 GM numeric keys lack a numeric R4 cell; abstain from movement. Among 299 exact pairs, R4 rank minus R1 rank is positive for 275 and negative for 24, zero for none. This is not evaluation of forecast accuracy, a future estimate or a statistical admission probability. Numeric category sources remain separately inspectable even for label mismatches. Missing cells are not proof programme unavailable, vacant or rejected.
+
+## Reproduce
+With exact PDFs, Python PyMuPDF and Poppler pdftotext:
+```
+python scripts/build-comedk-2026-cutoffs.py r1.pdf r4.pdf data/verified/comedk-2026-engineering-cutoffs.json
+```
+Source hashes, page count/date/heading, all table/header keys and independent bbox cell validation are asserted. Generated compact manifest SHA-256 `3e6deeb60178e98134858c7d4e6d53dc7d25c14b705bc47e96543805a02a72b4`. No raw PDF files in repo. Runtime validates exact digest and schema, source coordinates and exact pair count. Full manifest server-only. Public GET selection fields are only mode/branch/page (at most 24 rows per page). Optional rank is React state in separate non-form component; no rank URL, transmission or persistence, strict whole value and fresh same-scope confirmation. No personal outcome or future cutoff predicted.

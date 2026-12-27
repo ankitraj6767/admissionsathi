@@ -1,3 +1,4 @@
+import { MbaHistoricalCapDiscovery } from '@/components/courses/mba-historical-cap-discovery';
 import { ClatHistoricalCourseCoverage } from '@/components/courses/clat-historical-course-coverage';
 import { NcahpCourseAdvisory } from '@/components/courses/ncahp-course-advisory';
 import type { Metadata } from 'next';
@@ -40,6 +41,7 @@ export default async function CourseAdmissionPage({
                     <>
                         <NcahpCourseAdvisory course={course} />
                         <ClatHistoricalCourseCoverage course={course} />
+                        <MbaHistoricalCapDiscovery course={course} />
                         <CourseProgrammeSourceExamples rows={colleges} courseSlug={course.slug} kind="admission" />
 
                         <SectionCard id="course-eligibility" title="Eligibility" icon="ShieldCheck" description="General course guidance only. Exact entry qualifications and selection criteria depend on the institution and admission cycle.">

@@ -1,0 +1,510 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "status": "source-only-candidates-not-imported",
+  "scope": "UGC registry rows exact source ID, snapshot hash, institution website/location and selected issuer-announced 2026–27 / 2027–28 programmes. Not canonical colleges, active programme mappings, ranking or admissions guarantee.",
+  "checkedExistingIdentityFiles": [
+    "official-institution-identities-4.json",
+    "official-institution-identities-5.json",
+    "official-institution-identities-6.json",
+    "official-nongovernment-institution-identities-1.json",
+    "official-institution-identities-3.json",
+    "official-institution-identities-2.json",
+    "official-institution-identities-1.json",
+    "nirf-2025-cohort-3.json",
+    "nirf-2025-cohort-5.json",
+    "nirf-2025-cohort-2.json",
+    "nirf-2025-cohort.json",
+    "nirf-2025-cohort-4.json"
+  ],
+  "notes": [
+    "Names/aliases and exact same normalized registry/issuer website hosts checked against reviewed institution manifests; no live database access.",
+    "Historical notices do not establish current admissions. Dates and programme availability are source scope only. No inferred fee, ranking, recognition, placement, seat or canonical relationship.",
+    "ADYPU issuer PIN differs from literal registry PIN; exact name and locality verified. SSPU distinct affiliated entities excluded, BASU only BVC programme scope. Annamacharya historical first-year cohort proof is not current admission notice. No candidate results.",
+    "Do not treat UGC registry ID as MongoDB identity. No full catalogue completeness claim."
+  ],
+  "institutions": [
+    {
+      "candidateId": "ugc-university-452",
+      "registryRowId": "452",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "registryRawRow": [
+        "452",
+        "Jaipur National University",
+        "Jaipur-Agra BypassNear New RTO office, JaipurJagatpura",
+        "302 017",
+        "Rajasthan",
+        "2(f) & 12B",
+        "Private",
+        "http://www.jnujaipur.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Jaipur National University",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.jnujaipur.ac.in/",
+      "locationSource": "https://www.jnujaipur.ac.in/contact-us",
+      "locationNote": "Jaipur-Agra Bypass, Jagatpura 302017; issuer address matches registry.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech. (Biomedical Engineering)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.jnujaipur.ac.in/applynow2027/",
+          "scope": "Named in the Engineering and Technology school section of the 2027–28 admission page."
+        },
+        {
+          "title": "B.Tech. (Food Technology)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.jnujaipur.ac.in/applynow2027/",
+          "scope": "Named in the same school-specific prospective intake page."
+        },
+        {
+          "title": "Master of Arts (Journalism and Mass Communication)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.jnujaipur.ac.in/applynow2027/",
+          "scope": "Named by the Media Studies school in the prospective intake announcement."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1080",
+      "registryRowId": "1080",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "1080",
+        "Mahindra University",
+        "At Bahadurpally (V), Qudbullapur Mandal, Madchal Malkajgiri",
+        "500043",
+        "Telangana",
+        "2(f)",
+        "Private",
+        "https://www.mahindrauniversity.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Mahindra University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.mahindrauniversity.edu.in/",
+      "locationSource": "https://www.mahindrauniversity.edu.in/contact-us/",
+      "locationNote": "Bahadurpally, Jeedimetla, Hyderabad 500043; issuer identifies university campus.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "M.Tech.",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.mahindrauniversity.edu.in/wp-content/uploads/2026/04/M.Tech-Admission-Notification-2026-27.pdf#page=2",
+          "scope": "École Centrale School of Engineering admission notice names the degree and proposed specialisations including AI & Data Science, Robotics and Sustainability. Specialisations are not counted as separate awards.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "Valid GATE score or university written test where required, subject to published programme criteria."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1003",
+      "registryRowId": "1003",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "1003",
+        "Gandhi Institute of Engineering and Technology University Odisha, Gunupur (GIET University)",
+        "Gunupur,Distt. Rayagada,Odisha",
+        "765022",
+        "Odisha",
+        "2(f)",
+        "Private",
+        "http://www.giet.edu"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "GIET University, Gunupur",
+      "city": "Gunupur",
+      "state": "Odisha",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://giet.edu/",
+      "locationSource": "https://giet.edu/contact-us",
+      "locationNote": "Gunupur, Rayagada 765022; issuer full name matches registry. Not similarly named engineering colleges.",
+      "aliases": [
+        "Gandhi Institute of Engineering and Technology University Odisha, Gunupur"
+      ],
+      "programmes": [
+        {
+          "title": "Ph.D. (Full-time / Part-time)",
+          "academicCycle": "2026-27 (Winter)",
+          "sourceUrl": "https://giet.edu/documents/2026/11/NOTICE_FOR_ADMISSION_26_27_W.PDF#page=1",
+          "scope": "Winter admission notice lists subject-specific modes and vacancies. Full-time and part-time are not counted separately; not all disciplines have both modes.",
+          "admissionRouteNote": "NET/JRF or university entrance test followed by interview as applicable.",
+          "additionalSources": [
+            "https://giet.edu/documents/2026/11/NOTICE_FOR_ADMISSION_26_27_W.PDF#page=2"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-887",
+      "registryRowId": "887",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-06.json",
+      "registryFileSha256": "d998a31540e0fb510fa393a8f7df56b9da9d303f7b244d30d99f91c845cbb009",
+      "registryRawRow": [
+        "887",
+        "Mody University of Science & Technology",
+        "LaxmangarhDistrict - SikarRajasthan",
+        "332311",
+        "Rajasthan",
+        "2(f) & 12B",
+        "Private",
+        "http://www.modyuniversity.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Mody University of Science and Technology",
+      "city": "Lakshmangarh",
+      "state": "Rajasthan",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.modyuniversity.ac.in/",
+      "locationSource": "https://www.modyuniversity.ac.in/contact-us/",
+      "locationNote": "Lakshmangarh, Sikar 332311; issuer university campus.",
+      "aliases": [
+        "Mody University of Science & Technology"
+      ],
+      "programmes": [
+        {
+          "title": "M.Sc. Biotechnology",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.modyuniversity.ac.in/school-of-liberal-arts-sciences/course-structure/",
+          "scope": "School of Liberal Arts and Science programme list for 2026–27; not proof of current admission availability."
+        },
+        {
+          "title": "M.A. Political Science",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.modyuniversity.ac.in/school-of-liberal-arts-sciences/course-structure/",
+          "scope": "Same dated postgraduate programme list."
+        },
+        {
+          "title": "M.Sc. Forensic Science",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.modyuniversity.ac.in/school-of-liberal-arts-sciences/course-structure/",
+          "scope": "Same dated postgraduate programme list."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-786",
+      "registryRowId": "786",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "786",
+        "Ajeenkya D.Y. Patil University",
+        "Charholi BudrukVia Lohegaon, Pune",
+        "412105",
+        "Maharashtra",
+        "2(f)",
+        "Private",
+        "https://adypu.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Ajeenkya D.Y. Patil University",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://adypu.edu.in/",
+      "locationSource": "https://adypu.edu.in/admissions/apply-now",
+      "locationNote": "D Y Patil Knowledge City, Charholi Budruk via Lohegaon; issuer PIN 411081 differs from snapshot 412105, exact locality and name match. Distinct from other D Y Patil institutions.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://adypu.edu.in/eligibility_for_admi/school-of-engineering",
+          "scope": "Engineering eligibility table names the award and branch alternatives; homepage announces general 2027–28 cycle, no branch-specific intake promise.",
+          "admissionRouteNote": "ACET for Engineering and personal interview, with stated qualification criteria.",
+          "additionalSources": [
+            "https://adypu.edu.in/"
+          ]
+        },
+        {
+          "title": "M.Tech",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://adypu.edu.in/eligibility_for_admi/school-of-engineering",
+          "scope": "Engineering eligibility table lists M.Tech branch options; homepage announces general 2027–28 cycle.",
+          "admissionRouteNote": "ACET for Engineering and personal interview, subject to qualifying degree conditions.",
+          "additionalSources": [
+            "https://adypu.edu.in/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1346",
+      "registryRowId": "1346",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "1346",
+        "Annamacharya University",
+        "New Boyanapalli, Rajampet Annamayya District,",
+        "516126",
+        "Andhra Pradesh",
+        "2(f)",
+        "Private",
+        "https://annamacharyauniversity.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Annamacharya University",
+      "city": "Rajampet",
+      "state": "Andhra Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://annamacharyauniversity.edu.in/",
+      "locationSource": "https://annamacharyauniversity.edu.in/contact-us/",
+      "locationNote": "New Boyanapalli, Rajampet 516126. Former Rajampet institute identity is distinguished from other trust campuses.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://annamacharyauniversity.edu.in/portfolio/orientation-programme-for-first-year-b-tech-students-2026-27/",
+          "scope": "Issuer confirms first-year B.Tech cohort orientation on 8 September 2026; historical enrolled programme evidence, not a current admission notice."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-246",
+      "registryRowId": "246",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "246",
+        "Dravidian University",
+        "Srinivasavanam, Kuppam,Dist : Chitoor",
+        "517426",
+        "Andhra Pradesh",
+        "2(f) & 12B",
+        "State",
+        "http://www.dravidianuniversity.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Dravidian University",
+      "city": "Kuppam",
+      "state": "Andhra Pradesh",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.dravidianuniversity.ac.in/",
+      "locationSource": "https://dravidianuniversity.ac.in/admissions/programme/pg-programme.html",
+      "locationNote": "Srinivasa Vanam, Kuppam, Chittoor 517426; main university programme context.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "M.A. Linguistics",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.dravidianuniversity.ac.in/treasury/img/DAA/Prospectus%20%26%20Students%20Hand%20Book.pdf#page=41",
+          "scope": "2026–27 prospectus, regular programme code PG0003.",
+          "admissionRouteNote": "APPGCET-2026 plus qualifying degree."
+        },
+        {
+          "title": "M.A. Comparative Dravidian & Literature",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.dravidianuniversity.ac.in/treasury/img/DAA/Prospectus%20%26%20Students%20Hand%20Book.pdf#page=41",
+          "scope": "Regular programme code PG00011, literal subject label.",
+          "admissionRouteNote": "APPGCET-2026 plus qualifying degree."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-993",
+      "registryRowId": "993",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "993",
+        "Bihar Animal Sciences University",
+        "Bihar Veterinary College Campus, Patna",
+        "800014",
+        "Bihar",
+        "2(f)",
+        "State",
+        "https://www.basu.org.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Bihar Animal Sciences University",
+      "city": "Patna",
+      "state": "Bihar",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.basu.org.in/",
+      "locationSource": "https://basu.org.in/contact-us/",
+      "locationNote": "Bihar Veterinary College campus, Patna 800014. Reviewed BVC-specific award scope, not Kishanganj or dairy campuses.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Bachelor of Veterinary Science and Animal Husbandry (B.V.Sc. & A.H.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://basu.org.in/wp-content/uploads/2026/05/Prospectus-of-BASU-2026-27.pdf#page=14",
+          "scope": "Prospectus identifies BVC Patna and separate Kishanganj college; this reference only records BVC.",
+          "durationLabel": "5 years 6 months"
+        },
+        {
+          "title": "Master of Veterinary Science (M.V.Sc.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://basu.org.in/wp-content/uploads/2026/05/Prospectus-of-BASU-2026-27.pdf#page=14",
+          "scope": "Prospectus identifies BVC Patna postgraduate programme; disciplines not counted separately.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "ICAR–AIEEA (PG), subject to specific category and eligibility rules.",
+          "additionalSources": [
+            "https://basu.org.in/admission/post-graduate-courses/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1093",
+      "registryRowId": "1093",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-07.json",
+      "registryFileSha256": "c8332312b837a79d0ec7ea8ad19ca5576d4c32ac6d680981596d0d6bf1e50d17",
+      "registryRawRow": [
+        "1093",
+        "Shri Shankaracharya Professional University",
+        "Village Junwani, BhilaiDistt.- Durg",
+        "490020",
+        "Chhattisgarh",
+        "2(f)",
+        "Private",
+        "https://www.shrishankaracharyauniversity.com/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Shri Shankaracharya Professional University",
+      "city": "Bhilai",
+      "state": "Chhattisgarh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.shrishankaracharyauniversity.com/",
+      "locationSource": "https://shrishankaracharyauniversity.com/public/contact-us",
+      "locationNote": "Junwani Road, Bhilai, Durg 490020. Notice separates university teaching departments (SSPU) from SSTC and other institutions; only SSPU programmes included.",
+      "aliases": [
+        "SSPU"
+      ],
+      "programmes": [
+        {
+          "title": "B.Lib.I.Sc.",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.shrishankaracharyauniversity.com/public/uploads/pdf/AdmissionNotice2026-27.pdf#page=1",
+          "scope": "Signed 19 February 2026 notice names School of Library Sciences (SSPU)."
+        },
+        {
+          "title": "M.Lib.I.Sc.",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.shrishankaracharyauniversity.com/public/uploads/pdf/AdmissionNotice2026-27.pdf#page=1",
+          "scope": "Same SSPU-specific school notice."
+        },
+        {
+          "title": "LLM",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.shrishankaracharyauniversity.com/public/uploads/pdf/AdmissionNotice2026-27.pdf#page=1",
+          "scope": "Signed notice names Department of Law (SSPU)."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-262",
+      "registryRowId": "262",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "262",
+        "Hemchandracharya North Gujarat University",
+        "Hemchandracharya North Gujarat University, Patan Patan- 384 265. (GUJARAT)",
+        "384265",
+        "Gujarat",
+        "2(f) & 12B",
+        "State",
+        "http://www.ngu.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Hemchandracharya North Gujarat University",
+      "city": "Patan",
+      "state": "Gujarat",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.ngu.ac.in/",
+      "locationSource": "https://www.ngu.ac.in/?pageid=O9mfUDL5wfqaOHZvKq7c",
+      "locationNote": "University Road, Patan 384265; only main-campus table rows, not Vadali or affiliated colleges.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Master of Arts (M.A. Sanskrit)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.ngu.ac.in/Admin/JOINHNGU/Join%20HNGU%202026-27.pdf#page=1",
+          "scope": "On-campus admissions table, Department of Sanskrit and Bhartiya Vidya.",
+          "durationLabel": "4 semesters",
+          "admissionRouteNote": "Merit selection, qualifying B.A. Sanskrit."
+        },
+        {
+          "title": "Master of Business Administration (M.B.A.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.ngu.ac.in/Admin/JOINHNGU/Join%20HNGU%202026-27.pdf#page=1",
+          "scope": "On-campus admissions table, Department of Commerce and Management.",
+          "durationLabel": "4 semesters",
+          "admissionRouteNote": "ACPC Government of Gujarat, under relevant norms."
+        },
+        {
+          "title": "Master of Computer Application (M.C.A.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.ngu.ac.in/Admin/JOINHNGU/Join%20HNGU%202026-27.pdf#page=1",
+          "scope": "Main-campus row 11, Department of Computer Sciences.",
+          "durationLabel": "4 semesters",
+          "admissionRouteNote": "CMAT norms as identified in the historical issuer table."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-186",
+      "registryRowId": "186",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "186",
+        "Acharya Nagarjuna University",
+        "NH16,Nagarjuna Nagar,Guntur",
+        "522510",
+        "Andhra Pradesh",
+        "2(f) & 12B",
+        "State",
+        "https://nagarjunauniversity.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Acharya Nagarjuna University",
+      "city": "Guntur",
+      "state": "Andhra Pradesh",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://nagarjunauniversity.ac.in/",
+      "locationSource": "https://www.nagarjunauniversity.ac.in/",
+      "locationNote": "NH16, Nagarjuna Nagar, Guntur 522510; campus college scope only.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "M.Ed.",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.nagarjunauniversity.ac.in/assets/files/doa/ANU-APPGCET-2026%20Spot.pdf#page=1",
+          "scope": "14 December 2026 campus-college spot admission notice. No currently vacant seat or individual subject inferred.",
+          "admissionRouteNote": "APPGCET-2026 qualified candidates had priority; remaining vacancies could admit non-CET candidates under stated rules."
+        },
+        {
+          "title": "M.P.Ed.",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.nagarjunauniversity.ac.in/assets/files/doa/ANU-APPGCET-2026%20Spot.pdf#page=1",
+          "scope": "Same historical spot-admission notice identifies physical education postgraduate award.",
+          "admissionRouteNote": "APPGCET-2026 qualified candidates had priority, subject to published spot-admission rules."
+        }
+      ]
+    }
+  ]
+}

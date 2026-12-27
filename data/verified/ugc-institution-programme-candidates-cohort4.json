@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "status": "source-only-candidates-not-imported",
+  "scope": "Exact UGC source IDs, snapshot hash, official issuer website and campus evidence, and selected 2026 or 2027 admission programme references including batch-specific 2027–29 and February 2027. Not canonical colleges, active programme mappings, ranking or admissions guarantee.",
+  "checkedExistingIdentityFiles": [
+    "official-institution-identities-4.json",
+    "official-institution-identities-5.json",
+    "official-institution-identities-6.json",
+    "official-nongovernment-institution-identities-1.json",
+    "official-institution-identities-3.json",
+    "official-institution-identities-2.json",
+    "official-institution-identities-1.json",
+    "nirf-2025-cohort-3.json",
+    "nirf-2025-cohort-5.json",
+    "nirf-2025-cohort-2.json",
+    "nirf-2025-cohort.json",
+    "nirf-2025-cohort-4.json"
+  ],
+  "notes": [
+    "Names/aliases and exact same normalized registry/issuer website hosts checked against reviewed institution manifests; no live database access.",
+    "Historical notices do not establish current admissions. Dates and programme availability are source scope only. No inferred fee, ranking, recognition, placement, seat or canonical relationship.",
+    "Dayananda Sagar University issuer differentiates Harohalli main campus, Kudlu Gate city innovation campus, and Kumaraswamy Layout admission office; no synthetic campus. BBMKU withheld due unresolved registry versus current location address difference. Earlier/current cycle source scopes never merged; no candidate results.",
+    "Do not treat UGC registry ID as MongoDB identity. No full catalogue completeness claim."
+  ],
+  "institutions": [
+    {
+      "candidateId": "ugc-university-767",
+      "registryRowId": "767",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "767",
+        "Adamas University",
+        "Barasat - Barrackpore Road, Barberia, PO Jagannathpur, PS Barasat, Kolkata",
+        "700126",
+        "West Bengal",
+        "2(f)",
+        "Private",
+        "https://adamasuniversity.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Adamas University",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://adamasuniversity.ac.in/",
+      "locationSource": "https://adamasuniversity.ac.in/contact-us/",
+      "locationNote": "Adamas Knowledge City, Barasat-Barrackpore Road, P.O. Jagannathpur, Kolkata 700126; city offices excluded.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "M.Tech (Data Science and Digital Transformation)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://adamasuniversity.ac.in/courses-and-eligibility/",
+          "scope": "Named in exact 2026–27 programme eligibility table.",
+          "durationLabel": "2 years"
+        },
+        {
+          "title": "BBA. LL.B (Hons)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://adamasuniversity.ac.in/courses-and-eligibility/",
+          "scope": "Named integrated law award in 2026–27 eligibility table, not separate BBA and LLB awards.",
+          "durationLabel": "5 years",
+          "admissionRouteNote": "CLAT or university AUAT, with published qualifying marks."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1076",
+      "registryRowId": "1076",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "1076",
+        "Anurag University",
+        "Venkatapur(V)Ghatkesar(M)Medchal-Malkajigiri (Dist.), Hyderabad",
+        "500088",
+        "Telangana",
+        "2(f)",
+        "Private",
+        "https://www.anurag.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Anurag University",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.anurag.edu.in/",
+      "locationSource": "https://www.anurag.edu.in/contact-us",
+      "locationNote": "Venkatapur, Ghatkesar, Medchal-Malkajgiri, Hyderabad 500088; reviewed university campus.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech in Computer Science",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.anurag.edu.in/fees",
+          "scope": "2026–27 programme-specific official fee/degree schedule identifies CSE. Specialisations not counted separately. No fee amount extracted.",
+          "additionalSources": [
+            "https://www.anurag.edu.in/admissions"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-538",
+      "registryRowId": "538",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "538",
+        "Apeejay Stya University",
+        "Sohna - Palwal Road, Sohna, Gurugram - 122103Gurgaon",
+        "122103",
+        "Haryana",
+        "2(f) & 12B",
+        "Private",
+        "http://university.apeejay.edu"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Apeejay Stya University",
+      "city": "Sohna",
+      "state": "Haryana",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://university.apeejay.edu/",
+      "locationSource": "https://university.apeejay.edu/admissions/asu/",
+      "locationNote": "Sohna-Palwal Road, Gurugram, Haryana 122103. University only, not Apeejay school locations.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "BA (Honours) - Journalism & Mass Communication",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://university.apeejay.edu/admissions/sjmc/",
+          "scope": "School-specific published 2027–28 admissions page.",
+          "admissionRouteNote": "Entrance test and interview in addition to 10+2 eligibility."
+        },
+        {
+          "title": "MA - Journalism & Mass Communication",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://university.apeejay.edu/admissions/sjmc/",
+          "scope": "School-specific published 2027–28 postgraduate programme notice.",
+          "admissionRouteNote": "Entrance test and interview in addition to qualifying degree."
+        },
+        {
+          "title": "Ph.D in Journalism & Mass Communication",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://university.apeejay.edu/admissions/sjmc/",
+          "scope": "School-specific published 2027–28 doctoral programme notice.",
+          "admissionRouteNote": "Entrance test, research proposal and presentation, subject to qualifying degree criteria."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-922",
+      "registryRowId": "922",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "922",
+        "Arka Jain University",
+        "Mohanpur, Gamharia , Dist- Seraikela KharsawanMohanpur,Gamharia, Dist. Seraikela Kharsawan",
+        "832108",
+        "Jharkhand",
+        "2(f)",
+        "Private",
+        "https://www.arkajainuniversity.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Arka Jain University",
+      "city": "Gamharia",
+      "state": "Jharkhand",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.arkajainuniversity.ac.in/",
+      "locationSource": "https://www.arkajainuniversity.ac.in/contact-us",
+      "locationNote": "Mohanpur, Gamharia, Seraikela Kharsawan 832108; Jamshedpur admission office is not separate university.",
+      "aliases": [
+        "AJU"
+      ],
+      "programmes": [
+        {
+          "title": "Master of Business Administration (MBA)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.arkajainuniversity.ac.in/Admissions/Brochures/MBA-2026.pdf#page=9",
+          "scope": "2026 MBA brochure and institution’s AJUCET phase notice.",
+          "durationLabel": "2 years (4 semesters)",
+          "admissionRouteNote": "Brochure lists CAT/MAT/XAT/CMAT/AJUCET/CUET routes; agency-specific score/eligibility conditions apply.",
+          "additionalSources": [
+            "https://arkajainuniversity.ac.in/wp-content/uploads/2026/04/AJU-CET-Phase-1.pdf#page=1"
+          ]
+        },
+        {
+          "title": "Bachelor of Technology (B.Tech)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://apply.arkajainuniversity.ac.in/",
+          "scope": "Issuer 2026–27 admission page names general degree; no individual branch inferred.",
+          "admissionRouteNote": "JEE Main 2026, AJUCET or CUET and stated academic requirements."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1034",
+      "registryRowId": "1034",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "1034",
+        "ASBM University",
+        "Shiksha Vihar,PO-Bhola, Chandaka,Dist-Khurdha, Bhubaneswar",
+        "754012",
+        "Odisha",
+        "2(f)",
+        "Private",
+        "https://www.asbm.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "ASBM University",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.asbm.ac.in/",
+      "locationSource": "https://www.asbm.ac.in/contact/",
+      "locationNote": "Shiksha Vihar, Bhola, Chandaka, Bhubaneswar 754012, campus not corporate office.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "MBA Business Analytics & AI",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.asbm.ac.in/sob/master-of-business-administration/mba-business-analytics-ai/",
+          "scope": "Programme page explicitly names 2027 admission session; separate 2027–28 schedule confirms award.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "National entrance tests CAT/XAT/MAT/CMAT/ATMA or ASBMUEE and stated eligibility.",
+          "additionalSources": [
+            "https://www.asbm.ac.in/admissions/fees-structure/"
+          ]
+        },
+        {
+          "title": "Integrated Programme in Management (IPM)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.asbm.ac.in/admissions/fees-structure/",
+          "scope": "Exact 2027–28 programme schedule names integrated programme; no fee amount or degree exit assumption.",
+          "durationLabel": "5 years"
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-173",
+      "registryRowId": "173",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "173",
+        "Assam Don Bosco University",
+        "Azara, Guwahati",
+        "781017",
+        "Assam",
+        "2(f) & 12B",
+        "Private",
+        "http://www.dbuniversity.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Assam Don Bosco University",
+      "city": "Azara",
+      "state": "Assam",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://dbuniversity.ac.in/",
+      "locationSource": "https://dbuniversity.ac.in/azara-campus",
+      "locationNote": "Azara, Guwahati campus is explicitly identified by issuer; other university campuses not mapped.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech in Electrical and Electronics Engineering",
+          "academicCycle": "2026",
+          "sourceUrl": "https://dbuniversity.ac.in/BTech_Electrical_And_Electronics_Engineering",
+          "scope": "2026 Azara campus programme-specific admission page.",
+          "durationLabel": "4 years (8 semesters)",
+          "admissionRouteNote": "JEE Main, state entrance test or DBU-GET for applicants without those scores."
+        },
+        {
+          "title": "B.Tech in Mechanical Engineering",
+          "academicCycle": "2026",
+          "sourceUrl": "https://dbuniversity.ac.in/BTech_Mechanical_Engineering",
+          "scope": "2026 Azara campus official programme.",
+          "durationLabel": "4 years (8 semesters)",
+          "admissionRouteNote": "JEE Main, state entrance test or DBU-GET for applicants without those scores."
+        },
+        {
+          "title": "Master of Computer Applications (MCA)",
+          "academicCycle": "2026",
+          "sourceUrl": "https://dbuniversity.ac.in/postgraduate_mca",
+          "scope": "2026 Azara School of Technology programme-specific notice.",
+          "durationLabel": "2 years (4 semesters)"
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-855",
+      "registryRowId": "855",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "855",
+        "Bennett University",
+        "Plot No.8-11,Tech Zone II, Greater NoidaTechZone II,Greater Noida",
+        "201310",
+        "Uttar Pradesh",
+        "2(f)",
+        "Private",
+        "https://www.bennett.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Bennett University",
+      "city": "Greater Noida",
+      "state": "Uttar Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.bennett.edu.in/",
+      "locationSource": "https://www.bennett.edu.in/",
+      "locationNote": "Plot 8–11, TechZone II, Greater Noida 201310. University source location, not off-site representative offices.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech Computer Science Engineering",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.bennett.edu.in/programs/btech-cse/",
+          "scope": "Programme page lists August 2027 start. Named base programme, not separate specialisations.",
+          "additionalSources": [
+            "https://www.bennett.edu.in/admission/"
+          ]
+        },
+        {
+          "title": "B.Tech in Artificial Intelligence",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.bennett.edu.in/programs/b-tech-artificial-intelligence/",
+          "scope": "Programme page lists August 2027 commencement.",
+          "durationLabel": "4 years",
+          "admissionRouteNote": "Issuer states selection based on best three Class XII subjects, including Physics and Mathematics and an eligible third subject."
+        },
+        {
+          "title": "B.Tech in Electronics and Computer Engineering",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.bennett.edu.in/programs/btech-electronics-and-computer-engineering/",
+          "scope": "Named programme and August 2027 intake start, separate from CSE."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-744",
+      "registryRowId": "744",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "registryRawRow": [
+        "744",
+        "Dayananda Sagar University",
+        "Innovation Campus , Hosur Main Road , Kudlu Gate , BangaloreKumaraswamy Layout, BangloreKarnataka",
+        "560114",
+        "Karnataka",
+        "2(f)",
+        "Private",
+        "http://www.dsu.edu.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Dayananda Sagar University",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://dsu.edu.in/",
+      "locationSource": "https://dsu.edu.in/admission/contact-admissions",
+      "locationNote": "Registry city campus address retained. Issuer distinguishes Harohalli main campus, Kudlu Gate City Innovation Campus and Kumaraswamy Layout admissions centre; current issuer postal PINs differ from registry. No programme campus assignment inferred.",
+      "aliases": [
+        "DSU"
+      ],
+      "programmes": [
+        {
+          "title": "Executive MBA in Applied AI & Decision Intelligence (AADI)",
+          "academicCycle": "February 2027",
+          "sourceUrl": "https://www.dsu.edu.in/images/COE/pdf/Frequently_Asked_Questions.pdf#page=1",
+          "scope": "Programme-specific executive admission announcement, not ordinary MBA.",
+          "durationLabel": "16 months",
+          "additionalSources": [
+            "https://dsu.edu.in/news-events/introducing-executive-mba-in-applied-ai-decision-intelligence-exec-edu-2026"
+          ]
+        },
+        {
+          "title": "B.Des in Product Design",
+          "academicCycle": "2027",
+          "sourceUrl": "https://dsu.edu.in/c3/",
+          "scope": "2027 admissions page names product design award; teaching campus and precise duration not inferred."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1084",
+      "registryRowId": "1084",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-09.json",
+      "registryFileSha256": "d267cf65affdfc58eed9e33f049e1c9ebea445327e0d955ca2b006ed411578b7",
+      "registryRawRow": [
+        "1084",
+        "Woxsen University",
+        "Woxsen Campus,Kamkole,Sadasivpet, Medak District",
+        "",
+        "Telangana",
+        "2(f)",
+        "Private",
+        "https://woxsen.edu.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Woxsen University",
+      "city": "Sadasivpet",
+      "state": "Telangana",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://woxsen.edu.in/",
+      "locationSource": "https://woxsen.edu.in/contact-us/",
+      "locationNote": "Campus at Sadasivpet, Telangana; UGC lists Kamkole and Medak district with no PIN. Exact source row unchanged, no Hyderabad city campus inferred.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "MBA (General)",
+          "academicCycle": "2027-29",
+          "sourceUrl": "https://woxsen.edu.in/academics/programs/mba-general/eligibility/",
+          "scope": "General MBA-specific eligibility and round schedule, batch confirmation in issuer schedule.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "WAT, CAT, NMAT, XAT, GMAT or GRE, reviewed alongside personal interview.",
+          "additionalSources": [
+            "https://woxsen.edu.in/fsd/mbafee.pdf#page=1"
+          ]
+        },
+        {
+          "title": "B.Des (Hons.)",
+          "academicCycle": "2027",
+          "sourceUrl": "https://woxsen.edu.in/academics/programs/b-des-hons/eligibility/",
+          "scope": "Issuer 2027 class and early admission round, specialisations not counted separately.",
+          "admissionRouteNote": "WDT, NID, NIFT, UCEED or SAT, subject to published academic and interview conditions."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-630",
+      "registryRowId": "630",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "registryRawRow": [
+        "630",
+        "Kalinga University",
+        "Kotni, Near Mantralaya, Naya Raipur (Chhattisgarh) IndiaThasil : Aarang, Naya Raipur",
+        "492101",
+        "Chhattisgarh",
+        "2(f) & 12B",
+        "Private",
+        "https://www.kalingauniversity.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Kalinga University",
+      "city": "Naya Raipur",
+      "state": "Chhattisgarh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.kalingauniversity.ac.in/",
+      "locationSource": "https://www.kalingauniversity.ac.in/contact-us",
+      "locationNote": "Kotni near Mantralaya, Naya Raipur, same registry postal location 492101; issuer also displays alternative PIN.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Bachelor of Business Administration (BBA)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.kalingauniversity.ac.in/kalmat",
+          "scope": "University KAL-MAT page with 2027–28 enquiry banner explicitly identifies BBA. No exact 2027 exam date claimed.",
+          "admissionRouteNote": "KAL-MAT, followed by specified interview step."
+        },
+        {
+          "title": "Master of Business Administration (MBA)",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://www.kalingauniversity.ac.in/kalmat",
+          "scope": "Same official page identifies MBA; actual test date to be announced; no date conversion inferred.",
+          "admissionRouteNote": "KAL-MAT and interview; graduate eligibility required."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-643",
+      "registryRowId": "643",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "643",
+        "Sri Sri University",
+        "Ward No – 3, Sandhapur, Godi Sahi, Cuttack Vidhayadharpur, Odisha 754006Godi Sahi, Ward No. 3 Cuttack Odisha.",
+        "754006",
+        "Odisha",
+        "2(f) & 12B",
+        "Private",
+        "http://srisriuniversity.edu.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Sri Sri University",
+      "city": "Cuttack",
+      "state": "Odisha",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://srisriuniversity.edu.in/",
+      "locationSource": "https://srisriuniversity.edu.in/contact-us/",
+      "locationNote": "University issuer states one campus located at Cuttack (Kataka), Odisha. Registry Ward 3 Godi Sahi preserved.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Master of Business Administration (MBA)",
+          "academicCycle": "2026",
+          "sourceUrl": "https://srisriuniversity.edu.in/mba-admissions-2026/",
+          "scope": "Official 2026 MBA admissions page; no overseas partner award or current seat guarantee.",
+          "admissionRouteNote": "Listed MBA entrance scores including CAT, MAT, SSU-CET, subject to stated graduation criteria."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-461",
+      "registryRowId": "461",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "461",
+        "Suresh Gyan Vihar University",
+        "MAHAL, JAGATPURA, JAIPURJaipur",
+        "302017",
+        "Rajasthan",
+        "2(f)",
+        "Private",
+        "http://www.gyanvihar.org"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Suresh Gyan Vihar University",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.gyanvihar.org/",
+      "locationSource": "https://www.gyanvihar.org/contact-us",
+      "locationNote": "Gyan Vihar Marg, Jagatpura, Jaipur 302017; School of Agriculture programme references only, not approval claims.",
+      "aliases": [
+        "SGVU"
+      ],
+      "programmes": [
+        {
+          "title": "B.Sc (Hons.) Agriculture",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://agriculture.gyanvihar.org/index.html",
+          "scope": "School-specific 2026–27 admission page explicitly names award."
+        },
+        {
+          "title": "B.Tech Agricultural Engineering",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://agriculture.gyanvihar.org/index.html",
+          "scope": "School-specific 2026–27 admission page expressly lists degree."
+        },
+        {
+          "title": "M.Sc. (Agriculture)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://agriculture.gyanvihar.org/index.html",
+          "scope": "School-specific 2026–27 admission page lists postgraduate agriculture with various disciplines; not separate degree inflation."
+        }
+      ]
+    }
+  ]
+}

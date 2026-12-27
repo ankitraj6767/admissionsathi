@@ -138,43 +138,46 @@ export function DataTable({
             <div className="flex flex-wrap items-center gap-2 border-b border-line p-3">
                 <form onSubmit={(event) => { event.preventDefault(); navigate((params) => { if (term.trim()) params.set('q', term.trim()); else params.delete('q'); }); }}
                     className="relative min-w-[min(100%,220px)] flex-1">
-                    <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-ink-soft" aria-hidden />
+                    <Search className="pointer-events-none absolute left-3 top-4 h-4 lg:top-3 w-4 text-ink-soft" aria-hidden />
                     <input value={term} onChange={(event) => setDraft({ base: filters.q ?? '', value: event.target.value })}
                         placeholder="Search records…" aria-label="Search records" maxLength={120}
-                        className="h-10 w-full rounded-xl border border-line bg-page pl-9 pr-20 text-sm outline-none focus:border-navy-300" />
-                    <button type="submit" aria-label="Submit record search" disabled={pending} className="absolute right-1 top-1 h-8 rounded-lg bg-white px-2 text-xs font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-500">Search</button>
+                        className="h-12 w-full rounded-xl lg:h-10 border border-line bg-page pl-9 pr-20 text-sm outline-none focus:border-navy-300" />
+                    <button type="submit" aria-label="Submit record search" disabled={pending} className="absolute right-1 top-0.5 h-11 rounded-lg lg:top-1 lg:h-8 bg-white px-2 text-xs font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-500">Search</button>
                 </form>
                 {statusOptions.length ? <select aria-label="Filter by status" value={filters.status ?? ''} disabled={pending}
                     onChange={(event) => navigate((params) => { if (event.target.value) params.set('status', event.target.value); else params.delete('status'); })}
-                    className="h-10 rounded-xl border border-line px-3 text-xs outline-none focus:border-navy-300">
+                    className="h-11 max-w-full rounded-xl border border-line px-3 lg:h-10 text-xs outline-none focus:border-navy-300">
                     <option value="">All statuses</option>{statusOptions.map((status) => <option key={status} value={status}>{status.replace(/_/g, ' ')}</option>)}
                 </select> : null}
-                {filters.q || filters.status ? <Button type="button" variant="ghost" size="sm" onClick={clearFilters} disabled={pending}>Clear filters</Button> : null}
+                {filters.q || filters.status ? <Button type="button" variant="ghost" size="sm" className="h-11 lg:h-9" onClick={clearFilters} disabled={pending}>Clear filters</Button> : null}
                 {pending ? <Loader2 className="h-4 w-4 animate-spin text-ink-soft" aria-label="Updating" /> : null}
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-page/30 px-3 py-2 text-xs text-ink-soft">
                 <span>{total.toLocaleString('en-IN')} matching record{total === 1 ? '' : 's'} · {sorted ? 'Sorted by ' + sorted.label + ' (' + (filters.order === 'desc' ? 'descending' : 'ascending') + ')' : 'Default order'}</span>
-                {sorted ? <button type="button" onClick={() => navigate((params) => { params.delete('sort'); params.delete('order'); })} className="font-semibold text-navy-700 underline">Reset sort</button> : null}
+                {sorted ? <button type="button" onClick={() => navigate((params) => { params.delete('sort'); params.delete('order'); })} className="inline-flex min-h-11 items-center font-semibold text-navy-700 underline lg:min-h-0">Reset sort</button> : null}
             </div>
             {bulkEnabled && selectedIds.length > 0 ? <div className="flex flex-wrap items-center gap-2 border-b border-orange-100 bg-orange-50 px-3 py-2">
                 <span aria-live="polite" className="text-xs font-bold text-orange-700">{selectedIds.length} selected on this page</span>
                 <select aria-label="Bulk set status" value={bulkStatus} onChange={(event) => setBulkStatus(event.target.value)} disabled={pending}
-                    className="h-9 rounded-xl border border-orange-200 bg-white px-2 text-xs"><option value="">Choose status…</option>{bulkStatusOptions.map((status) => <option key={status} value={status}>{status.replace(/_/g, ' ')}</option>)}</select>
-                <Button type="button" size="sm" onClick={applyBulk} disabled={!bulkStatus || pending}>Apply to selected</Button>
-                <Button type="button" size="sm" variant="ghost" onClick={() => { setSelected([]); setBulkStatus(''); }} disabled={pending}>Clear selection</Button>
+                    className="h-11 max-w-full rounded-xl border border-orange-200 lg:h-9 bg-white px-2 text-xs"><option value="">Choose status…</option>{bulkStatusOptions.map((status) => <option key={status} value={status}>{status.replace(/_/g, ' ')}</option>)}</select>
+                <Button type="button" size="sm" className="h-11 lg:h-9" onClick={applyBulk} disabled={!bulkStatus || pending}>Apply to selected</Button>
+                <Button type="button" size="sm" variant="ghost" className="h-11 lg:h-9" onClick={() => { setSelected([]); setBulkStatus(''); }} disabled={pending}>Clear selection</Button>
             </div> : null}
 
             {notice ? <p role={notice.ok ? 'status' : 'alert'} className={cn('border-b px-3 py-2 text-xs font-semibold', notice.ok ? 'border-green/25 bg-green-50 text-green' : 'border-red-100 bg-red-50 text-red-alert')}>{notice.text}</p> : null}
 
-            <div className="overflow-x-auto" tabIndex={0} aria-label="Records table, scroll horizontally for more columns">
+            <p className="border-b border-line bg-page/30 px-3 py-2 text-xs text-ink-soft lg:hidden">Swipe across the table or use the arrow keys when the table is focused to see more columns.</p>
+            <div className="overflow-x-auto focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-navy-500" role="region" tabIndex={0} aria-label="Records table, scroll horizontally for more columns">
                 <table className="w-full min-w-[540px] text-left text-[12.5px]">
                     <caption className="sr-only">Matching records. Column headers sort all matching records, not just the current page.</caption>
                     <thead><tr className="border-b border-line bg-page/50">
-                        {bulkEnabled ? <th scope="col" className="w-12 p-3">
+                        {bulkEnabled ? <th scope="col" className="w-12 px-1 py-2 lg:p-3">
+                            <label className="inline-flex h-11 w-11 cursor-pointer items-center justify-center lg:h-4 lg:w-4">
                             <input type="checkbox" aria-label="Select all records on this page" checked={allSelected} disabled={!rowIds.length || pending}
                                 ref={(node) => { if (node) node.indeterminate = selectedIds.length > 0 && !allSelected; }}
                                 onChange={(event) => setSelected(event.target.checked ? rowIds : [])} className="h-4 w-4 accent-orange" />
+                            </label>
                         </th> : null}
                         {columns.map((column) => {
                             const active = filters.sort === column.name;
@@ -184,7 +187,7 @@ export function DataTable({
                                 className="whitespace-nowrap px-3 py-3 text-[10.5px] font-extrabold uppercase tracking-wide text-ink-soft">
                                 <button type="button" aria-label={'Sort by ' + column.label + ' ' + (direction === 'asc' ? 'ascending' : 'descending')} disabled={pending}
                                     onClick={() => navigate((params) => { params.set('sort', column.name); params.set('order', direction); })}
-                                    className="inline-flex min-h-8 items-center gap-1.5 rounded-md text-left hover:text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-500">
+                                    className="inline-flex min-h-11 min-w-11 items-center gap-1.5 lg:min-h-8 lg:min-w-0 rounded-md text-left hover:text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-500">
                                     {column.label}<SortIcon className={cn('h-3.5 w-3.5', active && 'text-orange')} aria-hidden />
                                 </button>
                             </th>;
@@ -196,7 +199,7 @@ export function DataTable({
                             <Search className="mx-auto mb-3 h-7 w-7 text-ink-soft" aria-hidden />
                             <p className="text-sm font-bold text-navy-800">{total > 0 ? 'This page has no records' : filters.q || filters.status ? 'No records match these filters' : 'No records found'}</p>
                             <p className="mt-1 text-xs text-ink-soft">{total > 0 ? 'Return to the first page to see matching records.' : filters.q || filters.status ? 'Try another search or clear your filters.' : 'Records will appear here when available.'}</p>
-                            {total > 0 ? <Button type="button" size="sm" variant="outline" className="mt-3" onClick={() => navigate(() => undefined)}>First page</Button> : filters.q || filters.status ? <Button type="button" size="sm" variant="outline" className="mt-3" onClick={clearFilters}>Clear filters</Button> : null}
+                            {total > 0 ? <Button type="button" size="sm" variant="outline" className="mt-3 h-11 lg:h-9" onClick={() => navigate(() => undefined)}>First page</Button> : filters.q || filters.status ? <Button type="button" size="sm" variant="outline" className="mt-3 h-11 lg:h-9" onClick={clearFilters}>Clear filters</Button> : null}
                         </td></tr> : rows.map((row) => {
                             const id = String(row._id);
                             const label = String(readPath(row, titleField) || id);
@@ -205,9 +208,9 @@ export function DataTable({
                             const pinned = isHistoricalRanking(row);
                             const rowEditable = canUpdate && !closed;
                             return <tr key={id} className={cn('border-b border-line/70 last:border-0 hover:bg-page/50', checked && 'bg-orange-50/40')}>
-                                {bulkEnabled ? <td className="p-3"><input type="checkbox" aria-label={'Select ' + label} checked={checked} disabled={pending || closed || pinned}
+                                {bulkEnabled ? <td className="px-1 py-2 lg:p-3"><label className="inline-flex h-11 w-11 cursor-pointer items-center justify-center lg:h-4 lg:w-4"><input type="checkbox" aria-label={'Select ' + label} checked={checked} disabled={pending || closed || pinned}
                                     onChange={(event) => setSelected((previous) => event.target.checked ? [...new Set([...previous.filter((key) => rowIds.includes(key)), id])] : previous.filter((key) => key !== id))}
-                                    className="h-4 w-4 accent-orange" /></td> : null}
+                                    className="h-4 w-4 accent-orange" /></label></td> : null}
                                 {columns.map((column) => <td key={column.name} className="max-w-[250px] break-words px-3 py-3">{renderCell(column, row)}</td>)}
                                 <td className="sticky right-0 bg-white px-2 py-2 text-right">
                                     <span className="inline-flex items-center gap-1">

@@ -1,0 +1,20 @@
+'use client';
+import {useState} from 'react';
+import {exactEvidenceNumericDraft} from '@/lib/exact-evidence-numeric-draft';
+import {ANDHRA_MEDICAL_SOURCE,ANDHRA_MEDICAL_SCOPE_LABELS,parseAndhraMedicalRank,andhraMedicalComparison,type AndhraMedicalRow,type AndhraMedicalFilter} from '@/lib/andhra-medical-rank-filters';
+
+export function AndhraMedicalRankRows({rows,filter}:{rows:AndhraMedicalRow[];filter:AndhraMedicalFilter}){
+ const [confirmed,setConfirmed]=useState(false),[draft,setDraft]=useState('');
+ const rank=confirmed?parseAndhraMedicalRank(draft):null;
+ const invalid=confirmed&&draft!==''&&rank===null;
+ const earlier=rank===null?0:rows.filter(r=>rank<=r.rank).length;
+ return <div className="space-y-4">
+  <div className="rounded-xl border border-line bg-muted/40 p-4"><h3 className="font-extrabold text-ink">Optional historical numerical comparison</h3><p className="mt-2 text-sm text-ink-soft">Only compare the corresponding NEET UG 2025 rank from the same Competent Authority Quota report scope. The issuer says this data cannot be assessed for 2026–27. Do not enter a different-year, state merit, category or score value. The field is calculated locally, not saved or included in the filter URL.</p>
+   <label className="mt-3 flex min-h-11 items-start gap-3 text-sm font-semibold text-ink"><input type="checkbox" className="mt-1 h-5 w-5 shrink-0 accent-navy-700" checked={confirmed} onChange={e=>{setConfirmed(e.target.checked);setDraft('');}}/>I confirm the NEET UG 2025 rank and same source scope: {ANDHRA_MEDICAL_SCOPE_LABELS[filter.scope]} · {filter.category}.</label>
+   <label className="block text-sm font-bold text-ink">NEET UG 2025 rank<input aria-invalid={invalid} aria-describedby={invalid?'andhra-rank-error':undefined} disabled={!confirmed} type="text" inputMode="numeric" autoComplete="off" value={draft} onChange={e=>setDraft(exactEvidenceNumericDraft(e.target.value))} className="mt-1 block min-h-11 w-full max-w-xs rounded-xl border border-line bg-card px-3 disabled:opacity-50"/></label>
+   {invalid&&<p id="andhra-rank-error" role="alert" className="mt-2 text-sm font-semibold text-red-700">Enter one complete positive whole rank (up to 3,000,000), without separators or decimals.</p>}
+   {rank!==null&&<p role="status" className="mt-3 text-sm font-semibold text-ink">{earlier} of {rows.length} included exact-scope historical records have a published last rank numerically equal to or later than the entered rank. Not an admission, eligibility or vacancy estimate.</p>}
+  </div>
+  <ul aria-label="Published Andhra Pradesh historical college rank records" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{rows.map(r=><li key={r.id} className="min-w-0 rounded-xl border border-line bg-card p-4 shadow-card"><h3 className="break-words font-extrabold text-ink">{r.collegeName}</h3><p className="mt-1 text-xs font-semibold text-ink-soft">{r.sourceLabel} · {r.collegeType} · {r.category} · MBBS CQ</p><dl className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-muted p-3"><div><dt className="text-xs text-ink-soft">NEET rank</dt><dd className="font-extrabold tabular-nums">{r.rank.toLocaleString('en-IN')}</dd></div><div><dt className="text-xs text-ink-soft">NEET score</dt><dd className="font-extrabold tabular-nums">{r.score}</dd></div></dl>{rank!==null&&<p className="mt-3 text-sm font-semibold text-ink">{andhraMedicalComparison(rank,r.rank)}</p>}<div className="mt-2 flex flex-wrap gap-x-4"><a href={ANDHRA_MEDICAL_SOURCE+'#page=1'} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline underline-offset-4">Rank table · row {r.sourceRow}<span className="sr-only"> · {r.sourceLabel} {r.category}</span></a><a href={ANDHRA_MEDICAL_SOURCE+'#page=2'} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline underline-offset-4">College roster · Sr {r.rosterSerial}<span className="sr-only"> · {r.sourceLabel}</span></a></div></li>)}</ul>
+ </div>;
+}
