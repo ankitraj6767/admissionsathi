@@ -1,3 +1,4 @@
+import { GeneralZeroLinkProgrammeReference } from '@/components/colleges/general-zero-link-programme-reference';
 import { DentalMedicalRankedProgrammeReference } from '@/components/colleges/dental-medical-ranked-programme-reference';
 import { PharmacyRankedProgrammeReference } from '@/components/colleges/pharmacy-ranked-programme-reference';
 import { UniversityHyderabadProgrammeReview } from '@/components/colleges/university-hyderabad-programme-review';
@@ -85,6 +86,7 @@ export default async function CollegeAdmissionsPage({
             <RankedProgrammeFeeReview college={college} view="admissions" activeProgrammeCount={courseResult.status === "fulfilled" ? courses.length : null} />
             <PharmacyRankedProgrammeReference college={college} view="admissions" activeProgrammeCount={courseResult.status === "fulfilled" ? courses.length : null} />
             <DentalMedicalRankedProgrammeReference college={college} view="admissions" activeProgrammeCount={courseResult.status === "fulfilled" ? courses.length : null} />
+            <GeneralZeroLinkProgrammeReference college={college} view="admissions" activeProgrammeCount={courseResult.status === "fulfilled" ? courses.length : null} />
             <LawProgrammeEvidenceCohort2 college={college} view="admissions" />
             <PharmacyAlliedProgrammeEvidence college={college} view="admissions" />
             <DesignAgricultureProgrammeEvidence college={college} view="admissions" />

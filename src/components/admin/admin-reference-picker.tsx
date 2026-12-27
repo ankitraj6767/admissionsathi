@@ -7,7 +7,7 @@ import { searchReferenceAction } from '@/actions/admin/crud.actions';
 
 type Option = { label: string; value: string };
 
-export function AdminReferencePicker({ id, name, label, refModel, labelField, initialOptions, value, onChange, onBlur, selectRef, invalid }: {
+export function AdminReferencePicker({ id, name, label, refModel, labelField, initialOptions, value, onChange, onBlur, selectRef, invalid, descriptionId }: {
     id: string;
     name: string;
     label: string;
@@ -19,6 +19,7 @@ export function AdminReferencePicker({ id, name, label, refModel, labelField, in
     onBlur?: () => void;
     selectRef?: Ref<HTMLSelectElement>;
     invalid?: boolean;
+    descriptionId?: string;
 }) {
     const [query, setQuery] = useState('');
     const [searchTerm, setSearchTerm] = useState('');
@@ -83,12 +84,12 @@ export function AdminReferencePicker({ id, name, label, refModel, labelField, in
             {matches !== null || failed || pending ? <Button type="button" variant="ghost" size="sm" onClick={reset}>Reset choices</Button> : null}
         </div> : null}
         <Select ref={selectRef} id={id} name={name} placeholder="Not set" value={value} options={options} disabled={denied}
-            invalid={invalid} onBlur={onBlur} onChange={(event) => {
+            invalid={invalid} aria-describedby={[id + '-reference-status', descriptionId].filter(Boolean).join(' ')} onBlur={onBlur} onChange={(event) => {
                 const selected = event.target.value;
                 setChosen(options.find(option => option.value === selected) ?? null);
                 onChange(selected);
             }} />
-        <p role="status" className="text-[11px] leading-relaxed text-ink-soft">
+        <p id={id + '-reference-status'} role="status" className="text-[11px] leading-relaxed text-ink-soft">
             {denied ? 'Target read permission is no longer available. Refresh before editing this relationship.'
                 : pending ? 'Searching available records…'
                 : failed ? 'Search temporarily unavailable. Current selection has not changed; retry.'

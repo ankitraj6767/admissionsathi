@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "mode": "OFFLINE_SOURCE_ONLY_COURSE_SCHEMA_READINESS_NOT_APPLY",
+  "scope": "Fixed source nomenclature snapshots, not a canonical catalogue or offer list",
+  "manifestPins": {
+    "aicte": "b104bb538363375f5a138dd9c568ac028f9ea379bc2ee0c938a0f6a5a3b9d5f5",
+    "ncahp": "bb59a3dfb6493efbe01ab2f7000b8e783876f924986a1097c6f5cb1249df6c97",
+    "historical": "756b427794b371c25eb7c8003b0461b7fb73f4a02ed28a28f7eae49a9c9e85bf",
+    "ncahpAdvisory": "3a365d1ed9ab9d9781df7047118a5bad8e480b8018ad339d3489a8cf6e7d41f1"
+  },
+  "canonicalCompleteRows": 0,
+  "mandatoryUnresolved": [
+    "category",
+    "categoryName",
+    "durationLabel",
+    "durationMonths",
+    "slug"
+  ],
+  "notRepresentableWithoutReviewedLevelPolicy": {
+    "aictePostDiploma": 49,
+    "historicalPostPhd": 1
+  },
+  "validationCounts": {
+    "totalPrintedShapes": 1273,
+    "aicte": 1174,
+    "allied": 54,
+    "historicalEditions": 45,
+    "historicalSerials": 40
+  },
+  "sourceCounts": {
+    "aicte": {
+      "countsBySection": {
+        "11.1": 341,
+        "11.2": 49,
+        "11.3": 268,
+        "11.6": 516
+      },
+      "levelTitles": 1174,
+      "literalTitleStrings": 858,
+      "repeatedAcrossSections": 229,
+      "inRepeatedSectionGroups": 545,
+      "sameSectionPunctuationCollisionGroups": [
+        [
+          {
+            "section": "11.1",
+            "title": "Chemical Engineering (Petro Chemical)"
+          },
+          {
+            "section": "11.1",
+            "title": "Chemical Engineering (Petrochemical)"
+          }
+        ],
+        [
+          {
+            "section": "11.1",
+            "title": "Civil Engineering (Environment and Pollution Control)"
+          },
+          {
+            "section": "11.1",
+            "title": "Civil Engineering Environment and Pollution Control"
+          }
+        ],
+        [
+          {
+            "section": "11.1",
+            "title": "Electrical Engineering (Industrial Control)"
+          },
+          {
+            "section": "11.1",
+            "title": "Electrical Engineering industrial Control"
+          }
+        ],
+        [
+          {
+            "section": "11.1",
+            "title": "Electronics (Robotics)"
+          },
+          {
+            "section": "11.1",
+            "title": "Electronics Robotics"
+          }
+        ],
+        [
+          {
+            "section": "11.1",
+            "title": "Electronics and Tele-Communication Engineering"
+          },
+          {
+            "section": "11.1",
+            "title": "Electronics and Telecommunication Engineering"
+          }
+        ],
+        [
+          {
+            "section": "11.1",
+            "title": "Mechanical Engineering (Automobile)"
+          },
+          {
+            "section": "11.1",
+            "title": "Mechanical Engineering Automobile"
+          }
+        ],
+        [
+          {
+            "section": "11.1",
+            "title": "Mechanical Engineering (Production)"
+          },
+          {
+            "section": "11.1",
+            "title": "Mechanical Engineering Production"
+          }
+        ],
+        [
+          {
+            "section": "11.1",
+            "title": "Mechanical Engineering (Refrigeration and Air Conditioning)"
+          },
+          {
+            "section": "11.1",
+            "title": "Mechanical Engineering, Refrigeration and Air Conditioning"
+          }
+        ],
+        [
+          {
+            "section": "11.3",
+            "title": "Aero Space Engineering"
+          },
+          {
+            "section": "11.3",
+            "title": "Aerospace Engineering"
+          }
+        ],
+        [
+          {
+            "section": "11.3",
+            "title": "Electronics and Tele-Communication Engineering"
+          },
+          {
+            "section": "11.3",
+            "title": "Electronics and Telecommunication Engineering"
+          }
+        ],
+        [
+          {
+            "section": "11.3",
+            "title": "Mechanical Engineering (Automobile)"
+          },
+          {
+            "section": "11.3",
+            "title": "Mechanical Engineering Automobile"
+          }
+        ],
+        [
+          {
+            "section": "11.6",
+            "title": "Mechanical Engineering (Production)"
+          },
+          {
+            "section": "11.6",
+            "title": "Mechanical Engineering Production"
+          }
+        ],
+        [
+          {
+            "section": "11.6",
+            "title": "Micro Electronics and VLSI Design"
+          },
+          {
+            "section": "11.6",
+            "title": "Microelectronics and VLSI Design"
+          }
+        ]
+      ]
+    },
+    "allied": {
+      "levels": {
+        "BACHELOR’S": 16,
+        "MASTER’S": 38
+      },
+      "sections": {
+        "Specified Degrees": 21,
+        "NEW SPECIFIED DEGREES": 33
+      },
+      "printedMinimumYears": {
+        "2": 36,
+        "3": 2,
+        "4": 13,
+        "5": 3
+      }
+    },
+    "historical": {
+      "uniqueSerials": 40,
+      "printedRows": 45,
+      "levelCounts": {
+        "BACHELOR’S": 22,
+        "MASTER’S": 22,
+        "Post PhD": 1
+      },
+      "explicitlyRevisedSerials": 5
+    }
+  },
+  "staticSeedTextOnly": {
+    "categorySeedCount": 8,
+    "courseSeedCount": 42,
+    "aicte": [],
+    "allied": [],
+    "historical": [
+      {
+        "serial": 30,
+        "editionYear": 2014,
+        "name": "Master of Law",
+        "matches": [
+          "llm"
+        ]
+      }
+    ],
+    "notice": "Exact case/space-normalized seed name or printed abbreviation strings at same level only. Not a DB count, alias match, active canonical relation or duration adjudication."
+  },
+  "currentSeedConflicts": [
+    {
+      "slug": "b-optometry",
+      "source": "src/db/seeds/data/course.data.ts",
+      "legacyDurationMonths": 48,
+      "gazetteSerial": 100,
+      "reason": "New minimum five years; no change to historical four-year identity.",
+      "seedDurationMonths": 48
+    },
+    {
+      "slug": "bpt",
+      "source": "src/db/seeds/data/course.data.ts",
+      "legacyDurationMonths": 54,
+      "gazetteSerial": 104,
+      "reason": "New minimum five years; no automatic reconciliation.",
+      "seedDurationMonths": 54
+    },
+    {
+      "slug": "mpt",
+      "source": "src/db/seeds/data/course.data.ts",
+      "legacyDurationMonths": 24,
+      "reason": "Generalized MPT cannot substitute for specialized post-2026 awards.",
+      "seedDurationMonths": 24
+    }
+  ],
+  "sourceRowDigest": "447e8cf3e5486647348f77d7c0a113083d870d879203074c2dc795e8a805475f"
+}

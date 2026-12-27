@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "notes": [
+    "Four exact published previously-empty gallery profiles; official campus-tour pages, academic-image gallery and dated historical brochure cover only. No copied or embedded media, no independently licensed local photographs."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-A-U-0626",
+      "institutionName": "School of Planning and Architecture Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.spabhopal.ac.in/home.aspx",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ArchitectureRanking.html",
+      "sourceUrl": "https://www.spabhopal.ac.in/Studios.aspx",
+      "kind": "photo-gallery",
+      "title": "SPA Bhopal academic spaces and campus visuals",
+      "sourceScope": "Institution’s academic facilities page labels design studios, open campus areas and academic infrastructure images. Capture dates not reported; no inference of present access."
+    },
+    {
+      "sourceId": "IR-E-U-0092",
+      "institutionName": "National Institute of Technology, Raipur",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "ownership": "Government",
+      "officialWebsite": "https://nitrr.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://clickclub.nitrr.ac.in/campus.html",
+      "kind": "campus-tour-page",
+      "title": "NIT Raipur photography club campus tour",
+      "sourceScope": "Institute-hosted photography club page explicitly labels the campus tour and identifies Raipur campus. External interactive tour playback is not independently tested."
+    },
+    {
+      "sourceId": "IR-E-U-0202",
+      "institutionName": "Birla Institute of Technology",
+      "city": "Ranchi",
+      "state": "Jharkhand",
+      "ownership": "Private",
+      "officialWebsite": "https://www.bitmesra.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://bitmesra.ac.in/virtual-tour/",
+      "kind": "campus-tour-page",
+      "title": "BIT Mesra official campus virtual tour",
+      "sourceScope": "Ranchi main campus homepage links to this virtual-tour page; not the Lalpur, Jaipur or other off-campus units. Interactive tour playback not independently tested."
+    },
+    {
+      "sourceId": "IR-E-U-0207",
+      "institutionName": "National Institute of Technology, Jamshedpur",
+      "city": "Jamshedpur",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitjsr.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://nitjsr.ac.in/backend/uploads/notices/e3d0fcf7-33c4-4b78-8606-bc8b27ccc9d2-PhD%20Admission_Info_brochure_Spring%202026_final.pdf#page=1",
+      "kind": "photo-document",
+      "title": "NIT Jamshedpur campus photograph in Spring 2026 brochure",
+      "sourceScope": "Historical Spring 2026 PhD information brochure cover (physical page 1) depicts the campus and academic buildings. Not current admissions advice; photo capture date not printed."
+    }
+  ]
+}

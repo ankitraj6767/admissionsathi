@@ -15,6 +15,7 @@ import { displayHost, safeWebUrl } from '@/lib/url';
  */
 export interface UrlFieldProps {
     id?: string;
+    descriptionId?: string;
     value: string;
     onChange: (value: string) => void;
     onBlur?: () => void;
@@ -22,7 +23,7 @@ export interface UrlFieldProps {
     placeholder?: string;
 }
 
-export function UrlField({ id, value, onChange, onBlur, invalid, placeholder }: UrlFieldProps) {
+export function UrlField({ id, descriptionId, value, onChange, onBlur, invalid, placeholder }: UrlFieldProps) {
     const normalised = React.useMemo(() => (value ? safeWebUrl(value) : null), [value]);
     const unrecognised = Boolean(value.trim()) && !normalised;
 
@@ -37,7 +38,7 @@ export function UrlField({ id, value, onChange, onBlur, invalid, placeholder }: 
                 onBlur={onBlur}
                 invalid={invalid || unrecognised}
                 placeholder={placeholder ?? 'https://example.org'}
-                aria-describedby={`${id}-status`}
+                aria-describedby={[`${id}-status`, descriptionId].filter(Boolean).join(' ')}
             />
 
             <p id={`${id}-status`} className="text-[11.5px]">

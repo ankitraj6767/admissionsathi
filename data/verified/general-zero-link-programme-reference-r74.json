@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "mode": "REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE",
+  "notes": [
+    "Five public profile course pages returned 200 and displayed 0 published programme records across 0 levels on review; this does not establish absence of all-status stored relations.",
+    "Exact public overview note and website checked against existing issuer identity manifests. No DB access, relation creation, rankings, eligibility thresholds, fees, seats or current application availability asserted.",
+    "Assam Kaziranga also displayed zero but issuer programme source could not be directly verified; SRM route 404 and withheld.",
+    "Ashoka brochure award structure verified but intake edition was not stated, so cycle left null. LPU MBA inconsistent eligibility block withheld."
+  ],
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "issuer-private-ashoka-university",
+        "name": "Ashoka University",
+        "city": "Sonipat",
+        "state": "Haryana",
+        "website": "https://www.ashoka.edu.in/",
+        "ownership": "Private",
+        "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=5",
+        "locationSource": "https://www.ashoka.edu.in/contact-page/"
+      },
+      "profileSlug": "ashoka-university-sonipat",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/ashoka-university-sonipat/courses",
+        "sourceNote": "Official institution identity (issuer-private-ashoka-university): https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=5. Campus: https://www.ashoka.edu.in/contact-page/. Rank and other metrics not verified.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "BA (Hons)",
+          "level": "Undergraduate",
+          "duration": "4 years",
+          "cycle": null,
+          "scope": "Issuer undergraduate brochure identifies BA award with or without research and lists major alternatives; intake edition is not stated.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.ashoka.edu.in/wp-content/uploads/2021/06/UG_Brochure.pdf#page=2",
+              "label": "Issuer undergraduate brochure, page 2"
+            }
+          ]
+        },
+        {
+          "title": "BSc (Hons)",
+          "level": "Undergraduate",
+          "duration": "4 years",
+          "cycle": null,
+          "scope": "Issuer undergraduate brochure separately identifies BSc award with or without research; applicants should verify major-specific requirements.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.ashoka.edu.in/wp-content/uploads/2021/06/UG_Brochure.pdf#page=2",
+              "label": "Issuer undergraduate brochure, page 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-flame-university",
+        "name": "FLAME University",
+        "city": "Lavale",
+        "state": "Maharashtra",
+        "website": "https://www.flame.edu.in/",
+        "ownership": "Private",
+        "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=13",
+        "locationSource": "https://www.flame.edu.in/contact-us"
+      },
+      "profileSlug": "flame-university-lavale",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/flame-university-lavale/courses",
+        "sourceNote": "Official institution identity (issuer-private-flame-university): https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=13. Campus: https://www.flame.edu.in/contact-us. Rank and other metrics not verified.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "BBA / BBA (Hons)",
+          "level": "Undergraduate",
+          "duration": "3 years / optional 4-year honours",
+          "cycle": "2027",
+          "scope": "Issuer programme page identifies award alternatives determined by major, alongside UG admission schedule. This is not two independent applications.",
+          "route": "UG admission schedule describes FEAT and essay, or essay for students submitting SAT/ACT scores; check full rules.",
+          "sources": [
+            {
+              "url": "https://www.flame.edu.in/academics/ug",
+              "label": "Undergraduate programmes"
+            },
+            {
+              "url": "https://www.flame.edu.in/admissions/ug/admission-schedule",
+              "label": "2027 undergraduate schedule"
+            }
+          ]
+        },
+        {
+          "title": "Bachelor of Design (B.Des)",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2027",
+          "scope": "Separate design-specific 2027 admission schedule; not inferred from the general UG route.",
+          "route": "The design schedule specifies FDAT and a separate online interview.",
+          "sources": [
+            {
+              "url": "https://www.flame.edu.in/admissions/ug-bdes/admission-schedule",
+              "label": "2027 design admission schedule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-ahmedabad-university",
+        "name": "Ahmedabad University",
+        "city": "Ahmedabad",
+        "state": "Gujarat",
+        "website": "https://ahduni.edu.in/",
+        "ownership": "Private",
+        "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=3",
+        "locationSource": "https://ahduni.edu.in/contact/"
+      },
+      "profileSlug": "ahmedabad-university-ahmedabad",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/ahmedabad-university-ahmedabad/courses",
+        "sourceNote": "Official institution identity (issuer-private-ahmedabad-university): https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=3. Campus: https://ahduni.edu.in/contact/. Rank and other metrics not verified.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "Bachelor of Science in Economics (Honours)",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2027-28",
+          "scope": "Issuer explicitly announces 2027–28 BS Honours in Economics in place of the earlier BA Honours offering; no earlier BA intake inferred.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://ahduni.edu.in/academics/programmes/undergraduate-programmes/bachelor-of-science-in-economics-honours/",
+              "label": "Economics programme announcement"
+            }
+          ]
+        },
+        {
+          "title": "BS (Honours) in Data Science and Artificial Intelligence",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2027",
+          "scope": "Issuer announces this degree beginning in academic year 2027; listed planned specialisations are not independent degree awards.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://ahduni.edu.in/majors/data-science-and-artificial-intelligence/",
+              "label": "Data Science and AI programme announcement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-nirma-university",
+        "name": "Nirma University",
+        "city": "Ahmedabad",
+        "state": "Gujarat",
+        "website": "https://nirmauni.ac.in/",
+        "ownership": "Private",
+        "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=4",
+        "locationSource": "https://design.nirmauni.ac.in/contact/"
+      },
+      "profileSlug": "nirma-university-ahmedabad",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/nirma-university-ahmedabad/courses",
+        "sourceNote": "Official institution identity (issuer-private-nirma-university): https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=4. Campus: https://design.nirmauni.ac.in/contact/. Rank and other metrics not verified.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": "2027",
+          "scope": "Issuer MBA admissions page identifies January 2027 application timeline. Old cutoff and state quota dates on the same page are not current predictions.",
+          "route": "Issuer distinguishes CAT and category-specific GMAT, then presentation and interview; check exact category rules and latest dates.",
+          "sources": [
+            {
+              "url": "https://admissions.nirmauni.ac.in/mba.html",
+              "label": "MBA programme and admission procedure"
+            },
+            {
+              "url": "https://management.nirmauni.ac.in/admission-aid/postgraduate/mba-and-mba-hrm/",
+              "label": "Institute of Management admissions"
+            }
+          ]
+        },
+        {
+          "title": "Bachelor of Design (B.Des)",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2027-28",
+          "scope": "Institute of Design lists 2027 entrance routes, separating dual-degree and special-category applicants. Earlier fee schedule is not a current fee claim.",
+          "route": "NU-DET 2027 or UCEED 2027 under respective category requirements; see issuer policy.",
+          "sources": [
+            {
+              "url": "https://design.nirmauni.ac.in/admission-aid/under-graduate/b-des-admission/",
+              "label": "2027 design admissions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0379",
+        "name": "Lovely Professional University",
+        "city": "Phagwara",
+        "state": "Punjab",
+        "website": "https://www.lpu.in/",
+        "ownership": "Private",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html"
+      },
+      "profileSlug": "lovely-professional-university-phagwara",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/lovely-professional-university-phagwara/courses",
+        "sourceNote": "(IR-E-U-0379): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Tech. (Computer Science and Engineering)",
+          "level": "Undergraduate",
+          "duration": "4 years (8 semesters)",
+          "cycle": "2027",
+          "scope": "Programme-specific issuer page lists 2027 admission schedule; no fee, scholarship or eligibility percentage copied.",
+          "route": "Issuer lists LPUNEST, JEE Main or CUET under programme-specific conditions.",
+          "sources": [
+            {
+              "url": "https://www.lpu.in/programmes/engineering/b-tech-computer-science",
+              "label": "CSE programme page"
+            },
+            {
+              "url": "https://www.lpu.in/nest/btech/",
+              "label": "2027 B.Tech entrance information"
+            }
+          ]
+        },
+        {
+          "title": "MBA (Master of Business Administration)",
+          "level": "Postgraduate",
+          "duration": "2 years (8 terms)",
+          "cycle": "2027",
+          "scope": "MBA page contains an inconsistent eligibility block, while MBA-specific entrance page identifies graduate-level criteria and 2027 cycle. No numeric eligibility claim is made.",
+          "route": "Check MBA-specific LPUNEST / CAT / XAT / MAT / CMAT and interview/video essay rules with the issuer; full route is not inferred.",
+          "sources": [
+            {
+              "url": "https://www.lpu.in/nest/mba/",
+              "label": "2027 MBA entrance information"
+            },
+            {
+              "url": "https://www.lpu.in/programmes/management/mba/",
+              "label": "MBA programme duration and details"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

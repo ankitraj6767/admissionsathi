@@ -228,6 +228,7 @@ export function ResourceForm({
     const renderField = (field: AdminField) => {
         const fieldError = readFieldError(errors as Record<string, unknown>, field.name);
         const id = `field-${field.name.replace(/\./g, '-')}`;
+        const descriptionId = fieldError ? `${id}-error` : field.help ? `${id}-hint` : undefined;
         if (field.readOnly) {
             const value = readPath(initialValues, field.name);
             return <Field key={field.name} label={field.label} hint={field.help}><p className="rounded-lg border border-line bg-page px-3 py-2 text-sm text-ink">{lockedReferenceFields.includes(field.name) ? 'Restricted relationship' : typeof value === 'number' || (typeof value === 'string' && value) ? String(value) : 'Not recorded'}</p></Field>;
@@ -236,20 +237,19 @@ export function ResourceForm({
 
         if (field.type === 'boolean') {
             return (
-                <label key={field.name} className="flex items-start gap-2 py-1.5 text-[12.5px] text-ink">
-                    <Checkbox id={id} {...register(field.name)} />
-                    <span>
-                        {field.label}
-                        {field.help ? <span className="block text-[11px] text-ink-soft">{field.help}</span> : null}
-                    </span>
-                </label>
+                <Field key={field.name} htmlFor={id} error={fieldError} hint={field.help}>
+                    <label className="flex min-h-11 cursor-pointer items-center gap-2 py-1.5 text-[12.5px] text-ink">
+                        <Checkbox id={id} invalid={Boolean(fieldError)} aria-describedby={descriptionId} {...register(field.name)} />
+                        <span>{field.label}</span>
+                    </label>
+                </Field>
             );
         }
 
         const inputControl = (() => {
             switch (field.type) {
                 case 'textarea':
-                    return <Textarea id={id} rows={3} invalid={Boolean(fieldError)} {...register(field.name)} />;
+                    return <Textarea id={id} rows={3} aria-describedby={descriptionId} invalid={Boolean(fieldError)} {...register(field.name)} />;
                 case 'richtext':
                     // Controlled, not `register`, because the editor is a
                     // contentEditable surface rather than a native input.
@@ -266,9 +266,7 @@ export function ResourceForm({
                                     onBlur={controlled.onBlur}
                                     invalid={Boolean(fieldError)}
                                     placeholder={field.placeholder ?? 'Start typing, or paste from a document…'}
-                                    aria-describedby={
-                                        fieldError ? `${id}-error` : field.help ? `${id}-hint` : undefined
-                                    }
+                                    aria-describedby={descriptionId}
                                 />
                             )}
                         />
@@ -313,6 +311,7 @@ export function ResourceForm({
                             render={({ field: controlled }) => (
                                 <UrlField
                                     id={id}
+                                    descriptionId={descriptionId}
                                     value={typeof controlled.value === 'string' ? controlled.value : ''}
                                     onChange={controlled.onChange}
                                     onBlur={controlled.onBlur}
@@ -330,6 +329,7 @@ export function ResourceForm({
                             render={({ field: controlled }) => (
                                 <VideoUrlField
                                     id={id}
+                                    descriptionId={descriptionId}
                                     value={typeof controlled.value === 'string' ? controlled.value : ''}
                                     onChange={controlled.onChange}
                                     onBlur={controlled.onBlur}
@@ -342,6 +342,7 @@ export function ResourceForm({
                     return (
                         <Textarea
                             id={id}
+                            aria-describedby={descriptionId}
                             rows={6}
                             className="font-mono text-[12px]"
                             invalid={Boolean(fieldError)}
@@ -352,6 +353,7 @@ export function ResourceForm({
                     return (
                         <Input
                             id={id}
+                            aria-describedby={descriptionId}
                             type="number"
                             step={field.step ?? 1}
                             min={field.min}
@@ -361,13 +363,14 @@ export function ResourceForm({
                         />
                     );
                 case 'date':
-                    return <Input id={id} type="date" invalid={Boolean(fieldError)} {...register(field.name)} />;
+                    return <Input id={id} aria-describedby={descriptionId} type="date" invalid={Boolean(fieldError)} {...register(field.name)} />;
                 case 'datetime':
-                    return <Input id={id} type="datetime-local" step={field.timeZone === 'Asia/Kolkata' ? 0.001 : undefined} invalid={Boolean(fieldError)} {...register(field.name)} />;
+                    return <Input id={id} aria-describedby={descriptionId} type="datetime-local" step={field.timeZone === 'Asia/Kolkata' ? 0.001 : undefined} invalid={Boolean(fieldError)} {...register(field.name)} />;
                 case 'select':
                     return (
                         <Select
                             id={id}
+                            aria-describedby={descriptionId}
                             placeholder={field.required ? undefined : 'Not set'}
                             options={(field.options ?? []).map((option) => ({ label: String(option), value: String(option) }))}
                             invalid={Boolean(fieldError)}
@@ -378,6 +381,8 @@ export function ResourceForm({
                     return (
                         <select
                             id={id}
+                            aria-describedby={descriptionId}
+                            aria-invalid={Boolean(fieldError) || undefined}
                             multiple
                             size={Math.min(6, (field.options ?? []).length || 4)}
                             className="w-full rounded-[10px] border border-line bg-white px-3 py-2 text-[12.5px] outline-none focus:border-navy-300"
@@ -394,7 +399,7 @@ export function ResourceForm({
                     if (lockedReferenceFields.includes(field.name)) return <p id={id} className="rounded-lg border border-line bg-page px-3 py-2 text-xs font-semibold text-ink-soft">Restricted relationship. {mode === 'edit' ? 'Existing value will be preserved.' : 'Target read permission is not available.'}</p>;
                     return <Controller name={field.name} control={control} render={({ field: controlled }) =>
                         <AdminReferencePicker
-                            id={id} name={controlled.name} label={field.label}
+                            id={id} name={controlled.name} label={field.label} descriptionId={descriptionId}
                             refModel={field.refModel ?? ''} labelField={field.refLabelField ?? 'name'}
                             initialOptions={referenceOptions[field.name] ?? []}
                             value={typeof controlled.value === 'string' ? controlled.value : ''}
@@ -407,6 +412,7 @@ export function ResourceForm({
                     return (
                         <Input
                             id={id}
+                            aria-describedby={descriptionId}
                             placeholder="Comma separated values"
                             invalid={Boolean(fieldError)}
                             defaultValue={(defaults[field.name] as string[])?.join(', ') ?? ''}
@@ -424,7 +430,7 @@ export function ResourceForm({
                 case 'slug':
                     return (
                         <div className="flex gap-2">
-                            <Input id={id} invalid={Boolean(fieldError)} {...register(field.name)} />
+                            <Input id={id} aria-describedby={descriptionId} invalid={Boolean(fieldError)} {...register(field.name)} />
                             <Button
                                 type="button"
                                 variant="outline"
@@ -442,6 +448,7 @@ export function ResourceForm({
                     return (
                         <Input
                             id={id}
+                            aria-describedby={descriptionId}
                             placeholder={field.placeholder}
                             invalid={Boolean(fieldError)}
                             {...register(field.name)}

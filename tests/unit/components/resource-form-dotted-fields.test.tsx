@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AdminResource } from '@/config/admin-resources';
@@ -191,5 +191,46 @@ describe('ResourceForm — publication preview', () => {
         expect(actions.preview).toHaveBeenCalledWith('colleges', 'college-1', expect.objectContaining({ 'contact.website': 'https://campus.example.org' }));
         expect(actions.update).not.toHaveBeenCalled();
         expect(await screen.findByText('Unsaved form snapshot')).toBeInTheDocument();
+    });
+});
+
+describe('ResourceForm field accessibility', () => {
+    it('associates native, boolean and controlled fields with their exact hint or server error while retaining preview status', async () => {
+        const editor = {
+            ...resource,
+            fields: [
+                { name: 'contact.website', label: 'Website', type: 'url' as const, help: 'Official institution homepage' },
+                { name: 'feeRange.min', label: 'Annual fee', type: 'number' as const, help: 'Amount in recorded currency' },
+                { name: 'published', label: 'Published', type: 'boolean' as const, help: 'Controls publication status' },
+                { name: 'categories', label: 'Categories', type: 'multiselect' as const, options: ['One','Two'], help: 'Choose listed categories' },
+                { name: 'videoUrl', label: 'Campus video', type: 'video' as const, help: 'Use an official source' },
+                { name: 'state', label: 'State', type: 'reference' as const, refModel: 'states', help: 'Choose the exact state' },
+                { name: 'city', label: 'Restricted city', type: 'reference' as const, refModel: 'cities', help: 'Restricted' },
+            ],
+        };
+        actions.update.mockResolvedValue({ok:false,error:'Check the fields',fieldErrors:{'contact.website':['Website rejected'],'feeRange.min':['Fee rejected'],published:['Publication rejected'],categories:['Category rejected'],videoUrl:['Video rejected'],state:['State rejected']}});
+        render(<ResourceForm resource={editor} mode="edit" docId="college-1" initialValues={{contact:{website:'https://example.org'},feeRange:{min:123},published:false}} referenceOptions={{state:[{label:'Synthetic state',value:'state-1'}]}} lockedReferenceFields={['city']} canDelete={false}/>);
+        const website=screen.getByLabelText('Website'),fee=screen.getByLabelText('Annual fee'),published=screen.getByLabelText('Published'),categories=screen.getByLabelText('Categories'),video=screen.getByLabelText('Campus video'),state=screen.getByLabelText('State');
+        expect(website).toHaveAccessibleDescription(/Links to example.org.*Official institution homepage/);
+        expect(fee).toHaveAccessibleDescription('Amount in recorded currency');
+        expect(published).toHaveAccessibleDescription('Controls publication status');
+        expect(published.closest('label')).toHaveClass('min-h-11');
+        expect(categories).toHaveAccessibleDescription('Choose listed categories');
+        expect(video).toHaveAccessibleDescription(/Use an official source/);
+        expect(state).toHaveAccessibleDescription(/Showing an initial selection.*Choose the exact state/);
+        expect(screen.getByText(/Restricted relationship/)).toBeInTheDocument();
+        const user=userEvent.setup();
+        await user.click(published.closest('label')!);
+        await user.click(screen.getByRole('button',{name:/save changes/i}));
+        await waitFor(()=>expect(fee).toHaveAttribute('aria-invalid','true'));
+        for(const [control,error] of [[website,'Website rejected'],[fee,'Fee rejected'],[published,'Publication rejected'],[categories,'Category rejected'],[video,'Video rejected'],[state,'State rejected']] as const){
+            expect(control).toHaveAttribute('aria-invalid','true');
+            expect(control).toHaveAccessibleDescription(new RegExp(error));
+        }
+        expect(website).toHaveAccessibleDescription(/Links to example.org.*Website rejected/);
+        expect(state).toHaveAccessibleDescription(/Showing an initial selection.*State rejected/);
+        expect(screen.queryByText('Amount in recorded currency')).not.toBeInTheDocument();
+        expect(actions.update).toHaveBeenLastCalledWith('colleges','college-1',expect.objectContaining({published:true}));
+        const payload=actions.update.mock.lastCall?.[2];expect(payload).not.toHaveProperty('city');
     });
 });

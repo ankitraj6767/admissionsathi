@@ -14,13 +14,14 @@ import { parseVideoUrl, videoProviderLabel } from '@/lib/media/video';
  */
 export interface VideoUrlFieldProps {
     id?: string;
+    descriptionId?: string;
     value: string;
     onChange: (value: string) => void;
     onBlur?: () => void;
     invalid?: boolean;
 }
 
-export function VideoUrlField({ id, value, onChange, onBlur, invalid }: VideoUrlFieldProps) {
+export function VideoUrlField({ id, descriptionId, value, onChange, onBlur, invalid }: VideoUrlFieldProps) {
     const parsed = React.useMemo(() => (value ? parseVideoUrl(value) : null), [value]);
     const unrecognised = Boolean(value) && !parsed;
 
@@ -33,7 +34,7 @@ export function VideoUrlField({ id, value, onChange, onBlur, invalid }: VideoUrl
                 onBlur={onBlur}
                 invalid={invalid || unrecognised}
                 placeholder="https://www.youtube.com/watch?v=… or https://vimeo.com/…"
-                aria-describedby={`${id}-status`}
+                aria-describedby={[`${id}-status`, descriptionId].filter(Boolean).join(' ')}
             />
 
             <p id={`${id}-status`} className="text-[11.5px]">
