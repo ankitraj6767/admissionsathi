@@ -422,6 +422,8 @@ export const RESERVED_PAGE_SLUGS = [
     'bihar-ugmac-round2-historical-ranks',
     'bihar-ugmac-round3-historical-ranks',
     'maharashtra-mba-cap-historical-cutoffs',
+    'mp-mba-2025-historical-ranks',
+    'mp-medical-round2-historical-ranks',
     'maharashtra-law-glc-historical-cutoffs',
     'tnea-vocational-cutoffs',
     'karnataka-pgcet-historical-ranks',

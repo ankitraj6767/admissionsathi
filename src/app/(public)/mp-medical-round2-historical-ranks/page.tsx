@@ -1,0 +1,41 @@
+import type {Metadata} from 'next';
+import {PageHeader} from '@/components/shared/page-header';
+import {IntentLink as Link} from '@/components/ui/intent-link';
+import {buildMetadata} from '@/lib/seo/metadata';
+import {MpMedicalR2Rows} from '@/components/predictors/mp-medical-round2-rows';
+import {mpMedicalR2Data} from '@/lib/mp-medical-round2-ranks';
+import {MP_MEDICAL_R2_PATH,MP_MEDICAL_R2_SOURCE,MP_MEDICAL_R2_PORTAL,MP_MEDICAL_R2_COURSES,MP_MEDICAL_R2_TYPES,MP_MEDICAL_R2_CLASSES,MP_MEDICAL_R2_DOMICILES,MP_MEDICAL_R2_REPORT,MP_MEDICAL_R2_DEFAULT,parseMpMedicalR2Filters,queryMpMedicalR2Rows} from '@/lib/mp-medical-round2-filters';
+export const metadata:Metadata=buildMetadata({title:'Madhya Pradesh NEET UG 2026 revised Round 2 historical MBBS BDS ranks and scores',description:'Official MP DME revised second-round published opening and closing AI ranks and NEET AI scores by exact course, institute type, category/class and source statuses. Historical evidence only.',path:MP_MEDICAL_R2_PATH});
+const fmt=(n:number)=>n.toLocaleString('en-IN');
+const select='mt-1 min-h-11 w-full rounded-xl border border-line bg-card px-3 text-sm font-medium text-ink focus-visible:ring-2 focus-visible:ring-navy-500';
+export default async function MpMedicalR2HistoricalRanksPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
+ const d=mpMedicalR2Data,filters=parseMpMedicalR2Filters(await searchParams),scope=filters??MP_MEDICAL_R2_DEFAULT;const rows=filters?queryMpMedicalR2Rows(d.records,filters):null;
+ return <>
+  <PageHeader eyebrow="Official Madhya Pradesh DME evidence · revised second round · 11 September 2026" title="MP medical & dental revised Round 2 historical ranks" description="Published opening and closing AI ranks and NEET AI scores from the revised MP state counselling report, by exact issuer scope." breadcrumbs={[{label:'Home',href:'/'},{label:'Predictors',href:'/predictors'},{label:'MP revised Round 2 historical ranks'}]}/>
+  <div className="shell min-w-0 space-y-5 py-6">
+   <section aria-label="Official historical evidence coverage" className="rounded-2xl border border-line bg-card p-4 shadow-card sm:p-6">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">{[[d.courseRows.MBBS,'MBBS source records'],[d.courseRows.BDS,'BDS source records'],[d.institutionCodes,'Literal institute codes'],[d.sourcePages,'Reconciled source pages']].map(([value,label])=><div key={label} className="rounded-xl bg-muted p-3"><p className="text-xl font-extrabold text-ink">{fmt(Number(value))}</p><p className="mt-1 text-xs text-ink-soft">{label}</p></div>)}</div>
+    <p className="mt-4 text-sm leading-relaxed text-ink-soft">The revised DME report dated 11 September 2026 provides {fmt(d.sourceRows)} exact institution/course/category-class/status rows for MP State Combined NEET UG Counselling 2026. All 12 printed columns across 14 pages were independently reconciled. The opening and closing AI rank and NEET AI score fields are printed separately, not computed or converted. MP domicile status is YES in {fmt(d.domicileRows.YES)} rows and NO in {fmt(d.domicileRows.NO)}; every included row has NEED_TO_REPORT_STATUS = YES. The exact category/class string, including NRI and class codes, is preserved and not mapped to a different authority or assumed eligibility rule.</p>
+    <div className="mt-3 rounded-xl border border-amber-100 bg-amber-50 p-3 text-sm leading-relaxed text-amber-900"><h2 className="font-extrabold">Historical allocations, not confirmed admission</h2><p className="mt-1">The sum of the published TOTAL ALLOTTED field across this report is {fmt(d.publishedTotalAllotted)}; it is not a count of confirmed enrolments, current capacity or available seats. NEED_TO_REPORT_STATUS is a literal source field, not proof that anyone reported or enrolled. The report does not provide individual fresh, retained or upgraded status, and is not pooled with Round 1 or other rounds. No eligibility or admission probability is derived from this report.</p></div>
+    <div className="mt-3 flex flex-wrap gap-x-4"><a href={MP_MEDICAL_R2_PORTAL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Official MP DME counselling portal ↗</a><a href={MP_MEDICAL_R2_SOURCE} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Official revised 14-page Round 2 report ↗</a></div><p className="text-xs text-ink-soft">Report date {d.reportDate} · reviewed {d.reviewedOn} (India) · no candidate-level records.</p>
+   </section>
+   <section aria-labelledby="mp-r2-scope" className="rounded-2xl border border-line bg-card p-4 sm:p-6">
+    <h2 id="mp-r2-scope" className="text-lg font-extrabold text-ink">Choose one exact issuer scope</h2><p className="mt-1 text-sm text-ink-soft">Do not combine domicile status, category/class or institute type. Source labels alone do not determine personal qualification.</p>
+    <form method="get" action={MP_MEDICAL_R2_PATH} className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+     <label className="text-sm font-bold text-ink">Course<select className={select} name="course" defaultValue={scope.course}>{MP_MEDICAL_R2_COURSES.map(x=><option key={x}>{x}</option>)}</select></label>
+     <label className="text-sm font-bold text-ink">Institute type<select className={select} name="instituteType" defaultValue={scope.instituteType}>{MP_MEDICAL_R2_TYPES.map(x=><option key={x}>{x}</option>)}</select></label>
+     <label className="text-sm font-bold text-ink">Allotted category/class<select className={select} name="categoryClass" defaultValue={scope.categoryClass}>{MP_MEDICAL_R2_CLASSES.map(x=><option key={x}>{x}</option>)}</select></label>
+     <label className="text-sm font-bold text-ink">MP domicile status<select className={select} name="domicile" defaultValue={scope.domicile}>{MP_MEDICAL_R2_DOMICILES.map(x=><option key={x}>{x}</option>)}</select></label>
+     <label className="text-sm font-bold text-ink">Need to report status<select className={select} name="needToReport" defaultValue={scope.needToReport}>{MP_MEDICAL_R2_REPORT.map(x=><option key={x}>{x}</option>)}</select></label>
+     <div className="flex flex-wrap items-end gap-2"><button type="submit" className="min-h-11 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white">Apply filters</button><Link href={MP_MEDICAL_R2_PATH} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Reset filters</Link></div>
+    </form>
+   </section>
+   <section aria-labelledby="mp-r2-records" className="rounded-2xl border border-line bg-card p-4 sm:p-6"><h2 id="mp-r2-records" className="text-lg font-extrabold text-ink">Published revised second-round rank ranges</h2>
+    {!rows?<p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">An unrecognised or repeated filter was supplied. Choose only listed source values.</p>:rows.length===0?<p role="status" className="mt-3 rounded-xl bg-muted p-3 text-sm text-ink-soft">No published record in this exact scope. This does not establish personal eligibility or available seats.</p>:<>
+     <p role="status" className="my-3 text-sm text-ink-soft">{fmt(rows.length)} included exact-scope records, all shown.</p><MpMedicalR2Rows key={JSON.stringify([scope.course,scope.instituteType,scope.categoryClass,scope.domicile,scope.needToReport])} rows={rows} filter={{course:scope.course,instituteType:scope.instituteType,categoryClass:scope.categoryClass,domicile:scope.domicile,needToReport:scope.needToReport}}/>
+    </>}
+   </section>
+   <aside className="rounded-2xl border border-line bg-card p-4 sm:p-6"><h2 className="font-extrabold text-ink">Separate counselling sources</h2><p className="mt-2 text-sm text-ink-soft">MP revised Round 2 is a separate historical source, not a national or cross-state cutoff.</p><div className="mt-3 flex flex-wrap gap-x-4"><Link href="/neet-historical-ranks" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">NEET historical sources →</Link><Link href="/rank-evidence" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">All official rank evidence →</Link></div></aside>
+  </div>
+ </>;
+}

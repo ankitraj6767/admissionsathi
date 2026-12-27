@@ -1,0 +1,437 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "status": "source-only-candidates-not-imported",
+  "scope": "UGC registry rows exact source ID, snapshot hash, institution website/location and selected issuer-announced 2026–27 / 2027–28 programmes. Not canonical colleges, active programme mappings, ranking or admissions guarantee.",
+  "checkedExistingIdentityFiles": [
+    "official-institution-identities-4.json",
+    "official-institution-identities-5.json",
+    "official-institution-identities-6.json",
+    "official-nongovernment-institution-identities-1.json",
+    "official-institution-identities-3.json",
+    "official-institution-identities-2.json",
+    "official-institution-identities-1.json",
+    "nirf-2025-cohort-3.json",
+    "nirf-2025-cohort-5.json",
+    "nirf-2025-cohort-2.json",
+    "nirf-2025-cohort.json",
+    "nirf-2025-cohort-4.json"
+  ],
+  "notes": [
+    "Names/aliases and exact same normalized registry/issuer website hosts checked against reviewed institution manifests; no live database access.",
+    "Historical notices do not establish current admissions. Dates and programme availability are source scope only. No inferred fee, ranking, recognition, placement, seat or canonical relationship.",
+    "MAKAUT main campus distinguished from city office and affiliates; shared GATE CAT MAT notice not converted into programme-specific thresholds. UEM Kolkata distinct from Jaipur and IEM. MIT Shillong current Umroh campus, OUTR official old-domain redirect and differing PIN, CHARUSAT and Sharda PIN differences retained. OUTR research degrees explicitly proposed, not proven current. Parul contradictory dates withheld. No candidate results.",
+    "Do not treat UGC registry ID as MongoDB identity. No full catalogue completeness claim."
+  ],
+  "institutions": [
+    {
+      "candidateId": "ugc-university-488",
+      "registryRowId": "488",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "488",
+        "Maulana Abul Kalam Azad University of Technology",
+        "BF-142, Sector-1, Salt Lake city,Sector-I, Kolkata",
+        "700064",
+        "West Bengal",
+        "2(f) & 12B",
+        "State",
+        "https://makautwb.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Maulana Abul Kalam Azad University of Technology",
+      "city": "Haringhata",
+      "state": "West Bengal",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://makautwb.ac.in/",
+      "locationSource": "https://makautwb.ac.in/datas/users/0-gatecatmat26.pdf#page=1",
+      "locationNote": "Registrar’s 6 May 2026 notice identifies main campus Haringhata 741249 and Salt Lake city office 700064, the registry address. University in-house programmes only, not affiliated institutes.",
+      "aliases": [
+        "West Bengal University of Technology"
+      ],
+      "programmes": [
+        {
+          "title": "M.Tech",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://makautwb.ac.in/datas/users/0-gatecatmat26.pdf#page=1",
+          "scope": "Exact in-house admission notice groups M.Tech and MBA with GATE/CAT/MAT score cards; no exam-to-branch threshold or score conversion inferred."
+        },
+        {
+          "title": "MBA",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://makautwb.ac.in/datas/users/0-gatecatmat26.pdf#page=1",
+          "scope": "Same in-house notice, distinct management award; shared notice does not establish one universal route."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-772",
+      "registryRowId": "772",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-09.json",
+      "registryFileSha256": "d267cf65affdfc58eed9e33f049e1c9ebea445327e0d955ca2b006ed411578b7",
+      "registryRawRow": [
+        "772",
+        "University of Engineering and Management",
+        "UNIVERSITY AREA, PLOT NO. III – B/5, NEW TOWN, ACTION AREA – III, KOLKATA – 700 160, KOLKATA, KOLKATA, West Bengal, 700160Main Arterial Road (East-West),New town, Action Area-III, Kolkata",
+        "700160",
+        "West Bengal",
+        "2(f)",
+        "Private",
+        "https://uem.edu.in/uem-kolkata/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "University of Engineering and Management, Kolkata",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://uem.edu.in/uem-kolkata/",
+      "locationSource": "https://uem.edu.in/uem-kolkata/contact-us/",
+      "locationNote": "University Area, Plot III-B/5, New Town Action Area III, Kolkata 700160. Separate from IEM and UEM Jaipur, whose campuses and programmes are not merged.",
+      "aliases": [
+        "UEM Kolkata"
+      ],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2027",
+          "sourceUrl": "https://uem.edu.in/uem-kolkata/iemcet-2027/",
+          "scope": "2027 issuer entrance notice explicitly covers UEM and IEM B.Tech. Additional source is UEM Kolkata-specific programme page.",
+          "admissionRouteNote": "IEMCET 2027 under published criteria; other admission routes may exist.",
+          "additionalSources": [
+            "https://uem.edu.in/uem-kolkata/courses/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-583",
+      "registryRowId": "583",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "583",
+        "Maharashtra Institute of Technology University of Meghalaya(Formerly University of Technology & Management)",
+        "Present Office: Nongshiliang, Nongthymmai, SHilong, MeghalayaUpcoming Permanent Campus: Mawkashiang, village-Umroh, Shillong.",
+        "793014",
+        "Meghalaya",
+        "2(f)",
+        "Private",
+        "https://mituniversityindia.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Maharashtra Institute of Technology University of Meghalaya",
+      "city": "Shillong",
+      "state": "Meghalaya",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://mituniversityindia.edu.in/",
+      "locationSource": "https://admission.mituniversityindia.edu.in/non-design/",
+      "locationNote": "UGC registry describes former project office Nongthymmai and upcoming Umroh campus. Issuer 2026–27 admission page identifies current Umroh Village, Mawkasiang, New Shillong Township 793018. No link to MITS or MIT ADT institutions.",
+      "aliases": [
+        "University of Technology & Management",
+        "MIT University of Meghalaya"
+      ],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://mituniversityindia.edu.in/assets/pdf/MIT-Shillong-Brochure_AY_2026_27.pdf#page=5",
+          "scope": "Issuer 2026–27 brochure names degree and programme branches.",
+          "durationLabel": "4 years",
+          "admissionRouteNote": "Recognised JEE, state-level or university-level entrance score under published criteria."
+        },
+        {
+          "title": "Bachelor of Computer Application (BCA)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://mituniversityindia.edu.in/assets/pdf/MIT-Shillong-Brochure_AY_2026_27.pdf#page=5",
+          "scope": "Same School of Science and Technology brochure distinguishes ordinary BCA and Honours duration.",
+          "durationLabel": "3 years (BCA); 4 years (BCA Honours)"
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1148",
+      "registryRowId": "1148",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-06.json",
+      "registryFileSha256": "d998a31540e0fb510fa393a8f7df56b9da9d303f7b244d30d99f91c845cbb009",
+      "registryRawRow": [
+        "1148",
+        "Odisha University of Technology and Research",
+        "Kalinga Nagar, Ghatikia, P.O. Mahalaxmi Vihar, Bhubaneswer",
+        "751003",
+        "Odisha",
+        "2(f)",
+        "State",
+        "https://www.cet.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Odisha University of Technology and Research",
+      "city": "Bhubaneswar",
+      "state": "Odisha",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.outr.ac.in/",
+      "locationSource": "https://www.outr.ac.in/public/uploads/Detailed%20Information_MTech_MSc_Research_Admission_2026-27.pdf#page=1",
+      "locationNote": "Ghatikia, Mahalaxmi Vihar, Bhubaneswar. Issuer notice lists 751029 while UGC row has 751003. Registry website https://www.cet.edu.in/ redirects to same named issuer; exact original source retained.",
+      "aliases": [
+        "OUTR"
+      ],
+      "programmes": [
+        {
+          "title": "M.Tech. (Research)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.outr.ac.in/public/uploads/Detailed%20Information_MTech_MSc_Research_Admission_2026-27.pdf#page=1",
+          "scope": "17 June 2026 issuer advertises proposed research degree admission; not a conventional M.Tech or confirmed continuing intake.",
+          "durationLabel": "2–4 years",
+          "admissionRouteNote": "Interview at OUTR, subject to stated qualifying degree requirements."
+        },
+        {
+          "title": "M.Sc. (Research)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.outr.ac.in/public/uploads/Detailed%20Information_MTech_MSc_Research_Admission_2026-27.pdf#page=1",
+          "scope": "Same issuer advertisement explicitly identifies research MSc; proposal and historical cycle only.",
+          "durationLabel": "2–4 years",
+          "admissionRouteNote": "Interview at OUTR, subject to stated qualifying degree requirements."
+        }
+      ],
+      "legacyWebsiteRedirectObservedFrom": "https://www.cet.edu.in/"
+    },
+    {
+      "candidateId": "ugc-university-176",
+      "registryRowId": "176",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "registryRawRow": [
+        "176",
+        "Charotar University of Science & Technology",
+        "Off Nadiad-Petlad Highway Road, Changa",
+        "388415",
+        "Gujarat",
+        "2(f)",
+        "Private",
+        "http://www.charusat.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Charotar University of Science & Technology",
+      "city": "Changa",
+      "state": "Gujarat",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.charusat.ac.in/",
+      "locationSource": "https://www.charusat.ac.in/contact-us",
+      "locationNote": "Nadiad-Petlad Highway, Changa; current issuer PIN 388421 differs from registry 388415 but locality matches.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Master of Computer Applications",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.charusat.ac.in/assets/files/Admission-doc-undertaking/Admission_Counselling_Booklet_2026-27_C.pdf",
+          "scope": "2026–27 counselling booklet identifies Faculty of Computer Science and Applications CMPICA in-person MCA, separate from online MCA.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "CMAT exam or score required under stated eligibility."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-178",
+      "registryRowId": "178",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "registryRawRow": [
+        "178",
+        "Dhirubhai Ambani University (Formerly Dhirubhai Ambani Institute of Information and Communication Technology, Gandhinagar)",
+        "DAIICT, Near Indroda Circle, Gandhinagar",
+        "382007",
+        "Gujarat",
+        "2(f)",
+        "Private",
+        "https://www.daiict.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Dhirubhai Ambani University",
+      "city": "Gandhinagar",
+      "state": "Gujarat",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.daiict.ac.in/",
+      "locationSource": "https://www.daiict.ac.in/contact/",
+      "locationNote": "Near Indroda Circle, Gandhinagar 382007. Issuer confirms former DA-IICT name; separate from other institutions named Dhirubhai Ambani.",
+      "aliases": [
+        "Dhirubhai Ambani Institute of Information and Communication Technology",
+        "DA-IICT"
+      ],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.daiict.ac.in/btech-faq",
+          "scope": "Official FAQ specifies 2026 cycle and All India rank route; no individual branch cutoff inferred.",
+          "durationLabel": "4 years",
+          "admissionRouteNote": "JEE Main 2026 All India Rank under All India category; separate categories follow their own rules.",
+          "additionalSources": [
+            "https://www.daiict.ac.in/programs-of-study"
+          ]
+        },
+        {
+          "title": "M.Des. (Intelligent User Experience Design)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://daiict.ac.in/mdes-intelligent-user-experience-design",
+          "scope": "Issuer explicitly states IUxD was the sole M.Des. admission specialization in 2026–27.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "Valid CEED or university DAT selection for interview under published rules.",
+          "additionalSources": [
+            "https://daiict.ac.in/admissions-mdes"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-941",
+      "registryRowId": "941",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "941",
+        "SRM University",
+        "Neerukonda Post, Mangalagiri Mandal, Gantur District",
+        "522240",
+        "Andhra Pradesh",
+        "2(f)",
+        "Private",
+        "https://srmap.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "SRM University-AP",
+      "city": "Amaravati",
+      "state": "Andhra Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.srmap.edu.in/",
+      "locationSource": "https://www.srmap.edu.in/about-us/contact-us/",
+      "locationNote": "Neerukonda, Mangalagiri Mandal, Guntur District 522240; separate SRM University AP, not Chennai or Sonepat.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2027",
+          "sourceUrl": "https://srmjeee.srmap.edu.in/",
+          "scope": "2027 AP-specific admission examination page names eligible B.Tech programmes. No cross-campus seat guarantee.",
+          "admissionRouteNote": "SRMJEEE (UG) 2027 and applicable counselling/eligibility."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-474",
+      "registryRowId": "474",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-07.json",
+      "registryFileSha256": "c8332312b837a79d0ec7ea8ad19ca5576d4c32ac6d680981596d0d6bf1e50d17",
+      "registryRawRow": [
+        "474",
+        "Sharda University",
+        "Plot32,34, Knowledge Park III, Greater NoidaGrerater Noida",
+        "201306",
+        "Uttar Pradesh",
+        "2(f)",
+        "Private",
+        "http://www.sharda.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Sharda University",
+      "city": "Greater Noida",
+      "state": "Uttar Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.sharda.ac.in/",
+      "locationSource": "https://www.sharda.ac.in/apply/",
+      "locationNote": "Plot 32–34, Knowledge Park III, Greater Noida. Current campus PIN 201310 differs from registry 201306; exact locality matches. Distinct from Sharda University Agra.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Bachelor of Technology",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://admissions.sharda.ac.in/after12th/",
+          "scope": "Issuer 2027–28 programme page names award; general and programme-specific SUAT exemption rules not reduced to one exact route.",
+          "additionalSources": [
+            "https://www.sharda.ac.in/apply/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-432",
+      "registryRowId": "432",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "registryRawRow": [
+        "432",
+        "Jaypee University of Information Technology",
+        "Distt. Solan",
+        "173234",
+        "Himachal Pradesh",
+        "2(f)",
+        "Private",
+        "http://www.juit.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Jaypee University of Information Technology",
+      "city": "Waknaghat",
+      "state": "Himachal Pradesh",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.juit.ac.in/",
+      "locationSource": "https://www.juit.ac.in/lrc/lrc-contact-us.php",
+      "locationNote": "Waknaghat, Solan 173234; issuer university campus distinct from JUET Guna and other Jaypee institutions.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.juit.ac.in/public/admissions_all/BtechBiobasedadmissionprocedure2026.pdf#page=1",
+          "scope": "2026–27 B.Tech admission brochure; source specifically concerns biology-based route, not universal qualifier or general seat pool.",
+          "additionalSources": [
+            "https://www.juit.ac.in/admissions_all/BtechBiobasedadmissionprocedure2026.pdf#page=2"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-788",
+      "registryRowId": "788",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-06.json",
+      "registryFileSha256": "d998a31540e0fb510fa393a8f7df56b9da9d303f7b244d30d99f91c845cbb009",
+      "registryRawRow": [
+        "788",
+        "Parul University",
+        "P.O.Limda, Tal - Waghodia, Dist. Vadodara",
+        "391760",
+        "Gujarat",
+        "2(f) & Category-I",
+        "Private",
+        "http://www.paruluniversity.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Parul University",
+      "city": "Vadodara",
+      "state": "Gujarat",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.paruluniversity.ac.in/",
+      "locationSource": "https://www.paruluniversity.ac.in/pid/contact/",
+      "locationNote": "Waghodia, Vadodara 391760. University-specific admissions, not external partner campus.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Bachelor of Design (B.Des.)",
+          "academicCycle": "2027",
+          "sourceUrl": "https://www.paruluniversity.ac.in/pid/courses/bdes/",
+          "scope": "Parul Institute of Design degree page names PU-DAT 2027 and B.Des. No specific dates retained because page contains inconsistent registration dates.",
+          "durationLabel": "4 years",
+          "admissionRouteNote": "PU-DAT with published selection requirements."
+        }
+      ]
+    }
+  ]
+}

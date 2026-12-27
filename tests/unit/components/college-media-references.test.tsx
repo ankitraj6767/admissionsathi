@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import manifest from '../../../data/verified/institution-media-references-1.json';
+import manifest6 from '../../../data/verified/institution-campus-photo-preview-6.json';
 import CollegeGalleryPage from '@/app/(public)/colleges/[slug]/gallery/page';
 import { CollegeMediaReferences } from '@/components/colleges/college-media-references';
 import { getInstitutionMediaReferences, validateInstitutionMediaReferences } from '@/lib/institution-media-references';
@@ -71,4 +72,25 @@ describe('Source-reviewed campus media lane', () => {
         expect(screen.getByText('No published campus media available')).toBeInTheDocument();
         expect(screen.queryByText('Source-reviewed campus media')).toBeNull();
     });
+});
+
+describe('cohort6 exact licensed photos on actual gallery page',()=>{
+ it('shows SPPU reviewed photo rather than an empty gallery; preserves attribution and local-only asset',async()=>{
+  const row=manifest6.rows.find(r=>r.sourceId==='IR-O-U-0323')!,photo=row.photos[0]!;
+  const p={_id:'reviewed-profile',slug:'savitribai-phule-pune-university-pune',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,status:'published',isDeleted:false,
+   contact:{website:row.officialWebsite},gallery:[],dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}.`};
+  mock.getCollegeDetail.mockReset().mockResolvedValue({college:p});
+  render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
+  expect(screen.getByRole('img',{name:photo.caption})).toHaveAttribute('src',photo.preview.path);
+  expect(screen.getByRole('link',{name:/CC BY-SA 4.0/})).toHaveAttribute('href',photo.licenseUrl);
+  expect(screen.getByRole('link',{name:/Reviewed file revision/})).toHaveAttribute('href',photo.filePageRevisionUrl);
+  expect(screen.queryByText('No published campus media available')).toBeNull();
+  expect(mock.getCollegeDetail).toHaveBeenCalledExactlyOnceWith(p.slug);
+  expect(document.querySelectorAll('iframe,video,audio')).toHaveLength(0);
+  cleanup();
+  mock.getCollegeDetail.mockResolvedValue({college:{...p,dataSourceNote:'Unreviewed',gallery:[{kind:'image',url:photo.preview.path,caption:'Unreviewed local attachment',displayOrder:0}]}});
+  render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
+  expect(screen.queryByRole('img')).toBeNull();
+  expect(screen.getByText('No published campus media available')).toBeInTheDocument();
+ });
 });

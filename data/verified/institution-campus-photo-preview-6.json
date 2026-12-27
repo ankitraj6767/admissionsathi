@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "institution-campus-photo-preview-6",
+  "reviewedOn": "2026-12-28",
+  "baseReviewedIdentityCommit": "6e0fe761019073804c9c06b95cb0258c17697524",
+  "scope": "Four selected historical campus architecture photographs; exact source identity, licence, author and revision. No current facilities or availability inference.",
+  "previewPolicy": "Commons-generated 500px JPEG unchanged bytes; no APP/COM, EXIF, XMP or private metadata; only exact CC BY-SA 4.0 local preview paths. No original download, reencoding or hotlink.",
+  "rows": [
+    {
+      "sourceId": "IR-E-U-0273",
+      "institutionName": "Indian Institute of Technology Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iiti.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Sodium Building.jpg",
+          "caption": "Sodium Building at IIT Indore, Commons upload 2021 (capture date uncertain)",
+          "author": "MysticHues",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sodium_Building.jpg",
+          "filePageId": 100248073,
+          "filePageRevisionId": 644021784,
+          "filePageRevisionTimestamp": "2022-03-25T19:53:08Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3ASodium_Building.jpg&oldid=644021784",
+          "imageRevisionTimestamp": "2021-02-23T12:21:25Z",
+          "originalSha1": "8b4d4ce5788b515b2334648d323aadca59b06bbc",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 4796,
+            "height": 3198
+          },
+          "sourceDateLabel": "2021-02-23",
+          "issuerProofUrl": "https://iiti.ac.in/downloads/tenders/feb2019/NIT%20Fluxus%20IIT%20Indore.pdf#page=1",
+          "issuerProofScope": "Issuer 2019 tender names Sodium (Hub Building) on the Simrol campus.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Sodium_Building.jpg/500px-Sodium_Building.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort6/ir-e-u-0273.jpg",
+            "bytes": 36459,
+            "sha256": "72e40da1d441fd1ab7c09ef47f7f8ac1bcb91d5bbbdced6659893f02a8882916",
+            "width": 500,
+            "height": 333
+          },
+          "reviewedVisualNote": "Architecture is primary; distant unidentifiable incidental figures only. Commons summary date/upload 2021 differs from reported camera capture year 2018; no precise photograph date inferred."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0064",
+      "institutionName": "Indian Institute of Technology Patna",
+      "city": "Patna",
+      "state": "Bihar",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iitp.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:IIT Patna administrative building.JPG",
+          "caption": "Administrative building at IIT Patna, Bihta campus (2015)",
+          "author": "Buddyonline77",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:IIT_Patna_administrative_building.JPG",
+          "filePageId": 43026826,
+          "filePageRevisionId": 1307345299,
+          "filePageRevisionTimestamp": "2026-11-27T10:47:51Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AIIT_Patna_administrative_building.JPG&oldid=1307345299",
+          "imageRevisionTimestamp": "2015-09-09T08:49:47Z",
+          "originalSha1": "799a00c09770dfff995fcb1532c1ec068bc94e25",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 818,
+            "height": 416
+          },
+          "sourceDateLabel": "2015-07-31",
+          "issuerProofUrl": "https://www.iitp.ac.in/images/pdf/IIT_Patna_Annual_Report%202015_16_English.pdf#page=19",
+          "issuerProofScope": "Issuer 2015–16 annual report p19 shows Block 12 Administrative Building with matching central gateway and approach.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/IIT_Patna_administrative_building.JPG/500px-IIT_Patna_administrative_building.JPG",
+          "preview": {
+            "path": "/media/verified-campus-cohort6/ir-e-u-0064.jpg",
+            "bytes": 27838,
+            "sha256": "dff7b01877f0fc688e302ddf90f4387ca1e3913ad5c61d3c642de44b2b8f4a47",
+            "width": 500,
+            "height": 254
+          },
+          "reviewedVisualNote": "Historic frontal campus approach and matching building architecture; no identifiable people or vehicle details."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-E-U-0577",
+      "institutionName": "National Institute of Technology Durgapur",
+      "city": "Durgapur",
+      "state": "West Bengal",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nitdgp.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Administrative Block of NIT Durgapur.jpg",
+          "caption": "Campus building labelled Administrative Block at NIT Durgapur (2015 historical photograph)",
+          "author": "Peedaruos kimwohb2",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Administrative_Block_of_NIT_Durgapur.jpg",
+          "filePageId": 97300824,
+          "filePageRevisionId": 790502774,
+          "filePageRevisionTimestamp": "2023-08-06T15:53:18Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AAdministrative_Block_of_NIT_Durgapur.jpg&oldid=790502774",
+          "imageRevisionTimestamp": "2016-08-21T10:25:50Z",
+          "originalSha1": "64bbb80a87b05322eb741104004f09722f26cd05",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 1050,
+            "height": 700
+          },
+          "sourceDateLabel": "2015-03-07",
+          "issuerProofUrl": "https://nitdgp.ac.in/uploads/ee5720516e5cb14678e226af506e5213.pdf#page=71",
+          "issuerProofScope": "Issuer document identifies previous Administrative building/IT building at NIT Durgapur. Photo has literal campus sign; present administrative use is not inferred.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Administrative_Block_of_NIT_Durgapur.jpg/500px-Administrative_Block_of_NIT_Durgapur.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort6/ir-e-u-0577.jpg",
+            "bytes": 57264,
+            "sha256": "17968122b1d42827bdefe58ce77243a38428f1ca3bed4830265c4154fdf965ae",
+            "width": 500,
+            "height": 333
+          },
+          "reviewedVisualNote": "Close architectural facade has NIT Durgapur sign, no identifiable people or watermark; older building designation retained only as source caption."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0323",
+      "institutionName": "Savitribai Phule Pune University",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "ownership": "Government",
+      "officialWebsite": "https://www.unipune.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Pune University main building.jpg",
+          "caption": "Historic Main Building at Savitribai Phule Pune University, Pune (2017)",
+          "author": "सुबोध कुलकर्णी",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pune_University_main_building.jpg",
+          "filePageId": 64407608,
+          "filePageRevisionId": 1127710826,
+          "filePageRevisionTimestamp": "2025-12-08T13:19:17Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3APune_University_main_building.jpg&oldid=1127710826",
+          "imageRevisionTimestamp": "2017-11-28T11:35:56Z",
+          "originalSha1": "8672e9f8c264ad90879ff2fa005dc6e0497037e4",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 2560,
+            "height": 1920
+          },
+          "sourceDateLabel": "2017-11-28 08:05:27",
+          "issuerProofUrl": "https://www.unipune.ac.in/university_files/About_Campus.htm",
+          "issuerProofScope": "Issuer About Campus page identifies and illustrates the historic main building and tower in Ganeshkhind, Pune.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Pune_University_main_building.jpg/500px-Pune_University_main_building.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort6/ir-o-u-0323.jpg",
+            "bytes": 48728,
+            "sha256": "efc6f6ae6e1cde90f0a5372c8659defb66e2415f74f1574a2e0d87484f8d485f",
+            "width": 500,
+            "height": 375
+          },
+          "reviewedVisualNote": "Historic stone facade and tower; no identifiable people, vehicles, or watermark."
+        }
+      ]
+    }
+  ]
+}
