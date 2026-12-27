@@ -23,7 +23,10 @@ export default async function ProspectusDirectoryPage({searchParams}:{searchPara
                     className={'inline-flex min-h-11 items-center rounded-xl border px-3 text-sm font-semibold '+(g.identity.sourceId===group.identity.sourceId?'border-navy-700 bg-navy-50 text-navy-900':'border-line bg-white text-ink')}>{g.identity.name}</Link>)}
             </nav>
             <InstitutionProspectusSection group={group} view="courses" standalone/>
+            <div className="flex flex-wrap gap-x-4">
+                <Link href="/official-distance-programme-prospectus/ignou-certificates" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Explore 32 additional IGNOU certificate references →</Link>
             <Link href="/official-online-distance-programmes" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Browse the wider UGC-DEB programme listing snapshot →</Link>
+            </div>
         </div>
     </>;
 }

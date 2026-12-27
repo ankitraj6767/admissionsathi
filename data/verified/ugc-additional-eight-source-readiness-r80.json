@@ -1,0 +1,287 @@
+{
+  "schemaVersion": 1,
+  "mode": "FIXED_EIGHT_SOURCE_ONLY_COLLEGE_READINESS_NOT_IMPORT",
+  "reviewedOn": "2026-12-28",
+  "registrySnapshot": "2026-12-27",
+  "registryManifestSha256": "3561975c306ebe5e56583e8744233f49db35d415326b306aff40a72a8231876f",
+  "sourceRegistryCounts": {
+    "colleges": 1500,
+    "universities": 1307
+  },
+  "sourceOnlyCandidateCount": 8,
+  "completeCanonicalDrafts": 0,
+  "liveComparisonIncluded": false,
+  "noImportOrPublication": true,
+  "candidates": [
+    {
+      "sourceId": "ugc-university-654",
+      "registryName": "Bodoland University",
+      "issuerReviewedName": "Bodoland University",
+      "slugReviewLabel": "bodoland-university-kokrajhar",
+      "registryType": "State",
+      "ownershipSourceMapping": "Government",
+      "postalCity": "Kokrajhar",
+      "state": "Assam",
+      "listedPostalPin": "783370",
+      "registryListedWebsite": "https://buniv.edu.in/",
+      "officialWebsite": "https://buniv.edu.in/",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "sourceRowSha256": "5ad42b92ffbbe28e9dcdde01e02b20afe313a712525bacd3ee4377e094b0cf3e",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://buniv.edu.in/contactus.php",
+      "issuerTypeEvidenceUrl": "https://buniv.edu.in/page/about-us/overview",
+      "issuerEvidenceSummary": "Issuer identifies State University under 2009 Assam act; postal Kokrajhar PIN matches. Debargaon/Rangilakhata campus lies outside town; not predecessor Gauhati campus.",
+      "publicRouteObservation": {
+        "path": "/colleges/bodoland-university-kokrajhar",
+        "httpStatus": 404,
+        "exactNameDirectoryHttpStatus": 200,
+        "exactRenderedInstitutionAnchorMatch": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-215",
+      "registryName": "Bundelkhand University",
+      "issuerReviewedName": "Bundelkhand University",
+      "slugReviewLabel": "bundelkhand-university-jhansi",
+      "registryType": "State",
+      "ownershipSourceMapping": "Government",
+      "postalCity": "Jhansi",
+      "state": "Uttar Pradesh",
+      "listedPostalPin": "284128",
+      "registryListedWebsite": "https://www.bujhansi.ac.in/",
+      "officialWebsite": "https://www.bujhansi.ac.in/",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "sourceRowSha256": "d5dcbbb282112e57b97d2f61986e8576f1d65569492350fda7bd2edb045da31a",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.bujhansi.ac.in/contact-directory/address/",
+      "issuerTypeEvidenceUrl": "https://www.bujhansi.ac.in/",
+      "issuerEvidenceSummary": "Issuer confirms Jhansi Kanpur Road PIN and expressly identifies state government university; no unofficial lookalike website accepted.",
+      "publicRouteObservation": {
+        "path": "/colleges/bundelkhand-university-jhansi",
+        "httpStatus": 404,
+        "exactNameDirectoryHttpStatus": 200,
+        "exactRenderedInstitutionAnchorMatch": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-611",
+      "registryName": "Assam Down Town University",
+      "issuerReviewedName": "Assam Down Town University",
+      "slugReviewLabel": "assam-down-town-university-guwahati",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Guwahati",
+      "state": "Assam",
+      "listedPostalPin": "781026",
+      "registryListedWebsite": "https://adtu.in/",
+      "officialWebsite": "https://adtu.in/",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "sourceRowSha256": "68b80486ba7acade3201118f1147eeee7b4313d18bfd4d7c28912f1c6a8fe64e",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://adtu.in/contact/",
+      "issuerTypeEvidenceUrl": "https://adtu.in/about/about_adtu/",
+      "issuerEvidenceSummary": "Issuer campus is Panikhaiti Guwahati PIN 781026; private-university status separately explained. City office PIN 781006 is excluded.",
+      "publicRouteObservation": {
+        "path": "/colleges/assam-down-town-university-guwahati",
+        "httpStatus": 404,
+        "exactNameDirectoryHttpStatus": 200,
+        "exactRenderedInstitutionAnchorMatch": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-1121",
+      "registryName": "ATLAS SKILLTECH UNIVERSITY",
+      "issuerReviewedName": "ATLAS SkillTech University",
+      "slugReviewLabel": "atlas-skilltech-university-mumbai",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Mumbai",
+      "state": "Maharashtra",
+      "listedPostalPin": "400070",
+      "registryListedWebsite": "https://www.atlasuniversity.edu.in",
+      "officialWebsite": "https://www.atlasuniversity.edu.in/",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "sourceRowSha256": "e21508bf722b0b0a7d457727a06806d29fa3035e8c17f8adba05f04f3b3993f7",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://atlasuniversity.edu.in/contact-us",
+      "issuerTypeEvidenceUrl": "https://atlasuniversity.edu.in/about-us",
+      "issuerEvidenceSummary": "Issuer gives Mumbai Kurla West 400070 and private university status. Capitalization differs from registry, not another institution.",
+      "publicRouteObservation": {
+        "path": "/colleges/atlas-skilltech-university-mumbai",
+        "httpStatus": 404,
+        "exactNameDirectoryHttpStatus": 200,
+        "exactRenderedInstitutionAnchorMatch": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-877",
+      "registryName": "Bareilly International University",
+      "issuerReviewedName": "Bareilly International University",
+      "slugReviewLabel": "bareilly-international-university-bareilly",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Bareilly",
+      "state": "Uttar Pradesh",
+      "listedPostalPin": "243006",
+      "registryListedWebsite": "https://www.biu.edu.in",
+      "officialWebsite": "https://www.biu.edu.in/",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "sourceRowSha256": "343d2da599b744ca7d99915194a8cb700f4f7900dd685565c5c7062654b0f1f6",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://www.biu.edu.in/contact",
+      "issuerTypeEvidenceUrl": "https://www.biu.edu.in/iqac/BIU%20PREQUALIFIED%20SSR.pdf#page=11",
+      "issuerEvidenceSummary": "Issuer contact and institutional disclosure identify same university and State Private designation. Rohilkhand Medical College campus is an address, not another profile identity.",
+      "publicRouteObservation": {
+        "path": "/colleges/bareilly-international-university-bareilly",
+        "httpStatus": 404,
+        "exactNameDirectoryHttpStatus": 200,
+        "exactRenderedInstitutionAnchorMatch": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-699",
+      "registryName": "Indian Institute of Teacher Education",
+      "issuerReviewedName": "Indian Institute of Teacher Education",
+      "slugReviewLabel": "indian-institute-of-teacher-education-gandhinagar",
+      "registryType": "State",
+      "ownershipSourceMapping": "Government",
+      "postalCity": "Gandhinagar",
+      "state": "Gujarat",
+      "listedPostalPin": "382016",
+      "registryListedWebsite": "https://www.iite.ac.in/",
+      "officialWebsite": "https://www.iite.ac.in/",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "sourceRowSha256": "3bee836e45fb6059bf3c50cc3f78f8bdc5ce4a9c6f46244b003b1f2003df593d",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://iite.ac.in/",
+      "issuerTypeEvidenceUrl": "https://iite.ac.in/about",
+      "issuerEvidenceSummary": "Issuer home states State University, Sector 15 Gandhinagar PIN 382016; about page names Government of Gujarat context.",
+      "publicRouteObservation": {
+        "path": "/colleges/indian-institute-of-teacher-education-gandhinagar",
+        "httpStatus": 404,
+        "exactNameDirectoryHttpStatus": 200,
+        "exactRenderedInstitutionAnchorMatch": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-1102",
+      "registryName": "RV University",
+      "issuerReviewedName": "RV University",
+      "slugReviewLabel": "rv-university-bengaluru",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Bengaluru",
+      "state": "Karnataka",
+      "listedPostalPin": "560059",
+      "registryListedWebsite": "https://rvu.edu.in/",
+      "officialWebsite": "https://rvu.edu.in/",
+      "registryFile": "universities-07.json",
+      "registryFileSha256": "c8332312b837a79d0ec7ea8ad19ca5576d4c32ac6d680981596d0d6bf1e50d17",
+      "sourceRowSha256": "8819a1ea1ea80af61ba3d9ea167209eaf60f09ea3e7a405682e28ea930471107",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://rvu.edu.in/contact/",
+      "issuerTypeEvidenceUrl": "https://solas.rvu.edu.in/wp-content/uploads/2026/01/UGC-Proforma-01.12.2025.pdf#page=4",
+      "issuerEvidenceSummary": "Issuer contact and hosted 2025 State Private University proforma identify Bengaluru PIN 560059; no RV College of Engineering or constituent equivalence.",
+      "publicRouteObservation": {
+        "path": "/colleges/rv-university-bengaluru",
+        "httpStatus": 404,
+        "exactNameDirectoryHttpStatus": 200,
+        "exactRenderedInstitutionAnchorMatch": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    },
+    {
+      "sourceId": "ugc-university-1018",
+      "registryName": "Shri Dharmasthala Manjunatheshwara University",
+      "issuerReviewedName": "Shri Dharmasthala Manjunatheshwara University",
+      "slugReviewLabel": "shri-dharmasthala-manjunatheshwara-university-dharwad",
+      "registryType": "Private",
+      "ownershipSourceMapping": "Private",
+      "postalCity": "Dharwad",
+      "state": "Karnataka",
+      "listedPostalPin": "580009",
+      "registryListedWebsite": "https://sdmuniversity.edu.in/",
+      "officialWebsite": "https://sdmuniversity.edu.in/",
+      "registryFile": "universities-07.json",
+      "registryFileSha256": "c8332312b837a79d0ec7ea8ad19ca5576d4c32ac6d680981596d0d6bf1e50d17",
+      "sourceRowSha256": "215e7e279f518f034c1ba5f4d8fcdc861be700d020b84e7e9901000b3bc01434",
+      "registryTableUrl": "https://www.ugc.gov.in/universitydetails/Getuniversity_details?unitypeID=0",
+      "issuerLocationEvidenceUrl": "https://sdmuniversity.edu.in/contact_us",
+      "issuerTypeEvidenceUrl": "https://sdmuniversity.edu.in/about/overview",
+      "issuerEvidenceSummary": "Issuer confirms State Private University status and Sattur Dharwad PIN 580009; no merge with medical college or other SDM institutions.",
+      "publicRouteObservation": {
+        "path": "/colleges/shri-dharmasthala-manjunatheshwara-university-dharwad",
+        "httpStatus": 404,
+        "exactNameDirectoryHttpStatus": 200,
+        "exactRenderedInstitutionAnchorMatch": false
+      },
+      "offlineShapeMissingPaths": [
+        "city",
+        "state"
+      ]
+    }
+  ],
+  "withheldFromPriorShortlists": [
+    {
+      "sourceId": "ugc-university-1237",
+      "reason": "Separate Ahmedabad mailing and Chandkheda campus and exact quoted registry name need distinct current location review."
+    },
+    {
+      "sourceId": "ugc-university-1041",
+      "reason": "Registry/issuer school name reordered; reserve exact identity reconciliation rather than treating alternate name as a second profile."
+    },
+    {
+      "sourceId": "ugc-university-934",
+      "reason": "Cluster university and constituent-college identity scope requires separate current review."
+    },
+    {
+      "sourceId": "ugc-university-99",
+      "reason": "Deccan College registry/issuer punctuation and historical name differences need protected alias review; Deemed is designation not governance."
+    },
+    {
+      "sourceId": "ugc-university-104",
+      "reason": "Defence Ministry governance and deemed-university designation need explicit ownership policy; no default Private inference."
+    },
+    {
+      "sourceId": "ugc-university-105",
+      "reason": "Deemed designation and former city spelling need explicit current identity and governance review."
+    },
+    {
+      "sourceId": "ugc-university-1012",
+      "reason": "Not refreshed in this fixed eight source review; retain as separate prior research only."
+    }
+  ]
+}

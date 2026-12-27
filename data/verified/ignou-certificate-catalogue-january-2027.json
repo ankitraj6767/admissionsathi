@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "institution": "Indira Gandhi National Open University",
+  "academicCycle": "January 2027",
+  "prospectusUrl": "https://www.ignou.ac.in/viewFile/services/common_prospectus/Common-Prospectus-January-2027-V-L-1-1.pdf",
+  "prospectusSha256": "2118c7f0722af8873f6f51dedb358dfa0be4d476587c294a13ec9a2cc309c087",
+  "odlCatalogueUrl": "https://www.ignou.ac.in/schools/ODL/programmes/0",
+  "odlCatalogueHtmlSha256": "e68b1ea45dcf211433d8fe6341838969ffecc9ca59ef7430e87185e7c9945917",
+  "scope": "32 individually reviewed programme codes in the January 2027 common prospectus, physical pages 64–66. ODL confirmed by exact individual code link in the university ODL catalogue. Not canonical course or admission records.",
+  "records": [
+    {
+      "sourceSerial": 238,
+      "pdfPage": 64,
+      "code": "CDM",
+      "title": "Certificate in Disaster Management",
+      "award": "Certificate",
+      "school": "SOSS",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Disaster Management(CDM)"
+    },
+    {
+      "sourceSerial": 239,
+      "pdfPage": 64,
+      "code": "CES",
+      "title": "Certificate in Environmental Studies",
+      "award": "Certificate",
+      "school": "SOSS",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Enviornment Studies(CES)"
+    },
+    {
+      "sourceSerial": 240,
+      "pdfPage": 64,
+      "code": "CLTA",
+      "title": "Certificate Programme on Life and Thought of Dr. B.R. Ambedkar",
+      "award": "Certificate",
+      "school": "SOSS",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate Programme on Life and Thought of B.R. Ambedkar(CLTA)"
+    },
+    {
+      "sourceSerial": 241,
+      "pdfPage": 64,
+      "code": "CPSCM",
+      "title": "Certificate in Peace Studies and Conflict Management",
+      "award": "Certificate",
+      "school": "SOSS",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) in any subject; applicants without this qualification may enter after passing the IGNOU preparatory programme",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate Programme in Peace Studies and Conflict Management(CPSCM)"
+    },
+    {
+      "sourceSerial": 242,
+      "pdfPage": 64,
+      "code": "CFN",
+      "title": "Certificate in Food and Nutrition",
+      "award": "Certificate",
+      "school": "SOCE",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "No academic qualification specified; applicant must be 18 by the closing date for applications",
+      "medium": "English, Hindi, Assamese, Gujarati, Kannada, Malayalam, Marathi, Punjabi, Tamil and Oriya",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Food and Nutrition(CFN)"
+    },
+    {
+      "sourceSerial": 243,
+      "pdfPage": 64,
+      "code": "CNCC",
+      "title": "Certificate in Nutrition and Child Care",
+      "award": "Certificate",
+      "school": "SOCE",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Nutrition and Child Care(CNCC)"
+    },
+    {
+      "sourceSerial": 244,
+      "pdfPage": 64,
+      "code": "CRD",
+      "title": "Certificate in Rural Development",
+      "award": "Certificate",
+      "school": "SOCE",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Bachelor’s degree",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Rural Development(CRD)"
+    },
+    {
+      "sourceSerial": 245,
+      "pdfPage": 64,
+      "code": "CAPMER",
+      "title": "Certificate in Apparel Merchandising",
+      "award": "Certificate",
+      "school": "SOCE",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2)",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Apparel Merchandising(CAPMER)"
+    },
+    {
+      "sourceSerial": 246,
+      "pdfPage": 64,
+      "code": "CEVMT",
+      "title": "Certificate in Event Management",
+      "award": "Certificate",
+      "school": "SOCE",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2)",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Event Management(CEVMT)"
+    },
+    {
+      "sourceSerial": 247,
+      "pdfPage": 64,
+      "code": "CPDT",
+      "title": "Certificate in Professional Development of Teachers",
+      "award": "Certificate",
+      "school": "SOE",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Sponsored teachers from Navodaya Vidyalaya Samiti only, as described in this row",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Professional Development of Teachers(CPDT)"
+    },
+    {
+      "sourceSerial": 248,
+      "pdfPage": 64,
+      "code": "CIG",
+      "title": "Certificate in Guidance",
+      "award": "Certificate",
+      "school": "SOE",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Teacher at a recognised institution, or matriculation/SSC pass",
+      "medium": "English, Hindi and Odia",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Guidance(CIG)"
+    },
+    {
+      "sourceSerial": 249,
+      "pdfPage": 64,
+      "code": "CIT",
+      "title": "Certificate in Information Technology",
+      "award": "Certificate",
+      "school": "SOCIS",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class X pass, SSC, or Microsoft DLC or equivalent",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Information Technology(CIT)"
+    },
+    {
+      "sourceSerial": 250,
+      "pdfPage": 64,
+      "code": "CTE",
+      "title": "Certificate in Teaching of English as a Second Language",
+      "award": "Certificate",
+      "school": "SOH",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Graduation, three years of B.El.Ed, two years of PTT/ETT, or class XII plus two years of teaching experience",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate Programme in the Teaching of English as a Second Language(CTE)"
+    },
+    {
+      "sourceSerial": 251,
+      "pdfPage": 64,
+      "code": "CFE",
+      "title": "Certificate in Functional English",
+      "award": "Certificate",
+      "school": "SOH",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Functional English (Basic Level)(CFE)"
+    },
+    {
+      "sourceSerial": 252,
+      "pdfPage": 64,
+      "code": "CUL",
+      "title": "Certificate in Urdu Language",
+      "award": "Certificate",
+      "school": "SOH",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2); no upper age limit stated",
+      "medium": "Hindi/Urdu bilingual",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "CERTIFICATE IN URDU LANGUAGE(CUL)"
+    },
+    {
+      "sourceSerial": 254,
+      "pdfPage": 65,
+      "code": "CVG",
+      "title": "Certificate in Vedic Ganit",
+      "award": "Certificate",
+      "school": "SOH",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) in any stream",
+      "medium": "Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Vedic Ganit(CVG)"
+    },
+    {
+      "sourceSerial": 256,
+      "pdfPage": 65,
+      "code": "CHR",
+      "title": "Certificate in Human Rights",
+      "award": "Certificate",
+      "school": "SOL",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Human Rights(CHR)"
+    },
+    {
+      "sourceSerial": 257,
+      "pdfPage": 65,
+      "code": "CCP",
+      "title": "Certificate in Consumer Protection",
+      "award": "Certificate",
+      "school": "SOL",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Consumer Protection(CCP)"
+    },
+    {
+      "sourceSerial": 260,
+      "pdfPage": 65,
+      "code": "CIHL",
+      "title": "Certificate in International Humanitarian Law",
+      "award": "Certificate",
+      "school": "SOL",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in International Humanitarian Law(CIHL)"
+    },
+    {
+      "sourceSerial": 261,
+      "pdfPage": 65,
+      "code": "CNM",
+      "title": "Certificate Programme in NGO Management",
+      "award": "Certificate",
+      "school": "SOMS",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2), or matriculation plus at least three years of NGO-sector work",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in NGO Management (CNM)"
+    },
+    {
+      "sourceSerial": 262,
+      "pdfPage": 65,
+      "code": "CBS",
+      "title": "Certificate in Business Skills",
+      "award": "Certificate",
+      "school": "SOMS",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Business Skills (CBS)"
+    },
+    {
+      "sourceSerial": 263,
+      "pdfPage": 65,
+      "code": "CCITSK",
+      "title": "Certificate in Communication & IT Skills",
+      "award": "Certificate",
+      "school": "SOVET",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) with English among the subjects",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Communication & IT Skills (CCITSK)"
+    },
+    {
+      "sourceSerial": 264,
+      "pdfPage": 65,
+      "code": "ACISE",
+      "title": "Advanced Certificate in Information Security",
+      "award": "Advanced certificate",
+      "school": "SOVET",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class X or equivalent",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Advance Certificate in Information Security(ACISE)"
+    },
+    {
+      "sourceSerial": 265,
+      "pdfPage": 65,
+      "code": "CFDE",
+      "title": "Certificate in Fashion Design",
+      "award": "Certificate",
+      "school": "SOVET",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (senior secondary)",
+      "medium": "English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Fashion Design(CFDE)"
+    },
+    {
+      "sourceSerial": 272,
+      "pdfPage": 66,
+      "code": "COF",
+      "title": "Certificate in Organic Farming",
+      "award": "Certificate",
+      "school": "SOA",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII pass",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Organic Farming(COF)"
+    },
+    {
+      "sourceSerial": 273,
+      "pdfPage": 66,
+      "code": "CWHM",
+      "title": "Certificate in Water Harvesting & Management",
+      "award": "Certificate",
+      "school": "SOA",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class X pass",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Water Harvesting and Management(CWHM)"
+    },
+    {
+      "sourceSerial": 274,
+      "pdfPage": 66,
+      "code": "CPF",
+      "title": "Certificate in Poultry Farming",
+      "award": "Certificate",
+      "school": "SOA",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class VIII pass",
+      "medium": "English, Hindi, Mizo and Telugu",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Poultry Farming(CPF)"
+    },
+    {
+      "sourceSerial": 275,
+      "pdfPage": 66,
+      "code": "CIB",
+      "title": "Certificate in Beekeeping",
+      "award": "Certificate",
+      "school": "SOA",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class VIII pass or professional beekeeper",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Beekeeping(CIB)"
+    },
+    {
+      "sourceSerial": 276,
+      "pdfPage": 66,
+      "code": "CAL",
+      "title": "Certificate in Arabic Language",
+      "award": "Certificate",
+      "school": "SOFL",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or age 18 years",
+      "medium": "English/Arabic",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Arabic Language(CAL)"
+    },
+    {
+      "sourceSerial": 277,
+      "pdfPage": 66,
+      "code": "CFL",
+      "title": "Certificate in French Language",
+      "award": "Certificate",
+      "school": "SOFL",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) and at least 18 years old",
+      "medium": "English & Hindi",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in French Language(CFL)"
+    },
+    {
+      "sourceSerial": 279,
+      "pdfPage": 66,
+      "code": "CJL",
+      "title": "Certificate in Japanese Language",
+      "award": "Certificate",
+      "school": "SOFL",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent, English knowledge, and minimum age 18",
+      "medium": "Japanese and English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Japanese Language(CJL)"
+    },
+    {
+      "sourceSerial": 280,
+      "pdfPage": 66,
+      "code": "CKLC",
+      "title": "Certificate in Korean Language & Culture",
+      "award": "Certificate",
+      "school": "SOFL",
+      "studyMode": "ODL",
+      "minimumMonths": 6,
+      "maximumMonths": 24,
+      "eligibilitySummary": "Class XII (10+2) or equivalent, English knowledge, and minimum age 18",
+      "medium": "Korean and English",
+      "prospectusSessions": [
+        "January",
+        "July"
+      ],
+      "odlListedTitle": "Certificate in Korean Language & Culture(CKLC)"
+    }
+  ]
+}

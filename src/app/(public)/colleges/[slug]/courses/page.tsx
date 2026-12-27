@@ -165,8 +165,8 @@ export default async function CollegeCoursesPage({
                             </nav>
                         ) : null}
                         {levels.map(([level, rows], index) => (
-                            <div key={level} id={`programme-level-${index}`} className="min-w-0 scroll-mt-28">
-                                <h3 className="mb-3 flex items-center gap-2 border-b border-line pb-2 text-base font-extrabold text-navy-800">
+                            <div key={level} id={`programme-level-${index}`} role="region" aria-labelledby={`programme-level-${index}-title`} tabIndex={-1} className="min-w-0 scroll-mt-[var(--college-profile-anchor-margin,112px)] rounded-xl focus-visible:outline-2 focus-visible:outline-navy-600">
+                                <h3 id={`programme-level-${index}-title`} className="mb-3 flex items-center gap-2 border-b border-line pb-2 text-base font-extrabold text-navy-800">
                                     {level}
                                     <Badge tone="neutral">{rows.length}</Badge>
                                 </h3>
@@ -180,8 +180,8 @@ export default async function CollegeCoursesPage({
                                         const reviewed = programme || admissions ? formatDate(safeProgrammeReviewedDay(row.provenance?.retrievedOn)) : '—';
                                         const deadline = formatDate(row.applicationDeadline);
                                         return (
-                                            <article id={collegeProgrammeAnchor(String(row._id))} key={String(row._id)} className="min-w-0 scroll-mt-32 rounded-2xl border border-line bg-white p-4">
-                                                <h4 className="break-words text-base font-extrabold text-navy-900">{row.courseName?.trim() || 'Programme title not recorded'}</h4>
+                                            <article id={collegeProgrammeAnchor(String(row._id))} aria-labelledby={collegeProgrammeAnchor(String(row._id)) + '-title'} tabIndex={-1} key={String(row._id)} className="min-w-0 scroll-mt-[var(--college-profile-anchor-margin,128px)] rounded-2xl border border-line bg-white p-4 focus-visible:outline-2 focus-visible:outline-navy-600">
+                                                <h4 id={collegeProgrammeAnchor(String(row._id)) + '-title'} className="break-words text-base font-extrabold text-navy-900">{row.courseName?.trim() || 'Programme title not recorded'}</h4>
                                                 <p className="mt-1 text-xs text-ink-soft">{row.durationLabel || 'Duration not recorded'} · {row.studyMode || 'Mode not recorded'}</p>
                                                 <GuideFacts className="mt-3" items={[
                                                     { label: 'Recorded annual fee', value: recordedGuideAmount(row.annualFee, 'INR') },

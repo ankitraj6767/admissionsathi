@@ -221,6 +221,25 @@ describe('college profile', () => {
         expect(screen.getByRole('link', { name: /Admissions source/ })).toHaveAttribute('href', 'https://example.edu/apply');
         expect(container.innerHTML).not.toContain('javascript:');
         expect(container.querySelectorAll('#programme-1')).toHaveLength(1);
+        expect(screen.getByRole('article',{name:'B.Tech. Example'})).toHaveAttribute('tabindex','-1');
+        expect(screen.getByRole('article',{name:'B.Tech. Example'})).toHaveAttribute('id','programme-1');
+        expect(screen.getByRole('article',{name:'Research course'})).toHaveAttribute('aria-labelledby','programme-2-title');
+        for(const target of container.querySelectorAll('[id^="programme-level-"][role="region"]')){
+            expect(target).toHaveAttribute('tabindex','-1');
+            expect(document.getElementById(target.getAttribute('aria-labelledby')!)).not.toBeNull();
+        }
+    });
+
+    it('keeps distinct focus targets for similarly labelled programme records',async()=>{
+        selections.courses=[...rows,{...rows[1],_id:'3',durationLabel:'2 years'}];
+        const {container}=render(await CollegeCoursesPage({params:Promise.resolve({slug:'example'})}));
+        const similar=screen.getAllByRole('article',{name:'Research course'});
+        expect(similar).toHaveLength(2);
+        expect(similar.map(node=>node.id)).toEqual(['programme-2','programme-3']);
+        for(const node of similar){
+            expect(node).toHaveAttribute('tabindex','-1');
+            expect(container.querySelector('#'+node.id+'-title')).toHaveTextContent('Research course');
+        }
     });
 
     it('does not apply INR to a foreign or unknown annual fee, and keeps exact recorded zero', async () => {

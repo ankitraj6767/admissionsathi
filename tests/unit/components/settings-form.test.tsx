@@ -110,4 +110,44 @@ describe('SettingsForm', () => {
         await waitFor(() => expect(actionMocks.updateSettingsAction).toHaveBeenCalledExactlyOnceWith({ values: { 'contact.phone': '+91 90000 00000' } }));
     });
 
+    it('preserves local dirty inputs and blocks blind retry after ambiguous save response', async () => {
+        actionMocks.updateSettingsAction.mockRejectedValueOnce(new Error('Private transport failure'));
+        const { container } = render(<SettingsForm settings={settings} />);
+        const phone = screen.getByRole('textbox', { name:'Support phone' });
+        fireEvent.change(phone,{target:{value:'+91 90000 00000'}});
+        fireEvent.click(screen.getByRole('checkbox',{name:'Enable newsletter'}));
+        fireEvent.click(screen.getByRole('button',{name:'Save changed settings'}));
+        await waitFor(()=>expect(screen.getByRole('alert')).toHaveTextContent('may already have been saved'));
+        expect(screen.getByRole('alert')).not.toHaveTextContent('Private transport failure');
+        expect(phone).toHaveValue('+91 90000 00000');
+        expect(screen.getByRole('checkbox',{name:'Enable newsletter'})).not.toBeChecked();
+        expect(screen.getByRole('textbox',{name:'Private token'})).toBeDisabled();
+        const save = screen.getByRole('button',{name:'Save changed settings'});
+        expect(save).toBeDisabled();
+        fireEvent.submit(container.querySelector('form')!);
+        expect(actionMocks.updateSettingsAction).toHaveBeenCalledOnce();
+        expect(navigationMocks.refresh).not.toHaveBeenCalled();
+        const confirm = vi.spyOn(window,'confirm').mockReturnValue(false);
+        fireEvent.click(screen.getByRole('button',{name:'Reload current settings'}));
+        expect(confirm).toHaveBeenCalledWith(expect.stringContaining('unsaved local draft will be discarded'));
+        expect(phone).toHaveValue('+91 90000 00000');
+        confirm.mockRestore();
+    });
+
+    it('serializes rapid form submissions and leaves explicitly reported server rejection retryable', async () => {
+        let resolve!: (result:{ok:false;error:string})=>void;
+        actionMocks.updateSettingsAction.mockReturnValueOnce(new Promise(result=>{resolve=result;}));
+        const { container } = render(<SettingsForm settings={settings}/>);
+        fireEvent.change(screen.getByRole('textbox',{name:'Support phone'}),{target:{value:'+91 90000 00000'}});
+        const form=container.querySelector('form')!;
+        fireEvent.submit(form);fireEvent.submit(form);
+        await waitFor(()=>expect(actionMocks.updateSettingsAction).toHaveBeenCalledOnce());
+        resolve({ok:false,error:'Setting was restricted'});
+        await waitFor(()=>expect(screen.getByRole('alert')).toHaveTextContent('Setting was restricted'));
+        await waitFor(()=>expect(screen.getByRole('button',{name:'Save changed settings'})).not.toBeDisabled());
+        expect(screen.queryByRole('button',{name:'Reload current settings'})).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button',{name:'Save changed settings'}));
+        await waitFor(()=>expect(actionMocks.updateSettingsAction).toHaveBeenCalledTimes(2));
+        expect(actionMocks.updateSettingsAction).toHaveBeenLastCalledWith({values:{'contact.phone':'+91 90000 00000'}});
+    });
 });

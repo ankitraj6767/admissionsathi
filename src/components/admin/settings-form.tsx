@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 import { Save } from 'lucide-react';
@@ -39,6 +39,9 @@ export function SettingsForm({ settings }: { settings: SettingRow[] }) {
     const router = useRouter();
     const [message, setMessage] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
+    const saveState = useRef<'idle' | 'saving' | 'uncertain'>('idle');
+    const [saving, setSaving] = useState(false);
+    const [uncertain, setUncertain] = useState(false);
     // Flat, stable field IDs survive a reordered settings snapshot without
     // turning dotted keys into nested RHF paths or moving a dirty edit.
     const fieldNameByKey = useMemo(() => new Map(
@@ -78,6 +81,7 @@ export function SettingsForm({ settings }: { settings: SettingRow[] }) {
     const groups = Array.from(new Set(settings.map((setting) => setting.group)));
 
     const onSubmit = async (values: Record<string, unknown>) => {
+        if (saveState.current !== 'idle') return;
         setMessage(null);
         setError(null);
         const flatValues = Object.fromEntries(
@@ -91,25 +95,47 @@ export function SettingsForm({ settings }: { settings: SettingRow[] }) {
             setMessage('No settings changed.');
             return;
         }
-        const result = await updateSettingsAction({ values: flatValues });
-        if (result.ok) {
-            for (const [key, submitted] of Object.entries(flatValues)) {
-                const name = fieldNameByKey.get(key)!;
-                const current = getValues(name);
-                resetField(name, { defaultValue: submitted });
-                // A newer edit made while the write was in flight remains
-                // dirty relative to the value just saved.
-                if (!Object.is(current, submitted)) setValue(name, current, { shouldDirty: true });
-            }
-            setMessage(result.message ?? 'Saved.');
-            // Re-render the active root/admin layouts so branding changes are
-            // visible immediately without a manual browser refresh.
-            router.refresh();
-        } else setError(result.error);
+        // Guard actual submission synchronously, including rapid Enter/click
+        // attempts before the submitting indicator has rendered.
+        saveState.current = 'saving';
+        setSaving(true);
+        try {
+            const result = await updateSettingsAction({ values: flatValues });
+            if (result.ok) {
+                for (const [key, submitted] of Object.entries(flatValues)) {
+                    const name = fieldNameByKey.get(key)!;
+                    const current = getValues(name);
+                    resetField(name, { defaultValue: submitted });
+                    // A newer edit made while the write was in flight remains
+                    // dirty relative to the value just saved.
+                    if (!Object.is(current, submitted)) setValue(name, current, { shouldDirty: true });
+                }
+                setMessage(result.message ?? 'Saved.');
+                // Re-render the active root/admin layouts so branding changes are
+                // visible immediately without a manual browser refresh.
+                router.refresh();
+            } else setError(result.error);
+        } catch {
+            // An interrupted response does not establish whether the server
+            // saved any settings. Retain local drafts for review, not retry.
+            saveState.current = 'uncertain';
+            setUncertain(true);
+            setMessage(null);
+            setError(null);
+        } finally {
+            if (saveState.current === 'saving') saveState.current = 'idle';
+            setSaving(false);
+        }
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+        <form onSubmit={(event) => { void handleSubmit(onSubmit)(event); }} className="space-y-4">
+            {uncertain ? <div role="alert" className="space-y-2 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>The settings save could not be confirmed. Some or all changes may already have been saved. Your local draft is still shown; copy any edits you need before reloading to review the current settings.</p>
+                <Button type="button" variant="outline" size="sm" onClick={() => {
+                    if (window.confirm('Reload current settings? Any unsaved local draft will be discarded.')) window.location.reload();
+                }}>Reload current settings</Button>
+            </div> : null}
             {message ? (
                 <p role="status" className="rounded-[10px] border border-green/30 bg-green-50 px-3 py-2 text-[12.5px] font-semibold text-green">
                     {message}
@@ -223,7 +249,7 @@ export function SettingsForm({ settings }: { settings: SettingRow[] }) {
             ))}
 
             <div className="sticky bottom-0 rounded-panel border border-line bg-white/95 p-3 shadow-raised backdrop-blur">
-                <Button type="submit" variant="primary" loading={isSubmitting} loadingText="Saving…">
+                <Button type="submit" variant="primary" loading={isSubmitting || saving} disabled={uncertain} loadingText="Saving…">
                     <Save className="h-4 w-4" aria-hidden />
                     Save changed settings
                 </Button>
