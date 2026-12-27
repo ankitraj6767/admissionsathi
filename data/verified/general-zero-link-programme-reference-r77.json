@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "mode": "REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE",
+  "notes": [
+    "Three exact public published profile course pages returned HTTP 200 and zero published programme records; overview source markers and official websites matched. No canonical relation or DB write/read claim.",
+    "Alagappa Government Arts College distinct from Alagappa University. Historical 2026–27 admissions table only; no candidate personal records consulted or reproduced. Rajah Serfoji department undated.",
+    "ICT Mumbai and Kanchi issuer PDF gateway denied; indexed excerpts not sufficient for full-source proof. Kumaun older PDF currently returns app shell; Attingal exact pages require query; withheld pending accessible clean source."
+  ],
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-G-U-0518",
+        "name": "Indian Veterinary Research Institute, Izatnagar",
+        "city": "Bareilly",
+        "state": "Uttar Pradesh",
+        "website": "https://www.ivri.nic.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html"
+      },
+      "profileSlug": "indian-veterinary-research-institute-izatnagar-bareilly",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/indian-veterinary-research-institute-izatnagar-bareilly/courses",
+        "sourceNote": "(IR-G-U-0518): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.V.Sc. & A.H.",
+          "level": "Undergraduate",
+          "duration": "5.5 years, including one-year internship",
+          "cycle": null,
+          "scope": "Issuer admission procedure identifies this degree at ICAR-IVRI Deemed University; undated academic reference, no current intake.",
+          "route": "Issuer states NEET UG merit subject to Veterinary Council of India criteria; confirm current year rules.",
+          "sources": [
+            {
+              "url": "https://www.ivri.nic.in/academics/AdminProc.aspx",
+              "label": "Issuer UG admission procedure"
+            }
+          ]
+        },
+        {
+          "title": "M.V.Sc. Veterinary Medicine",
+          "level": "Postgraduate",
+          "duration": "4 semesters",
+          "cycle": null,
+          "scope": "Issuer masters discipline table names Veterinary Medicine. Historical/undated academic reference; no intake counts or current seats inferred.",
+          "route": "Issuer describes ICAR All India Entrance Examination (PG) through NTA, followed by counselling; verify current rules.",
+          "sources": [
+            {
+              "url": "https://www.ivri.nic.in/academics/mvsc.aspx",
+              "label": "Issuer masters programmes"
+            },
+            {
+              "url": "https://www.ivri.nic.in/academics/AdminProc.aspx",
+              "label": "Issuer postgraduate admission procedure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-C-C-28526",
+        "name": "Alagappa Government Arts College, Karaikudi",
+        "city": "Karaikudi",
+        "state": "Tamil Nadu",
+        "website": "https://www.agacollege.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+      },
+      "profileSlug": "alagappa-government-arts-college-karaikudi-karaikudi",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/alagappa-government-arts-college-karaikudi-karaikudi/courses",
+        "sourceNote": "(IR-C-C-28526): https://www.nirfindia.org/Rankings/2025/CollegeRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.B.A.",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "Karaikudi college UG programme table lists BBA in Shift I and Shift II; both are named in historical 2026–27 admission page. Not Alagappa University.",
+          "route": "Historical admission page lists both shifts; exact entrance route not verified.",
+          "sources": [
+            {
+              "url": "https://www.agacollege.in/alagappa-ug.php",
+              "label": "Issuer UG programme table"
+            },
+            {
+              "url": "https://www.agacollege.in/alagappa-UG-admission.php",
+              "label": "2026–27 admission programme table"
+            }
+          ]
+        },
+        {
+          "title": "B.Sc. Geology",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "Karaikudi college UG table lists Geology in Shift I only; historical 2026–27 admission programme table confirms distinction.",
+          "route": "Exact admission route not verified.",
+          "sources": [
+            {
+              "url": "https://www.agacollege.in/alagappa-ug.php",
+              "label": "Issuer UG programme table"
+            },
+            {
+              "url": "https://www.agacollege.in/alagappa-UG-admission.php",
+              "label": "2026–27 admission programme table"
+            }
+          ]
+        },
+        {
+          "title": "B.C.A.",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2026-27",
+          "scope": "Karaikudi college UG and 2026–27 admission tables identify BCA in Shift I only. No Shift II offering inferred.",
+          "route": "Exact admission route not verified.",
+          "sources": [
+            {
+              "url": "https://www.agacollege.in/alagappa-ug.php",
+              "label": "Issuer UG programme table"
+            },
+            {
+              "url": "https://www.agacollege.in/alagappa-UG-admission.php",
+              "label": "2026–27 admission programme table"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-C-C-35846",
+        "name": "Rajah Serfoji Government College, Thanjavur - 613 005.",
+        "city": "Thanjavur",
+        "state": "Tamil Nadu",
+        "website": "https://www.rsgc.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+      },
+      "profileSlug": "rajah-serfoji-government-college-thanjavur-613-005-thanjavur",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/rajah-serfoji-government-college-thanjavur-613-005-thanjavur/courses",
+        "sourceNote": "(IR-C-C-35846): https://www.nirfindia.org/Rankings/2025/CollegeRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Sc. Statistics",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "Rajah Serfoji Government College, Thanjavur, Statistics department programme table lists B.Sc. in Statistics; undated.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.rsgc.ac.in/Departments/Statistics.html",
+              "label": "Issuer Statistics department programme table"
+            }
+          ]
+        },
+        {
+          "title": "M.Sc. Statistics",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "Department identifies postgraduate Statistics programme and fourth-semester data-analysis project. Historical academic reference; no cycle or duration inferred.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.rsgc.ac.in/Departments/Statistics.html",
+              "label": "Issuer Statistics department programme and project reference"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

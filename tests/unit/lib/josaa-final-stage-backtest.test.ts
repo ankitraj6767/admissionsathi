@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {finalStageArchives,parseFinalStageArchive,calibrateFinalStage,backtestFinalStage,frozenFinalStageCalibration,finalStageCoverage,scopedFinalStage,parseFinalStageScope} from '@/lib/josaa-final-stage-backtest';
+import {finalStageArchives,parseFinalStageArchive,calibrateFinalStage,backtestFinalStage,frozenFinalStageCalibration,finalStageCoverage,scopedFinalStage,parseFinalStageScope,buildFinalStageHistories,finalStageHistoryCoverage,scopedFinalStageHistories,finalStageOptions} from '@/lib/josaa-final-stage-backtest';
 import raw23 from '../../../data/verified/josaa-2023-round6-final-nit-cse.json';
 import {josaaNitCseData} from '@/lib/josaa-nit-ranks';
 import type {JosaaNitRow} from '@/lib/josaa-nit-filters';
@@ -42,5 +42,38 @@ describe('official final regular-stage backtest',()=>{
   const nonordinary:JosaaNitRow={...r,openingRankRaw:'1P',openingRankList:'Preparatory Rank List'};
   expect(backtestFinalStage(frozenFinalStageCalibration.groups,[r],[nonordinary])[0].status).toBe('nonordinary rank');
   expect(calibrateFinalStage(a.records.filter(x=>x.institute===r.institute),b.records,c.records).groups.size).toBe(0);
+ });
+});
+
+describe('four-year exact descriptive final-stage history',()=>{
+ it('counts retained complete, partial and all prior-only histories without dropping missing 2026 scopes',()=>{
+  expect(finalStageHistoryCoverage).toEqual({total:272,complete:223,partial:49,priorOnly:22,currentObserved:250,observedCounts:[0,19,18,12,223]});
+  const all=buildFinalStageHistories([a.records,b.records,c.records,josaaNitCseData.records]);
+  expect(all.filter(r=>!r.priorOnly).reduce((counts,r)=>{counts[r.observedYears]++;return counts;},[0,0,0,0,0])).toEqual([0,11,9,7,223]);
+  expect(all.filter(r=>r.priorOnly)).toHaveLength(22);
+  for(const r of all.filter(r=>r.priorOnly)){
+   expect(r.years[3]).toEqual({year:2026,round:5,status:'missing source row',closingRank:null,sourceTableRow:null});
+   expect(r.observedMin).toBeNull();expect(r.observedMax).toBeNull();
+  }
+  expect(all.reduce((total,r)=>total+r.observedYears,0)).toBe(983);
+  for(const quota of finalStageOptions.quota)for(const seatType of finalStageOptions.seatType)for(const genderPool of finalStageOptions.genderPool){
+   const scoped=scopedFinalStageHistories({quota,seatType,genderPool});
+   expect(scoped).not.toBeNull();expect(scoped!.rows.length).toBeLessThanOrEqual(10);
+  }
+ });
+ it('retains exact EWS Patna data over actual rounds and restricts observed min-max to all four years',()=>{
+  const r=scopedFinalStageHistories({...scope,seatType:'EWS'})!.rows.find(r=>r.identity.institute==='National Institute of Technology Patna')!;
+  expect(r.years.map(y=>[y.year,y.round,y.closingRank])).toEqual([[2023,6,2279],[2024,5,2363],[2025,6,2136],[2026,5,2511]]);
+  expect(r.years.map(y=>y.sourceTableRow)).toEqual([a,b,c,{records:josaaNitCseData.records}].map(d=>d.records.find(v=>v.institute===r.identity.institute&&v.quota==='OS'&&v.seatType==='EWS'&&v.genderPool==='Gender-Neutral')!.sourceTableRow));
+  expect([r.observedMin,r.observedMax]).toEqual([2136,2511]);
+  expect(finalStageCoverage.eligible).toBe(112);expect(finalStageCoverage.outside).toBe(5);
+ });
+ it('does not merge incompatible rank list bases or assign a value to duplicate/nonordinary rows',()=>{
+  const r=c.records.find(v=>v.quota==='OS'&&v.seatType==='OPEN'&&v.genderPool==='Gender-Neutral')!;
+  const x=buildFinalStageHistories([[r],[r,r],[{...r,openingRankRaw:'1P',openingRankList:'Preparatory Rank List'}],[]])[0]!;
+  expect(x.years.map(y=>y.status)).toEqual(['observed','ambiguous scope','nonordinary rank','missing source row']);
+  expect(x.observedYears).toBe(1);expect(x.observedMin).toBeNull();
+  const y=buildFinalStageHistories([[r],[],[],[{...r,closingRankList:'Category rank'}]]);
+  expect(y).toHaveLength(2);expect(y.every(r=>r.observedMin===null)).toBe(true);
  });
 });

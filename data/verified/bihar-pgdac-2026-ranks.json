@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 1,
+  "issuer": "Bihar Combined Entrance Competitive Examination Board",
+  "exam": "PGDAC-2026",
+  "metric": "NEET rank (source columns)",
+  "reviewedOn": "2026-12-28",
+  "portal": "https://www.bceceboard.bihar.gov.in/",
+  "rounds": [
+    {
+      "key": "round1",
+      "label": "Round 1",
+      "title": "FIRST ROUND OPENING AND CLOSING RANK OF PGDAC-2026",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/PGDAC26_OCR_R1.pdf",
+      "sourceSha256": "a5255f9d52a67ad876db021997d7974f1b7994421378d14ffb623b95586af21c",
+      "sourceRows": 14,
+      "sourceColumns": 10,
+      "seatTypePublished": true,
+      "records": [
+        {
+          "row": 1,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "CONSERVATIVE DENTISTRY & ENDODONTICS",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 4177,
+          "closingNeetRank": 11398
+        },
+        {
+          "row": 2,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "ORAL & MAXILLOFICIAL SURGERY",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 7451,
+          "closingNeetRank": 11914
+        },
+        {
+          "row": 3,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "ORTHODONTICS & DENTOFACIAL ORTHOPAEDICS",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 6680,
+          "closingNeetRank": 16129
+        },
+        {
+          "row": 4,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "PAEDIATRIC & PREVENTIVE DENTISTRY",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 11631,
+          "closingNeetRank": 15096
+        },
+        {
+          "row": 5,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "PERIODONTOLOGY",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 10340,
+          "closingNeetRank": 17263
+        },
+        {
+          "row": 6,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "PROSTHODONTICS CROWN AND BRIDGE",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 4050,
+          "closingNeetRank": 12027
+        },
+        {
+          "row": 7,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "ORAL & MAXILLOFICIAL SURGERY",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 12246,
+          "closingNeetRank": 16936
+        },
+        {
+          "row": 8,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "PERIODONTOLOGY AND ORAL IMPLANTOLOGY",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 13027,
+          "closingNeetRank": 13027
+        },
+        {
+          "row": 9,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "PUBLIC HEALTH DENTISTRY",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 17962,
+          "closingNeetRank": 17962
+        },
+        {
+          "row": 10,
+          "institute": "P.D.C. PATNA",
+          "branch": "CONSERVATIVE DENTISTRY & ENDODONTICS",
+          "category": "BC",
+          "seatType": "OPEN",
+          "openingNeetRank": 1343,
+          "closingNeetRank": 1343
+        },
+        {
+          "row": 11,
+          "institute": "P.D.C. PATNA",
+          "branch": "ORAL & MAXILLOFACIAL PATHOLOGY AND ORAL MICROBIOLOGY",
+          "category": "SC",
+          "seatType": "OPEN",
+          "openingNeetRank": 1724,
+          "closingNeetRank": 1724
+        },
+        {
+          "row": 12,
+          "institute": "P.D.C. PATNA",
+          "branch": "ORAL MEDICINE & RADIOLOGY",
+          "category": "EWS",
+          "seatType": "OPEN",
+          "openingNeetRank": 725,
+          "closingNeetRank": 725
+        },
+        {
+          "row": 13,
+          "institute": "P.D.C. PATNA",
+          "branch": "ORTHODONTICS & DENTOFACIAL ORTHOPAEDICS",
+          "category": "BC",
+          "seatType": "OPEN",
+          "openingNeetRank": 280,
+          "closingNeetRank": 280
+        },
+        {
+          "row": 14,
+          "institute": "P.D.C. PATNA",
+          "branch": "PROSTHODONTICS CROWN AND BRIDGE",
+          "category": "UR",
+          "seatType": "FEMALE",
+          "openingNeetRank": 502,
+          "closingNeetRank": 502
+        }
+      ]
+    },
+    {
+      "key": "round2",
+      "label": "Round 2",
+      "title": "ROUND-2 OPENING AND CLOSING RANK OF PGAC-2026",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/PGDAC26_OCR_R2.pdf",
+      "sourceSha256": "f07b0a8d7ab57fa0af818cce9e42f0635a02c1da96a5c7f6fd29a8b9c461a9d1",
+      "sourceRows": 9,
+      "sourceColumns": 10,
+      "seatTypePublished": true,
+      "records": [
+        {
+          "row": 1,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "CONSERVATIVE DENTISTRY & ENDODONTICS",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 11631,
+          "closingNeetRank": 11981
+        },
+        {
+          "row": 2,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "ORAL & MAXILLOFICIAL SURGERY",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 13011,
+          "closingNeetRank": 13011
+        },
+        {
+          "row": 3,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "ORAL MEDICINE & RADIOLOGY",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 17882,
+          "closingNeetRank": 17882
+        },
+        {
+          "row": 4,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "ORTHODONTICS & DENTOFACIAL ORTHOPAEDICS",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 13856,
+          "closingNeetRank": 15557
+        },
+        {
+          "row": 5,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "PAEDIATRIC & PREVENTIVE DENTISTRY",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 14553,
+          "closingNeetRank": 14553
+        },
+        {
+          "row": 6,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "ORAL & MAXILLOFICIAL SURGERY",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 12246,
+          "closingNeetRank": 16936
+        },
+        {
+          "row": 7,
+          "institute": "P.D.C. PATNA",
+          "branch": "ORAL & MAXILLOFACIAL PATHOLOGY AND ORAL MICROBIOLOGY",
+          "category": "SC",
+          "seatType": "OPEN",
+          "openingNeetRank": 9521,
+          "closingNeetRank": 9521
+        },
+        {
+          "row": 8,
+          "institute": "P.D.C. PATNA",
+          "branch": "ORAL MEDICINE & RADIOLOGY",
+          "category": "EWS",
+          "seatType": "OPEN",
+          "openingNeetRank": 1245,
+          "closingNeetRank": 1245
+        },
+        {
+          "row": 9,
+          "institute": "P.D.C. PATNA",
+          "branch": "PROSTHODONTICS CROWN AND BRIDGE",
+          "category": "UR",
+          "seatType": "FEMALE",
+          "openingNeetRank": 725,
+          "closingNeetRank": 725
+        }
+      ]
+    },
+    {
+      "key": "round3",
+      "label": "Round 3",
+      "title": "OPENING AND CLOSING RANK OF PGDAC-2026 ROUND-3",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/PGDAC26_OCR_R3.pdf",
+      "sourceSha256": "8ed9ad409782f9832fe42cafa1ea267387ca5877ea76305bee3443295f22df6b",
+      "sourceRows": 13,
+      "sourceColumns": 9,
+      "seatTypePublished": false,
+      "records": [
+        {
+          "row": 1,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "ORAL MEDICINE & RADIOLOGY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 3316,
+          "closingNeetRank": 5365
+        },
+        {
+          "row": 2,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "ORAL PATHOLOGY & MICROBIOLOGY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 10577,
+          "closingNeetRank": 20732
+        },
+        {
+          "row": 3,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "ORTHODONTICS & DENTOFACIAL ORTHOPAEDICS",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 15557,
+          "closingNeetRank": 15557
+        },
+        {
+          "row": 4,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "PAEDIATRIC & PREVENTIVE DENTISTRY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 19787,
+          "closingNeetRank": 22360
+        },
+        {
+          "row": 5,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "PERIODONTOLOGY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 14246,
+          "closingNeetRank": 19167
+        },
+        {
+          "row": 6,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "PUBLIC HEALTH DENTISTRY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 16586,
+          "closingNeetRank": 20901
+        },
+        {
+          "row": 7,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "CONSERVATIVE DENTISTRY & ENDODONTICS",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 6160,
+          "closingNeetRank": 20194
+        },
+        {
+          "row": 8,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "ORAL MEDICINE & RADIOLOGY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 24443,
+          "closingNeetRank": 24443
+        },
+        {
+          "row": 9,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "ORTHODONTICS & DENTOFACIAL ORTHOPAEDICS",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 17630,
+          "closingNeetRank": 22072
+        },
+        {
+          "row": 10,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "PAEDIATRIC & PREVENTIVE DENTISTRY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 21477,
+          "closingNeetRank": 24407
+        },
+        {
+          "row": 11,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "PERIODONTOLOGY AND ORAL IMPLANTOLOGY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 15088,
+          "closingNeetRank": 22288
+        },
+        {
+          "row": 12,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "PROSTHODONTICS CROWN AND BRIDGE",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 18672,
+          "closingNeetRank": 21643
+        },
+        {
+          "row": 13,
+          "institute": "P.D.C. PATNA",
+          "branch": "CONSERVATIVE DENTISTRY & ENDODONTICS",
+          "category": "EBC",
+          "seatType": null,
+          "openingNeetRank": 7867,
+          "closingNeetRank": 7867
+        }
+      ]
+    },
+    {
+      "key": "stray",
+      "label": "Stray vacancy round",
+      "title": "OPENING AND CLOSING RANK OF PGDAC-2026 STRAY VACANCY ROUND",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/PGDAC26_OCR_R4.pdf",
+      "sourceSha256": "5aaf5226d583e95bd14efca3e3206f2e4f461ad6e0253e0facd861891ecf19da",
+      "sourceRows": 4,
+      "sourceColumns": 9,
+      "seatTypePublished": false,
+      "records": [
+        {
+          "row": 1,
+          "institute": "BUDDHA INST. OF DENTAL SCIENCE & HOSPITAL",
+          "branch": "PERIODONTOLOGY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 16986,
+          "closingNeetRank": 16986
+        },
+        {
+          "row": 2,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "ORAL MEDICINE & RADIOLOGY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 24193,
+          "closingNeetRank": 24193
+        },
+        {
+          "row": 3,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "PAEDIATRIC & PREVENTIVE DENTISTRY",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 24425,
+          "closingNeetRank": 24425
+        },
+        {
+          "row": 4,
+          "institute": "MITHILA MINORITY DENTAL COLLEGE & HOSPITAL",
+          "branch": "PROSTHODONTICS CROWN AND BRIDGE",
+          "category": "UR",
+          "seatType": null,
+          "openingNeetRank": 8530,
+          "closingNeetRank": 8530
+        }
+      ]
+    }
+  ]
+}

@@ -114,6 +114,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/bihar-ugmac-round3-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/bihar-pgmac-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/bihar-pgmac-round2-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/bihar-pgdac-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/kerala-llb-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/tnea-vocational-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/karnataka-pgcet-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },

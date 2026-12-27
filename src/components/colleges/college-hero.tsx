@@ -75,7 +75,7 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                         </ul>
 
                         <div className="mt-4 flex flex-wrap items-center gap-2">
-                            <Link href={`${base}/reviews`} className="inline-flex min-h-9 items-center rounded-xl border border-line px-3 text-xs font-semibold text-navy-700 hover:bg-navy-50">
+                            <Link href={`${base}/reviews`} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-semibold text-navy-700 hover:bg-navy-50 lg:min-h-9">
                                 {college.rating?.count ? <RatingStars value={college.rating.overall ?? 0} count={college.rating.count} /> : 'No published reviews yet'}
                             </Link>
                             {ranking?.nirfOverall && ranking.year ? (
@@ -93,12 +93,12 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                             <div className="min-w-0 rounded-2xl bg-navy-50/70 p-3">
                                 <p className="text-xs font-medium text-ink-soft">Recorded annual fee (from)</p>
                                 <p className="mt-1 break-words text-base font-extrabold text-navy-900 sm:text-lg">{recordedGuideAmount(college.feeRange?.min, college.feeRange?.currency)}</p>
-                                <Link href={`${base}/fees`} className="mt-2 inline-flex text-xs font-semibold text-navy-700 hover:underline">See fees <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></Link>
+                                <Link href={`${base}/fees`} className="mt-2 inline-flex min-h-11 max-w-full items-center gap-1 text-xs font-semibold text-navy-700 hover:underline lg:min-h-0"><span className="min-w-0 break-words">See fees</span> <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden /></Link>
                             </div>
                             <div className="min-w-0 rounded-2xl bg-navy-50/70 p-3">
                                 <p className="text-xs font-medium text-ink-soft">Recorded average package{college.placement?.year ? ` · ${college.placement.year}` : ' · year not recorded'}</p>
                                 <p className="mt-1 break-words text-base font-extrabold text-navy-900 sm:text-lg">{metric(college.placement?.averagePackage)}</p>
-                                <Link href={`${base}/placements`} className="mt-2 inline-flex text-xs font-semibold text-navy-700 hover:underline">See placements <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></Link>
+                                <Link href={`${base}/placements`} className="mt-2 inline-flex min-h-11 max-w-full items-center gap-1 text-xs font-semibold text-navy-700 hover:underline lg:min-h-0"><span className="min-w-0 break-words">See placements</span> <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden /></Link>
                             </div>
                         </div>
                         <p className="mt-3 flex items-start gap-1.5 text-xs leading-relaxed text-ink-soft"><Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-navy-600" aria-hidden />Recorded figures may be incomplete or out of date. Fee basis and salary period/cohort are not established by these figures; confirm programme costs, intake and eligibility with the institution.</p>
@@ -119,11 +119,11 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                         <div className="space-y-3 border-t border-line pt-3">
                             <CollegeCardActions slug={college.slug} name={college.name} id={String(college._id)} className="[&_button]:min-h-11 [&_button]:focus-visible:outline-navy-500" />
                             <div className="flex flex-wrap gap-x-4 gap-y-2">
-                                <SafeLink href={college.brochureUrl} className="min-h-9 text-xs font-semibold text-navy-700 hover:underline" data-analytics="brochure_download"><Download className="h-4 w-4" aria-hidden />Brochure</SafeLink>
-                                <SafeLink href={websiteHref} className="min-h-9 text-xs font-semibold text-navy-700 hover:underline"><Globe className="h-4 w-4" aria-hidden />Institution website (recorded)</SafeLink>
+                                <SafeLink href={college.brochureUrl} className="min-h-11 text-xs font-semibold text-navy-700 hover:underline lg:min-h-9" data-analytics="brochure_download"><Download className="h-4 w-4" aria-hidden />Brochure</SafeLink>
+                                <SafeLink href={websiteHref} className="min-h-11 text-xs font-semibold text-navy-700 hover:underline lg:min-h-9"><Globe className="h-4 w-4" aria-hidden />Institution website (recorded)</SafeLink>
                             </div>
                             {!websiteHref ? <p className="text-xs text-ink-soft">Institution website not recorded.</p> : null}
-                            <Link href="/college-match" className="inline-flex min-h-9 items-center text-xs font-bold text-navy-700 hover:underline">Explore matching colleges <ArrowRight className="ml-1 h-4 w-4" aria-hidden /></Link>
+                            <Link href="/college-match" className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 hover:underline lg:min-h-9">Explore matching colleges <ArrowRight className="ml-1 h-4 w-4" aria-hidden /></Link>
                         </div>
                     </aside>
                 </div>

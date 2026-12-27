@@ -16,7 +16,8 @@ describe('JoSAA final-stage backtest page',()=>{
   render(await Page({searchParams:Promise.resolve({quota:'OS',seatType:'EWS',genderPool:'Gender-Neutral'})}));
   expect(screen.getByText(/5 inside of 10 supported · 5 outside · 0 abstained/)).toBeInTheDocument();
   expect(screen.getAllByText('Outside historical interval')).toHaveLength(5);
-  const patna=screen.getByRole('heading',{name:'National Institute of Technology Patna'}).closest('li')!;
+  const holdout=screen.getByRole('heading',{name:'Exact-pool holdout results'}).closest('section')!;
+  const patna=within(holdout).getByRole('heading',{name:'National Institute of Technology Patna'}).closest('li')!;
   expect(within(patna).getByText('Outside historical interval')).toBeInTheDocument();
   expect(within(patna).getByText(/2025 R6 source row \d+ · 2026 R5 source row \d+/)).toBeInTheDocument();
  });
@@ -24,5 +25,31 @@ describe('JoSAA final-stage backtest page',()=>{
   render(await Page({searchParams:Promise.resolve({quota:['OS','HS']})}));
   expect(screen.getByRole('alert')).toHaveTextContent('No comparison shown');
   expect(screen.queryByRole('heading',{name:'Exact-pool holdout results'})).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading',{name:'Four-year observed closing-rank history'})).not.toBeInTheDocument();
  });
+});
+
+describe('four-year exact history decision evidence',()=>{
+ it('shows four year/round observations and source coordinates without asking for a personal rank',async()=>{
+  render(await Page({searchParams:Promise.resolve({quota:'OS',seatType:'EWS',genderPool:'Gender-Neutral'})}));
+  const history=screen.getByRole('region',{name:'Four-year observed closing-rank history'});
+  expect(within(history).getByText(/223 of 272 exact histories/)).toBeInTheDocument();
+  expect(within(history).getByText(/22 appeared in an earlier year/)).toBeInTheDocument();
+  const patna=within(history).getByRole('heading',{name:'National Institute of Technology Patna'}).closest('li')!;
+  expect(within(patna).getByText('2023 Round 6')).toBeInTheDocument();
+  expect(within(patna).getByText('2024 Round 5')).toBeInTheDocument();
+  expect(within(patna).getByText('2025 Round 6')).toBeInTheDocument();
+  expect(within(patna).getByText('2026 Round 5')).toBeInTheDocument();
+  expect(within(patna).getAllByText(/Source row /)).toHaveLength(4);
+  expect(within(patna).getByText('2,136 – 2,511')).toBeInTheDocument();
+  expect(within(history).queryByRole('textbox')).toBeNull();
+ });
+ it('includes prior-only and incomplete histories independent of the 2026 outcome table',async()=>{
+  render(await Page({searchParams:Promise.resolve({quota:'HS',seatType:'SC (PwD)',genderPool:'Gender-Neutral'})}));
+  const history=screen.getByRole('region',{name:'Four-year observed closing-rank history'});
+  expect(within(history).getAllByText(/Prior-only \(no exact 2026 row\)/)).toHaveLength(3);
+  expect(within(history).getAllByText('Not available (incomplete history)').length).toBeGreaterThanOrEqual(3);
+  expect(within(history).getAllByText('missing source row').length).toBeGreaterThanOrEqual(3);
+ });
+
 });

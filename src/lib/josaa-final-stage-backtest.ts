@@ -135,3 +135,47 @@ export function scopedFinalStage(scope:Scope){
     return {rows,coverage:coverage(rows),calibration:evaluated[0]?.calibration??null,meanAbsolute:mean(errors.map(Math.abs)),medianAbsolute:median(errors.map(Math.abs)),meanSigned:mean(errors),medianWidth:median(widths)};
 }
 export const FINAL_STAGE_CURRENT_SOURCE=JOSAA_NIT_SOURCE;
+
+// This descriptive history is separate from the frozen holdout evaluator.
+// Never mix seat/rank-list bases, fill missing years or treat source presence
+// as a candidate admission outcome. Include prior-only scopes as well.
+type HistoryInputs=readonly [readonly JosaaNitRow[],readonly JosaaNitRow[],readonly JosaaNitRow[],readonly JosaaNitRow[]];
+type HistoryYear={year:number;round:number;status:'observed'|'missing source row'|'ambiguous scope'|'nonordinary rank';closingRank:number|null;sourceTableRow:number|null};
+export type FinalStageHistory={identity:JosaaNitRow;years:HistoryYear[];observedYears:number;complete:boolean;priorOnly:boolean;observedMin:number|null;observedMax:number|null};
+export function buildFinalStageHistories(input:HistoryInputs):FinalStageHistory[]{
+    const all=new Map<string,JosaaNitRow>();
+    const buckets=input.map(rows=>{
+        const map=new Map<string,JosaaNitRow[]>();
+        for(const row of rows){
+            const key=identityKey(row),list=map.get(key)??[];
+            list.push(row);map.set(key,list);
+            if(!all.has(key))all.set(key,row);
+        }
+        return map;
+    });
+    return [...all].map(([key,identity])=>{
+        const years:HistoryYear[]=FINAL_STAGE_SCHEDULES.map(({year,round},index)=>{
+            const matches=buckets[index]!.get(key)??[];
+            if(matches.length!==1)return {year,round,status:matches.length?'ambiguous scope':'missing source row',closingRank:null,sourceTableRow:null};
+            const row=matches[0]!,rank=ordinaryRank(row);
+            return {year,round,status:rank===null?'nonordinary rank':'observed',closingRank:rank,sourceTableRow:row.sourceTableRow};
+        });
+        const values=years.flatMap(y=>y.closingRank===null?[]:[y.closingRank]);
+        const complete=values.length===4;
+        return {identity,years,observedYears:values.length,complete,priorOnly:years[3]!.status==='missing source row',observedMin:complete?Math.min(...values):null,observedMax:complete?Math.max(...values):null};
+    }).sort((a,b)=>a.identity.institute.localeCompare(b.identity.institute,'en-IN')||identityKey(a.identity).localeCompare(identityKey(b.identity),'en-IN'));
+}
+const histories=buildFinalStageHistories([oldest.records,middle.records,previous.records,josaaNitCseData.records]);
+function historyCoverage(rows:readonly FinalStageHistory[]){
+    return {total:rows.length,complete:rows.filter(r=>r.complete).length,partial:rows.filter(r=>!r.complete).length,
+        priorOnly:rows.filter(r=>r.priorOnly).length,currentObserved:rows.filter(r=>r.years[3]!.status==='observed').length,
+        observedCounts:[0,1,2,3,4].map(count=>rows.filter(r=>r.observedYears===count).length)};
+}
+export const finalStageHistoryCoverage=historyCoverage(histories);
+export function scopedFinalStageHistories(scope:Scope){
+    const rows=histories.filter(({identity:r})=>r.quota===scope.quota&&r.seatType===scope.seatType&&r.genderPool===scope.genderPool);
+    // A single exact rank group across ten pinned institutes gives at most ten
+    // rows per filter. Fail closed rather than silently clip unexpected data.
+    if(rows.length>josaaNitCseData.selectedInstitutes.length)return null;
+    return {rows,coverage:historyCoverage(rows)};
+}

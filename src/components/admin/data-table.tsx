@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowUpDown, ArrowUp, ArrowDown, Loader2, Pencil, Eye, Search, Trash2 } from 'lucide-react';
@@ -90,6 +90,8 @@ export function DataTable({
     const [bulkStatus, setBulkStatus] = useState('');
     const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
     const [pending, startTransition] = useTransition();
+    const mutationInFlight = useRef(false);
+    const [uncertainMutation, setUncertainMutation] = useState(false);
     const bulkEnabled = canUpdate && bulkStatusOptions.length > 0;
     const isClosedRow = (row: Record<string, unknown>) => resourceKey === 'users' && row.closedAccount === true;
     const isHistoricalRanking = (row: Record<string, unknown>) => resourceKey === 'rankings' && row.historicalRankingLocked === true;
@@ -123,10 +125,31 @@ export function DataTable({
         startTransition(() => router.push('/admin/' + resourceKey + (query ? '?' + query : '')));
     };
 
-    const applyBulk = () => {
-        if (!bulkEnabled || !selectedIds.length || !bulkStatusOptions.includes(bulkStatus) || pending) return;
-        if (!window.confirm('Set status to ' + bulkStatus.replace(/_/g, ' ') + ' for ' + selectedIds.length + ' selected record(s) on this page?')) return;
+    // A rejected request can mean that a mutation reached the server but
+    // its response was interrupted. Never silently retry, report failure as
+    // definite, or leave old selected records ready for a second submission.
+    const writesBlocked = pending || uncertainMutation;
+    const runMutation = (operation: () => Promise<void>) => {
+        if (mutationInFlight.current || writesBlocked) return;
+        mutationInFlight.current = true;
         startTransition(async () => {
+            try {
+                await operation();
+            } catch {
+                setSelected([]);
+                setBulkStatus('');
+                setNotice(null);
+                setUncertainMutation(true);
+            } finally {
+                mutationInFlight.current = false;
+            }
+        });
+    };
+
+    const applyBulk = () => {
+        if (!bulkEnabled || !selectedIds.length || !bulkStatusOptions.includes(bulkStatus) || writesBlocked || mutationInFlight.current) return;
+        if (!window.confirm('Set status to ' + bulkStatus.replace(/_/g, ' ') + ' for ' + selectedIds.length + ' selected record(s) on this page?')) return;
+        runMutation(async () => {
             const result = await bulkStatusAction(resourceKey, { ids: selectedIds, status: bulkStatus });
             setNotice({ ok: result.ok, text: result.ok ? (result.message ?? 'Updated.') : result.error });
             if (result.ok) { setSelected([]); setBulkStatus(''); }
@@ -135,8 +158,8 @@ export function DataTable({
     };
 
     const remove = (row: Record<string, unknown>, label: string) => {
-        if (!canDelete || pending || !window.confirm(softDelete ? 'Remove ' + label + ' from active records?' : 'Permanently delete ' + label + '?')) return;
-        startTransition(async () => {
+        if (!canDelete || writesBlocked || mutationInFlight.current || !window.confirm(softDelete ? 'Remove ' + label + ' from active records?' : 'Permanently delete ' + label + '?')) return;
+        runMutation(async () => {
             const result = await deleteResourceAction(resourceKey, String(row._id));
             setNotice({ ok: result.ok, text: result.ok ? (result.message ?? 'Deleted.') : result.error });
             if (result.ok) setSelected((previous) => previous.filter((id) => id !== String(row._id)));
@@ -176,10 +199,14 @@ export function DataTable({
                 <span className="text-xs font-bold text-orange-700">{selectedIds.length} selected on this page</span>
                 <select aria-label="Bulk set status" value={bulkStatus} onChange={(event) => setBulkStatus(event.target.value)} disabled={pending}
                     className="h-11 max-w-full rounded-xl border border-orange-200 lg:h-9 bg-white px-2 text-xs"><option value="">Choose status…</option>{bulkStatusOptions.map((status) => <option key={status} value={status}>{status.replace(/_/g, ' ')}</option>)}</select>
-                <Button type="button" size="sm" className="h-11 lg:h-9" onClick={applyBulk} disabled={!bulkStatus || pending}>Apply to selected</Button>
+                <Button type="button" size="sm" className="h-11 lg:h-9" onClick={applyBulk} disabled={!bulkStatus || writesBlocked}>Apply to selected</Button>
                 <Button type="button" size="sm" variant="ghost" className="h-11 lg:h-9" onClick={() => { setSelected([]); setBulkStatus(''); }} disabled={pending}>Clear selection</Button>
             </div> : null}
 
+            {uncertainMutation ? <div role="alert" className="space-y-2 border-b border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>The last record change could not be confirmed. It may already have been saved. Reload and review the current records before making another change.</p>
+                <Button type="button" variant="outline" size="sm" onClick={() => window.location.reload()}>Reload current records</Button>
+            </div> : null}
             {notice ? <p role={notice.ok ? 'status' : 'alert'} className={cn('border-b px-3 py-2 text-xs font-semibold', notice.ok ? 'border-green/25 bg-green-50 text-green' : 'border-red-100 bg-red-50 text-red-alert')}>{notice.text}</p> : null}
 
             <p className="border-b border-line bg-page/30 px-3 py-2 text-xs text-ink-soft lg:hidden">Swipe across the table or use the arrow keys when the table is focused to see more columns and the actions on the right.</p>
@@ -189,7 +216,7 @@ export function DataTable({
                     <thead><tr className="border-b border-line bg-page/50">
                         {bulkEnabled ? <th scope="col" className="w-12 px-1 py-2 lg:p-3">
                             <label className="inline-flex h-11 w-11 cursor-pointer items-center justify-center lg:h-4 lg:w-4">
-                            <input type="checkbox" aria-label="Select all records on this page" checked={allSelected} disabled={!rowIds.length || pending}
+                            <input type="checkbox" aria-label="Select all records on this page" checked={allSelected} disabled={!rowIds.length || writesBlocked}
                                 ref={(node) => { if (node) node.indeterminate = selectedIds.length > 0 && !allSelected; }}
                                 onChange={(event) => setSelected(event.target.checked ? rowIds : [])} className="h-4 w-4 accent-orange" />
                             </label>
@@ -223,7 +250,7 @@ export function DataTable({
                             const pinned = isHistoricalRanking(row);
                             const rowEditable = canUpdate && !closed;
                             return <tr key={id} className={cn('border-b border-line/70 last:border-0 hover:bg-page/50', checked && 'bg-orange-50/40')}>
-                                {bulkEnabled ? <td className="px-1 py-2 lg:p-3"><label className="inline-flex h-11 w-11 cursor-pointer items-center justify-center lg:h-4 lg:w-4"><input type="checkbox" aria-label={'Select ' + label} checked={checked} disabled={pending || closed || pinned}
+                                {bulkEnabled ? <td className="px-1 py-2 lg:p-3"><label className="inline-flex h-11 w-11 cursor-pointer items-center justify-center lg:h-4 lg:w-4"><input type="checkbox" aria-label={'Select ' + label} checked={checked} disabled={writesBlocked || closed || pinned}
                                     onChange={(event) => setSelected((previous) => event.target.checked ? [...new Set([...previous.filter((key) => rowIds.includes(key)), id])] : previous.filter((key) => key !== id))}
                                     className="h-4 w-4 accent-orange" /></label></td> : null}
                                 {columns.map((column) => <td key={column.name} className="max-w-[250px] break-words px-3 py-3">{renderCell(column, row)}</td>)}
@@ -236,7 +263,7 @@ export function DataTable({
                                         </Link>
                                         {closed ? <Badge tone="red">Self-closed</Badge> : null}
                                         {pinned ? <Badge tone="neutral">Source-pinned</Badge> : null}
-                                        {canDelete && !closed && !pinned ? <button type="button" aria-label={'Delete ' + label} title={'Delete ' + label} disabled={pending} onClick={() => remove(row, label)}
+                                        {canDelete && !closed && !pinned ? <button type="button" aria-label={'Delete ' + label} title={'Delete ' + label} disabled={writesBlocked} onClick={() => remove(row, label)}
                                             className="inline-flex h-11 w-11 items-center justify-center rounded-lg lg:h-9 lg:w-9 border border-line text-ink-soft hover:border-red-alert/40 hover:text-red-alert disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-red-alert">
                                             <Trash2 className="h-4 w-4" aria-hidden />
                                         </button> : null}
