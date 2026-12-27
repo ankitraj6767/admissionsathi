@@ -1,0 +1,17 @@
+# IIT JAM 2026 official opening and closing AIR evidence
+Reviewed 28 December 2026 (India). No candidate details are present or retained; the downloaded public sources are aggregate rank endpoints and official programme metadata only.
+
+## Direct issuers and pins
+- IIT Bombay, organizing institute JAM 2026: [rank viewer](https://jam2026.iitb.ac.in/ocRank.html). The page explicitly sets `csvURL` to [rankv2.csv](https://jam2026.iitb.ac.in/files/rankv2.csv), SHA-256 `fbe453d8a0c842fac2b8861183d490e4c1f6fd1045bfd5989f0f24215fb9cc07`. Header columns Round, Institute, Course ID, Paper Code and ten exact printed category opening/closing pairs; CSV physical lines 2–697 (no embedded row breaks). No half-missing, invalid or reversed numeric endpoint pairs.
+- [MEQ viewer](https://jam2026.iitb.ac.in/admMeq.html) fetches [MEQ26.xlsx](https://jam2026.iitb.ac.in/files/MEQ26.xlsx); SHA-256 `da86cf58805d4c187651e49f940bb2863b5ccec3a427280d334ea03624dc2065`. Sheet1 rows 2–117 contain all 116 exact institute/4-digit course code/2-letter paper code keys; exact three-field join (116/116 with zero unmatched). Course title includes printed course code and any footnote markers. No inferred mappings. No MEQ requirements copied or interpreted, see official viewer and brochure.
+- [Official admission brochure](https://jam2026.iitb.ac.in/files/JAM2026_Admission_Brochure.pdf), SHA-256 `da8ef8d74ee74c606d96a7d58421fb08e8dafbf089d4bfe5a141ba8dfb5135b2`. Official [about page](https://jam2026.iitb.ac.in/About.html) explicitly describes AIR per test paper and admission subject to reservation, seat availability and eligibility. Source table category labels retained exactly; no conflation with category rank, CCMN ranks or other years.
+
+## Denominators and limitations
+696 unique records (116 per literal Round 1–6) across 23 institutes and 101 distinct course IDs, seven paper codes. Each source row has ten endpoint pairs; 3527 reported numeric pairs, 3433 paired hyphens (not reported), zero half missing/reversed pairs. Numeric pairs by round: R1 587, each R2–6 588. SC-PwD and ST-PwD cells are all hyphens in this snapshot; no missing data converted to zero. Some programmes accept multiple papers; never merge their AIRs. CSV Round 6 exists even though the [official homepage](https://jam2026.iitb.ac.in/Start.html) refers to additional/final allocation in July; do not map literal round labels to dates or name any final round. No prediction, guarantee, probability, current seat vacancy or category rank conversion.
+
+## Reproduction
+With the exact pinned downloaded files and Python openpyxl installed, run:
+```
+python scripts/build-iit-jam-historical-ranks.py rankv2.csv MEQ26.xlsx data/verified/iit-jam-2026-opening-closing-ranks.json
+```
+Manifest SHA-256 `a0e6777d2d62957203684a046c5525b9e13d48ac452918fd04d7bf6a6b53a978`. Rebuild asserts source hashes, literal headers, complete exact joins, all scope/round pairs unique and numeric pair denominator. Runtime pins generated facts digest and schema; any modified fact fails validation. Full manifest server-only. Route loads only selected public paper/round (largest paper 35 rows) and renders at most 24 evidence cards per local page. Category and optional historical AIR remain browser state; no named form, URL, persistence or network submission. Numeric comparisons merely describe ordering relative to two published endpoints with explicit same-paper/year AIR confirmation. Nothing in the tool establishes personal admission eligibility.

@@ -1,3 +1,4 @@
+import { ClatHistoricalCourseCoverage } from '@/components/courses/clat-historical-course-coverage';
 import { NcahpCourseAdvisory } from '@/components/courses/ncahp-course-advisory';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
@@ -150,6 +151,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
 
                         <DuHistoricalProgrammeCoverage course={course} />
                         <JosaaHistoricalCourseCoverage course={course} />
+                        <ClatHistoricalCourseCoverage course={course} />
                         <SectionCard title="Recorded course fee range" icon="IndianRupee" description="Indicative catalogue amounts, not a current institutional fee quote. Verify the applicable academic cycle, fee basis and category.">
                             <GuideFacts
                                 items={[

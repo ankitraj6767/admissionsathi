@@ -1,3 +1,4 @@
+import { UgcRegistryProgrammeCandidates } from '@/components/colleges/ugc-registry-programme-candidates';
 import { UniversityHyderabadRegistryProgrammeReview } from '@/components/colleges/university-hyderabad-programme-review';
 import { notFound } from 'next/navigation';
 import { ArrowUpRight, ChevronLeft, ShieldCheck } from 'lucide-react';
@@ -91,6 +92,7 @@ export default async function SourceInstitutionPage(props:Props) {
                 </div>
             </section>
             <UniversityHyderabadRegistryProgrammeReview row={row} retrievedOn={UGC_REGISTRY_SOURCE.retrievedOn} />
+            <UgcRegistryProgrammeCandidates row={row} retrievedOn={UGC_REGISTRY_SOURCE.retrievedOn} />
             <section className="min-w-0 rounded-panel border border-line bg-navy-50 p-4 sm:p-6" aria-labelledby="coverage-title">
                 <h2 id="coverage-title" className="text-xl font-extrabold text-navy-900">Evidence not included in this source record</h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink">The listing does not supply the following detail. This does not establish that these programmes, services or opportunities are absent at the institution. Check the relevant official sources or admissions office.</p>

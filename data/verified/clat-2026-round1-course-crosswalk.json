@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "state": "exact-reviewed-course-to-historical-clat-source-only-not-live-relations",
+  "reviewedOn": "2026-12-28",
+  "cycle": "2026–27",
+  "round": "First Provisional Allotment List",
+  "sources": [
+    {
+      "id": "directory",
+      "url": "https://clat2026.consortiumofnlus.ac.in/clat-2026/participating_universities.html",
+      "sha256": "9f03dbc6520cd2308646d12aaa16c89a9e34947342432b49141985e3f4c9ce3d",
+      "pdfPages": null,
+      "scope": "CLAT 2026 official participating university brochure directory"
+    },
+    {
+      "id": "first-list",
+      "url": "https://clat2026.consortiumofnlus.ac.in/clat-2026/first-list.html",
+      "sha256": "a99d5794ffbe324ae4aa4952be6bd5f19ad16eb6d954c65bf5c64ab6885e8ee5",
+      "pdfPages": null,
+      "scope": "CLAT 2026 First Provisional Allotment List source index; no raw candidate lists accessed"
+    },
+    {
+      "id": "nlsiu",
+      "url": "https://clat2026.consortiumofnlus.ac.in/clat-2026/nlus/brochure/NLSIU.pdf",
+      "sha256": "72da66e03793729e1de152533c7b59be27566b8d720e30012a7d024a67af0d6e",
+      "pdfPages": 15,
+      "scope": "NLSIU CLAT 2026–27 programme brochure"
+    },
+    {
+      "id": "nalsar",
+      "url": "https://clat2026.consortiumofnlus.ac.in/clat-2026/nlus/brochure/NALSAR.pdf",
+      "sha256": "2a46bf6bb94d5a191347a9714df39240bcbb25f614fa85222930ca2ef5817c0f",
+      "pdfPages": 15,
+      "scope": "NALSAR CLAT 2026 programme brochure"
+    },
+    {
+      "id": "wbnujs",
+      "url": "https://clat2026.consortiumofnlus.ac.in/clat-2026/nlus/brochure/WBNUJS.pdf",
+      "sha256": "e0296010644f3e595b7d1324b5346abea1693883186ad565bcf9da31d1fc0d17",
+      "pdfPages": 13,
+      "scope": "WBNUJS CLAT 2026 programme brochure"
+    },
+    {
+      "id": "nalsar-ibl",
+      "url": "https://nalsar.ac.in/wp-content/uploads/2026/05/LLM-IBL-Admission-Notification-2026-13-May-2026.pdf",
+      "sha256": "3a7726ec7a3c5170ef81143c373a552f88fb16b2ed3344acefccb08baa5fdc96",
+      "pdfPages": 8,
+      "scope": "2026 separate two-year IBL LL.M. entrance notification; not CLAT-PG scope"
+    },
+    {
+      "id": "wbnujs-notice",
+      "url": "https://www.nujs.edu/wp-content/uploads/2026/07/admission-notice-against-vacant-seat.pdf",
+      "sha256": "415c39e789ea79151d57d63f876f0869f35bb4979ee3447c1eed8eabb0bc4795",
+      "pdfPages": 3,
+      "scope": "20 July 2026 university historical same-cycle notice, title/cycle proof only, not current vacancy or Round I rank evidence"
+    }
+  ],
+  "canonicalEntries": [
+    {
+      "identity": {
+        "slug": "ba-llb",
+        "name": "BA LLB (Hons)",
+        "categoryName": "Law",
+        "level": "Integrated",
+        "durationMonths": 60
+      },
+      "identityProof": [
+        "src/db/seeds/data/course.data.ts",
+        "scripts/import-verified-programmes.mjs",
+        "data/verified/programmes-2-mapping.json"
+      ],
+      "historicalScopes": [
+        {
+          "scope": "UG",
+          "institution": {
+            "sourceId": "IR-L-U-0238",
+            "name": "National Law School of India University",
+            "city": "Bengaluru",
+            "state": "Karnataka",
+            "officialWebsite": "https://www.nls.ac.in/"
+          },
+          "reviewedProgramme": {
+            "sourceManifest": "programmes-1.json",
+            "title": "B.A., LL.B. (Hons.)",
+            "level": "Undergraduate",
+            "durationMonths": 60,
+            "programmeSourceUrl": "https://www.nls.ac.in/programme/ba-llb-hons/",
+            "admissionsUrl": "https://www.nls.ac.in/admissions/",
+            "retrievedOn": "2026-12-25",
+            "admissionRoute": "CLAT"
+          },
+          "cycleIdentityEvidence": [
+            {
+              "sourceId": "nlsiu",
+              "pages": [
+                1,
+                2,
+                6
+              ]
+            }
+          ],
+          "cycleScopeNote": "The 2026–27 CLAT brochure expressly identifies the five-year integrated B.A., LL.B. (Hons.) as the CLAT UG award; do not transfer to any three-year LL.B. or standalone BA.",
+          "allocationEvidence": {
+            "sourceManifest": "clat-2026-ug-round1-cutoffs.json",
+            "entryId": 1,
+            "literalLabel": "National Law School of India University (NLSIU), Bengaluru",
+            "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/UG-NationalLawSchoolofIndiaUniversityNLSIUBengaluru-2026.pdf",
+            "sourceSha256": "651c79f85531a796545e74d3d834175b5506cc7fb0d7325ffff00460a04c3035",
+            "sourcePages": [
+              10
+            ],
+            "reservationRows": 13,
+            "numericAirValues": 12
+          }
+        },
+        {
+          "scope": "UG",
+          "institution": {
+            "sourceId": "IR-L-N-18",
+            "name": "Nalsar University of Law",
+            "city": "Hyderabad",
+            "state": "Telangana",
+            "officialWebsite": "https://nalsar.ac.in/"
+          },
+          "reviewedProgramme": {
+            "sourceManifest": "programmes-2.json",
+            "title": "B.A., LL.B. (Hons.)",
+            "level": "Undergraduate",
+            "durationMonths": 60,
+            "programmeSourceUrl": "https://nalsar.ac.in/programmes/undergraduate-study-in-law/",
+            "admissionsUrl": "https://nalsar.ac.in/programmes/undergraduate-study-in-law/",
+            "retrievedOn": "2026-12-25",
+            "admissionRoute": "CLAT"
+          },
+          "cycleIdentityEvidence": [
+            {
+              "sourceId": "nalsar",
+              "pages": [
+                3,
+                10
+              ]
+            }
+          ],
+          "cycleScopeNote": "The 2026 CLAT brochure identifies the five-year integrated B.A., LL.B. (Hons.) and CLAT 2026 route. Other NALSAR programmes are not included.",
+          "allocationEvidence": {
+            "sourceManifest": "clat-2026-ug-round1-cutoffs.json",
+            "entryId": 2,
+            "literalLabel": "NALSAR University of Law (NALSAR), Hyderabad",
+            "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/UG-NALSARUniversityofLawNALSARHyderabad-2026.pdf",
+            "sourceSha256": "bcac7cdbea9674c0e6c8d146d3da6433659870a3e3e8493c0f352bbd285a0594",
+            "sourcePages": [
+              5
+            ],
+            "reservationRows": 17,
+            "numericAirValues": 16
+          }
+        }
+      ]
+    },
+    {
+      "identity": {
+        "slug": "llm",
+        "name": "LLM",
+        "categoryName": "Law",
+        "level": "Postgraduate",
+        "durationMonths": 12
+      },
+      "identityProof": [
+        "src/db/seeds/data/course.data.ts",
+        "scripts/import-verified-programmes.mjs",
+        "data/verified/programmes-2-mapping.json"
+      ],
+      "historicalScopes": [
+        {
+          "scope": "PG",
+          "institution": {
+            "sourceId": "IR-L-U-0238",
+            "name": "National Law School of India University",
+            "city": "Bengaluru",
+            "state": "Karnataka",
+            "officialWebsite": "https://www.nls.ac.in/"
+          },
+          "reviewedProgramme": {
+            "sourceManifest": "programmes-1.json",
+            "title": "LL.M. (Master of Laws)",
+            "level": "Postgraduate",
+            "durationMonths": 12,
+            "programmeSourceUrl": "https://www.nls.ac.in/programme/llm/",
+            "admissionsUrl": "https://www.nls.ac.in/admissions/",
+            "retrievedOn": "2026-12-25",
+            "admissionRoute": "CLAT"
+          },
+          "cycleIdentityEvidence": [
+            {
+              "sourceId": "nlsiu",
+              "pages": [
+                1,
+                3,
+                12
+              ]
+            }
+          ],
+          "cycleScopeNote": "2026–27 CLAT brochure specifies the one-year LL.M. programme; the allocation row is not a specialization-level result.",
+          "allocationEvidence": {
+            "sourceManifest": "clat-2026-pg-round1-cutoffs.json",
+            "entryId": 1,
+            "literalLabel": "National Law School of India University (NLSIU), Bengaluru",
+            "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-NationalLawSchoolofIndiaUniversityNLSIUBengaluru-2026.pdf",
+            "sourceSha256": "5222a29319a296f98f257b6f8ac1147c9fbcf14651925c00cf3d162d21af7596",
+            "sourcePages": [
+              5
+            ],
+            "reservationRows": 12,
+            "numericAirValues": 11
+          }
+        },
+        {
+          "scope": "PG",
+          "institution": {
+            "sourceId": "IR-L-N-18",
+            "name": "Nalsar University of Law",
+            "city": "Hyderabad",
+            "state": "Telangana",
+            "officialWebsite": "https://nalsar.ac.in/"
+          },
+          "reviewedProgramme": {
+            "sourceManifest": "programmes-2.json",
+            "title": "LL.M. (Master of Laws)",
+            "level": "Postgraduate",
+            "durationMonths": 12,
+            "programmeSourceUrl": "https://nalsar.ac.in/programmes/postgraduate-study-in-law/",
+            "admissionsUrl": "https://nalsar.ac.in/programmes/postgraduate-study-in-law/",
+            "retrievedOn": "2026-12-25",
+            "admissionRoute": "CLAT"
+          },
+          "cycleIdentityEvidence": [
+            {
+              "sourceId": "nalsar",
+              "pages": [
+                6,
+                10,
+                11
+              ]
+            },
+            {
+              "sourceId": "nalsar-ibl",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "cycleScopeNote": "CLAT 2026 brochure one-year LL.M.; the separately named two-year Insolvency and Bankruptcy Laws award has its own 2026 entrance notification and is excluded.",
+          "allocationEvidence": {
+            "sourceManifest": "clat-2026-pg-round1-cutoffs.json",
+            "entryId": 2,
+            "literalLabel": "NALSAR University of Law (NALSAR), Hyderabad",
+            "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-NALSARUniversityofLawNALSARHyderabad-2026.pdf",
+            "sourceSha256": "2c522faf23c0eac92a4e5557b2511b04907ebd317919983862c20dab64a7f169",
+            "sourcePages": [
+              3
+            ],
+            "reservationRows": 16,
+            "numericAirValues": 15
+          }
+        },
+        {
+          "scope": "PG",
+          "institution": {
+            "sourceId": "IR-L-U-0585",
+            "name": "The West Bengal National University of Juridical Sciences",
+            "city": "Kolkata",
+            "state": "West Bengal",
+            "officialWebsite": "https://www.nujs.edu/"
+          },
+          "reviewedProgramme": {
+            "sourceManifest": "programmes-2.json",
+            "title": "LL.M. (Master of Laws)",
+            "level": "Postgraduate",
+            "durationMonths": 12,
+            "programmeSourceUrl": "https://www.nujs.edu/home/academics/post-graduate-programme1-year-ll-m/",
+            "admissionsUrl": "https://www.nujs.edu/home/admissions/post-graduate-programme1-year-ll-m/",
+            "retrievedOn": "2026-12-25",
+            "admissionRoute": "CLAT"
+          },
+          "cycleIdentityEvidence": [
+            {
+              "sourceId": "wbnujs",
+              "pages": [
+                10,
+                11
+              ]
+            },
+            {
+              "sourceId": "wbnujs-notice",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "cycleScopeNote": "2026 CLAT brochure lists LL.M. as an overall programme and the same-cycle 20 July 2026 issuer notice explicitly names LL.M. (One Year) under CLAT 2026 merit. July notice used for title/route only, never Round I cutoffs, current seats or eligibility. No specialization-specific rank inference.",
+          "allocationEvidence": {
+            "sourceManifest": "clat-2026-pg-round1-cutoffs.json",
+            "entryId": 4,
+            "literalLabel": "The West Bengal National University of Juridical Sciences (WBNUJS), Kolkata",
+            "sourceUrl": "https://s3.ap-south-1.amazonaws.com/files2026.consortiumofnlus.ac.in/list1/PG-TheWestBengalNationalUniversityofJuridicalSciencesWBNUJSKolkata-2026.pdf",
+            "sourceSha256": "5519e0bdd21ad3e62c07062b0a8d4c40d1b60b81be4c5a05d89999367cd03f19",
+            "sourcePages": [
+              4
+            ],
+            "reservationRows": 10,
+            "numericAirValues": 10
+          }
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "scope": "UG",
+      "entryId": 5,
+      "sourceLabel": "The West Bengal National University of Juridical Sciences (WBNUJS), Kolkata",
+      "reason": "Undifferentiated institution label alongside distinctly named B.Sc. LL.B. row. Without explicit source label proof, do not infer this is BA LL.B."
+    },
+    {
+      "scope": "UG",
+      "entryId": 6,
+      "sourceLabel": "The West Bengal National University of Juridical Sciences (WBNUJS), Kolkata - BSc. LLB. (Hons.) [Criminology and Forensic]",
+      "reason": "B.Sc. LL.B. (Hons.) [Criminology and Forensic] is a distinct qualification and not BA LL.B."
+    }
+  ],
+  "limitations": [
+    "Published reservation rows and literal numerical AIR cells are historical aggregate evidence, not seats currently available, cutoff prediction, eligible categories or admission chance.",
+    "Programme source filters select exact institution programme scope only. Do not prefill reservation, type, applicant rank or category list. No live Course/CollegeCourse/Exam association or current admissions inferred.",
+    "No raw candidate allotment PDFs were accessed or ingested; use existing reviewed aggregate manifests and official index link labels."
+  ]
+}

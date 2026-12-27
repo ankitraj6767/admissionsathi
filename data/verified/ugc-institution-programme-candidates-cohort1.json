@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "status": "source-only-candidates-not-imported",
+  "scope": "UGC registry rows exact source ID, snapshot hash, institution website/location and selected issuer-announced 2026–27 / 2027–28 programmes. Not canonical colleges, active programme mappings, ranking or admissions guarantee.",
+  "checkedExistingIdentityFiles": [
+    "official-institution-identities-4.json",
+    "official-institution-identities-5.json",
+    "official-institution-identities-6.json",
+    "official-nongovernment-institution-identities-1.json",
+    "official-institution-identities-3.json",
+    "official-institution-identities-2.json",
+    "official-institution-identities-1.json",
+    "nirf-2025-cohort-3.json",
+    "nirf-2025-cohort-5.json",
+    "nirf-2025-cohort-2.json",
+    "nirf-2025-cohort.json",
+    "nirf-2025-cohort-4.json"
+  ],
+  "notes": [
+    "Names/aliases and exact same normalized registry/issuer website hosts checked against reviewed institution manifests; no live database access.",
+    "Historical notices do not establish current admissions. Dates and programme availability are source scope only. No inferred fee, ranking, recognition, placement, seat or canonical relationship.",
+    "Literal public IDs on Bharathidasan programme pages and Assam Skill University notice are evidence links only, not a permission change in any existing strict URL parser.",
+    "Do not treat UGC registry ID as MongoDB identity. No full catalogue completeness claim."
+  ],
+  "institutions": [
+    {
+      "candidateId": "ugc-university-378",
+      "registryRowId": "378",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-07.json",
+      "registryFileSha256": "c8332312b837a79d0ec7ea8ad19ca5576d4c32ac6d680981596d0d6bf1e50d17",
+      "registryRawRow": [
+        "378",
+        "Shivaji University",
+        "Vidyanagar KolhapurKolhapur - 416 004.",
+        "416004",
+        "Maharashtra",
+        "2(f) & 12B",
+        "State",
+        "http://www.unishivaji.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Shivaji University",
+      "city": "Kolhapur",
+      "state": "Maharashtra",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.unishivaji.ac.in/",
+      "locationSource": "https://www.unishivaji.ac.in/administration/Contact",
+      "locationNote": "University administrative address at Vidyanagar; do not count affiliated colleges as the university.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Sc.-M.Sc. Nanoscience and Technology",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.unishivaji.ac.in/mscadmission/PG-Admission-2026-27",
+          "scope": "School of Nanoscience and Technology, university campus; integrated route.",
+          "admissionRouteNote": "School describes entrance examination and 10+2 marks as each contributing half to admission assessment.",
+          "additionalSources": [
+            "https://www.unishivaji.ac.in/dptsnt/admissions"
+          ]
+        },
+        {
+          "title": "M.Sc. Nanoscience and Technology",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.unishivaji.ac.in/mscadmission/PG-Admission-2026-27",
+          "scope": "School of Nanoscience and Technology; distinct postgraduate qualification, no integrated-route policy inferred."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-387",
+      "registryRowId": "387",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-09.json",
+      "registryFileSha256": "d267cf65affdfc58eed9e33f049e1c9ebea445327e0d955ca2b006ed411578b7",
+      "registryRawRow": [
+        "387",
+        "Veer Narmad South Gujarat University",
+        "Udhna-Magdalla Road, Surat",
+        "395007",
+        "Gujarat",
+        "2(f) & 12B",
+        "State",
+        "http://www.vnsgu.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Veer Narmad South Gujarat University",
+      "city": "Surat",
+      "state": "Gujarat",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.vnsgu.ac.in/",
+      "locationSource": "https://www.vnsgu.ac.in/",
+      "locationNote": "Udhna Magdalla Road, Surat 395007. University department only.",
+      "aliases": [
+        "VNSGU"
+      ],
+      "programmes": [
+        {
+          "title": "M.Sc. (Statistics)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.vnsgu.ac.in/uploads/assetlinks/a8a13a28-639a-49ef-a8ab-baaf3722fa6d.pdf#page=1",
+          "scope": "Department of Statistics, Surat; second entrance sitting in June 2026. Historical admission notice, not a 2027 opening.",
+          "admissionRouteNote": "Conditional alternative route for graduates without specified statistics/data-related qualifying subjects, provided seats remain after eligibility-based admission.",
+          "additionalSources": [
+            "https://www.vnsgu.ac.in/department/ZWKicMD6RwsaNk6kbiny9w"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-209",
+      "registryRowId": "209",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "209",
+        "Bharathidasan University",
+        "Palkalaiperur,Tiruchirappalli",
+        "620024",
+        "Tamil Nadu",
+        "2(f) & 12B",
+        "State",
+        "https://www.bdu.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Bharathidasan University",
+      "city": "Tiruchirappalli",
+      "state": "Tamil Nadu",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.bdu.ac.in/",
+      "locationSource": "https://www.bdu.ac.in/academics/programmes-offered.php",
+      "locationNote": "2026–27 university departments listing and programme-specific main-campus address (Palkalaiperur). Identified university, not affiliated college.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "M.Sc. Bioinformatics (5 Year - Integrated)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://oms.bdu.ac.in/admissions/program-info.php?prog_id=59",
+          "scope": "Palkalaiperur main campus; regular university department programme.",
+          "durationLabel": "5 years"
+        },
+        {
+          "title": "M.Sc. Life Sciences (5 Year - Integrated)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://oms.bdu.ac.in/admissions/program-info.php?prog_id=61",
+          "scope": "Palkalaiperur main campus; regular university department programme.",
+          "durationLabel": "5 years"
+        },
+        {
+          "title": "M.Sc. Computer Science",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://oms.bdu.ac.in/admissions/program-info.php?prog_id=66",
+          "scope": "Khajamalai campus, university department, distinct from main campus.",
+          "durationLabel": "2 years"
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-854",
+      "registryRowId": "854",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "854",
+        "Gangadhar Meher University",
+        "Amruta Vihar, Sambalpur",
+        "768004",
+        "Odisha",
+        "2(f) & 12B",
+        "State",
+        "http://www.gmuniversity.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Gangadhar Meher University",
+      "city": "Sambalpur",
+      "state": "Odisha",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.gmuniversity.ac.in/",
+      "locationSource": "https://www.gmuniversity.ac.in/departments/mba/programs.html",
+      "locationNote": "Issuer address Amruta Vihar, Sambalpur 768004.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "MBA",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.gmuniversity.ac.in/images/documents/doc_1781865301.pdf#page=1",
+          "scope": "Notice subject to vacant seats following ordinary routes.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "OJEE; remaining vacant seats may permit direct university application based on listed exam scorecards and degree aggregate."
+        },
+        {
+          "title": "MBA-FM (Financial Management)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.gmuniversity.ac.in/images/documents/doc_1781865301.pdf#page=1",
+          "scope": "Conditional vacancy notice only, no inference that seats remained.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "CPET; listed alternate scorecards or possible university-administered entrance after CPET applicants exhausted, subject to time constraints."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-127",
+      "registryRowId": "127",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-08.json",
+      "registryFileSha256": "a01a6684e1291568042198fac0b2923647feb25ff8eb89786f73b79557dd1bf7",
+      "registryRawRow": [
+        "127",
+        "The LNM Institute of Information Technology",
+        "Gram-Rupa ki Nangal, Post-Sumel, District:-Jaipur",
+        "302031",
+        "Rajasthan",
+        "Section-III",
+        "Deemed to be Universities",
+        "http://www.lnmiit.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "The LNM Institute of Information Technology",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://lnmiit.ac.in/",
+      "locationSource": "https://lnmiit.ac.in/contact-us/",
+      "locationNote": "Rupa ki Nangal, Post-Sumel, Via Jamdoli, Jaipur 302031. UGC deemed classification is not inferred ownership.",
+      "aliases": [
+        "LNMIIT"
+      ],
+      "programmes": [
+        {
+          "title": "M.Tech. in Electronics and Communication Engineering",
+          "academicCycle": "Winter 2026",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/pg-engineering/",
+          "scope": "Winter 2026 ECE-specific admission; application closing date was November 30, 2026, not current open status.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "GATE relevant discipline, qualifying B.E./B.Tech. CGPA >=8, or CUET-PG 2026 MTQP05 paths with stated merit/eligibility/seat conditions; remaining applicants institute written test.",
+          "additionalSources": [
+            "https://lnmiit.ac.in/department/ece/programs/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-549",
+      "registryRowId": "549",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-06.json",
+      "registryFileSha256": "d998a31540e0fb510fa393a8f7df56b9da9d303f7b244d30d99f91c845cbb009",
+      "registryRawRow": [
+        "549",
+        "Navrachana University",
+        "Vasna Bhayli Road, Vadodara -391 410 Gujarat, IndiaVadodaraGujarat",
+        "391410",
+        "Gujarat",
+        "2(f)",
+        "Private",
+        "https://www.nuv.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Navrachana University",
+      "city": "Vadodara",
+      "state": "Gujarat",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://nuv.ac.in/",
+      "locationSource": "https://nuv.ac.in/contact-us/",
+      "locationNote": "Vasna-Bhayli Road, Vadodara 391410.",
+      "aliases": [
+        "NUV"
+      ],
+      "programmes": [
+        {
+          "title": "BBA (Hons) in Business Analytics",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://nuv.ac.in/e-brochure/bba-business-analytics/",
+          "scope": "Published 2027–28 enquiry and programme details; actual availability not guaranteed.",
+          "admissionRouteNote": "BBA-NUVET and other stated selection requirements."
+        },
+        {
+          "title": "BBA Honours",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://nuv.ac.in/e-brochure/bba-hons/",
+          "scope": "Published programme brochure; distinct general business route from Business Analytics.",
+          "durationLabel": "4 years"
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1041",
+      "registryRowId": "1041",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "1041",
+        "Bengaluru Dr. B. R. Ambedkar School of Economics University",
+        "JNANABHARTI MAIN ROAD, NAGARABHAVI BENGALURUNagarabhavi P.O, Bengaluru",
+        "560072",
+        "Karnataka",
+        "2(f)",
+        "State",
+        "https://base.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Dr. B. R. Ambedkar School of Economics University, Bengaluru",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://base.ac.in/",
+      "locationSource": "https://base.ac.in/contact-details/",
+      "locationNote": "Issuer campus at Jnana Bharathi Main Road, Nagarbhavi, Bengaluru 560072. Registry name begins Bengaluru; exact campus and host agree.",
+      "aliases": [
+        "BASE University",
+        "Bengaluru Dr. B. R. Ambedkar School of Economics University"
+      ],
+      "programmes": [
+        {
+          "title": "M.Sc. Financial Economics",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://base.ac.in/pg-admission-2027-28/",
+          "scope": "Programme notice; university-specific application is to be announced separately.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "CUET PG 2027-28 COQP10",
+          "additionalSources": [
+            "https://base.ac.in/admission-procedure/"
+          ]
+        },
+        {
+          "title": "M.Sc. Data Analytics",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://base.ac.in/pg-admission-2027-28/",
+          "scope": "Programme notice; university-specific application is to be announced separately.",
+          "durationLabel": "2 years",
+          "admissionRouteNote": "CUET PG 2027-28 MTQP04",
+          "additionalSources": [
+            "https://base.ac.in/admission-procedure/"
+          ]
+        },
+        {
+          "title": "M.Sc. Public Policy",
+          "academicCycle": "2027-28",
+          "sourceUrl": "https://base.ac.in/pg-admission-2027-28/",
+          "scope": "Programme-specific 2027–28 PG notice; broader admissions overview does not yet list this degree, so duration/seat count withheld.",
+          "admissionRouteNote": "CUET PG 2027-28 COQP12"
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-1319",
+      "registryRowId": "1319",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-01.json",
+      "registryFileSha256": "dabce6ba9748c9da84476117ba424cfe2c20885fa0a306a29abeb2594506509d",
+      "registryRawRow": [
+        "1319",
+        "Assam Skill University",
+        "Mangaldoi, Dist. Darrang",
+        "784125",
+        "Assam",
+        "2(f)",
+        "State",
+        "https://asu.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Assam Skill University",
+      "city": "Mangaldai",
+      "state": "Assam",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://asu.ac.in/",
+      "locationSource": "https://www.asu.ac.in/index_news_details.php?p=0543",
+      "locationNote": "Issuer distinguishes permanent university campus Bidyanagar, Mangaldai, Darrang 784125 from interim Guwahati campus and city office. Notice instructs reporting at Mangaldai; do not count offices as institutions.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Bachelor of Business Administration",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.asu.ac.in/index_news_details.php?p=0543",
+          "scope": "August 2026 spot admission notice, not present availability.",
+          "admissionRouteNote": "Written examination followed by PI/viva in notified spot round."
+        },
+        {
+          "title": "Master of Business Administration",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.asu.ac.in/index_news_details.php?p=0543",
+          "scope": "August 2026 spot admission notice, not present availability.",
+          "admissionRouteNote": "Written examination followed by PI/viva in notified spot round."
+        },
+        {
+          "title": "Master of Tourism and Travel Management",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.asu.ac.in/index_news_details.php?p=0543",
+          "scope": "August 2026 spot admission notice; department assessment described broadly, no precise test basis inferred."
+        },
+        {
+          "title": "Five Years Integrated Programme in Travel and Tourism",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.asu.ac.in/index_news_details.php?p=0543",
+          "scope": "August 2026 spot admission notice.",
+          "durationLabel": "5 years"
+        }
+      ]
+    }
+  ]
+}

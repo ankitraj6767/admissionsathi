@@ -66,3 +66,39 @@ describe('UGC detail route renders one on-demand source reference',()=>{
         expect(container.innerHTML.length).toBeLessThan(250000);
     });
 });
+
+describe('exact supplemental issuer evidence for UGC registry university candidates',()=>{
+    it('renders only the selected institution scope on each of eight exact detail routes',async()=>{
+        const expected=[['378',2],['387',1],['209',3],['854',2],['127',1],['549',2],['1041',3],['1319',4]] as const;
+        for(const [id,count] of expected){
+            const props={params:Promise.resolve({kind:'university',sourceId:'ugc-university-'+id})};
+            const {container}=render(await SourceInstitutionPage(props));
+            const section=container.querySelector('#reviewed-university-programme-references') as HTMLElement;
+            expect(section).toBeInTheDocument();expect(section.querySelectorAll('details')).toHaveLength(count);
+            expect(within(section).getByText(/not a complete course catalogue or a published Admissionsathi college profile/)).toBeInTheDocument();
+            expect(within(section).getByText(/No live course links, admission guarantee/)).toBeInTheDocument();
+            expect(section.querySelector('a[href^="/colleges/"],a[href^="/courses/"],a[href^="/exams/"]')).toBeNull();
+            for(const link of section.querySelectorAll('a')){
+                expect(link.href.startsWith('https://')).toBe(true);
+                expect(link).toHaveAttribute('rel','noopener noreferrer');
+                expect(link).toHaveAttribute('target','_blank');
+            }
+            expect((await generateMetadata(props)).robots).toMatchObject({index:false,follow:true});
+            expect(container.innerHTML.length).toBeLessThan(45000);
+            if(id==='209') expect(section.querySelector('a[href="https://oms.bdu.ac.in/admissions/program-info.php?prog_id=59"]')).toBeInTheDocument();
+            if(id==='1319') expect(section.querySelector('a[href="https://www.asu.ac.in/index_news_details.php?p=0543"]')).toBeInTheDocument();
+            cleanup();
+        }
+    });
+    it('links exact bounded candidate card only, leaves UoH existing reference unchanged and no programme panel on unrelated rows',async()=>{
+        render(await CataloguePage({searchParams:Promise.resolve({kind:'university',q:'Shivaji University'})}));
+        expect(screen.getByRole('link',{name:'2 reviewed programme references'})).toHaveAttribute('href','/official-institution-catalogue/university/ugc-university-378#reviewed-university-programme-references');
+        cleanup();
+        render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-4'})}));
+        expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
+        expect(screen.getByRole('heading',{name:'University of Hyderabad · 2026–27 programme references'})).toBeInTheDocument();
+        cleanup();
+        render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-1'})}));
+        expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
+    });
+});

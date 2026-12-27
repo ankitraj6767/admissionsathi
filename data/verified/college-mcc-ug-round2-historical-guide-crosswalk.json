@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "mode": "REVIEWED_SOURCE_ONLY_EXACT_COLLEGE_GUIDES",
+  "year": 2026,
+  "round": 2,
+  "source": "https://mcc.nic.in/document/final-result-ug-round-2-counselling-2026-dated-12-09-2026/",
+  "sourceSha256": "a9fdcde1ca6497f50c56d78601a19709aaf005b53ceec4d930279aa1de97eece",
+  "round1CrosswalkBytesSha256": "7929c973c52dc9f3de5d282f25ca68bc8dd72a9e481998ce3f53ccd63edc5851",
+  "round2ManifestBytesSha256": "7210fce193bd69892fe9e879187f7f5f92ca73ea42aafa6fc732c6bb194ae627",
+  "matrixSourceIndex": "https://mcc.nic.in/document/clear-vacancy-round-2-mbbs-bds-b-sc-nursing-ug-counselling-2026/",
+  "matrixSource": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/20260903254511963.pdf",
+  "matrixSourceSha256": "84efe5908eb08c8d602fd378b53ed4a0956ccdb9cf57644e06dfe0b68c1c3e61",
+  "matrixSourcePages": 190,
+  "virtualMatrixSourceIndex": "https://mcc.nic.in/document/virtual-vacancy-round-2-mbbs-bds-b-sc-nursing-ug-counselling-2026/",
+  "virtualMatrixSourceBytesSha256": null,
+  "reviewedOn": "2026-12-28",
+  "scope": "Exact prior Round 1 identities, independently checked Round 2 issuer institution codes, explicit fresh/upgraded groups only. No candidate category, retained seat, quota eligibility or active vacancy inference.",
+  "rows": [
+    {
+      "sourceId": "IR-D-N-15",
+      "slug": "all-india-institute-of-medical-sciences-delhi-new-delhi",
+      "name": "All India Institute of Medical Sciences, Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "website": "https://www.aiims.edu/?lang=en",
+      "exactSourceMarker": "(IR-D-N-15): https://www.nirfindia.org/Rankings/2025/MedicalRanking.html.",
+      "programme": "MBBS",
+      "issuerInstituteCode": "200502",
+      "round1IdentityRowSha256": "89a743ad074e124027e657ab39fde756f293d06bcb827b3c67ce91ade613cca6",
+      "institutionLabel": "AIIMS, New Delhi , ANSARI NAGAR EAST, AUROBINDO MARG, NEW DELHI 110029",
+      "scopes": [
+        {
+          "quota": "Open Seat Quota",
+          "matrixSource": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/20260903254511963.pdf#page=27",
+          "matrixPage": 27,
+          "groups": 2,
+          "fresh": 0,
+          "upgraded": 2,
+          "allottedCategories": [
+            "OBC PwD",
+            "Open PwD"
+          ]
+        }
+      ],
+      "independentVirtualMatrixSource": [
+        "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/202609031954399379.pdf#page=40"
+      ]
+    },
+    {
+      "sourceId": "IR-N-C-28507",
+      "slug": "maulana-azad-institute-of-dental-sciences-delhi",
+      "name": "Maulana Azad Institute of Dental Sciences",
+      "city": "Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "website": "https://maids.delhi.gov.in/",
+      "exactSourceMarker": "(IR-N-C-28507): https://www.nirfindia.org/Rankings/2025/DentalRanking.html.",
+      "programme": "BDS",
+      "issuerInstituteCode": "200451",
+      "round1IdentityRowSha256": "c8ef34e4d7aef06789651ef590170f86b505e78e0141b702ac88e74ece8b6c19",
+      "institutionLabel": "Maulana Azad Institute of Dental Sciences, New Delhi , MAMC Complex, B.S. Zafar Marg, New Delhi",
+      "scopes": [
+        {
+          "quota": "All India",
+          "matrixSource": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/20260903254511963.pdf#page=33",
+          "matrixPage": 33,
+          "groups": 5,
+          "fresh": 5,
+          "upgraded": 2,
+          "allottedCategories": [
+            "EWS",
+            "OBC",
+            "Open",
+            "SC",
+            "ST"
+          ]
+        },
+        {
+          "quota": "Delhi University Quota",
+          "matrixSource": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/20260903254511963.pdf#page=33",
+          "matrixPage": 33,
+          "groups": 3,
+          "fresh": 11,
+          "upgraded": 2,
+          "allottedCategories": [
+            "OBC",
+            "Open",
+            "SC"
+          ]
+        }
+      ],
+      "independentVirtualMatrixSource": [
+        "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/202609031954399379.pdf#page=46",
+        "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/09/202609031954399379.pdf#page=47"
+      ]
+    }
+  ],
+  "offlineReviewDigest": "7933059a61bff431387789ca778474638e2d36c9b5f6f4ca9e98536926b566bb"
+}
