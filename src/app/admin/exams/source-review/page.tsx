@@ -6,6 +6,7 @@ import { AdminPageHeader } from '@/components/admin/admin-page-header';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { Badge } from '@/components/ui/primitives';
 import { requirePermissionPage } from '@/lib/auth/session';
+import { can } from '@/lib/auth/rbac';
 import { safeCatalogueEvidenceUrl } from '@/lib/catalogue-quality';
 import {
     EXAM_SOURCE_COHORTS, EXAM_SOURCE_SUMMARY, EXAM_SOURCE_REVIEW_ROUTE,
@@ -23,6 +24,10 @@ const stateMeta = {
     missing: { label: 'No identity found', tone: 'neutral' },
 } as const;
 const fmt = (value: number) => value.toLocaleString('en-IN');
+// The tracked legacy writer only supports cohorts 1–20. Newer manifests
+// remain source-only; never render fictitious operator commands for them.
+const legacyCohorts=EXAM_SOURCE_COHORTS.filter(cohort=>cohort.cohort<=20);
+const sourceOnlyCohorts=EXAM_SOURCE_COHORTS.filter(cohort=>cohort.cohort>20);
 const actionClass = 'inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-sm font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-500';
 
 function Count({ label, value }: { label: string; value: number }) {
@@ -39,6 +44,7 @@ function SourceLink({ href, children }: { href: string; children: React.ReactNod
 
 export default async function OfficialExamSourceReview({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
     const actor = await requirePermissionPage('exam.read');
+    const canManage=can(actor,'exam.manage');
     const query = parseExamSourceReviewQuery(await searchParams);
     // Only the explicit check starts a database read; the source snapshot and
     // page header can stream immediately after live authorization.
@@ -47,6 +53,7 @@ export default async function OfficialExamSourceReview({ searchParams }: { searc
         <AdminPageHeader title="Official exam source review" icon="BookOpenCheck"
             description="Review source-backed exam identities, current catalogue coverage and protected identity conflicts. This workspace cannot publish, modify, or import records."
             breadcrumbs={[{ label: 'Exams', href: '/admin/exams' }, { label: 'Official source review' }]} />
+        {canManage?<div><Link href="/admin/exams/source-review/pilot" className={actionClass}>Review exact 13-identity draft pilot</Link></div>:null}
         <SectionCard title="Packaged reviewed source records" icon="BookOpenCheck">
             <dl className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
                 <Count label="Distinct reviewed exam identities" value={EXAM_SOURCE_SUMMARY.identities} />
@@ -54,7 +61,7 @@ export default async function OfficialExamSourceReview({ searchParams }: { searc
                 <Count label="Course link candidates (not stored links)" value={EXAM_SOURCE_SUMMARY.courseCandidates} />
                 <Count label="Contextual institution references" value={EXAM_SOURCE_SUMMARY.institutionReferences} />
             </dl>
-            <p className="mt-3 text-sm leading-relaxed text-ink-soft">These are {EXAM_SOURCE_COHORTS.length} repository-pinned source cohorts, not a database count or a complete 1,000-exam catalogue. Older editions are historical and do not establish future recurrence, admission eligibility or current registration. Unreported fees, seats, results and dates are not inferred.</p>
+            <p className="mt-3 text-sm leading-relaxed text-ink-soft">These are {EXAM_SOURCE_COHORTS.length} repository-pinned source cohorts, not a live canonical Exam count or proof of complete national coverage. Older editions are historical and do not establish future recurrence, admission eligibility or current registration. Unreported fees, seats, results and dates are not inferred.</p>
             <ul className="mt-3 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
                 {EXAM_SOURCE_COHORTS.map(cohort => <li key={cohort.cohort} className="rounded-xl border border-line bg-page p-3">
                     <p className="text-sm font-extrabold text-navy-900">Cohort {cohort.cohort} · {fmt(cohort.identities)} exam identities</p>
@@ -67,15 +74,15 @@ export default async function OfficialExamSourceReview({ searchParams }: { searc
             <ReviewContents query={query} reportPromise={reportPromise} />
         </Suspense>
 
-        <SectionCard title="Operator-only read-only previews" icon="ShieldCheck">
-            <p className="text-sm leading-relaxed text-ink-soft">Use the intended database and inject its connection URI securely in the environment, never in a URL, command argument or GitHub file. The commands below perform source validation and read-only previews. Run serially and review the exact plan digest, collisions, course associations and source dates before any separately authorized workflow.</p>
-            <div className="mt-3 grid gap-3 lg:grid-cols-2">
-                {EXAM_SOURCE_COHORTS.map(cohort => <div key={cohort.cohort} className="min-w-0 rounded-xl bg-page p-3 text-xs text-ink">
+        <SectionCard title="Legacy operator-only source previews" icon="ShieldCheck">
+            <p className="text-sm leading-relaxed text-ink-soft">The legacy writer supports only cohorts 1–20 ({fmt(legacyCohorts.reduce((n,c)=>n+c.identities,0))} source identities). The other {sourceOnlyCohorts.length} cohorts ({fmt(sourceOnlyCohorts.reduce((n,c)=>n+c.identities,0))} source identities) remain source-only; use the reviewed offline identity readiness process, not the legacy writer. These legacy commands validate source files or perform a read-only preview; they are not the reviewed identity-draft intake workflow, apply instructions or approval to publish.</p>
+            {canManage?<><p className="mt-2 text-xs text-ink-soft">Use the intended database and inject its connection URI securely in the environment, never in a URL, command argument or GitHub file. Run only approved read-only previews serially.</p><div className="mt-3 grid gap-3 lg:grid-cols-2">
+                {legacyCohorts.map(cohort => <div key={cohort.cohort} className="min-w-0 rounded-xl bg-page p-3 text-xs text-ink">
                     <p className="font-extrabold">Cohort {cohort.cohort}</p>
                     <code className="mt-1 block break-all">{`node scripts/import-verified-exam-identities.mjs --offline --cohort ${cohort.cohort}`}</code>
                     <code className="mt-2 block break-all">{`node scripts/import-verified-exam-identities.mjs --database admissionssathi --cohort ${cohort.cohort}`}</code>
                 </div>)}
-            </div>
+            </div></>:<p className="mt-2 text-sm text-ink-soft">Operator preview commands require exam.manage permission.</p>}
             <div className="mt-3 flex flex-wrap gap-2"><Link href="/admin/exams" className={actionClass}>Existing exam catalogue</Link><Link href="/admin/exam-dates" className={actionClass}>Existing exam dates</Link></div>
         </SectionCard>
     </div>;

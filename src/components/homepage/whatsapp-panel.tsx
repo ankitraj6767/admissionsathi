@@ -35,11 +35,11 @@ export function WhatsappPanel({
 
             <div className="relative flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                    <h2 id="whatsapp-heading" className="text-[13.5px] font-extrabold leading-tight">
+                    <h2 id="whatsapp-heading" className="break-words text-sm font-extrabold leading-tight text-white [overflow-wrap:anywhere]">
                         {title}
                     </h2>
                     {description ? (
-                        <p className="mt-1 text-[10.5px] leading-relaxed text-white/85">{description}</p>
+                        <p className="mt-1 break-words text-xs leading-relaxed text-white [overflow-wrap:anywhere]">{description}</p>
                     ) : null}
 
                     <a
@@ -52,7 +52,7 @@ export function WhatsappPanel({
                                 properties: { placement: 'homepage_community', campaign: campaign ?? '' },
                             })
                         }
-                        className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-purple transition-colors hover:bg-purple-50"
+                        className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-white px-4 text-sm font-bold text-purple transition-colors hover:bg-purple-50 focus-visible:outline-2 focus-visible:outline-white"
                     >
                         {ctaLabel}
                     </a>

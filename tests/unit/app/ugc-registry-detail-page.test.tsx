@@ -258,3 +258,33 @@ describe('sixth independent registry source programme cohort',()=>{
         expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
     });
 });
+
+describe('seventh independent registry source programme cohort',()=>{
+    it('renders 20 additional reviewed references on ten exact source detail routes, with noindex',async()=>{
+        const expected=[['139',3],['137',2],['560',3],['260',2],['973',1],['824',2],['719',2],['166',1],['43',2],['421',2]] as const;
+        for(const [id,count] of expected){
+            const props={params:Promise.resolve({kind:'university',sourceId:'ugc-university-'+id})};
+            const {container}=render(await SourceInstitutionPage(props));
+            const section=container.querySelector('#reviewed-university-programme-references') as HTMLElement;
+            expect(section).toBeInTheDocument();expect(section.querySelectorAll('details')).toHaveLength(count);
+            expect(within(section).getByText(/not a complete course catalogue or a published Admissionsathi college profile/)).toBeInTheDocument();
+            expect(section.querySelector('a[href^="/colleges/"],a[href^="/courses/"],a[href^="/exams/"]')).toBeNull();
+            for(const link of section.querySelectorAll('a')){
+                expect(link.href.startsWith('https://')).toBe(true);
+                expect(link).toHaveAttribute('rel','noopener noreferrer');
+            }
+            expect((await generateMetadata(props)).robots).toMatchObject({index:false,follow:true});
+            expect(container.innerHTML.length).toBeLessThan(45000);
+            if(id==='973')expect(within(section).getByText(/exact year-specific route withheld/)).toBeInTheDocument();
+            if(id==='824')expect(within(section).getByText(/admissions closed September 30, 2026/)).toBeInTheDocument();
+            cleanup();
+        }
+    });
+    it('links exact Karunya card and withholds inaccessible MNLU Aurangabad direct evidence',async()=>{
+        render(await CataloguePage({searchParams:Promise.resolve({kind:'university',q:'Karunya Institute of Technology and Sciences'})}));
+        expect(screen.getByRole('link',{name:'3 reviewed programme references'})).toHaveAttribute('href','/official-institution-catalogue/university/ugc-university-139#reviewed-university-programme-references');
+        cleanup();
+        render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-1193'})}));
+        expect(screen.queryByRole('heading',{name:'Reviewed university programme references'})).toBeNull();
+    });
+});

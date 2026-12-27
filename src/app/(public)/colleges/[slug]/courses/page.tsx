@@ -1,3 +1,4 @@
+import { DentalMedicalRankedProgrammeReference } from '@/components/colleges/dental-medical-ranked-programme-reference';
 import { PharmacyRankedProgrammeReference } from '@/components/colleges/pharmacy-ranked-programme-reference';
 import { UniversityHyderabadProgrammeReview } from '@/components/colleges/university-hyderabad-programme-review';
 import { RankedProgrammeFeeReview } from '@/components/colleges/ranked-programme-fee-review';
@@ -88,6 +89,7 @@ export default async function CollegeCoursesPage({
             <ManagementProgrammeEvidence college={college} view="courses" />
             <RankedProgrammeFeeReview college={college} view="courses" activeProgrammeCount={courses.length} />
             <PharmacyRankedProgrammeReference college={college} view="courses" activeProgrammeCount={courses.length} />
+            <DentalMedicalRankedProgrammeReference college={college} view="courses" activeProgrammeCount={courses.length} />
             <LawProgrammeEvidenceCohort2 college={college} view="courses" />
             <PharmacyAlliedProgrammeEvidence college={college} view="courses" />
             <DesignAgricultureProgrammeEvidence college={college} view="courses" />

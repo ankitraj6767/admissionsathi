@@ -34,7 +34,7 @@ export function AiAssistantPanel({
     return (
         <section
             aria-labelledby="ai-panel-heading"
-            className="relative overflow-hidden rounded-panel bg-teal p-4 text-white shadow-raised"
+            className="relative overflow-hidden rounded-panel bg-[#075d59] p-4 text-white shadow-raised"
         >
             <div aria-hidden className="pointer-events-none absolute -right-6 -top-8 h-32 w-32 rounded-full bg-white/10" />
 
@@ -43,11 +43,11 @@ export function AiAssistantPanel({
                     <Sparkles className="h-4 w-4" aria-hidden />
                 </span>
                 <div className="min-w-0">
-                    <h2 id="ai-panel-heading" className="text-[13.5px] font-extrabold leading-tight">
+                    <h2 id="ai-panel-heading" className="break-words text-sm font-extrabold leading-tight text-white [overflow-wrap:anywhere]">
                         {title}
                     </h2>
                     {description ? (
-                        <p className="mt-1 text-[10.5px] leading-relaxed text-white/80">{description}</p>
+                        <p className="mt-1 break-words text-xs leading-relaxed text-white [overflow-wrap:anywhere]">{description}</p>
                     ) : null}
                 </div>
             </div>
@@ -73,13 +73,13 @@ export function AiAssistantPanel({
                         }
                     }}
                     placeholder={placeholder}
-                    className="h-10 w-full rounded-[10px] border border-white/25 bg-white/95 pl-3 pr-11 text-[12px] text-ink outline-none placeholder:text-ink-soft/80 focus:border-white focus:ring-2 focus:ring-white/30"
+                    className="h-14 w-full min-w-0 rounded-[10px] border border-white/25 bg-white pl-3 pr-14 text-sm text-ink outline-none placeholder:text-ink-soft focus:border-white focus:ring-2 focus:ring-white/30"
                 />
                 <button
                     type="submit"
                     aria-label="Ask the assistant"
                     disabled={value.trim().length < MIN_QUESTION_LENGTH}
-                    className="absolute right-1.5 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-[8px] bg-navy text-white transition-colors hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="absolute right-1.5 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-[8px] bg-navy text-white transition-colors hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-navy-800 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <Send className="h-3.5 w-3.5" aria-hidden />
                 </button>
@@ -92,9 +92,9 @@ export function AiAssistantPanel({
                             key={suggestion}
                             type="button"
                             onClick={() => submit(suggestion)}
-                            className="truncate rounded-pill border border-white/25 bg-white/10 px-2 py-1 text-[9.5px] font-semibold text-white/90 transition-colors hover:bg-white/20"
+                            className="min-h-11 min-w-11 max-w-full break-words rounded-xl border border-white/40 bg-white/10 px-3 py-2 text-left text-xs font-semibold text-white [overflow-wrap:anywhere] transition-colors hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-white"
                         >
-                            {suggestion.length > 42 ? `${suggestion.slice(0, 42)}…` : suggestion}
+                            {suggestion}
                         </button>
                     ))}
                 </div>

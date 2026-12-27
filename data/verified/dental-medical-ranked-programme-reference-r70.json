@@ -1,0 +1,682 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "mode": "REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE",
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-N-C-19320",
+        "name": "A.B.Shetty Memorial Institute of Dental Sciences",
+        "city": "Mangaluru",
+        "state": "Karnataka",
+        "website": "https://nitte.edu.in/absmids/about-absmids.php",
+        "ownership": "Deemed",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html"
+      },
+      "profileSlug": "abshetty-memorial-institute-of-dental-sciences-mangaluru",
+      "programmes": [
+        {
+          "title": "BDS - Bachelor of Dental Surgery",
+          "level": "Undergraduate",
+          "duration": "5 years including 1 year compulsory internship",
+          "cycle": null,
+          "route": "Programme page describes NEET-UG qualification followed by MCC/DGHS counselling for deemed university admission. Confirm current cycle.",
+          "sources": [
+            {
+              "url": "https://nitte.edu.in/absmids/admissions.php",
+              "label": "ABSMIDS programme list",
+              "method": "issuer_bytes",
+              "sha256": "07348174168857e5167cab61b50d53dd6c90e8bf9d4662f4d02f6d0c62902998",
+              "pages": []
+            },
+            {
+              "url": "https://nitte.edu.in/absmids/admission-bds.php",
+              "label": "ABSMIDS BDS programme and admission",
+              "method": "issuer_bytes",
+              "sha256": "9943d89df180d1d815bda614a17e20b2bf16ae45849ce92c391bdf6b7022959d",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "MDS Conservative Dentistry and Endodontics",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": null,
+          "route": "Programme-specific page describes NEET-MDS qualification and MCC/DGHS counselling. Confirm current cycle.",
+          "sources": [
+            {
+              "url": "https://nitte.edu.in/absmids/admissions.php",
+              "label": "ABSMIDS programme list",
+              "method": "issuer_bytes",
+              "sha256": "07348174168857e5167cab61b50d53dd6c90e8bf9d4662f4d02f6d0c62902998",
+              "pages": []
+            },
+            {
+              "url": "https://nitte.edu.in/absmids/admission-mds-conservative-dentistry-endodontics.php",
+              "label": "Exact MDS programme admission page",
+              "method": "issuer_bytes",
+              "sha256": "24b3fff24e75ef1436148234128158e27db36dff614887747ea86bd96b0f14db",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "MDS Oral and Maxillofacial Pathology and Oral Microbiology",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": null,
+          "route": "Programme-specific page describes NEET-MDS qualification and MCC/DGHS counselling. Confirm current cycle.",
+          "sources": [
+            {
+              "url": "https://nitte.edu.in/absmids/admissions.php",
+              "label": "ABSMIDS programme list",
+              "method": "issuer_bytes",
+              "sha256": "07348174168857e5167cab61b50d53dd6c90e8bf9d4662f4d02f6d0c62902998",
+              "pages": []
+            },
+            {
+              "url": "https://nitte.edu.in/absmids/admission-mds-maxillofacial-pathology-microbiology.php",
+              "label": "Exact MDS programme admission page",
+              "method": "issuer_bytes",
+              "sha256": "9990f68f47dcd2e1ef60649879f2abe9aa8d1d5c41a14046fc02e185fbe4e72f",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "MDS Oral and Maxillofacial Surgery",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": null,
+          "route": "Programme-specific page describes NEET-MDS qualification and MCC/DGHS counselling. Confirm current cycle.",
+          "sources": [
+            {
+              "url": "https://nitte.edu.in/absmids/admissions.php",
+              "label": "ABSMIDS programme list",
+              "method": "issuer_bytes",
+              "sha256": "07348174168857e5167cab61b50d53dd6c90e8bf9d4662f4d02f6d0c62902998",
+              "pages": []
+            },
+            {
+              "url": "https://nitte.edu.in/absmids/admission-mds-oral-maxillofacial-surgery.php",
+              "label": "Exact MDS programme admission page",
+              "method": "issuer_bytes",
+              "sha256": "bfc1c815e0dd1ce9edbdda8948c99da87c5f88d39c333539262a60e8a1532dd0",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "MDS Oral Medicine and Radiology",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": null,
+          "route": "Programme-specific page describes NEET-MDS qualification and MCC/DGHS counselling. Confirm current cycle.",
+          "sources": [
+            {
+              "url": "https://nitte.edu.in/absmids/admissions.php",
+              "label": "ABSMIDS programme list",
+              "method": "issuer_bytes",
+              "sha256": "07348174168857e5167cab61b50d53dd6c90e8bf9d4662f4d02f6d0c62902998",
+              "pages": []
+            },
+            {
+              "url": "https://nitte.edu.in/absmids/admission-mds-oral-medicine-radiology.php",
+              "label": "Exact MDS programme admission page",
+              "method": "issuer_bytes",
+              "sha256": "36982e46ba2511aba34263bcc9a825dbf5335031c8da31930ed907416e0aea5d",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "MDS Orthodontics and Dentofacial Orthopaedics",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": null,
+          "route": "Programme-specific page describes NEET-MDS qualification and MCC/DGHS counselling. Confirm current cycle.",
+          "sources": [
+            {
+              "url": "https://nitte.edu.in/absmids/admissions.php",
+              "label": "ABSMIDS programme list",
+              "method": "issuer_bytes",
+              "sha256": "07348174168857e5167cab61b50d53dd6c90e8bf9d4662f4d02f6d0c62902998",
+              "pages": []
+            },
+            {
+              "url": "https://nitte.edu.in/absmids/admission-mds-orthodontics-dentofacial-orthopaedics.php",
+              "label": "Exact MDS programme admission page",
+              "method": "issuer_bytes",
+              "sha256": "ee0cae12f2156c159eb3c6c9ef623a8ae1bacf1c7fc4fcb9e68b8e8703f58088",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "MDS Paediatric and Preventive Dentistry",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": null,
+          "route": "Programme-specific page describes NEET-MDS qualification and MCC/DGHS counselling. Confirm current cycle.",
+          "sources": [
+            {
+              "url": "https://nitte.edu.in/absmids/admissions.php",
+              "label": "ABSMIDS programme list",
+              "method": "issuer_bytes",
+              "sha256": "07348174168857e5167cab61b50d53dd6c90e8bf9d4662f4d02f6d0c62902998",
+              "pages": []
+            },
+            {
+              "url": "https://nitte.edu.in/absmids/admission-mds-paediatric-preventive-dentistry.php",
+              "label": "Exact MDS programme admission page",
+              "method": "issuer_bytes",
+              "sha256": "c473e4efcf8286d4653e054f1a792842eeb3cd85278bd3d7ab932c384caf91b1",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "MDS Periodontology",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": null,
+          "route": "Programme-specific page describes NEET-MDS qualification and MCC/DGHS counselling. Confirm current cycle.",
+          "sources": [
+            {
+              "url": "https://nitte.edu.in/absmids/admissions.php",
+              "label": "ABSMIDS programme list",
+              "method": "issuer_bytes",
+              "sha256": "07348174168857e5167cab61b50d53dd6c90e8bf9d4662f4d02f6d0c62902998",
+              "pages": []
+            },
+            {
+              "url": "https://nitte.edu.in/absmids/admission-mds-periodontology.php",
+              "label": "Exact MDS programme admission page",
+              "method": "issuer_bytes",
+              "sha256": "adbdb55050f66185c6b19f5b165ff5611257b39b45842ac37ec91222e70c53a7",
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "MDS Prosthodontics and Crown and Bridge",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": null,
+          "route": "Programme-specific page describes NEET-MDS qualification and MCC/DGHS counselling. Confirm current cycle.",
+          "sources": [
+            {
+              "url": "https://nitte.edu.in/absmids/admissions.php",
+              "label": "ABSMIDS programme list",
+              "method": "issuer_bytes",
+              "sha256": "07348174168857e5167cab61b50d53dd6c90e8bf9d4662f4d02f6d0c62902998",
+              "pages": []
+            },
+            {
+              "url": "https://nitte.edu.in/absmids/admission-mds-prosthodontics-crown-bridge.php",
+              "label": "Exact MDS programme admission page",
+              "method": "issuer_bytes",
+              "sha256": "765b986890041e80f0936148c5d3e73536041cb4cbcbb8b792fd00495c5c1eb0",
+              "pages": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-N-C-8528",
+        "name": "Yenepoya Dental College",
+        "city": "Mangaluru",
+        "state": "Karnataka",
+        "website": "https://www.ydc.yenepoya.edu.in/",
+        "ownership": "Deemed",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html"
+      },
+      "profileSlug": "yenepoya-dental-college-mangaluru",
+      "programmes": [
+        {
+          "title": "BDS",
+          "level": "Undergraduate",
+          "duration": "4 years plus 1 year internship",
+          "cycle": "2026–27 historical university notice",
+          "route": "NEET UG 2026 and MCC registration for the stated Management, Muslim Minority or NRI applicant routes.",
+          "sources": [
+            {
+              "url": "https://yenepoya.edu.in/img/pdf/MBBS%20%26%20BDS%20-%202026--27%20Notification.pdf",
+              "label": "Yenepoya 2026–27 BDS notice",
+              "method": "issuer_bytes",
+              "sha256": "e729edc42d7468b1bd0a57f72b840e7e64fa043dae0655886114d86460e56199",
+              "pages": [
+                1,
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MDS - CONSERVATIVE DENTISTRY & ENDODONTICS",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": "2026–27 historical General Merit speciality table",
+          "route": "Notification page 1 names MCC but prints NEET PG 2026 in an MDS notice; exact examination identity is therefore unverified here. Confirm the correct dental admission route directly with issuer.",
+          "sources": [
+            {
+              "url": "https://yenepoya.edu.in/img/pdf/PG%20Dental--%28MDS%29%202026-2027%20Notification.pdf",
+              "label": "Yenepoya 2026–27 MDS notice",
+              "method": "issuer_bytes",
+              "sha256": "328391a5ea508e0e75e42970b52d3e26ea3eba2ca7ff05de7659468616619fcf",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MDS - ORTHODONTICS & DENTOFACIAL ORTHOPEDICS",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": "2026–27 historical General Merit speciality table",
+          "route": "Notification page 1 names MCC but prints NEET PG 2026 in an MDS notice; exact examination identity is therefore unverified here. Confirm the correct dental admission route directly with issuer.",
+          "sources": [
+            {
+              "url": "https://yenepoya.edu.in/img/pdf/PG%20Dental--%28MDS%29%202026-2027%20Notification.pdf",
+              "label": "Yenepoya 2026–27 MDS notice",
+              "method": "issuer_bytes",
+              "sha256": "328391a5ea508e0e75e42970b52d3e26ea3eba2ca7ff05de7659468616619fcf",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MDS - ORAL & MAXILLOFACIAL SURGERY",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": "2026–27 historical General Merit speciality table",
+          "route": "Notification page 1 names MCC but prints NEET PG 2026 in an MDS notice; exact examination identity is therefore unverified here. Confirm the correct dental admission route directly with issuer.",
+          "sources": [
+            {
+              "url": "https://yenepoya.edu.in/img/pdf/PG%20Dental--%28MDS%29%202026-2027%20Notification.pdf",
+              "label": "Yenepoya 2026–27 MDS notice",
+              "method": "issuer_bytes",
+              "sha256": "328391a5ea508e0e75e42970b52d3e26ea3eba2ca7ff05de7659468616619fcf",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MDS - PEDODONTICS & PREVENTIVE DENTISTRY",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": "2026–27 historical General Merit speciality table",
+          "route": "Notification page 1 names MCC but prints NEET PG 2026 in an MDS notice; exact examination identity is therefore unverified here. Confirm the correct dental admission route directly with issuer.",
+          "sources": [
+            {
+              "url": "https://yenepoya.edu.in/img/pdf/PG%20Dental--%28MDS%29%202026-2027%20Notification.pdf",
+              "label": "Yenepoya 2026–27 MDS notice",
+              "method": "issuer_bytes",
+              "sha256": "328391a5ea508e0e75e42970b52d3e26ea3eba2ca7ff05de7659468616619fcf",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MDS - PROSTHODONTICS, CROWN & BRIDGE",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": "2026–27 historical General Merit speciality table",
+          "route": "Notification page 1 names MCC but prints NEET PG 2026 in an MDS notice; exact examination identity is therefore unverified here. Confirm the correct dental admission route directly with issuer.",
+          "sources": [
+            {
+              "url": "https://yenepoya.edu.in/img/pdf/PG%20Dental--%28MDS%29%202026-2027%20Notification.pdf",
+              "label": "Yenepoya 2026–27 MDS notice",
+              "method": "issuer_bytes",
+              "sha256": "328391a5ea508e0e75e42970b52d3e26ea3eba2ca7ff05de7659468616619fcf",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MDS - PERIODONTOLOGY",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": "2026–27 historical General Merit speciality table",
+          "route": "Notification page 1 names MCC but prints NEET PG 2026 in an MDS notice; exact examination identity is therefore unverified here. Confirm the correct dental admission route directly with issuer.",
+          "sources": [
+            {
+              "url": "https://yenepoya.edu.in/img/pdf/PG%20Dental--%28MDS%29%202026-2027%20Notification.pdf",
+              "label": "Yenepoya 2026–27 MDS notice",
+              "method": "issuer_bytes",
+              "sha256": "328391a5ea508e0e75e42970b52d3e26ea3eba2ca7ff05de7659468616619fcf",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MDS - ORAL MEDICINE AND RADIOLOGY",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": "2026–27 historical General Merit speciality table",
+          "route": "Notification page 1 names MCC but prints NEET PG 2026 in an MDS notice; exact examination identity is therefore unverified here. Confirm the correct dental admission route directly with issuer.",
+          "sources": [
+            {
+              "url": "https://yenepoya.edu.in/img/pdf/PG%20Dental--%28MDS%29%202026-2027%20Notification.pdf",
+              "label": "Yenepoya 2026–27 MDS notice",
+              "method": "issuer_bytes",
+              "sha256": "328391a5ea508e0e75e42970b52d3e26ea3eba2ca7ff05de7659468616619fcf",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MDS - PUBLIC HEALTH DENTISTRY",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": "2026–27 historical General Merit speciality table",
+          "route": "Notification page 1 names MCC but prints NEET PG 2026 in an MDS notice; exact examination identity is therefore unverified here. Confirm the correct dental admission route directly with issuer.",
+          "sources": [
+            {
+              "url": "https://yenepoya.edu.in/img/pdf/PG%20Dental--%28MDS%29%202026-2027%20Notification.pdf",
+              "label": "Yenepoya 2026–27 MDS notice",
+              "method": "issuer_bytes",
+              "sha256": "328391a5ea508e0e75e42970b52d3e26ea3eba2ca7ff05de7659468616619fcf",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "title": "MDS - ORAL & MAXILLOFACIAL PATHOLOGY AND ORAL MICROBILOGY",
+          "level": "Postgraduate",
+          "duration": "3 years",
+          "cycle": "2026–27 historical General Merit speciality table",
+          "route": "Notification page 1 names MCC but prints NEET PG 2026 in an MDS notice; exact examination identity is therefore unverified here. Confirm the correct dental admission route directly with issuer.",
+          "sources": [
+            {
+              "url": "https://yenepoya.edu.in/img/pdf/PG%20Dental--%28MDS%29%202026-2027%20Notification.pdf",
+              "label": "Yenepoya 2026–27 MDS notice",
+              "method": "issuer_bytes",
+              "sha256": "328391a5ea508e0e75e42970b52d3e26ea3eba2ca7ff05de7659468616619fcf",
+              "pages": [
+                1,
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0691",
+        "name": "All India Institute of Medical Sciences Rishikesh",
+        "city": "Rishikesh",
+        "state": "Uttarakhand",
+        "website": "https://aiimsrishikesh.edu.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html"
+      },
+      "profileSlug": "all-india-institute-of-medical-sciences-rishikesh-rishikesh",
+      "programmes": [
+        {
+          "title": "B.Sc. Hons Nursing",
+          "level": "Undergraduate",
+          "duration": "3 years 6 months + 6 months",
+          "cycle": null,
+          "route": "Published curriculum describes selection by entrance examination merit but does not establish a current-cycle test.",
+          "sources": [
+            {
+              "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
+              "label": "Issuer programme list (text reviewed)",
+              "method": "issuer_html_text_review",
+              "sha256": null,
+              "pages": []
+            },
+            {
+              "url": "https://aiimsrishikesh.edu.in/UserFiles/File/B.Sc.%20_Hons_%20Nursing%20-%20Curriculum.pdf",
+              "label": "Published B.Sc. Nursing curriculum",
+              "method": "issuer_bytes",
+              "sha256": "a1cf640db4b68b4bc5305ee28cf6ede538cfff5f8ebfda0368666a5004ac70d0",
+              "pages": [
+                4
+              ]
+            }
+          ]
+        },
+        {
+          "title": "M.Sc. Medical Surgical Nursing",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
+              "label": "Issuer programme list (text reviewed)",
+              "method": "issuer_html_text_review",
+              "sha256": null,
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Sc. Community Health Nursing",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
+              "label": "Issuer programme list (text reviewed)",
+              "method": "issuer_html_text_review",
+              "sha256": null,
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Sc. Psychiatric Nursing",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
+              "label": "Issuer programme list (text reviewed)",
+              "method": "issuer_html_text_review",
+              "sha256": null,
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Sc. Paediatric Nursing",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
+              "label": "Issuer programme list (text reviewed)",
+              "method": "issuer_html_text_review",
+              "sha256": null,
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "M.Sc. Obstetrics and Gynecological Nursing",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
+              "label": "Issuer programme list (text reviewed)",
+              "method": "issuer_html_text_review",
+              "sha256": null,
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "MPH Course",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": null,
+          "route": null,
+          "sources": [
+            {
+              "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
+              "label": "Issuer programme list (text reviewed)",
+              "method": "issuer_html_text_review",
+              "sha256": null,
+              "pages": []
+            }
+          ]
+        },
+        {
+          "title": "B.Sc. Allied Health Sciences – MEDICAL LABORATORY TECHNOLOGY (BMLT)",
+          "level": "Undergraduate",
+          "duration": "3+1 years as listed",
+          "cycle": null,
+          "route": "Undated issuer list and 2025-uploaded AHS guidance, not a present-day regulatory duration claim. Check curriculum and entry requirements for intended intake.",
+          "sources": [
+            {
+              "url": "https://aiimsrishikesh.edu.in/a1_1/?page_id=8183",
+              "label": "Issuer programme list (text reviewed)",
+              "method": "issuer_html_text_review",
+              "sha256": null,
+              "pages": []
+            },
+            {
+              "url": "https://aiimsrishikesh.edu.in/a1_1/wp-content/uploads/2025/04/GuidelinesForAHSCourses.pdf",
+              "label": "2025-uploaded AHS academic guidelines",
+              "method": "issuer_bytes",
+              "sha256": "ce895d5ba93f8a8654f0efc6499b988b2b466d0393704235fd58a59a7bb98b8e",
+              "pages": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-D-U-0688",
+        "name": "All India Institute of Medical Sciences Bhubaneswar",
+        "city": "Khordha",
+        "state": "Odisha",
+        "website": "https://aiimsbhubaneswar.nic.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/MedicalRanking.html"
+      },
+      "profileSlug": "all-india-institute-of-medical-sciences-bhubaneswar-khordha",
+      "programmes": [
+        {
+          "title": "Bachelor of Medicine and Bachelor of Surgery (MBBS)",
+          "level": "Undergraduate",
+          "duration": "5½ years including internship",
+          "cycle": "2024–25 historical annual report",
+          "route": "Historical report describes NTA NEET and MCC allotment. Confirm intended cycle.",
+          "sources": [
+            {
+              "url": "https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/01/Annual-Report-24-25-Englishnew-1.pdf",
+              "label": "2024–25 institutional annual report",
+              "method": "issuer_bytes",
+              "sha256": "2a021a94511dcb471946280330a2afd7a7e364d6b3e15fe0340c936f7a9d4b39",
+              "pages": [
+                25,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "title": "B.Sc (Hons) Nursing",
+          "level": "Undergraduate",
+          "duration": "4 years",
+          "cycle": "2024–25 historical report and undated nursing table",
+          "route": "2024–25 report describes entrance examination conducted by AIIMS New Delhi. Institution admission page refers to AIIMS Exams for updates.",
+          "sources": [
+            {
+              "url": "https://aiimsbhubaneswar.nic.in/college-of-nursing/college-of-nursing-course-programme/",
+              "label": "College of Nursing course table",
+              "method": "issuer_bytes",
+              "sha256": "b6395e7cee4e6a4f79148476c69bdb40cd5be33440d03e98458d5a5e0254181a",
+              "pages": []
+            },
+            {
+              "url": "https://aiimsbhubaneswar.nic.in/college-of-nursing/college-of-nursing-admission-process/",
+              "label": "College of Nursing admission page",
+              "method": "issuer_bytes",
+              "sha256": "7f59bceb9fc866b071c607e52292791e015c0531254bf3e10d6cc35e717e768d",
+              "pages": []
+            },
+            {
+              "url": "https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/01/Annual-Report-24-25-Englishnew-1.pdf",
+              "label": "2024–25 institutional annual report",
+              "method": "issuer_bytes",
+              "sha256": "2a021a94511dcb471946280330a2afd7a7e364d6b3e15fe0340c936f7a9d4b39",
+              "pages": [
+                25,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Master of Science (Nursing)",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": null,
+          "route": "Institution admission page refers to AIIMS Exams for current updates; exact entrance route for this intake not verified.",
+          "sources": [
+            {
+              "url": "https://aiimsbhubaneswar.nic.in/college-of-nursing/college-of-nursing-course-programme/",
+              "label": "College of Nursing course table",
+              "method": "issuer_bytes",
+              "sha256": "b6395e7cee4e6a4f79148476c69bdb40cd5be33440d03e98458d5a5e0254181a",
+              "pages": []
+            },
+            {
+              "url": "https://aiimsbhubaneswar.nic.in/college-of-nursing/college-of-nursing-admission-process/",
+              "label": "College of Nursing admission page",
+              "method": "issuer_bytes",
+              "sha256": "7f59bceb9fc866b071c607e52292791e015c0531254bf3e10d6cc35e717e768d",
+              "pages": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

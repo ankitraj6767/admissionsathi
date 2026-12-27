@@ -106,6 +106,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/andhra-medical-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/bihar-ugmac-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/bihar-ugmac-round2-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/bihar-ugmac-round3-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/tnea-vocational-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/karnataka-pgcet-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/karnataka-kcet-cutoffs', priority: 0.8, changeFrequency: 'weekly' },

@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "status": "source-only-candidates-not-imported",
+  "scope": "UGC registry rows exact source ID, snapshot hash, institution website/location and selected issuer-announced 2026–27 / 2027–28 programmes. Not canonical colleges, active programme mappings, ranking or admissions guarantee.",
+  "checkedExistingIdentityFiles": [
+    "official-institution-identities-4.json",
+    "official-institution-identities-5.json",
+    "official-institution-identities-6.json",
+    "official-nongovernment-institution-identities-1.json",
+    "official-institution-identities-3.json",
+    "official-institution-identities-2.json",
+    "official-institution-identities-1.json",
+    "nirf-2025-cohort-3.json",
+    "nirf-2025-cohort-5.json",
+    "nirf-2025-cohort-2.json",
+    "nirf-2025-cohort.json",
+    "nirf-2025-cohort-4.json"
+  ],
+  "notes": [
+    "Names/aliases and exact same normalized registry/issuer website hosts checked against reviewed institution manifests; no live database access.",
+    "Historical notices do not establish current admissions. Dates and programme availability are source scope only. No inferred fee, ranking, recognition, placement, seat or canonical relationship.",
+    "DNLU notice inconsistently names CLAT 2026 and 2025: year-specific route withheld. MNLU Mumbai historical admissions closed as of 30 September 2026. RUAS registry campus is distinct from the explicitly named Electronic City programme. GITAM Visakhapatnam campus and SIET Meerut only. MNLU Chhatrapati Sambhajinagar withheld pending directly accessible notice. No candidate results.",
+    "Do not treat UGC registry ID as MongoDB identity. No full catalogue completeness claim."
+  ],
+  "institutions": [
+    {
+      "candidateId": "ugc-university-139",
+      "registryRowId": "139",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "registryRawRow": [
+        "139",
+        "Karunya Institute of Technology and Sciences",
+        "Karunya Nagar, Coimbatore",
+        "641114",
+        "Tamil Nadu",
+        "Section-III & 12B",
+        "Deemed to be Universities",
+        "https://www.karunya.edu/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Karunya Institute of Technology and Sciences",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://www.karunya.edu/",
+      "locationSource": "https://admissions.karunya.edu/contact-us",
+      "locationNote": "Karunya Nagar, Coimbatore 641114; institutional admissions page same address, no other campus inferred.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2027",
+          "sourceUrl": "https://admissions.karunya.edu/ug",
+          "scope": "Issuer announces 2027 B.Tech admission; specialisations not counted as separate programmes.",
+          "admissionRouteNote": "KEE 2027 and single-window counselling under published criteria."
+        },
+        {
+          "title": "MBA",
+          "academicCycle": "2027",
+          "sourceUrl": "https://admissions.karunya.edu/pg",
+          "scope": "Exact 2027 PG admissions page names MBA.",
+          "admissionRouteNote": "KMAT 2027 ranks and qualifying undergraduate degree requirements."
+        },
+        {
+          "title": "M.Tech. Aerospace Engineering",
+          "academicCycle": "2027",
+          "sourceUrl": "https://admissions.karunya.edu/pg",
+          "scope": "Engineering and Technology 2027 postgraduate programme table.",
+          "admissionRouteNote": "Qualifying undergraduate marks under course-specific eligibility rules."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-137",
+      "registryRowId": "137",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "137",
+        "Hindustan Institute of Technology and Science (HITS)",
+        "Rajiv Gandhi Salai, Padur, Kelambakkam, Chennai",
+        "603103",
+        "Tamil Nadu",
+        "Section-III",
+        "Deemed to be Universities",
+        "https://hindustanuniv.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Hindustan Institute of Technology and Science (HITS)",
+      "city": "Padur",
+      "state": "Tamil Nadu",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://hindustanuniv.ac.in/",
+      "locationSource": "https://hindustanuniv.ac.in/contact/",
+      "locationNote": "Rajiv Gandhi Salai, Padur via Kelambakkam, Chennai 603103; university campus only, separate head/representative offices excluded.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech",
+          "academicCycle": "2026",
+          "sourceUrl": "https://apply.hindustanuniv.ac.in/hitseee",
+          "scope": "HITSEEE 2026 issuer information identifies engineering admissions; current 2027 site banner is not treated as the 2026 rule.",
+          "admissionRouteNote": "HITSEEE 2026 under programme eligibility; route exceptions are specified by issuer."
+        },
+        {
+          "title": "B.Arch",
+          "academicCycle": "2026",
+          "sourceUrl": "https://apply.hindustanuniv.ac.in/hitseee",
+          "scope": "HITSEEE portal identifies B.Arch admission criteria, no exclusive test route inferred."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-560",
+      "registryRowId": "560",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-04.json",
+      "registryFileSha256": "a3ddc3bcf8ae89dc85b71dbd4ad053db1400e3f04cd4a356e515a6e5a7019747",
+      "registryRawRow": [
+        "560",
+        "J. C. Bose University of Science & Technology, YMCA",
+        "FaridabadSector-6",
+        "121006",
+        "Haryana",
+        "2(f) & 12B",
+        "State",
+        "https://www.jcboseust.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "J. C. Bose University of Science & Technology, YMCA",
+      "city": "Faridabad",
+      "state": "Haryana",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.jcboseust.ac.in/",
+      "locationSource": "https://jcboseust.ac.in/assets/files/UPDATED_Admission_Counselling_Schedule_2026-27_29.05.2026.pdf#page=1",
+      "locationNote": "Sector 6, Mathura Road, Faridabad 121006; University Teaching Departments only, not affiliated college seats.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech. in Computer Science & Applied Mathematics",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://jcboseust.ac.in/assets/files/Information_Brochure_2026_04-06-2026_compressed.pdf#page=21",
+          "scope": "University teaching-department brochure identifies joint mathematics/CSE degree.",
+          "durationLabel": "4 years"
+        },
+        {
+          "title": "B.Sc. in Animation & Multimedia",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://jcboseust.ac.in/assets/files/Information_Brochure_2026_04-06-2026_compressed.pdf#page=21",
+          "scope": "Official brochure lists programme under Computer Science and Applications department.",
+          "durationLabel": "3/4 years"
+        },
+        {
+          "title": "Bachelor of Social Work",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://jcboseust.ac.in/assets/files/Information_Brochure_2026_04-06-2026_compressed.pdf#page=21",
+          "scope": "Official brochure names award under Communication and Media Technology department.",
+          "durationLabel": "3/4 years"
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-260",
+      "registryRowId": "260",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "260",
+        "Guru Jambeshwar University of Science and Technology",
+        "Hisar-Delhi Bypass Rd, Hisar, Haryana",
+        "125001",
+        "Haryana",
+        "2(f) & 12B",
+        "State",
+        "https://www.gjust.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Guru Jambheshwar University of Science & Technology",
+      "city": "Hisar",
+      "state": "Haryana",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.gjust.ac.in/",
+      "locationSource": "https://gjust.ac.in/Page/Index_contact/Contact-Us/578",
+      "locationNote": "Hisar, Haryana 125001; issuer Jambheshwar spelling differs from registry Jambeshwar, exact raw row unchanged.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Master of Business Administration (MBA)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://gjust.ac.in/portal/upload/University_prospects_final_05May2026_18-36-19-48.pdf#page=169",
+          "scope": "Issuer prospectus names regular MBA; integrated BBA–MBA is separately listed and not included here."
+        },
+        {
+          "title": "Master of Computer Applications (MCA)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://gjust.ac.in/portal/upload/FAQs%20Final%20Updated%2005.05.2026_05May2026_18-37-24-20.pdf#page=3",
+          "scope": "2026–27 admissions FAQ identifies exact programme; no selection threshold is inferred."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-973",
+      "registryRowId": "973",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-02.json",
+      "registryFileSha256": "983141633abfc6446db1d90910dfb1268946ec05943f1ed7a98c538e4b180aae",
+      "registryRawRow": [
+        "973",
+        "Dharmashastra National Law University",
+        "BRBRAITT Campus South Civil Lines ,Ridge Road Jabalpur Ridge Road,Civil Lines, Jabalpur",
+        "482001",
+        "Madhya Pradesh",
+        "2(f)",
+        "State",
+        "https://www.mpdnlu.ac.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Dharmashastra National Law University",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.mpdnlu.ac.in/",
+      "locationSource": "https://www.mpdnlu.ac.in/contactdetail.php",
+      "locationNote": "BRBRAITT Campus, Ridge Road, South Civil Lines, Jabalpur 482001.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://www.mpdnlu.ac.in/assets/pdf/Notification%20for%20B.A.LL.B.%20%28Hons.%29%20Admission%20Against%20Vacant%20Seat%20A.Y.2026.pdf#page=1",
+          "scope": "May 28, 2026 vacant-seat notice establishes programme and historical cycle. Its CLAT-year statements conflict (2026 in opening paragraph, 2025 in note); exact year-specific route withheld. No current vacancy claim.",
+          "durationLabel": "5 years",
+          "additionalSources": [
+            "https://mpdnlu.ac.in/academic-programs.php"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-824",
+      "registryRowId": "824",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "824",
+        "Maharashtra National Law University, Mumbai",
+        "CETTM MTNL Building, Hiranandani Gardens, Powai, Mumbai",
+        "400076",
+        "Maharashtra",
+        "2(f)",
+        "State",
+        "https://mnlumumbai.edu.in/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Maharashtra National Law University, Mumbai",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://mnlumumbai.edu.in/",
+      "locationSource": "https://mnlumumbai.edu.in/pdf/Admission2026/Closure%20Admission%20letter%2030.09.2026.pdf#page=1",
+      "locationNote": "MNLU-CETTM Campus, MTNL Building, Powai, Mumbai 400076. Separate from Nagpur and Chhatrapati Sambhajinagar universities.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.A. LL.B. (Hons.)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://mnlumumbai.edu.in/pdf/Admission2026/Closure%20Admission%20letter%2030.09.2026.pdf#page=1",
+          "scope": "Registrar’s closure notice explicitly states admissions closed September 30, 2026.",
+          "admissionRouteNote": "CLAT process for the historical cycle."
+        },
+        {
+          "title": "LL.M. (Regular)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://mnlumumbai.edu.in/pdf/Admission2026/Closure%20Admission%20letter%2030.09.2026.pdf#page=1",
+          "scope": "Same signed closure notice identifies regular postgraduate programme; not executive or part-time variants.",
+          "admissionRouteNote": "CLAT process for the historical cycle."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-719",
+      "registryRowId": "719",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-05.json",
+      "registryFileSha256": "a4ce119406794bf8948c200ea6bf0d1f25632d7d76d43882c81ac89770f3bfa3",
+      "registryRawRow": [
+        "719",
+        "M.S. Ramaiah University of Applied Sciences",
+        "University House, Gnanagangothri Campus ,New BEL Road, M S R Nagar, Bangalore, Karnataka, INDIA - 560 054M S R Nagar, Bangalore",
+        "560054",
+        "Karnataka",
+        "2(f)",
+        "Private",
+        "http://www.msruas.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "M. S. Ramaiah University of Applied Sciences",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "registryInstitutionType": "Private",
+      "officialWebsite": "https://www.msruas.ac.in/",
+      "locationSource": "https://www.msruas.ac.in/school/faculty-of-engineering-and-technology/contact-us",
+      "locationNote": "Registry Gnanagangothri campus, New BEL Road, MSR Nagar 560054; issuer separately identifies Peenya technology campus and Electronic City. Explicit programme campus retained only where stated; not Ramaiah Institute of Technology.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech in Computer Science and Engineering (Electronic City)",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.msruas.ac.in/admissions2026/",
+          "scope": "Exact 2026 registration page expressly identifies Electronic City programme campus, not the registry Gnanagangothri campus."
+        },
+        {
+          "title": "Master of Computer Applications (MCA)",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.msruas.ac.in/admissions2026/",
+          "scope": "Same issuer 2026 programme list identifies award; no precise teaching campus inferred."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-166",
+      "registryRowId": "166",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-07.json",
+      "registryFileSha256": "c8332312b837a79d0ec7ea8ad19ca5576d4c32ac6d680981596d0d6bf1e50d17",
+      "registryRawRow": [
+        "166",
+        "Shobhit Institute of Engineering & Technology",
+        "Dulhera Marg Roorkee Road, NH-58, Modipuram, Meerut",
+        "250110",
+        "Uttar Pradesh",
+        "Section-III & 12B",
+        "Deemed to be Universities",
+        "http://www.shobhituniversity.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Shobhit Institute of Engineering & Technology",
+      "city": "Meerut",
+      "state": "Uttar Pradesh",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://www.shobhituniversity.ac.in/",
+      "locationSource": "https://www.shobhituniversity.ac.in/contact-us.php",
+      "locationNote": "NH-58, Modipuram, Meerut 250110; distinct from Shobhit University Gangoh and corporate offices.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech Computer Science & Engineering",
+          "academicCycle": "2027",
+          "sourceUrl": "https://www.shobhituniversity.ac.in/programmes/engineering/btech-computer-science-and-engineering.php",
+          "scope": "Exact SIET programme page specifies SUNET 2027. Specialisation tracks not separate awards; contradictory qualifying-subject wording not copied.",
+          "durationLabel": "4 years (8 semesters)",
+          "admissionRouteNote": "SUNET or valid JEE Main / CUET UG score, or direct qualifying merit under stated conditions."
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-43",
+      "registryRowId": "43",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-03.json",
+      "registryFileSha256": "43e6a86741fc8be70786ba155110416a9f0f465537b15f23709a0b7fec894ad1",
+      "registryRawRow": [
+        "43",
+        "Gandhi Institute of Technology and Management (GITAM)",
+        "Gandhi Nagar, Rushikonda, Visakhapatnam",
+        "530045",
+        "Andhra Pradesh",
+        "Section-III & 12B",
+        "Deemed to be Universities",
+        "http://www.gitam.edu/"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Gandhi Institute of Technology and Management (GITAM)",
+      "city": "Visakhapatnam",
+      "state": "Andhra Pradesh",
+      "registryInstitutionType": "Deemed to be Universities",
+      "officialWebsite": "https://www.gitam.edu/",
+      "locationSource": "https://www.gitam.edu/contact-us",
+      "locationNote": "Gandhi Nagar, Rushikonda, Visakhapatnam 530045. Only campus-specific programme pages used; Bengaluru, Hyderabad and GIMSR excluded.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "Bachelor of Computer Applications (BCA)",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.gitam.edu/visakhapatnam/computer-science/course/bachelor-of-computer-applications",
+          "scope": "Visakhapatnam-specific programme page and 2026 GAT admission reference; 2027–28 revised fee not yet specified.",
+          "admissionRouteNote": "GAT under stated admission criteria.",
+          "additionalSources": [
+            "https://apply.gitam.edu/"
+          ]
+        },
+        {
+          "title": "B.Tech Computer Science and Engineering",
+          "academicCycle": "2026",
+          "sourceUrl": "https://www.gitam.edu/visakhapatnam/computer-science-engineering/course/btech-computer-science-and-engineering",
+          "scope": "Visakhapatnam-specific programme page with 2026 GAT admission reference. No other campus assumed.",
+          "additionalSources": [
+            "https://apply.gitam.edu/"
+          ]
+        }
+      ]
+    },
+    {
+      "candidateId": "ugc-university-421",
+      "registryRowId": "421",
+      "registrySnapshot": "2026-12-27",
+      "registryFile": "universities-09.json",
+      "registryFileSha256": "d267cf65affdfc58eed9e33f049e1c9ebea445327e0d955ca2b006ed411578b7",
+      "registryRawRow": [
+        "421",
+        "Veer Surendra Sai University of Technology",
+        "Siddhi Vihar, Burla, Dist. Sambalpur",
+        "768018",
+        "Odisha",
+        "2(f) & 12B",
+        "State",
+        "http://www.vssut.ac.in"
+      ],
+      "registrySource": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+      "name": "Veer Surendra Sai University of Technology",
+      "city": "Burla",
+      "state": "Odisha",
+      "registryInstitutionType": "State",
+      "officialWebsite": "https://www.vssut.ac.in/",
+      "locationSource": "https://erp.vssut.ac.in/assets/uploads/logo/B.Tech-B.Arch-M.Tech-Admission-Notice.pdf#page=4",
+      "locationNote": "Siddhi Vihar, Engineering College Burla, Sambalpur 768018; issuer notice header matches UGC row.",
+      "aliases": [],
+      "programmes": [
+        {
+          "title": "B.Tech (Regular & Self Sustaining Category)",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://erp.vssut.ac.in/assets/uploads/logo/B.Tech-B.Arch-M.Tech-Admission-Notice.pdf#page=4",
+          "scope": "31 July 2026 first-year admission/reporting notice; admission categories are not separate awards.",
+          "admissionRouteNote": "Through OJEE 2026 counselling for eligible candidates, not an assertion that all entrants sat an OJEE test."
+        },
+        {
+          "title": "B.Arch",
+          "academicCycle": "2026-27",
+          "sourceUrl": "https://erp.vssut.ac.in/assets/uploads/logo/B.Tech-B.Arch-M.Tech-Admission-Notice.pdf#page=4",
+          "scope": "Same first-year reporting notice explicitly names architecture programme.",
+          "admissionRouteNote": "Through OJEE 2026 counselling for eligible candidates."
+        }
+      ]
+    }
+  ]
+}
