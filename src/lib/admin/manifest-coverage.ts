@@ -1,8 +1,9 @@
 import 'server-only';
 import { safeCatalogueEvidenceUrl } from '@/lib/catalogue-quality';
 import { DEMO_DATA_NOTICE } from '@/config/constants';
-import { REVIEWED_COHORTS, classifyImportIdentity, expectedImportId, type ReviewedInstitution, type CollegeIdentity, type RankingIdentity } from '@/lib/admin/import-review';
+import { REVIEWED_COHORTS, classifyImportIdentity, expectedImportId, type ReviewedInstitution, type CollegeIdentity, type RankingIdentity, type ImportReviewRow } from '@/lib/admin/import-review';
 import { AuthorizationError, canAll, isStaff, type SessionActor } from '@/lib/auth/rbac';
+import { createRankedCollegeCandidateIndex, createRankedRankingCandidateIndex } from '@/lib/admin/import-review-index';
 import neutralFirst from '../../../data/verified/official-institution-identities-1.json';
 import neutralSecond from '../../../data/verified/official-institution-identities-2.json';
 import neutralThird from '../../../data/verified/official-institution-identities-3.json';
@@ -56,9 +57,10 @@ function matchRecord(college: CoverageCollege, sourceId: string, evidence: strin
     const id = idOf(college._id);
     return id ? { id, status: knownStatus(college.status), deleted: college.isDeleted === true, expectedId: id === expectedImportId('college:' + sourceId), evidence } : null;
 }
-function rankedCoverage(source: Extract<ManifestSource, { kind: 'ranked' }>, colleges: CoverageCollege[], rankings: CoverageRanking[]): CoverageRow {
+function rankedCoverage(source: Extract<ManifestSource, { kind: 'ranked' }>, colleges: CoverageCollege[], matched: ImportReviewRow): CoverageRow {
     const institution = source.institution;
-    const matched = classifyImportIdentity(institution, colleges, rankings);
+    // Retain the existing full-college lookup here; the candidate index only
+    // narrows inputs to the exact identity classifier, not this read wrapper.
     const matches = matched.matched.flatMap(match => {
         const college = colleges.find(row => String(row._id) === match.id);
         const record = college && matchRecord(college, institution.sourceId, match.match);
@@ -145,8 +147,15 @@ function neutralCoverage(source: Extract<ManifestSource, { kind: 'neutral' }>, c
 /** Complete bounded projections only; classify exact collisions across cohorts too. */
 export function buildManifestCoverage(colleges: CoverageCollege[], rankings: CoverageRanking[]): CoverageReport {
     const { collegeFacts, rankingFacts } = neutralSnapshotFacts(colleges, rankings);
+    const selectRankedColleges = createRankedCollegeCandidateIndex(colleges, REVIEWED_COHORTS.flatMap(cohort => cohort.institutions));
+    const selectRankings = createRankedRankingCandidateIndex(rankings);
     const cohorts = MANIFEST_COHORTS.map(cohort => ({
-        key: cohort.key, counts: EMPTY_COUNTS(), rows: cohort.sources.map(source => source.kind === 'ranked' ? rankedCoverage(source, colleges, rankings) : neutralCoverage(source, collegeFacts, rankingFacts)),
+        key: cohort.key, counts: EMPTY_COUNTS(), rows: cohort.sources.map(source => {
+            if (source.kind === 'neutral') return neutralCoverage(source, collegeFacts, rankingFacts);
+            const candidates = selectRankedColleges(source.institution);
+            const matched = classifyImportIdentity(source.institution, candidates, selectRankings(source.institution, candidates));
+            return rankedCoverage(source, colleges, matched);
+        }),
     }));
     const matchedById = new Map<string, CoverageRow[]>();
     for (const cohort of cohorts) for (const row of cohort.rows) for (const match of row.matches) {

@@ -11,12 +11,14 @@ describe('official source catalogue page',()=>{
         const props={searchParams:Promise.resolve({})};
         const {container}=render(await Page(props));
         expect(screen.getByRole('heading',{name:'Exam identity catalogue'})).toBeInTheDocument();
-        expect(screen.getByRole('heading',{name:'1–24 of 366 source exam identities'})).toBeInTheDocument();
+        expect(screen.getByRole('heading',{name:'1–24 of 393 source exam identities'})).toBeInTheDocument();
         expect(screen.getAllByRole('heading',{level:3})).toHaveLength(24);
         expect(screen.getByText(/not the live published exam count/)).toBeInTheDocument();
         expect(screen.getByRole('link',{name:'Next'})).toHaveAttribute('href','/official-exam-catalogue?page=2');
         expect(container.querySelector('a[href^="/exams/"]')).toBeNull();
-        for(const link of screen.getAllByRole('link',{name:/Read issuer evidence/})){
+        const issuerLinks=Array.from(container.querySelectorAll('a[href]')).filter(link=>link.textContent?.includes('Read issuer evidence'));
+        expect(issuerLinks).toHaveLength(24);
+        for(const link of issuerLinks){
             expect(link).toHaveAttribute('href',expect.stringMatching(/^https:\/\//));
             expect(link).toHaveAttribute('rel','noopener noreferrer');
         }

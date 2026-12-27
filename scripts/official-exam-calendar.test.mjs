@@ -6,12 +6,12 @@ const {OFFICIAL_EXAM_CALENDAR_COUNTS,OFFICIAL_EXAM_CALENDAR_PAGE_SIZE,parseOffic
 const {formatOfficialExamDate,OFFICIAL_EXAM_COUNTS}=catalogueModule.default??catalogueModule;
 const now=new Date('2026-12-26T23:00:00Z'); // 27 Dec in India
 const search=params=>searchOfficialExamCalendar(parseOfficialExamCalendarFilters(params),now);
-test('exact 581 base + 1 UID supplement, same CMI identity and exact time, bounded 36-row pages',()=>{
- assert.deepEqual(OFFICIAL_EXAM_CALENDAR_COUNTS,{baseMilestones:581,editionSupplementMilestones:1,refinedMilestones:1,total:582,examsWithDates:205});
- assert.equal(OFFICIAL_EXAM_COUNTS.events,581);
- const first=search({});assert.equal(first.today,'2026-12-27');assert.equal(first.total,582);assert.equal(first.rows.length,OFFICIAL_EXAM_CALENDAR_PAGE_SIZE);assert.equal(first.start,1);assert.equal(first.end,36);
+test('exact 620 base + 1 UID supplement, same CMI identity and exact time, bounded 36-row pages',()=>{
+ assert.deepEqual(OFFICIAL_EXAM_CALENDAR_COUNTS,{baseMilestones:620,editionSupplementMilestones:1,refinedMilestones:1,total:621,examsWithDates:220});
+ assert.equal(OFFICIAL_EXAM_COUNTS.events,620);
+ const first=search({});assert.equal(first.today,'2026-12-27');assert.equal(first.total,621);assert.equal(first.rows.length,OFFICIAL_EXAM_CALENDAR_PAGE_SIZE);assert.equal(first.start,1);assert.equal(first.end,36);
  const all=Array.from({length:first.pageCount},(_,i)=>search({page:String(i+1)})).flatMap(p=>p.rows);
- assert.equal(all.length,582);assert.equal(new Set(all.map(r=>r.id)).size,582);
+ assert.equal(all.length,621);assert.equal(new Set(all.map(r=>r.id)).size,621);
  for(const row of all){const u=new URL(row.sourceUrl);assert.equal(u.protocol,'https:');assert.equal(u.search,'');assert.equal(u.username,'');assert.equal(u.password,'');}
  const uid=all.filter(r=>r.examSlug==='uid-dat');assert.equal(uid.length,1);assert.equal(uid[0].edition,2027);assert.equal(uid[0].evidenceKind,'newer-edition');
  const cmi=all.filter(r=>r.examSlug==='cmi-entrance');assert.equal(cmi.length,1);assert.equal(cmi[0].date,'2027-05-15T14:00:00+05:30');assert.equal(cmi[0].evidenceKind,'date-precision');
@@ -30,7 +30,7 @@ test('bounded exact exam/edition filters, interval overlap and no reverse date r
 });
 test('source date relation split is exhaustive, future first, never application open status',()=>{
  const future=search({timing:'today-or-later'}),past=search({timing:'past'});
- assert.equal(future.total+past.total,582);
+ assert.equal(future.total+past.total,621);
  assert(future.rows.every(r=>(r.endDate??r.date).slice(0,10)>=future.today));
  assert(past.rows.every(r=>(r.endDate??r.date).slice(0,10)<past.today));
  assert.equal(sourceCalendarDateLabel(search({exam:'uid-dat'}).rows[0],future.today),'Future dated notice');

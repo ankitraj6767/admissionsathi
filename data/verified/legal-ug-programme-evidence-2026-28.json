@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.A.LL.B.(Hons.)",
+          "title": "B.A.LL.B.(Hons.)",
+          "unit": "Dwarka, New Delhi",
+          "duration": "5 years (10 semesters)",
+          "admissionCycle": "2027–28",
+          "route": "AILET 2027 merit for domestic admission; invited candidates register for online counselling under programme-specific notification. An invitation does not guarantee allocation.",
+          "eligibility": "10+2/equivalent min 45% aggregate (42% OBC, 40% SC/ST/PwD); foreign national route separate, prescribed 65% for foreign applicants. Awaiting results conditional on issuer cutoff.",
+          "admissionSources": [
+            {
+              "url": "https://nationallawuniversitydelhi.in/ballb/eligibility.html",
+              "sha256": "d37e94b7ca5578d55547a12cb896c7842dce75b356504a11faf61a682ed2d2f4",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://nationallawuniversitydelhi.in/notification/Counselling_Notification_B.A.LL.B.(Hons_2027).pdf",
+              "sha256": "ce66055057de0a3b2cb41ba66bd9e60e22c78301ec76e9bc35a6a95f37bae1cb",
+              "method": "pdf",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "curriculum": "Institutional revised curriculum from 2023 batch includes legal methods, torts, contracts, constitutional development, political science, criminal and administrative law, honours, seminar electives and compulsory clinical courses across ten semesters.",
+          "curriculumSources": [
+            {
+              "url": "https://nludelhi.ac.in/academics/b-a-ll-b-hons/",
+              "sha256": "ffe41beca65db8ecda99239c20ba77bf241a261707c269908310dea49e3fa8d7",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Revised curriculum reference from 2023 batch; actual 2027 course offerings subject to university rules. Existing 2027–28 tuition schedule not repeated."
+        },
+        {
+          "catalogueProgrammeName": "LL.M. (One Year)",
+          "title": "LL.M. (One Year)",
+          "unit": "Dwarka, New Delhi",
+          "duration": "1 year (2 semesters)",
+          "admissionCycle": "2027–28",
+          "route": "AILET 2027 merit for domestic applicants; separate LL.M invited-candidate online counselling, not automatic admission.",
+          "eligibility": "Recognised LL.B. or equivalent minimum 50% (45% SC/ST/PwD), foreign route separate with 55% and assessment as prescribed. Qualifying documents subject to official deadline.",
+          "admissionSources": [
+            {
+              "url": "https://nationallawuniversitydelhi.in/llm/eligibility.html",
+              "sha256": "e7492d11d0bbc97b686a12e717b16e7a0d34a6b74a33040896d54ab746ec77b1",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://nationallawuniversitydelhi.in/notification/Counelling_Notification_LL.M._Programme_2027.pdf",
+              "sha256": "05638eb07588dd91a4f08b181e5dfdf0f12f697a0878f938976df30ad19f81ca",
+              "method": "pdf",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "curriculum": "2025 Academic & Examination Regulations posted in April 2026: legal research methodology, comparative public law and law and justice in globalizing world (3 compulsory courses × 4 credits), 6 specialisation courses × 3 credits and 5-credit dissertation; 35 credits across two semesters.",
+          "curriculumSources": [
+            {
+              "url": "https://nludelhi.ac.in/wp-content/uploads/2026/04/Academic-Examination-Regulations-for-Postgraduate-Programmes.pdf",
+              "sha256": "443c40fcfc5d8920753c30e3cf6c0925be29248441538769c8f9559311072bc5",
+              "method": "pdf",
+              "pages": [
+                1,
+                2,
+                3
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "General one-year LL.M curriculum under 2025 regulations, distinct from specialised or professional LL.M. No 2027 tuition duplication."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "AILET 2027 counselling and provisional confirmation — B.A.LL.B.(Hons.)",
+          "catalogueProgrammeNames": [
+            "B.A.LL.B.(Hons.)"
+          ],
+          "scope": "2027–28 AILET invited-candidate online counselling, separate provisional-selection payment stage",
+          "cycle": "2027–28",
+          "source": {
+            "url": "https://nationallawuniversitydelhi.in/notification/Counselling_Notification_B.A.LL.B.(Hons_2027).pdf",
+            "sha256": "ce66055057de0a3b2cb41ba66bd9e60e22c78301ec76e9bc35a6a95f37bae1cb",
+            "method": "pdf",
+            "pages": [
+              2,
+              4
+            ]
+          },
+          "fees": [
+            {
+              "label": "Counselling registration, General",
+              "amount": 30000,
+              "currency": "INR",
+              "basis": "Invited candidates, specified category, adjusted against total fee if selected"
+            },
+            {
+              "label": "Counselling registration, ST/SC/OBC/EWS/PwD",
+              "amount": 20000,
+              "currency": "INR",
+              "basis": "Invited candidates, specified category, adjusted against total fee if selected"
+            },
+            {
+              "label": "Provisional admission confirmation payment",
+              "amount": 50000,
+              "currency": "INR",
+              "basis": "Provisionally selected candidates only, adjusted against total fee"
+            }
+          ],
+          "note": "These are staged payments credited toward the total fee under the notice, not additional tuition charges. Some printed schedule date text has inconsistent years; verify deadlines in current official notice/portal. Registration does not guarantee admission."
+        },
+        {
+          "name": "AILET 2027 counselling and provisional confirmation — LL.M. (One Year)",
+          "catalogueProgrammeNames": [
+            "LL.M. (One Year)"
+          ],
+          "scope": "2027–28 AILET invited-candidate online counselling, separate provisional-selection payment stage",
+          "cycle": "2027–28",
+          "source": {
+            "url": "https://nationallawuniversitydelhi.in/notification/Counelling_Notification_LL.M._Programme_2027.pdf",
+            "sha256": "05638eb07588dd91a4f08b181e5dfdf0f12f697a0878f938976df30ad19f81ca",
+            "method": "pdf",
+            "pages": [
+              2,
+              4
+            ]
+          },
+          "fees": [
+            {
+              "label": "Counselling registration, General/KM",
+              "amount": 30000,
+              "currency": "INR",
+              "basis": "Invited candidates, specified category, adjusted against total fee if selected"
+            },
+            {
+              "label": "Counselling registration, ST/SC/OBC/EWS/PwD",
+              "amount": 20000,
+              "currency": "INR",
+              "basis": "Invited candidates, specified category, adjusted against total fee if selected"
+            },
+            {
+              "label": "Provisional admission confirmation payment",
+              "amount": 50000,
+              "currency": "INR",
+              "basis": "Provisionally selected candidates only, adjusted against total fee"
+            }
+          ],
+          "note": "These are staged payments credited toward the total fee under the notice, not additional tuition charges. Some printed schedule date text has inconsistent years; verify deadlines in current official notice/portal. Registration does not guarantee admission."
+        }
+      ],
+      "feeReferences": [],
+      "identity": {
+        "sourceId": "IR-L-U-0111",
+        "name": "National Law University",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "ownership": "Government",
+        "website": "https://nludelhi.ac.in/",
+        "exactSourceMarker": "(IR-L-U-0111): https://www.nirfindia.org/Rankings/2025/LawRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Sc.(H) Physics",
+          "title": "B.Sc.(H) Physics",
+          "unit": "Hindu College, University of Delhi",
+          "duration": "4 years under 2026 college prospectus",
+          "admissionCycle": "2026–27",
+          "route": "CUET UG 2026 plus University of Delhi CSAS allocation, subject to programme-specific eligibility.",
+          "eligibility": "CUET Physics + Chemistry + Mathematics/Applied Mathematics; merit based on this combination, candidate must also appear in one List A language; DU requires subjects studied/passed in class XII.",
+          "admissionSources": [
+            {
+              "url": "https://www.du.ac.in/uploads/2026/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                40
+              ]
+            },
+            {
+              "url": "https://admission.uod.ac.in/userfiles/downloads/03-07-2026-UGSeatMatrix2026.pdf",
+              "sha256": "d0c7fecffdfd7f12cd2b637516fc89a500a0e375284699f94ab29e36b37bbfc9",
+              "method": "pdf",
+              "pages": [
+                12,
+                13
+              ]
+            },
+            {
+              "url": "https://admission.uod.ac.in/userfiles/downloads/UG-CSAS_26062026.pdf",
+              "sha256": "ea5287fd259b79f32228a4b8fd0b4d4a9a6096113054783d37d4a548894f499d",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": "DU curriculum areas include classical/quantum mechanics, magnetism/electricity, thermal/statistical physics, optics, materials, digital electronics, mathematical and computational physics, experimental methods and analysis. Hindu prospectus confirms four-year offering.",
+          "curriculumSources": [
+            {
+              "url": "https://www.du.ac.in/uploads/2026/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                40
+              ]
+            },
+            {
+              "url": "https://www.hinducollege.ac.in/download/2026/Admission/Final%20Prospectus%202026-2027.pdf",
+              "sha256": "9b99630c090624235d893c0360886b11976d7e06b3da56834c4db542e2769892",
+              "method": "pdf",
+              "pages": [
+                43
+              ]
+            }
+          ],
+          "reportedIntake": 79,
+          "note": "2026 DU published base seat-category sum UR32+OBC21+SC12+ST6+EWS8; separate horizontal/supernumerary columns not added. Not live vacancies."
+        },
+        {
+          "catalogueProgrammeName": "B.Sc. Physical Science with Electronics",
+          "title": "B.Sc. Physical Science with Electronics",
+          "unit": "Hindu College, University of Delhi",
+          "duration": "4 years with exit option after each year per college prospectus",
+          "admissionCycle": "2026–27",
+          "route": "CUET UG 2026 plus DU CSAS allocation.",
+          "eligibility": "CUET Physics + Mathematics/Applied Mathematics + Chemistry OR Physics + Mathematics/Applied Mathematics + Computer Science/Informatics Practices; merits use best eligible combination, one List A language also required.",
+          "admissionSources": [
+            {
+              "url": "https://www.du.ac.in/uploads/2026/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                45
+              ]
+            },
+            {
+              "url": "https://admission.uod.ac.in/userfiles/downloads/03-07-2026-UGSeatMatrix2026.pdf",
+              "sha256": "d0c7fecffdfd7f12cd2b637516fc89a500a0e375284699f94ab29e36b37bbfc9",
+              "method": "pdf",
+              "pages": [
+                12,
+                13
+              ]
+            },
+            {
+              "url": "https://admission.uod.ac.in/userfiles/downloads/UG-CSAS_26062026.pdf",
+              "sha256": "ea5287fd259b79f32228a4b8fd0b4d4a9a6096113054783d37d4a548894f499d",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": "Physical sciences and electronics knowledge, scientific problem-solving, laboratory/experimental projects and research exposure in college programme description. Separate from Physics Honours.",
+          "curriculumSources": [
+            {
+              "url": "https://www.du.ac.in/uploads/2026/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                45
+              ]
+            },
+            {
+              "url": "https://www.hinducollege.ac.in/download/2026/Admission/Final%20Prospectus%202026-2027.pdf",
+              "sha256": "9b99630c090624235d893c0360886b11976d7e06b3da56834c4db542e2769892",
+              "method": "pdf",
+              "pages": [
+                45
+              ]
+            }
+          ],
+          "reportedIntake": 40,
+          "note": "2026 base category sum UR16+OBC11+SC6+ST3+EWS4; separate horizontal/supernumerary columns excluded. Not live vacancy."
+        }
+      ],
+      "schedules": [],
+      "feeReferences": [
+        {
+          "name": "Official first-year fee table, currency not printed",
+          "catalogueProgrammeNames": [
+            "B.Sc.(H) Physics",
+            "B.Sc. Physical Science with Electronics"
+          ],
+          "scope": "Hindu College prospectus 2026–27, first-year Physics and APS/PS Electronics rows",
+          "source": {
+            "url": "https://www.hinducollege.ac.in/download/2026/Admission/Final%20Prospectus%202026-2027.pdf",
+            "sha256": "9b99630c090624235d893c0360886b11976d7e06b3da56834c4db542e2769892",
+            "method": "pdf",
+            "pages": [
+              63
+            ]
+          },
+          "note": "The fee table lists alternative student categories but no explicit currency unit. See the issuer PDF; no numeric INR or tuition-only amount inferred."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-C-C-6377",
+        "name": "Hindu College",
+        "city": "Delhi",
+        "state": "Delhi",
+        "ownership": "Government-Aided",
+        "website": "https://hinducollege.ac.in/",
+        "exactSourceMarker": "(IR-C-C-6377): https://www.nirfindia.org/Rankings/2025/CollegeRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Bachelor of Elementary Education (B.El.Ed)",
+          "title": "Bachelor of Elementary Education (B.El.Ed)",
+          "unit": "Lady Shri Ram College for Women, University of Delhi",
+          "duration": "4 years",
+          "admissionCycle": "2026–27",
+          "route": "CUET UG 2026 and DU CSAS. LSR 2026 prospectus confirms B.El.Ed route distinct from ITEP (NCET).",
+          "eligibility": "DU 2026: one List A language + any 3 List B subjects OR two List A languages + any 2 List B subjects, best permitted combination; CUET subjects taken/passed at class XII as required.",
+          "admissionSources": [
+            {
+              "url": "https://www.du.ac.in/uploads/2026/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                56
+              ]
+            },
+            {
+              "url": "https://admission.uod.ac.in/userfiles/downloads/03-07-2026-UGSeatMatrix2026.pdf",
+              "sha256": "d0c7fecffdfd7f12cd2b637516fc89a500a0e375284699f94ab29e36b37bbfc9",
+              "method": "pdf",
+              "pages": [
+                17
+              ]
+            },
+            {
+              "url": "https://lsr.edu.in/wp-content/uploads/2026/07/LSR-Admission-Prospectus-2026-27.pdf",
+              "sha256": "7c98d7d5220f94ca6a6b64fe96f81b21a8656d0e4f22341de75569465d506d96",
+              "method": "pdf",
+              "pages": [
+                65
+              ]
+            }
+          ],
+          "curriculum": "Four-year integrated elementary teacher education: interdisciplinary and bilingual theory/practicum first three years, pedagogy, arts, crafts, physical education and school visits. Final-year school internship.",
+          "curriculumSources": [
+            {
+              "url": "https://lsr.edu.in/wp-content/uploads/2026/07/LSR-Admission-Prospectus-2026-27.pdf",
+              "sha256": "7c98d7d5220f94ca6a6b64fe96f81b21a8656d0e4f22341de75569465d506d96",
+              "method": "pdf",
+              "pages": [
+                20
+              ]
+            },
+            {
+              "url": "https://lsr.edu.in/academics/departments/department-of-elementary-education/",
+              "sha256": "f27310fe2dee2798ed888826ff86b3bb6ef9fb157a00d835014080e9654bbb53",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": 63,
+          "note": "Published 2026 DU base quota sum UR25+OBC17+SC9+ST5+EWS7. Distinct from BA-B.Ed ITEP; no equivalence or 2027 availability inferred."
+        },
+        {
+          "catalogueProgrammeName": "B.Com. (Hons.)",
+          "title": "B.Com. (Hons.)",
+          "unit": "Lady Shri Ram College for Women, University of Delhi",
+          "duration": "4 years (8 semesters), UGCF exit options apply",
+          "admissionCycle": "2026–27",
+          "route": "CUET UG 2026 plus DU CSAS allocation.",
+          "eligibility": "One List A language + Mathematics/Applied Mathematics + any 2 List B subjects OR one List A language + Accountancy/Book Keeping + any 2 List B subjects. Best permitted CUET combination under DU rules.",
+          "admissionSources": [
+            {
+              "url": "https://www.du.ac.in/uploads/2026/06012026_BOI_UG_2026_27_compressed.pdf",
+              "sha256": "75cf271b3fbcc96ea64d1584b571c93fffc5fcd513fb9f123c7a866651842531",
+              "method": "pdf",
+              "pages": [
+                47
+              ]
+            },
+            {
+              "url": "https://admission.uod.ac.in/userfiles/downloads/03-07-2026-UGSeatMatrix2026.pdf",
+              "sha256": "d0c7fecffdfd7f12cd2b637516fc89a500a0e375284699f94ab29e36b37bbfc9",
+              "method": "pdf",
+              "pages": [
+                17
+              ]
+            },
+            {
+              "url": "https://admission.uod.ac.in/userfiles/downloads/UG-CSAS_26062026.pdf",
+              "sha256": "ea5287fd259b79f32228a4b8fd0b4d4a9a6096113054783d37d4a548894f499d",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "curriculum": "College commerce programme covers business organisation, financial accounting, corporate law, economic theory and business communication, auditing, company law and income tax. LSR UGCF explains discipline/elective/skill and value-added course structure and annual exit options.",
+          "curriculumSources": [
+            {
+              "url": "https://lsr.edu.in/wp-content/uploads/2026/07/LSR-Admission-Prospectus-2026-27.pdf",
+              "sha256": "7c98d7d5220f94ca6a6b64fe96f81b21a8656d0e4f22341de75569465d506d96",
+              "method": "pdf",
+              "pages": [
+                18
+              ]
+            },
+            {
+              "url": "https://lsr.edu.in/students-corner/",
+              "sha256": "8c2b0ee4488259a0c874e1839d7082fc86e0c7fd5a7b6724f7e2aafa4331b942",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": 67,
+          "note": "Published 2026 DU base category sum UR27+OBC18+SC10+ST5+EWS7. Separate horizontal/supernumerary columns excluded. Prior continuing year-two/three fee evidence not repeated."
+        }
+      ],
+      "schedules": [],
+      "feeReferences": [
+        {
+          "name": "Official first-year indicative fee table, currency not printed",
+          "catalogueProgrammeNames": [
+            "Bachelor of Elementary Education (B.El.Ed)",
+            "B.Com. (Hons.)"
+          ],
+          "scope": "LSR admission prospectus 2026–27, first-year B.El.Ed and B.Com Hons",
+          "source": {
+            "url": "https://lsr.edu.in/wp-content/uploads/2026/07/LSR-Admission-Prospectus-2026-27.pdf",
+            "sha256": "7c98d7d5220f94ca6a6b64fe96f81b21a8656d0e4f22341de75569465d506d96",
+            "method": "pdf",
+            "pages": [
+              69
+            ]
+          },
+          "note": "The latest prospectus gives category-specific indicative first-year amounts, without explicit currency unit in the table. Examination fees and increases separate; no inferred INR numeric amount. Earlier continuing-year schedule is separate."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-C-C-6415",
+        "name": "Lady Shri Ram College For Women",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "ownership": "Government-Aided",
+        "website": "https://lsr.edu.in/",
+        "exactSourceMarker": "(IR-C-C-6415): https://www.nirfindia.org/Rankings/2025/CollegeRanking.html."
+      }
+    }
+  ]
+}

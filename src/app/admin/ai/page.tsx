@@ -24,11 +24,11 @@ const CONFIG_KEYS = [
 ];
 
 export default async function AdminAiPage() {
-    await requirePermissionPage('ai.manage');
+    const actor = await requirePermissionPage('ai.manage');
 
     const [stats, conversations, config] = await Promise.all([
-        getAiStats(),
-        listRecentConversations(25),
+        getAiStats(actor),
+        listRecentConversations(actor, 25),
         getAiConfig(),
     ]);
 
@@ -81,13 +81,13 @@ export default async function AdminAiPage() {
                 <SectionCard
                     title="Recent conversations"
                     icon="MessageCircle"
-                    description="Newest 25 sessions. Only sessions where the visitor opted in are stored."
+                    description="Newest 25 sessions with explicit recorded consent."
                 >
                     {conversations.length === 0 ? (
                         <EmptyState
                             icon="MessageCircle"
                             title="No stored conversations yet"
-                            description="Visitors can chat without being recorded. A session appears here only when the visitor ticks the follow-up consent box."
+                            description="Visitors can chat without being recorded. Only sessions with explicit recorded consent appear here."
                             className="py-8"
                         />
                     ) : (

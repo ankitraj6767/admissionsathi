@@ -1,3 +1,4 @@
+import Form from 'next/form';
 import { ArrowUpRight, BookOpen, CheckCircle2, Search } from 'lucide-react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
@@ -60,7 +61,8 @@ export default async function OfficialOnlineDistanceProgrammesPage({ searchParam
                     <OfficialLink href={UGC_DEB_INSTRUCTIONS}>Regulatory instructions</OfficialLink>
                 </div>
             </aside>
-            <form action={UGC_DEB_ROUTE} method="get" role="search" aria-label="Search official programme listings"
+            {/* Native GET fallback and server filters stay unchanged; URL-keyed controls reset on Back/Clear. */}
+            <Form key={ugcDebPageHref(filters, filters.page)} action={UGC_DEB_ROUTE} prefetch={false} role="search" aria-label="Search official programme listings"
                 className="space-y-3 rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
                 <div className="grid min-w-0 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     <label className="min-w-0 text-xs font-bold text-ink">Programme or institution
@@ -88,7 +90,7 @@ export default async function OfficialOnlineDistanceProgrammesPage({ searchParam
                     </button>
                     {filterActive && <Link href={UGC_DEB_ROUTE} className="inline-flex min-h-11 items-center text-sm font-semibold text-navy-700 underline focus-visible:outline-2 focus-visible:outline-offset-2">Clear filters</Link>}
                 </div>
-            </form>
+            </Form>
             <section aria-labelledby="official-deb-results" className="space-y-4">
                 <div>
                     <h2 id="official-deb-results" className="text-xl font-extrabold text-ink">Reviewed programme listings</h2>

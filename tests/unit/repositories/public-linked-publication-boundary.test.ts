@@ -21,6 +21,7 @@ describe('public linked record publication filters',()=>{
         ]);
         await getCourseSectionBySlug('fixture','admission');
         expect(mock.one.mock.calls[2][2].populate).toMatchObject({path:'entranceExams',match:published});
+        expect(mock.one.mock.calls[2][2].projection).toMatchObject({name:1,slug:1,level:1});
         await getExamBySlug('fixture');
         expect(mock.one.mock.calls[3][2].populate).toMatchObject({path:'relatedCourses',match:published,select:'name slug level'});
     });

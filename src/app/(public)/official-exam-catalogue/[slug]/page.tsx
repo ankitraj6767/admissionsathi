@@ -5,6 +5,7 @@ import {IntentLink as Link} from '@/components/ui/intent-link';
 import {PageHeader} from '@/components/shared/page-header';
 import {buildMetadata} from '@/lib/seo/metadata';
 import {examEditionLabel,formatOfficialExamDate,OFFICIAL_EXAM_ROUTE} from '@/lib/official-exam-catalogue';
+import {officialExamCourseContextHref} from '@/lib/official-exam-course-discovery';
 import {getOfficialExamDetail} from '@/lib/official-exam-detail';
 import {getOfficialExamEditionNotice,officialExamDisplayEvents} from '@/lib/official-exam-edition-notices';
 
@@ -71,7 +72,7 @@ export default async function OfficialExamDetailPage({params}:Props){
                     <section className={section} aria-labelledby="courses">
                         <h2 id="courses" className="flex items-center gap-2 text-xl font-extrabold text-ink"><BookOpen className="h-5 w-5 shrink-0" aria-hidden="true"/>Course association candidates</h2>
                         <p className="mt-2 text-sm text-ink-soft">Reviewed programme context only, not canonical database links, an exhaustive eligibility list or guaranteed admission.</p>
-                        {row.courseLinks.length?<ul className="mt-3 space-y-2">{row.courseLinks.map(c=><li key={c.slug} className="rounded-xl bg-muted p-3 text-sm"><p className="font-bold text-ink">{c.name}</p><p className="text-ink-soft">{c.level}</p><Evidence href={c.sourceUrl}>Course evidence</Evidence></li>)}</ul>:<p className="mt-3 text-sm text-ink-soft">No structured course association candidate has been reviewed.</p>}
+                        {row.courseLinks.length?<ul className="mt-3 space-y-2">{row.courseLinks.map(c=>{const contextHref=officialExamCourseContextHref(c);return <li key={c.slug} className="rounded-xl bg-muted p-3 text-sm"><p className="font-bold text-ink">{c.name}</p><p className="text-ink-soft">{c.level}</p><div className="flex flex-wrap gap-x-4"><Evidence href={c.sourceUrl}>Course evidence</Evidence>{contextHref?<Link href={contextHref} className="inline-flex min-h-11 items-center font-bold text-navy-700 underline underline-offset-4">Explore this source course context</Link>:null}</div></li>;})}</ul>:<p className="mt-3 text-sm text-ink-soft">No structured course association candidate has been reviewed.</p>}
                     </section>
                     <section className={section} aria-labelledby="institutions">
                         <h2 id="institutions" className="flex items-center gap-2 text-xl font-extrabold text-ink"><Building2 className="h-5 w-5 shrink-0" aria-hidden="true"/>Institution references</h2>

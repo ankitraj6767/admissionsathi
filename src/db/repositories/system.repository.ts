@@ -540,20 +540,66 @@ export async function appendAiMessages(
     }
 }
 
-/** Most recently active conversations for the admin transcript list. */
-export async function listRecentAiConversations(limit = 25): Promise<AiConversationDoc[]> {
+/** Match only an explicit BSON boolean true. A normal query equality would
+ * also accept legacy/malformed arrays containing true. Do not infer consent. */
+const explicitAiReportingConsent = { $expr: { $eq: ['$consentGiven', true] } };
+
+const aiReportingMessages = { $cond: [{ $isArray: '$messages' }, '$messages', []] };
+
+export type AiConversationReportingRow = Pick<AiConversationDoc,
+    '_id' | 'sessionId' | 'user' | 'anonymousId' | 'provider' | 'model' |
+    'handedOffToCounsellor' | 'createdAt' | 'updatedAt'> & {
+    turns: number;
+    firstQuestion?: string;
+    lastAnswer?: string;
+    flagged: boolean;
+    sourceCount: number;
+};
+
+/** Only the two displayed excerpts, counts and label fields leave MongoDB.
+ * Intermediate turns, source URLs, token totals and lead references never do.
+ * Keep selected content intact for exact Unicode truncation/HTML stripping in JS. */
+export async function listRecentAiConversations(limit = 25): Promise<AiConversationReportingRow[]> {
     await connectToDatabase();
-    return AiConversation.find({})
-        .sort({ updatedAt: -1 })
-        .limit(limit)
-        .lean<AiConversationDoc[]>()
-        .exec();
+    const boundedLimit = Number.isFinite(limit) ? Math.max(1, Math.min(25, Math.floor(limit))) : 25;
+    return AiConversation.aggregate<AiConversationReportingRow>([
+        { $match: explicitAiReportingConsent },
+        { $sort: { updatedAt: -1 } },
+        { $limit: boundedLimit },
+        { $project: {
+            _id: 1, sessionId: 1, user: 1, anonymousId: 1, provider: 1, model: 1,
+            handedOffToCounsellor: 1, createdAt: 1, updatedAt: 1,
+            messages: aiReportingMessages,
+        } },
+        { $project: {
+            _id: 1, sessionId: 1, user: 1, anonymousId: 1, provider: 1, model: 1,
+            handedOffToCounsellor: 1, createdAt: 1, updatedAt: 1,
+            turns: { $size: '$messages' },
+            flagged: { $anyElementTrue: [{ $map: {
+                input: '$messages', as: 'message', in: '$$message.flagged',
+            } }] },
+            firstUser: { $arrayElemAt: [{ $filter: {
+                input: '$messages', as: 'message', cond: { $eq: ['$$message.role', 'user'] },
+            } }, 0] },
+            lastAssistant: { $arrayElemAt: [{ $filter: {
+                input: '$messages', as: 'message', cond: { $eq: ['$$message.role', 'assistant'] },
+            } }, -1] },
+        } },
+        { $project: {
+            _id: 1, sessionId: 1, user: 1, anonymousId: 1, provider: 1, model: 1,
+            handedOffToCounsellor: 1, createdAt: 1, updatedAt: 1, turns: 1, flagged: 1,
+            firstQuestion: '$firstUser.content',
+            lastAnswer: '$lastAssistant.content',
+            sourceCount: { $cond: [{ $isArray: '$lastAssistant.sources' }, { $size: '$lastAssistant.sources' }, 0] },
+        } },
+    ]).option({ maxTimeMS: 8_000 }).exec();
 }
 
-/** Total messages across every conversation — the "turns" stat. */
+/** Total messages across explicitly opted-in conversations only. */
 export async function aggregateAiConversationTurns(): Promise<number> {
     const rows = await aggregateLean<{ total: number }>(AiConversation, [
-        { $project: { count: { $size: { $ifNull: ['$messages', []] } } } },
+        { $match: explicitAiReportingConsent },
+        { $project: { count: { $size: aiReportingMessages } } },
         { $group: { _id: null, total: { $sum: '$count' } } },
     ]);
     return rows[0]?.total ?? 0;
@@ -562,5 +608,5 @@ export async function aggregateAiConversationTurns(): Promise<number> {
 export async function countAiConversations(
     filter: FilterQuery<AiConversationDoc> = {},
 ): Promise<number> {
-    return countDocs<AiConversationDoc>(AiConversation, filter);
+    return countDocs<AiConversationDoc>(AiConversation, { $and: [explicitAiReportingConsent, filter] });
 }

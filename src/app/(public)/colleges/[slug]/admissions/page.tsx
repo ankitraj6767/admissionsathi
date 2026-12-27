@@ -1,3 +1,4 @@
+import { LegalUgProgrammeEvidence } from '@/components/colleges/legal-ug-programme-evidence';
 import { HealthSciencesProgrammeEvidence } from '@/components/colleges/health-sciences-programme-evidence';
 import { ManagementCurriculumProgrammeEvidence } from '@/components/colleges/management-curriculum-programme-evidence';
 import { ArchitectureDesignProgrammeEvidence } from '@/components/colleges/architecture-design-programme-evidence';
@@ -78,6 +79,7 @@ export default async function CollegeAdmissionsPage({
             <ArchitectureDesignProgrammeEvidence college={college} view="admissions" />
             <ManagementCurriculumProgrammeEvidence college={college} view="admissions" />
             <HealthSciencesProgrammeEvidence college={college} view="admissions" />
+            <LegalUgProgrammeEvidence college={college} view="admissions" />
             {handbookReference && <NonrankedAdmissionHandbookReferencePanel reference={handbookReference} />}
             <JoSaaBTechProgrammeEvidence college={college} view="admissions" />
             <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">

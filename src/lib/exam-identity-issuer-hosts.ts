@@ -1,5 +1,96 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "TJEE": [
+        "tbjee.tripura.gov.in"
+    ],
+    "DEEET": [
+        "deeet.tripura.gov.in",
+        "highereducation.tripura.gov.in"
+    ],
+    "Nagaland DEE": [
+        "dte.nagaland.gov.in"
+    ],
+    "MDEE": [
+        "dhte.mizoram.gov.in",
+        "polytechlunglei.mizoram.gov.in"
+    ],
+    "PCNET": [
+        "health.py.gov.in"
+    ],
+    "CITS AICET": [
+        "dgt.gov.in"
+    ],
+    "DBRAIT Lateral Entry": [
+        "dbrait.andamannicobar.gov.in",
+        "dt.andamannicobar.gov.in"
+    ],
+    "C-CAT": [
+        "acts.cdac.in"
+    ],
+    "CTTC Diploma Entrance": [
+        "cttc.gov.in"
+    ],
+    "IIMC Regional Journalism Entrance": [
+        "iimc.gov.in",
+        "www.iimc.gov.in"
+    ],
+    "SRFTI Common Entrance": [
+        "srfti.ac.in",
+        "www.srfti.ac.in"
+    ],
+    "FTII ET": [
+        "ftii.ac.in"
+    ],
+    "NSD JEE": [
+        "admission.nsd.gov.in"
+    ],
+    "Rehabilitation CET": [
+        "admission.svnirtar.nic.in",
+        "cdnbbsr.s3waas.gov.in"
+    ],
+    "NIELIT Entrance": [
+        "www.nielit.gov.in"
+    ],
+    "ACC CEE": [
+        "examination.nta.gov.in"
+    ],
+    "AIAT": [
+        "www.symlaw.ac.in"
+    ],
+    "SSPU SEET": [
+        "sspu.ac.in"
+    ],
+    "SSPU Skill-CAT": [
+        "sspu.ac.in"
+    ],
+    "Kerala PG Nursing": [
+        "cee.kerala.gov.in",
+        "www.cee.kerala.gov.in"
+    ],
+    "GU-ART": [
+        "www.unigoa.ac.in"
+    ],
+    "GU-PET": [
+        "new.unigoa.ac.in",
+        "unigoa.ac.in"
+    ],
+    "GU-CLAT": [
+        "new.unigoa.ac.in"
+    ],
+    "AIL LET": [
+        "ail.ac.in"
+    ],
+    "UGC NET": [
+        "nta.ac.in",
+        "ugcnet.nta.ac.in"
+    ],
+    "CSIR UGC NET": [
+        "nta.ac.in"
+    ],
+    "HPU B.Ed Entrance": [
+        "hpuniv.ac.in",
+        "www.hpuniv.ac.in"
+    ],
     "Manipur Nursing/Allied CEE": [
         "manipurmc.mn.gov.in"
     ],
@@ -920,6 +1011,33 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "tjee": "TJEE",
+    "tripura-deeet": "DEEET",
+    "nagaland-dee": "Nagaland DEE",
+    "mizoram-mdee": "MDEE",
+    "puducherry-pcnet": "PCNET",
+    "dgt-cits-aicet": "CITS AICET",
+    "dbrait-lateral-test": "DBRAIT Lateral Entry",
+    "cdac-ccat": "C-CAT",
+    "cttc-diploma-entrance": "CTTC Diploma Entrance",
+    "iimc-regional-journalism-entrance": "IIMC Regional Journalism Entrance",
+    "srfti-common-entrance": "SRFTI Common Entrance",
+    "ftii-pune-et": "FTII ET",
+    "nsd-jee": "NSD JEE",
+    "rehabilitation-institutes-cet": "Rehabilitation CET",
+    "nielit-admission-entrance": "NIELIT Entrance",
+    "nta-acc-cee": "ACC CEE",
+    "symbiosis-aiat": "AIAT",
+    "sspu-seet": "SSPU SEET",
+    "sspu-skill-cat": "SSPU Skill-CAT",
+    "kerala-pg-nursing": "Kerala PG Nursing",
+    "goa-gu-art": "GU-ART",
+    "goa-gu-pet": "GU-PET",
+    "goa-gu-clat": "GU-CLAT",
+    "ail-let": "AIL LET",
+    "ugc-net": "UGC NET",
+    "csir-ugc-net": "CSIR UGC NET",
+    "hpu-bed-entrance": "HPU B.Ed Entrance",
     "manipur-nursing-pharmacy-allied-cee": "Manipur Nursing/Allied CEE",
     "manipur-anm-entrance": "Manipur ANM Entrance",
     "manipur-msc-nursing-entrance": "Manipur MSc Nursing Entrance",

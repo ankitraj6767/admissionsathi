@@ -4,6 +4,7 @@ import { connectToDatabase } from '@/db/connect';
 import { College, Ranking } from '@/db/models/college.model';
 import { AuthorizationError, can, isStaff, type SessionActor } from '@/lib/auth/rbac';
 import { classifyImportIdentity, expectedImportId, selectedCohort, type CollegeIdentity, type RankingIdentity, type ImportReviewRow } from '@/lib/admin/import-review';
+import { createRankedCollegeCandidateIndex, createRankedRankingCandidateIndex } from '@/lib/admin/import-review-index';
 
 const COLLEGE_LIMIT = 5000;
 const RANKING_LIMIT = 5000;
@@ -32,9 +33,11 @@ export async function getImportReview(actor: Pick<SessionActor, 'roles' | 'permi
         if (colleges.length > COLLEGE_LIMIT) return null;
         // Include rankings linked to all matched catalogue ids, exact name/year/category records,
         // and deterministic IDs even when another publisher/name occupies the expected _id.
+        const selectColleges = createRankedCollegeCandidateIndex(colleges, rows);
+        const candidates = rows.map(row => ({ row, colleges: selectColleges(row) }));
         const collegeIds = new Set<string>();
-        for (const row of rows) {
-            for (const matched of classifyImportIdentity(row, colleges, []).matched) collegeIds.add(matched.id);
+        for (const candidate of candidates) {
+            for (const matched of classifyImportIdentity(candidate.row, candidate.colleges, []).matched) collegeIds.add(matched.id);
         }
         const rankingIds = rows.map(row => new Types.ObjectId(expectedImportId('ranking:' + row.sourceId + ':' + row.rankingYear)));
         const institutionIds = [...collegeIds].filter(Types.ObjectId.isValid).map(id => new Types.ObjectId(id));
@@ -48,7 +51,8 @@ export async function getImportReview(actor: Pick<SessionActor, 'roles' | 'permi
         }).select('_id publisher year categoryName college collegeName rank score sourceUrl status')
             .sort({ _id: 1 }).limit(RANKING_LIMIT + 1).maxTimeMS(MAX_TIME_MS).lean<RankingIdentity[]>().exec();
         if (rankings.length > RANKING_LIMIT) return null;
-        const reviewed = rows.map(row => classifyImportIdentity(row, colleges, rankings));
+        const selectRankings = createRankedRankingCandidateIndex(rankings);
+        const reviewed = candidates.map(({ row, colleges }) => classifyImportIdentity(row, colleges, selectRankings(row, colleges)));
         const counts = { existing: 0, missing: 0, conflict: 0 };
         for (const row of reviewed) counts[row.state]++;
         return { counts, rows: reviewed };

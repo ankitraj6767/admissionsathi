@@ -33,6 +33,7 @@ import {
 import { listUserNamesByIds } from '@/db/repositories/user.repository';
 import { findSettingValue } from '@/db/repositories/settings.repository';
 import { env } from '@/lib/env';
+import { AuthorizationError, can, isStaff, type SessionActor } from '@/lib/auth/rbac';
 import { officialAssistantGuide } from '@/lib/assistant-official-guides';
 import { logger } from '@/lib/logger';
 import type { AiConversationAccess } from '@/lib/ai-session-access';
@@ -1944,7 +1945,12 @@ export interface AiConversationSummary {
     updatedAt: Date;
 }
 
-export async function listRecentConversations(limit = 25): Promise<AiConversationSummary[]> {
+function requireAiReportingActor(actor: SessionActor | null): void {
+    if (!isStaff(actor) || !can(actor, 'ai.manage')) throw new AuthorizationError();
+}
+
+export async function listRecentConversations(actor: SessionActor | null, limit = 25): Promise<AiConversationSummary[]> {
+    requireAiReportingActor(actor);
     const rows = await listRecentAiConversations(limit);
 
     // Resolve names in one extra query rather than populating each row.
@@ -1956,21 +1962,18 @@ export async function listRecentConversations(limit = 25): Promise<AiConversatio
     }
 
     return rows.map((row) => {
-        const messages = row.messages ?? [];
-        const firstUser = messages.find((m) => m.role === 'user');
-        const lastAssistant = [...messages].reverse().find((m) => m.role === 'assistant');
         return {
             id: String(row._id),
             sessionId: row.sessionId,
-            turns: messages.length,
-            firstQuestion: truncate(firstUser?.content ?? '—', 160),
-            lastAnswer: truncate(stripHtml(lastAssistant?.content ?? '—'), 200),
+            turns: row.turns,
+            firstQuestion: truncate(row.firstQuestion ?? '—', 160),
+            lastAnswer: truncate(stripHtml(row.lastAnswer ?? '—'), 200),
             provider: row.provider,
             model: row.model,
             handedOff: Boolean(row.handedOffToCounsellor),
-            flagged: messages.some((m) => m.flagged),
+            flagged: row.flagged,
             identified: Boolean(row.user),
-            sourceCount: lastAssistant?.sources?.length ?? 0,
+            sourceCount: row.sourceCount,
             userLabel: row.user
                 ? (nameById.get(String(row.user)) ?? 'Signed-in user')
                 : row.anonymousId
@@ -1982,12 +1985,13 @@ export async function listRecentConversations(limit = 25): Promise<AiConversatio
     });
 }
 
-export async function getAiStats(): Promise<{
+export async function getAiStats(actor: SessionActor | null): Promise<{
     conversations: number;
     turns: number;
     handedOff: number;
     last7Days: number;
 }> {
+    requireAiReportingActor(actor);
     const since = new Date(Date.now() - 7 * 24 * 3600 * 1000);
     const [conversations, handedOff, last7Days, turns] = await Promise.all([
         countAiConversations({}),

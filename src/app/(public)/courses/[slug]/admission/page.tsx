@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { GuideContent } from '@/components/shared/guide-content';
+import { CourseOfficialExamContext } from '@/components/courses/course-official-exam-context';
 import { CourseProgrammeSourceExamples } from '@/components/courses/course-programme-source-examples';
 import { CourseSubpage, buildCourseSubpageMetadata } from '@/components/courses/course-subpage';
 
@@ -63,6 +64,8 @@ export default async function CourseAdmissionPage({
                                 </ul>
                             </SectionCard>
                         ) : null}
+
+                        <CourseOfficialExamContext course={{slug:course.slug,name:course.name,level:course.level}} />
 
                         <CourseProgrammeSourceExamples rows={colleges} courseSlug={course.slug} kind="admission" />
 

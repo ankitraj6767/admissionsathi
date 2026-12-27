@@ -8,6 +8,7 @@ import cohort5 from '../../data/verified/exam-identities-cohort-5.json';
 import cohort6 from '../../data/verified/exam-identities-cohort-6.json';
 import cohort7 from '../../data/verified/exam-identities-cohort-7.json';
 import cohort8 from '../../data/verified/exam-identities-cohort-8.json';
+import cohort10 from "../../data/verified/exam-identities-cohort-10.json";
 import cohort9 from '../../data/verified/exam-identities-cohort-9.json';
 import { expandedExamIssuerHosts, expandedExamIssuerBySlug } from './exam-identity-issuer-hosts';
 
@@ -79,7 +80,7 @@ export function readOfficialExamManifests(inputs: readonly unknown[]): OfficialE
         });
     });
 }
-const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6,cohort7,cohort8,cohort9]);
+const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6,cohort7,cohort8,cohort9,cohort10]);
 export function getOfficialExamCatalogueRecords(): readonly OfficialExamRecord[] { return catalogue; }
 export const OFFICIAL_EXAM_COUNTS={
     identities:catalogue.length,events:catalogue.reduce((n,e)=>n+e.events.length,0),
@@ -115,10 +116,10 @@ export function officialExamPageHref(input:OfficialExamFilters,page:number):stri
     if(f.page>1)params.set('page',String(f.page));
     return OFFICIAL_EXAM_ROUTE+(params.size?'?'+params.toString():'');
 }
-export function searchOfficialExamCatalogue(input:OfficialExamFilters){
+export function searchOfficialExamCatalogue(input:OfficialExamFilters,sourceRows:readonly OfficialExamRecord[]=catalogue){
     const f=parseOfficialExamFilters({q:input.q,level:input.level,category:input.category,year:input.year,page:String(input.page)});
     const terms=f.q.toLowerCase().split(' ').filter(Boolean);
-    const rows=catalogue.filter(r=>{
+    const rows=sourceRows.filter(r=>{
         if((f.level&&r.level!==f.level)||(f.category&&r.category!==f.category)||(f.year&&String(r.examYear)!==f.year))return false;
         const searchable=[r.name,r.shortName,r.slug,r.conductingBody,...r.aliases].join(' ').toLowerCase();
         return terms.every(q=>searchable.includes(q));

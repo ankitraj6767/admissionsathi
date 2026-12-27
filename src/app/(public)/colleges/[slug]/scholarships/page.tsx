@@ -1,3 +1,4 @@
+import { getInstitutionScholarshipSourcesCohort7, institutionScholarshipSourcesCohort7ReviewedOn } from '@/lib/institution-scholarship-sources-cohort7';
 import { getInstitutionScholarshipSourcesCohort6, institutionScholarshipSourcesCohort6ReviewedOn } from '@/lib/institution-scholarship-sources-cohort6';
 import { getInstitutionScholarshipSourcesCohort5, institutionScholarshipSourcesCohort5ReviewedOn } from '@/lib/institution-scholarship-sources-cohort5';
 import { getInstitutionScholarshipSourcesCohort4, institutionScholarshipSourcesCohort4ReviewedOn } from '@/lib/institution-scholarship-sources-cohort4';
@@ -45,6 +46,7 @@ export default async function CollegeScholarshipsPage({
             <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort4(college)} reviewedOn={institutionScholarshipSourcesCohort4ReviewedOn} />
             <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort5(college)} reviewedOn={institutionScholarshipSourcesCohort5ReviewedOn} />
             <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort6(college)} reviewedOn={institutionScholarshipSourcesCohort6ReviewedOn} />
+            <AdditionalInstitutionScholarshipSources rows={getInstitutionScholarshipSourcesCohort7(college)} reviewedOn={institutionScholarshipSourcesCohort7ReviewedOn} />
 
             <SectionCard
                 title="Scholarships to explore"

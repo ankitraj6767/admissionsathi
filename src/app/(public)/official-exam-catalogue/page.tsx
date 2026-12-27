@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import Form from 'next/form';
 import { ArrowUpRight, CalendarDays, Search } from 'lucide-react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
@@ -7,9 +8,10 @@ import {officialExamDetailHref} from '@/lib/official-exam-detail';
 import {getOfficialExamEditionNotice,officialExamDisplayEvents} from '@/lib/official-exam-edition-notices';
 import {
     EXAM_LEVELS, OFFICIAL_EXAM_COUNTS, OFFICIAL_EXAM_ROUTE, OFFICIAL_EXAM_SORTED_CATEGORIES, OFFICIAL_EXAM_YEARS,
-    examEditionLabel, formatOfficialExamDate, officialExamPageHref, parseOfficialExamFilters, searchOfficialExamCatalogue,
+    examEditionLabel, formatOfficialExamDate,
     type OfficialExamRecord,
 } from '@/lib/official-exam-catalogue';
+import {OFFICIAL_EXAM_COURSE_OPTIONS,getOfficialExamCourseOption,officialExamCataloguePageHref,parseOfficialExamCatalogueFilters,searchOfficialExamCourseCatalogue} from '@/lib/official-exam-course-discovery';
 
 type Props={searchParams:Promise<Record<string,string|string[]|undefined>>};
 const description='Source-reviewed Indian admission exam and selection-test families, with exact issuer edition notices, dates and direct official links. Separate from canonical published exam profiles.';
@@ -68,8 +70,9 @@ function ExamCard({row}:{row:OfficialExamRecord}){
     </li>;
 }
 export default async function OfficialExamCataloguePage({searchParams}:Props){
-    const filters=parseOfficialExamFilters(await searchParams);
-    const result=searchOfficialExamCatalogue(filters);
+    const filters=parseOfficialExamCatalogueFilters(await searchParams);
+    const result=searchOfficialExamCourseCatalogue(filters);
+    const courseContext=getOfficialExamCourseOption(filters.course);
     return <>
         <PageHeader variant="directory" eyebrow="Official source preview" title="Exam identity catalogue" description={description}
             breadcrumbs={[{label:'Home',href:'/'},{label:'Exams',href:'/exams'},{label:'Official source catalogue'}]}/>
@@ -82,25 +85,27 @@ export default async function OfficialExamCataloguePage({searchParams}:Props){
                 <strong className="text-ink">What this source preview means.</strong> This is an independent reviewed source register, not the live published exam count. Each identity is a distinct examination or named selection test; papers, sessions, stages and individual dates are not counted as new exams. Source edition and historical dates are not a guarantee of current application availability or eligibility. Confirm revisions and programme-specific requirements on the issuer portal.
                 <div className="mt-2 flex flex-wrap gap-x-4"><Link href="/exams" className="inline-flex min-h-11 items-center font-semibold text-navy-700 underline">Browse canonical exam profiles →</Link><Link href="/official-exam-calendar" className="inline-flex min-h-11 items-center font-semibold text-navy-700 underline">Explore official source calendar →</Link></div>
             </aside>
-            <form action={OFFICIAL_EXAM_ROUTE} method="get" role="search" aria-label="Search official exam identities" className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <Form key={officialExamCataloguePageHref(filters,filters.page)} action={OFFICIAL_EXAM_ROUTE} prefetch={false} role="search" aria-label="Search official exam identities" className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
                     <label htmlFor="exam-q" className="text-sm font-bold text-ink">Exam or issuer name<input id="exam-q" name="q" defaultValue={filters.q} maxLength={80} className={control} placeholder="e.g. entrance, nursing, Panjab"/></label>
                     <label htmlFor="exam-level" className="text-sm font-bold text-ink">Level<select id="exam-level" name="level" defaultValue={filters.level} className={control}><option value="">All levels</option>{EXAM_LEVELS.map(v=><option key={v}>{v}</option>)}</select></label>
                     <label htmlFor="exam-category" className="text-sm font-bold text-ink">Subject<select id="exam-category" name="category" defaultValue={filters.category} className={control}><option value="">All subjects</option>{OFFICIAL_EXAM_SORTED_CATEGORIES.map(v=><option key={v}>{v}</option>)}</select></label>
+                    <label htmlFor="exam-course" className="text-sm font-bold text-ink">Reviewed course context<select id="exam-course" name="course" defaultValue={filters.course} className={control}><option value="">All course contexts</option>{OFFICIAL_EXAM_COURSE_OPTIONS.map(c=><option key={c.slug} value={c.slug}>{c.name} · {c.level} ({c.count})</option>)}</select></label>
                     <label htmlFor="exam-year" className="text-sm font-bold text-ink">Source edition<select id="exam-year" name="year" defaultValue={filters.year} className={control}><option value="">All editions</option>{OFFICIAL_EXAM_YEARS.map(v=><option key={v} value={v}>{v}</option>)}</select></label>
                 </div>
                 <div className="mt-3 flex flex-wrap gap-2">
                     <button type="submit" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2"><Search className="h-4 w-4" aria-hidden="true"/>Apply filters</button>
                     <Link href={OFFICIAL_EXAM_ROUTE} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Clear filters</Link>
                 </div>
-            </form>
+            </Form>
+            {courseContext?<aside className="min-w-0 rounded-xl border border-line bg-navy-50 p-3 text-sm leading-relaxed text-navy-900"><strong className="break-words">Exact reviewed course context: {courseContext.name} · {courseContext.level}</strong><p className="mt-1">Selected issuer records refer to this course context. This does not establish which institution accepts an examination, individual eligibility or admission availability.</p></aside>:null}
             <section aria-labelledby="exam-source-results">
                 <h2 id="exam-source-results" className="text-xl font-extrabold text-ink">{result.total?result.start+'–'+result.end+' of '+result.total+' source exam identities':'No matching source exam identities'}</h2>
                 {result.rows.length?<ul className="mt-3 grid gap-4 lg:grid-cols-2">{result.rows.map(row=><ExamCard key={row.slug} row={row}/>)}</ul>:<p className="mt-3 rounded-xl bg-muted p-4 text-sm text-ink-soft">Try fewer filters or a different exam name. An absent record is not proof that an exam does not exist.</p>}
                 {result.pageCount>1&&<nav aria-label="Exam catalogue pages" className="mt-4 flex flex-wrap items-center gap-3">
-                    {result.page>1&&<Link href={officialExamPageHref(filters,result.page-1)} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Previous</Link>}
+                    {result.page>1&&<Link href={officialExamCataloguePageHref(filters,result.page-1)} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Previous</Link>}
                     <p className="text-sm text-ink-soft">Page {result.page} of {result.pageCount}</p>
-                    {result.page<result.pageCount&&<Link href={officialExamPageHref(filters,result.page+1)} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Next</Link>}
+                    {result.page<result.pageCount&&<Link href={officialExamCataloguePageHref(filters,result.page+1)} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Next</Link>}
                 </nav>}
             </section>
         </div>

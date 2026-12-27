@@ -1,0 +1,970 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Official issuer sourced distinct admission exam families cohort 10; state diploma, specialist public institutes and academic qualification tests, no invented recurrence.",
+  "notes": [
+    "Historical 2023–26 editions are not assumed to recur. Exact cycle dates only where issuer states them; no inferred dates from named months or publication timestamps.",
+    "IIMC regional language test, SRFTI/FTII Itanagar shared test, and rehabilitation-institute common entrance are each counted once rather than by language, campus, course or round.",
+    "C-CAT official ACTS query-free issuer alias resolves to admission announcement. UGC NET and CSIR UGC NET included only in explicitly documented PhD admission eligibility scope; no employment tests counted."
+  ],
+  "exams": [
+    {
+      "slug": "tjee",
+      "name": "Tripura Joint Entrance Examination",
+      "shortName": "TJEE",
+      "examYear": 2026,
+      "conductingBody": "Tripura Board of Joint Entrance Examination",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://tbjee.tripura.gov.in/",
+      "identitySource": "https://tbjee.tripura.gov.in/sites/default/files/2026-02/Prospectus-2026_1.pdf",
+      "purpose": "Single state-level examination across PCM and PCB routes for notified professional programmes. 2026 prospectus schedule tentative; no later edition inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Tentative registration",
+          "date": "2026-02-10",
+          "sourceUrl": "https://tbjee.tripura.gov.in/sites/default/files/2026-02/Prospectus-2026_1.pdf",
+          "tentative": true,
+          "endDate": "2026-02-18"
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination",
+          "date": "2026-04-22",
+          "sourceUrl": "https://tbjee.tripura.gov.in/sites/default/files/2026-02/Prospectus-2026_1.pdf",
+          "tentative": true
+        },
+        {
+          "key": "key",
+          "event": "Tentative provisional answer key",
+          "date": "2026-04-26",
+          "sourceUrl": "https://tbjee.tripura.gov.in/sites/default/files/2026-02/Prospectus-2026_1.pdf",
+          "tentative": true
+        },
+        {
+          "key": "challenge",
+          "event": "Tentative answer-key challenge deadline",
+          "date": "2026-05-07",
+          "sourceUrl": "https://tbjee.tripura.gov.in/sites/default/files/2026-02/Prospectus-2026_1.pdf",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "tripura-deeet",
+      "name": "Diploma Engineering Entrance Examination of Tripura",
+      "shortName": "DEEET",
+      "examYear": 2025,
+      "conductingBody": "Directorate of Higher Education, Government of Tripura",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://highereducation.tripura.gov.in/",
+      "identitySource": "https://highereducation.tripura.gov.in/DHE/sites/default/files/Educational%20Notification%20DEEET-2025%20%20DHE.pdf#page=1",
+      "purpose": "2025 official notification for diploma engineering admission, not the degree-level TJEE.",
+      "aliases": [],
+      "additionalSources": [
+        "https://deeet.tripura.gov.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window",
+          "date": "2025-02-14",
+          "sourceUrl": "https://highereducation.tripura.gov.in/DHE/sites/default/files/Educational%20Notification%20DEEET-2025%20%20DHE.pdf#page=1",
+          "tentative": false,
+          "endDate": "2025-03-31"
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination",
+          "date": "2025-05-06",
+          "sourceUrl": "https://highereducation.tripura.gov.in/DHE/sites/default/files/Educational%20Notification%20DEEET-2025%20%20DHE.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "nagaland-dee",
+      "name": "Nagaland Diploma Entrance Examination",
+      "shortName": "Nagaland DEE",
+      "examYear": 2024,
+      "conductingBody": "Directorate of Technical Education, Government of Nagaland",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://dte.nagaland.gov.in/",
+      "identitySource": "https://dte.nagaland.gov.in/wp-content/uploads/2024/02/Prospectus-DEE-2024.pdf#page=3",
+      "purpose": "2024 prospectus describes diploma entrance; do not infer whether a current diploma selection uses a test.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application deadline",
+          "date": "2024-03-30",
+          "sourceUrl": "https://dte.nagaland.gov.in/wp-content/uploads/2024/02/Prospectus-DEE-2024.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mizoram-mdee",
+      "name": "Mizoram Diploma Entrance Examination",
+      "shortName": "MDEE",
+      "examYear": 2026,
+      "conductingBody": "Directorate of Higher and Technical Education, Government of Mizoram",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://polytechlunglei.mizoram.gov.in/",
+      "identitySource": "https://polytechlunglei.mizoram.gov.in/posts",
+      "purpose": "Government polytechnic archive identifies the 2026 examination and 2023 official brochure describes diploma admissions. Exact 2026 test dates not confirmed.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dhte.mizoram.gov.in/uploads/attachments/2023/05/e8b0a726b377a365ba2f7efdcce2f36b/mdee-information-brochure-2023.pdf#page=6"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "puducherry-pcnet",
+      "name": "Puducherry Common Nursing Entrance Test",
+      "shortName": "PCNET",
+      "examYear": 2024,
+      "conductingBody": "Department of Health and Family Welfare, Government of Puducherry",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://health.py.gov.in/",
+      "identitySource": "https://health.py.gov.in/sites/default/files/adobe-scan-3-jun-2024-1.pdf#page=1",
+      "purpose": "Historical notice for B.Sc Nursing government-quota admission via CENTAC; no claim about later admission routes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Tentative application opening",
+          "date": "2024-06-10",
+          "sourceUrl": "https://health.py.gov.in/sites/default/files/adobe-scan-3-jun-2024-1.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "deadline",
+          "event": "Application deadline as notified",
+          "date": "2024-06-25",
+          "sourceUrl": "https://health.py.gov.in/sites/default/files/adobe-scan-3-jun-2024-1.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Examination as notified",
+          "date": "2024-07-14T10:00:00+05:30",
+          "sourceUrl": "https://health.py.gov.in/sites/default/files/adobe-scan-3-jun-2024-1.pdf#page=1",
+          "tentative": false,
+          "endDate": "2024-07-14T13:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "dgt-cits-aicet",
+      "name": "Craft Instructor Training Scheme All India Common Entrance Test",
+      "shortName": "CITS AICET",
+      "examYear": 2026,
+      "conductingBody": "Directorate General of Training",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://dgt.gov.in/",
+      "identitySource": "https://dgt.gov.in/sites/default/files/2026-05/DO-letter_DG_CITS-admissions-with-enclosures.pdf#page=3",
+      "purpose": "Training-course admission through DGT common entrance, not employment recruitment. One test across notified trades.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dgt.gov.in/en/CITS"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Tentative application window",
+          "date": "2026-04-18",
+          "sourceUrl": "https://dgt.gov.in/sites/default/files/2026-05/DO-letter_DG_CITS-admissions-with-enclosures.pdf#page=3",
+          "tentative": true,
+          "endDate": "2026-05-10"
+        },
+        {
+          "key": "exam",
+          "event": "Tentative CBT",
+          "date": "2026-05-31",
+          "sourceUrl": "https://dgt.gov.in/sites/default/files/2026-05/DO-letter_DG_CITS-admissions-with-enclosures.pdf#page=3",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "dbrait-lateral-test",
+      "name": "Dr B R Ambedkar Institute of Technology Lateral Entry Entrance Test",
+      "shortName": "DBRAIT Lateral Entry",
+      "examYear": 2026,
+      "conductingBody": "Dr B R Ambedkar Institute of Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://dbrait.andamannicobar.gov.in/",
+      "identitySource": "https://dbrait.andamannicobar.gov.in/AdmissionDegreeProgramme.aspx",
+      "purpose": "Government admission information and June 2026 administration publication describe institution entrance for lateral degree entry. Exact test day not inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dt.andamannicobar.gov.in/epaper/15062026094454881.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr B R Ambedkar Institute of Technology",
+          "programmes": "Applicable lateral entry degree programmes",
+          "sourceUrl": "https://dbrait.andamannicobar.gov.in/AdmissionDegreeProgramme.aspx"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "cdac-ccat",
+      "name": "C-DAC Common Admission Test",
+      "shortName": "C-CAT",
+      "examYear": 2027,
+      "conductingBody": "Centre for Development of Advanced Computing",
+      "level": "National",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://acts.cdac.in/",
+      "identitySource": "https://acts.cdac.in/",
+      "purpose": "Official ACTS announcement for February 2027 postgraduate certificate admissions; not represented as a degree or diploma.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Registration window",
+          "date": "2026-11-25",
+          "sourceUrl": "https://acts.cdac.in/",
+          "tentative": false,
+          "endDate": "2026-12-29"
+        },
+        {
+          "key": "exam",
+          "event": "C-CAT examination days",
+          "date": "2027-01-09",
+          "sourceUrl": "https://acts.cdac.in/",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        },
+        {
+          "key": "commence",
+          "event": "Batch commencement",
+          "date": "2027-02-24",
+          "sourceUrl": "https://acts.cdac.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "cttc-diploma-entrance",
+      "name": "Central Tool Room and Training Centre Diploma Entrance Test",
+      "shortName": "CTTC Diploma Entrance",
+      "examYear": 2026,
+      "conductingBody": "Central Tool Room and Training Centre Bhubaneswar",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://cttc.gov.in/",
+      "identitySource": "https://cttc.gov.in/diploma.html",
+      "purpose": "Issuer diploma admissions specify one written test for notified programmes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cttc.gov.in/admission.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Central Tool Room and Training Centre Bhubaneswar",
+          "programmes": "Diploma Tool & Die Making, Mechatronics and Automation & Robotics",
+          "sourceUrl": "https://cttc.gov.in/diploma.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Written test",
+          "date": "2026-05-30",
+          "sourceUrl": "https://cttc.gov.in/diploma.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iimc-regional-journalism-entrance",
+      "name": "Indian Institute of Mass Communication Regional Language Journalism Entrance",
+      "shortName": "IIMC Regional Journalism Entrance",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Mass Communication",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://iimc.gov.in/",
+      "identitySource": "https://iimc.gov.in/files/announcements/IIMC-Admission-Prospectus-2026-27.pdf#page=18",
+      "purpose": "Regional-language journalism entrance route distinct from CUET-PG; grouped across Odia, Marathi, Malayalam and Urdu.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iimc.gov.in/files/announcements/Malayalam-Journalism-Admission-Notification-2026-27.pdf#page=5"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Mass Communication",
+          "programmes": "Notified regional-language journalism diplomas",
+          "sourceUrl": "https://iimc.gov.in/files/announcements/IIMC-Admission-Prospectus-2026-27.pdf#page=18"
+        }
+      ],
+      "events": [
+        {
+          "key": "malayalam-apply",
+          "event": "Malayalam application deadline",
+          "date": "2026-05-08",
+          "sourceUrl": "https://www.iimc.gov.in/files/announcements/Malayalam-Journalism-Admission-Notification-2026-27.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "malayalam-test",
+          "event": "Malayalam written test",
+          "date": "2026-05-23T11:00:00+05:30",
+          "endDate": "2026-05-23T14:00:00+05:30",
+          "sourceUrl": "https://www.iimc.gov.in/files/announcements/Malayalam-Journalism-Admission-Notification-2026-27.pdf#page=5",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "srfti-common-entrance",
+      "name": "SRFTI and FTII Itanagar Common Entrance Test",
+      "shortName": "SRFTI Common Entrance",
+      "examYear": 2026,
+      "conductingBody": "Satyajit Ray Film and Television Institute",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://www.srfti.ac.in/",
+      "identitySource": "https://www.srfti.ac.in/wp-content/uploads/2026/01/SRFTI-Prospectus_2026.pdf#page=6",
+      "purpose": "2026 institute prospectus describes common admission examination for SRFTI and FTII Itanagar, not counted twice.",
+      "aliases": [],
+      "additionalSources": [
+        "https://srfti.ac.in/admission-process/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Satyajit Ray Film and Television Institute",
+          "programmes": "Notified film and television programmes",
+          "sourceUrl": "https://www.srfti.ac.in/wp-content/uploads/2026/01/SRFTI-Prospectus_2026.pdf#page=6"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ftii-pune-et",
+      "name": "Film and Television Institute of India Pune Entrance Test",
+      "shortName": "FTII ET",
+      "examYear": 2026,
+      "conductingBody": "Film and Television Institute of India Pune",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://ftii.ac.in/",
+      "identitySource": "https://ftii.ac.in/admission-process-6",
+      "purpose": "Official ET prospectus for 2025–26 admission edition; distinct from the SRFTI/FTII Itanagar common test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://ftii.ac.in/en/admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Film and Television Institute of India Pune",
+          "programmes": "Notified Pune PG film and television programmes",
+          "sourceUrl": "https://ftii.ac.in/admission-process-6"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nsd-jee",
+      "name": "National School of Drama Joint Entrance Examination",
+      "shortName": "NSD JEE",
+      "examYear": 2026,
+      "conductingBody": "National School of Drama",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://admission.nsd.gov.in/",
+      "identitySource": "https://admission.nsd.gov.in/assets/Guidelines_for_male_candidates-2026-D6sn-ctt.pdf#page=1",
+      "purpose": "2026 official guideline identifies drama admission JEE; different from engineering JEE.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admission.nsd.gov.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National School of Drama",
+          "programmes": "Three-year Diploma in Dramatics and applicable one-year certificates",
+          "sourceUrl": "https://admission.nsd.gov.in/assets/Guidelines_for_male_candidates-2026-D6sn-ctt.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "rehabilitation-institutes-cet",
+      "name": "Rehabilitation Institutes Common Entrance Test",
+      "shortName": "Rehabilitation CET",
+      "examYear": 2026,
+      "conductingBody": "Participating National Institutes under Department of Empowerment of Persons with Disabilities",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://admission.svnirtar.nic.in/",
+      "identitySource": "https://cdnbbsr.s3waas.gov.in/s3d3b1fb02964aa64e257f9f26a31f72cf/uploads/2026/05/202605132112099517.pdf#page=1",
+      "purpose": "May 2026 notice describes one common examination for participating national institutes. Check later notices for exact programme pathways and NEET requirements.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cdnbbsr.s3waas.gov.in/s37b66b4fd401a271a1c7224027ce111bc/uploads/2026/05/202605131922413211.pdf#page=11",
+        "https://admission.svnirtar.nic.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as notified",
+          "date": "2026-05-11",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3d3b1fb02964aa64e257f9f26a31f72cf/uploads/2026/05/202605132112099517.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-05"
+        },
+        {
+          "key": "exam",
+          "event": "Tentative CET",
+          "date": "2026-06-28",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s3d3b1fb02964aa64e257f9f26a31f72cf/uploads/2026/05/202605132112099517.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "nielit-admission-entrance",
+      "name": "National Institute of Electronics and Information Technology Admission Entrance Test",
+      "shortName": "NIELIT Entrance",
+      "examYear": 2026,
+      "conductingBody": "National Institute of Electronics and Information Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.nielit.gov.in/",
+      "identitySource": "https://www.nielit.gov.in/sites/default/files/Agartala/Admission_Notice_2026-27_3rd_Revised_modified_13-05-26.pdf#page=3",
+      "purpose": "2026 revised admission notice identifies own test as alternative to JoSAA for notified B.Tech; no separate campus exam count.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.nielit.gov.in/sites/default/files/Agartala/Admission_Notice_2026-27_3rd_Revised_modified_13-05-26.pdf#page=3"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Electronics and Information Technology",
+          "programmes": "Applicable B.Tech programmes",
+          "sourceUrl": "https://www.nielit.gov.in/sites/default/files/Agartala/Admission_Notice_2026-27_3rd_Revised_modified_13-05-26.pdf#page=3"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nta-acc-cee",
+      "name": "Army Cadet College Common Entrance Examination",
+      "shortName": "ACC CEE",
+      "examYear": 2027,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://examination.nta.gov.in/",
+      "identitySource": "https://examination.nta.gov.in/exams/acc-cee/",
+      "purpose": "Official public Army Cadet College academic admission examination January 2027; no unrelated recruitment tests included.",
+      "aliases": [],
+      "additionalSources": [
+        "https://examination.nta.gov.in/cms/uploads/Advance_Information_Of_Examination_City_allotted_to_the_applicants_Of_the_Common_Entrance_Examination_for_Army_Cadet_College_ACC_10_2_ACC_Graduate_17cad772c9.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Registration window",
+          "date": "2026-11-06",
+          "sourceUrl": "https://examination.nta.gov.in/exams/acc-cee/",
+          "tentative": false,
+          "endDate": "2026-11-30"
+        },
+        {
+          "key": "late",
+          "event": "Late registration",
+          "date": "2026-12-01",
+          "sourceUrl": "https://examination.nta.gov.in/exams/acc-cee/",
+          "tentative": false,
+          "endDate": "2026-12-03"
+        },
+        {
+          "key": "city",
+          "event": "City intimation",
+          "date": "2026-12-21",
+          "sourceUrl": "https://examination.nta.gov.in/exams/acc-cee/",
+          "tentative": false
+        },
+        {
+          "key": "admit",
+          "event": "Admit card as announced",
+          "date": "2026-12-28",
+          "sourceUrl": "https://examination.nta.gov.in/exams/acc-cee/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Exam as announced",
+          "date": "2027-01-04T10:30:00+05:30",
+          "sourceUrl": "https://examination.nta.gov.in/exams/acc-cee/",
+          "tentative": false,
+          "endDate": "2027-01-04T13:30:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "symbiosis-aiat",
+      "name": "Symbiosis All India Admission Test",
+      "shortName": "AIAT",
+      "examYear": 2027,
+      "conductingBody": "Symbiosis Law School",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.symlaw.ac.in/",
+      "identitySource": "https://www.symlaw.ac.in/three-year-process.php",
+      "purpose": "2027–28 date table identifies common AIAT for 3-year LL.B and one-year LLM, distinct from SLAT. Schedule subject to change.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.symlaw.ac.in/llm-admissions-process.php"
+      ],
+      "courseLinks": [
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.symlaw.ac.in/three-year-process.php"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis Law School",
+          "programmes": "Applicable LL.B and LLM programmes",
+          "sourceUrl": "https://www.symlaw.ac.in/three-year-process.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as announced",
+          "date": "2026-09-01",
+          "sourceUrl": "https://www.symlaw.ac.in/three-year-process.php",
+          "tentative": true,
+          "endDate": "2026-12-04"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card as announced",
+          "date": "2026-12-11",
+          "sourceUrl": "https://www.symlaw.ac.in/three-year-process.php",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "AIAT as announced",
+          "date": "2026-12-19T09:00:00+05:30",
+          "sourceUrl": "https://www.symlaw.ac.in/three-year-process.php",
+          "tentative": true,
+          "endDate": "2026-12-19T10:45:00+05:30"
+        },
+        {
+          "key": "llb-pi",
+          "event": "LL.B interview window",
+          "date": "2027-01-08",
+          "sourceUrl": "https://www.symlaw.ac.in/three-year-process.php",
+          "tentative": true,
+          "endDate": "2027-01-09"
+        }
+      ]
+    },
+    {
+      "slug": "sspu-seet",
+      "name": "Symbiosis Skills and Professional University Engineering Entrance Test",
+      "shortName": "SSPU SEET",
+      "examYear": 2027,
+      "conductingBody": "Symbiosis Skills and Professional University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://sspu.ac.in/",
+      "identitySource": "https://sspu.ac.in/admissions/admission-process",
+      "purpose": "2027 university admissions process identifies SEET for notified engineering programmes; not SITEEE of a different university. No dates inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://sspu.ac.in/admissions/admission-process"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis Skills and Professional University",
+          "programmes": "Applicable B.Tech programmes",
+          "sourceUrl": "https://sspu.ac.in/admissions/admission-process"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "sspu-skill-cat",
+      "name": "Symbiosis Skills and Professional University Skill-CAT",
+      "shortName": "SSPU Skill-CAT",
+      "examYear": 2027,
+      "conductingBody": "Symbiosis Skills and Professional University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://sspu.ac.in/",
+      "identitySource": "https://sspu.ac.in/admissions/admission-process",
+      "purpose": "2027 university admissions process separately identifies Skill-CAT for MBA applicants. No dates inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://sspu.ac.in/admissions/admission-process"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis Skills and Professional University",
+          "programmes": "MBA",
+          "sourceUrl": "https://sspu.ac.in/admissions/admission-process"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kerala-pg-nursing",
+      "name": "Kerala Postgraduate Nursing Entrance Examination",
+      "shortName": "Kerala PG Nursing",
+      "examYear": 2026,
+      "conductingBody": "Commissioner for Entrance Examinations, Kerala",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.cee.kerala.gov.in/",
+      "identitySource": "https://www.cee.kerala.gov.in/pgn2026/pdf/Prospectus.pdf#page=29",
+      "purpose": "2026 prospectus identifies entrance examination for MSc Nursing; not the Post Basic BSc Nursing exam.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cee.kerala.gov.in/pgnonline2026/notification",
+        "https://www.cee.kerala.gov.in/pgnonline2026/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application closing time",
+          "date": "2026-07-15T17:00:00+05:30",
+          "sourceUrl": "https://www.cee.kerala.gov.in/pgnonline2026/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "goa-gu-art",
+      "name": "Goa University Admissions Ranking Test",
+      "shortName": "GU-ART",
+      "examYear": 2026,
+      "conductingBody": "Goa University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.unigoa.ac.in/",
+      "identitySource": "https://www.unigoa.ac.in/uploads/confg_docs/20260204.120904~GU-ART_26-27_Notification.pdf#page=1",
+      "purpose": "2026–27 issuer notification describes one ranking test for PG and B.Ed admission; CUET-PG alternative specified for some candidates.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.unigoa.ac.in/uploads/confg_docs/20260215.081705~GU-ART_2026-27_Notif_2.pdf#page=6"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Goa University",
+          "programmes": "Notified PG and B.Ed programmes",
+          "sourceUrl": "https://www.unigoa.ac.in/uploads/confg_docs/20260204.120904~GU-ART_26-27_Notification.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "goa-gu-pet",
+      "name": "Goa University PhD Entrance Test",
+      "shortName": "GU-PET",
+      "examYear": 2026,
+      "conductingBody": "Goa University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://new.unigoa.ac.in/",
+      "identitySource": "https://new.unigoa.ac.in/systems/c/academic-matters/staff-activities.html",
+      "purpose": "Academic services page and 2026 admissions archive identify separate doctoral entrance test, no date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://unigoa.ac.in/pockets/admission-news.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Goa University",
+          "programmes": "PhD",
+          "sourceUrl": "https://new.unigoa.ac.in/systems/c/academic-matters/staff-activities.html"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "goa-gu-clat",
+      "name": "Goa University Common Law Admission Test",
+      "shortName": "GU-CLAT",
+      "examYear": 2026,
+      "conductingBody": "Goa University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://new.unigoa.ac.in/",
+      "identitySource": "https://new.unigoa.ac.in/pockets/admission-news.html",
+      "purpose": "Issuer names Goa University Common Law Admission Test I in 2026 archive; rounds not counted separately. Distinct from national CLAT.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Goa University",
+          "programmes": "Notified law programme admissions",
+          "sourceUrl": "https://new.unigoa.ac.in/pockets/admission-news.html"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ail-let",
+      "name": "Army Institute of Law Law Entrance Test",
+      "shortName": "AIL LET",
+      "examYear": 2026,
+      "conductingBody": "Army Institute of Law",
+      "level": "University",
+      "category": "Law",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://ail.ac.in/",
+      "identitySource": "https://ail.ac.in/pdf/let-2026-27.pdf#page=6",
+      "purpose": "2026–27 prospectus specifies online admission entrance test. Distinct from CLAT; no claim for subsequent cycle.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Army Institute of Law",
+          "programmes": "Notified integrated law programmes",
+          "sourceUrl": "https://ail.ac.in/pdf/let-2026-27.pdf#page=6"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as notified",
+          "date": "2026-04-22T10:00:00+05:30",
+          "sourceUrl": "https://ail.ac.in/pdf/let-2026-27.pdf#page=6",
+          "tentative": false,
+          "endDate": "2026-06-05"
+        },
+        {
+          "key": "late",
+          "event": "Late application deadline",
+          "date": "2026-06-10",
+          "sourceUrl": "https://ail.ac.in/pdf/let-2026-27.pdf#page=6",
+          "tentative": false
+        },
+        {
+          "key": "edit",
+          "event": "Application edit interval",
+          "date": "2026-06-12",
+          "sourceUrl": "https://ail.ac.in/pdf/let-2026-27.pdf#page=6",
+          "tentative": false,
+          "endDate": "2026-06-15"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card download interval",
+          "date": "2026-06-27",
+          "sourceUrl": "https://ail.ac.in/pdf/let-2026-27.pdf#page=6",
+          "tentative": false,
+          "endDate": "2026-07-05"
+        },
+        {
+          "key": "exam",
+          "event": "Online entrance test",
+          "date": "2026-07-05T09:00:00+05:30",
+          "sourceUrl": "https://ail.ac.in/pdf/let-2026-27.pdf#page=6",
+          "tentative": false,
+          "endDate": "2026-07-05T11:00:00+05:30"
+        },
+        {
+          "key": "result",
+          "event": "Result date as announced",
+          "date": "2026-07-13",
+          "sourceUrl": "https://ail.ac.in/pdf/let-2026-27.pdf#page=6",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ugc-net",
+      "name": "University Grants Commission National Eligibility Test",
+      "shortName": "UGC NET",
+      "examYear": 2026,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://ugcnet.nta.ac.in/",
+      "identitySource": "https://nta.ac.in/Download/Notice/Notice_20261101103301.pdf#page=1",
+      "purpose": "December 2026 official NTA notice explicitly identifies PhD admission eligibility among test purposes; other eligibility uses not represented as admission guarantees.",
+      "aliases": [],
+      "additionalSources": [
+        "https://ugcnet.nta.ac.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "deadline",
+          "event": "Extended final application deadline",
+          "date": "2026-10-31T23:50:00+05:30",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261101103301.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "fee",
+          "event": "Extended fee completion deadline for submitted applications",
+          "date": "2026-11-01T23:50:00+05:30",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261101103301.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "csir-ugc-net",
+      "name": "Joint CSIR UGC National Eligibility Test",
+      "shortName": "CSIR UGC NET",
+      "examYear": 2026,
+      "conductingBody": "National Testing Agency",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://nta.ac.in/",
+      "identitySource": "https://nta.ac.in/Download/Notice/Notice_20261105175642.pdf#page=1",
+      "purpose": "December 2026 notice explicitly identifies PhD admission eligibility among test purposes; distinct scientific discipline eligibility test from UGC NET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "deadline",
+          "event": "Extended application deadline",
+          "date": "2026-11-09T23:50:00+05:30",
+          "sourceUrl": "https://nta.ac.in/Download/Notice/Notice_20261105175642.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "hpu-bed-entrance",
+      "name": "Himachal Pradesh University B.Ed Entrance Test",
+      "shortName": "HPU B.Ed Entrance",
+      "examYear": 2023,
+      "conductingBody": "Himachal Pradesh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://hpuniv.ac.in/",
+      "identitySource": "https://hpuniv.ac.in/hpuniv/upload/uploadfiles/files/B_Ed%20Prospectus-2023_Final%281%29.pdf#page=20",
+      "purpose": "Historical 2023 prospectus describes entrance-based B.Ed admission; do not infer current year availability.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.hpuniv.ac.in/university-detail/department-of-education/eligibility-e"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Himachal Pradesh University",
+          "programmes": "Notified B.Ed programmes",
+          "sourceUrl": "https://hpuniv.ac.in/hpuniv/upload/uploadfiles/files/B_Ed%20Prospectus-2023_Final%281%29.pdf#page=20"
+        }
+      ],
+      "events": []
+    }
+  ]
+}
