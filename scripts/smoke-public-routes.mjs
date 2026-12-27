@@ -97,7 +97,7 @@ const publicChecks = [
     ['/newsletter/confirm', 'subscription', true],
     ['/newsletter/unsubscribe', 'unsubscribe', true],
 ];
-const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness', '/admin/audit-logs/editorial', '/admin/follow-ups', '/admin/integrations/readiness', '/admin/catalogue-quality/coverage', '/admin/programmes/coverage','/admin/programmes/coverage/nmc-pg','/admin/catalogue-quality/evidence-requests','/admin/catalogue-quality/ugc-deb-programmes','/admin/exams/source-review'];
+const protectedChecks = ['/dashboard', '/dashboard/application-readiness', '/admin', '/admin/catalogue-quality/freshness', '/admin/audit-logs/editorial', '/admin/follow-ups', '/admin/integrations/readiness', '/admin/catalogue-quality/coverage', '/admin/programmes/coverage','/admin/programmes/coverage/nmc-pg','/admin/catalogue-quality/evidence-requests','/admin/catalogue-quality/ugc-intake','/admin/catalogue-quality/ugc-deb-programmes','/admin/exams/source-review'];
 
 export function parsePublicOrigin(value) {
     const u = new URL(value);

@@ -15,15 +15,10 @@ import { formatDate, formatRelativeTime } from '@/lib/utils';
 
 export const dynamic = 'force-dynamic';
 
-export async function generateMetadata({
-    params,
-}: {
-    params: Promise<{ id: string }>;
-}): Promise<Metadata> {
-    const { id } = await params;
-    const data = await getLeadDetailData(id).catch(() => null);
-    return { title: data ? `${data.lead.reference} — ${data.lead.name}` : 'Lead' };
-}
+// Private lead metadata must not perform a lookup or reveal a student's
+// name/reference before the live page authorization. The authorized heading
+// below still identifies the record inside the workspace.
+export const metadata: Metadata = { title: 'Lead detail', robots: { index: false, follow: false } };
 
 const ACTIVITY_ICONS: Record<string, string> = {
     created: 'Sparkles',
@@ -42,7 +37,7 @@ const ACTIVITY_ICONS: Record<string, string> = {
 export default async function AdminLeadDetailPage({ params }: { params: Promise<{ id: string }> }) {
     const [actor, { id }] = await Promise.all([requirePermissionPage('lead.read'), params]);
 
-    const data = await getLeadDetailData(id);
+    const data = await getLeadDetailData(actor, id);
     if (!data) notFound();
 
     const { lead, activities, counsellors } = data;
@@ -215,7 +210,7 @@ export default async function AdminLeadDetailPage({ params }: { params: Promise<
                                     id: String(lead._id),
                                     status: lead.status,
                                     priority: lead.priority,
-                                    assignedTo: lead.assignedTo ? String(lead.assignedTo) : undefined,
+                                    assignedTo: can(actor, 'lead.assign') && lead.assignedTo ? String(lead.assignedTo) : undefined,
                                     followUpAt: lead.followUpAt ? String(lead.followUpAt) : undefined,
                                     lostReason: lead.lostReason,
                                 }}

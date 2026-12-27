@@ -395,18 +395,36 @@ describe('getLeadDetailData', () => {
         await applyLeadWorkflow({ id: String(lead._id), status: 'contacted' }, ACTOR);
         await applyLeadWorkflow({ id: String(lead._id), note: 'Second touch' }, ACTOR);
 
-        const data = await getLeadDetailData(String(lead._id));
+        const data = await getLeadDetailData(ACTOR, String(lead._id));
 
         expect(data?.lead.reference).toBe(lead.reference);
         expect(data?.activities[0]?.type).toBe('note');
     });
 
+    it('only returns counsellor assignment options for an authorized active workflow', async () => {
+        const lead = await seedLead();
+        await seedCounsellor();
+        expect((await getLeadDetailData(ACTOR, String(lead._id)))?.counsellors).toHaveLength(1);
+        const readOnly = { ...ACTOR, roles: ['analyst'], permissions: ['lead.read'] };
+        const updateOnly = { ...ACTOR, permissions: ['lead.read', 'lead.update'] };
+        const noUpdate = { ...ACTOR, permissions: ['lead.read', 'lead.assign'] };
+        for (const actor of [readOnly, updateOnly, noUpdate]) {
+            const detail = await getLeadDetailData(actor, String(lead._id));
+            expect(detail?.lead.reference).toBe(lead.reference);
+            expect(detail?.counsellors).toEqual([]);
+        }
+        const withdrawn = await seedLead({ ownerWithdrawnAt: new Date() });
+        expect((await getLeadDetailData(ACTOR, String(withdrawn._id)))?.counsellors).toEqual([]);
+        await expect(getLeadDetailData({ ...ACTOR, roles: ['student'] }, String(lead._id))).rejects.toThrow();
+        await expect(getLeadDetailData({ ...ACTOR, permissions: [] }, String(lead._id))).rejects.toThrow();
+    });
+
     it('returns null for a malformed id instead of throwing a cast error', async () => {
-        expect(await getLeadDetailData('not-an-object-id')).toBeNull();
+        expect(await getLeadDetailData(ACTOR, 'not-an-object-id')).toBeNull();
     });
 
     it('returns null for an id that does not exist', async () => {
-        expect(await getLeadDetailData(String(new Types.ObjectId()))).toBeNull();
+        expect(await getLeadDetailData(ACTOR, String(new Types.ObjectId()))).toBeNull();
     });
 });
 

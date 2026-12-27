@@ -1,0 +1,13 @@
+import type {UgcRegistryRecord} from '../ugc-registry-data';
+export type UgcPriorIdentity={name:string;sourceId:string;city:string;state:string;website?:string;legacyDomains?:readonly string[];evidenceFile:string};
+export type UgcPostalCity={city:string;state:string;cityEvidenceSource:string;cityEvidenceFile:string;addressAtom:string;pin:string;basis:string};
+export type UgcIntakeCandidate={row:Readonly<UgcRegistryRecord>;city:UgcPostalCity;ownership:'Government'|'Private'|'Deemed';website:string|null};
+export type UgcSourceBlocker='ambiguous_name_within_state'|'ownership_not_explicitly_mappable'|'postal_city_or_PIN_needs_evidence'|'shared_website_identity_needs_review'|'prior_reviewed_identity_collision'|'name_repeated_or_alias_overlap';
+export type UgcLiveBlocker='protected_existing_identity_or_ranking'|'missing_ambiguous_or_inactive_state'|'missing_ambiguous_or_inactive_city'|'deterministic_id_collision';
+export type UgcCollisionDocuments={colleges:readonly {_id:unknown;name?:unknown;shortName?:unknown;aliases?:unknown;slug?:unknown;cityName?:unknown;stateName?:unknown;contact?:{website?:unknown};dataSourceNote?:unknown}[];rankings:readonly {_id?:unknown;collegeName?:unknown}[];states:readonly {_id:unknown;name?:unknown;status?:unknown}[];cities:readonly {_id:unknown;name?:unknown;state?:unknown;stateName?:unknown;status?:unknown}[]};
+type UgcCollisionIndex={existingNames:Set<string>;rankingNames:Set<string>;existingSlugs:Set<unknown>;existingDomains:string[];existingIds:Set<string>};
+export function buildUgcSourcePolicy(prior:readonly UgcPriorIdentity[],safeUgcListedWebsite:(raw:string)=>string|null):{sourcePostalCity:(row:Readonly<UgcRegistryRecord>)=>UgcPostalCity|null;preparedUgcCandidates:(rows:readonly Readonly<UgcRegistryRecord>[])=>{candidates:UgcIntakeCandidate[];sourceOnly:{sourceId:string;reason:UgcSourceBlocker}[]}};
+export function buildUgcCollisionIndex(docs:UgcCollisionDocuments):UgcCollisionIndex;
+export function checkUgcCandidate(candidate:UgcIntakeCandidate,docs:UgcCollisionDocuments,index:UgcCollisionIndex):{reason:UgcLiveBlocker|undefined;state:UgcCollisionDocuments['states'][number]|null;place:UgcCollisionDocuments['cities'][number]|null;collegeSlug:string;id:string;nameKeys:string[];domain:string};
+export function advanceUgcCollisionIndex(index:UgcCollisionIndex,result:ReturnType<typeof checkUgcCandidate>):void;
+export function ugcCandidateSourceNote(row:Readonly<UgcRegistryRecord>,manifest:{retrievedOn:string;sources:{collegeTable:string;universityTableEndpoint:string}}):{sourceUrl:string;note:string};

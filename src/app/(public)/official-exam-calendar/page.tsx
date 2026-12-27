@@ -1,4 +1,5 @@
 import type {Metadata} from 'next';
+import Form from 'next/form';
 import {ArrowUpRight, CalendarDays, Search} from 'lucide-react';
 import {IntentLink as Link} from '@/components/ui/intent-link';
 import {PageHeader} from '@/components/shared/page-header';
@@ -57,7 +58,9 @@ export default async function OfficialExamCalendarPage({searchParams}:Props){
                 <strong className="text-ink">Exact source dates, not live admission status.</strong> This independent source register is separate from the canonical admission calendar and its exam or scholarship counts. A future date or an interval touching today is not proof that applications are open, that seats remain, or that an exam will occur as announced. Confirm amendments and eligibility on the official notice. Source editions can span two calendar years; historical and tentative dates remain distinct. Date-only values do not acquire artificial times. {OFFICIAL_EXAM_CALENDAR_COUNTS.refinedMilestones} existing milestone {OFFICIAL_EXAM_CALENDAR_COUNTS.refinedMilestones===1?'has':'have'} issuer-confirmed time precision, not an additional count.
                 <div className="mt-2 flex flex-wrap gap-x-4"><Link href={OFFICIAL_EXAM_ROUTE} className="inline-flex min-h-11 items-center font-semibold text-navy-700 underline">Browse source exam identities →</Link><Link href="/admission-calendar" className="inline-flex min-h-11 items-center font-semibold text-navy-700 underline">Browse admission calendar →</Link></div>
             </aside>
-            <form action={OFFICIAL_EXAM_CALENDAR_ROUTE} method="get" role="search" aria-label="Filter official exam source dates" className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
+            {/* Keep GET fallback and exact server parsing; a new URL filter scope
+                remounts the native controls so Back/Clear cannot retain stale text. */}
+            <Form key={officialExamCalendarHref(filters,filters.page)} action={OFFICIAL_EXAM_CALENDAR_ROUTE} prefetch={false} role="search" aria-label="Filter official exam source dates" className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5">
                 {filters.exam&&<div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-muted p-3 text-sm">
                     <input type="hidden" name="exam" value={filters.exam}/>
                     <span className="font-bold text-ink">Exact exam: {officialExamCalendarExamName(filters.exam)}</span>
@@ -77,7 +80,7 @@ export default async function OfficialExamCalendarPage({searchParams}:Props){
                     <button type="submit" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2"><Search className="h-4 w-4" aria-hidden="true"/>Apply filters</button>
                     <Link href={OFFICIAL_EXAM_CALENDAR_ROUTE} className="inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-bold text-navy-700">Clear filters</Link>
                 </div>
-            </form>
+            </Form>
             <section aria-labelledby="calendar-source-results">
                 <h2 id="calendar-source-results" className="text-xl font-extrabold text-ink">{result.total?result.start+'–'+result.end+' of '+result.total+' source milestones':'No matching source milestones'}</h2>
                 <p className="mt-1 text-xs text-ink-soft">Dates compared against India calendar day <time dateTime={result.today}>{formatOfficialExamDate(result.today)}</time>. Today or later nearest first, then past newest first.</p>

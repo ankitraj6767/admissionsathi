@@ -1,0 +1,1032 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "BDS",
+          "title": "BDS",
+          "unit": "Gorimedu, Puducherry",
+          "duration": "5 years including one-year compulsory rotatory internship",
+          "admissionCycle": "2026–27",
+          "route": "2026 NEET UG merit; MCC fills all-India quota 19, CENTAC fills state 51, NRI 5 and self-sustaining 50 seats.",
+          "eligibility": "CENTAC 2026 brochure: Physics, Chemistry, Biology/Botany & Zoology/Biotechnology and English; HSC 50% for unreserved/EWS or 40% for specified reserved categories, age 17 by 31 Dec 2026 and NEET UG 2026 merit rank. Quota-specific requirements apply.",
+          "admissionSources": [
+            {
+              "url": "https://mgpgi.py.gov.in/sites/default/files/bdsadm2627.pdf",
+              "sha256": "bba211415a3dc6e6d51d38bc3cbe0cc07d90c987e58934dea95a1b255bba06e7",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            },
+            {
+              "url": "https://drive.google.com/uc?export=download&id=1Srfeu8Fnk8kmLDSwdmhUaS3ek-fCYwKn",
+              "sha256": "def8cf6319f991482b07168e624276c2505121d23d82f4dd823ff3126b499e85",
+              "method": "pdf",
+              "pages": [
+                56,
+                57
+              ]
+            },
+            {
+              "url": "https://mgpgi.py.gov.in/about-us",
+              "sha256": "b6ea8e1dd069f88dfa048b0f20b6b7c684d35d4cc2da7bb4e143c6f10a97b3b5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 125,
+          "note": "Official 2026–27 intake, not vacancies. Current semester-by-semester syllabus not established."
+        },
+        {
+          "catalogueProgrammeName": "MDS",
+          "title": "MDS — Prosthodontics and Crown & Bridge",
+          "unit": "Gorimedu, Puducherry",
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "2026 NEET MDS merit; MCC 12 all-India, CENTAC 11 state/NRI across MDS, subject to official specialty matrix.",
+          "eligibility": "CENTAC 2026–27 brochure requires recognised final BDS, compulsory one-year rotatory residential internship completed by 31 May 2026 as printed, and minimum qualifying NEET MDS score; check any subsequent official revisions.",
+          "admissionSources": [
+            {
+              "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+              "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://drive.google.com/uc?export=download&id=1WjDVqNb-zsDzlr6UsOJKLBQFZxeQ6Ac9",
+              "sha256": "ab79d952ef73683f077098f06984b33fb37b8cf13e28efb37f6c8dc0b40b29f3",
+              "method": "pdf",
+              "pages": [
+                13,
+                51
+              ]
+            },
+            {
+              "url": "https://mgpgi.py.gov.in/about-us",
+              "sha256": "b6ea8e1dd069f88dfa048b0f20b6b7c684d35d4cc2da7bb4e143c6f10a97b3b5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 3,
+          "note": "Published specialty intake 3, state quota 1, NRI 0; not current vacancies or independent canonical MDS degree."
+        },
+        {
+          "catalogueProgrammeName": "MDS",
+          "title": "MDS — Oral and Maxillofacial Pathology & Oral Microbiology",
+          "unit": "Gorimedu, Puducherry",
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "2026 NEET MDS merit; MCC 12 all-India, CENTAC 11 state/NRI across MDS, subject to official specialty matrix.",
+          "eligibility": "CENTAC 2026–27 brochure requires recognised final BDS, compulsory one-year rotatory residential internship completed by 31 May 2026 as printed, and minimum qualifying NEET MDS score; check any subsequent official revisions.",
+          "admissionSources": [
+            {
+              "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+              "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://drive.google.com/uc?export=download&id=1WjDVqNb-zsDzlr6UsOJKLBQFZxeQ6Ac9",
+              "sha256": "ab79d952ef73683f077098f06984b33fb37b8cf13e28efb37f6c8dc0b40b29f3",
+              "method": "pdf",
+              "pages": [
+                13,
+                51
+              ]
+            },
+            {
+              "url": "https://mgpgi.py.gov.in/about-us",
+              "sha256": "b6ea8e1dd069f88dfa048b0f20b6b7c684d35d4cc2da7bb4e143c6f10a97b3b5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 3,
+          "note": "Published specialty intake 3, state quota 1, NRI 0; not current vacancies or independent canonical MDS degree."
+        },
+        {
+          "catalogueProgrammeName": "MDS",
+          "title": "MDS — Oral & Maxillofacial Surgery",
+          "unit": "Gorimedu, Puducherry",
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "2026 NEET MDS merit; MCC 12 all-India, CENTAC 11 state/NRI across MDS, subject to official specialty matrix.",
+          "eligibility": "CENTAC 2026–27 brochure requires recognised final BDS, compulsory one-year rotatory residential internship completed by 31 May 2026 as printed, and minimum qualifying NEET MDS score; check any subsequent official revisions.",
+          "admissionSources": [
+            {
+              "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+              "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://drive.google.com/uc?export=download&id=1WjDVqNb-zsDzlr6UsOJKLBQFZxeQ6Ac9",
+              "sha256": "ab79d952ef73683f077098f06984b33fb37b8cf13e28efb37f6c8dc0b40b29f3",
+              "method": "pdf",
+              "pages": [
+                13,
+                51
+              ]
+            },
+            {
+              "url": "https://mgpgi.py.gov.in/about-us",
+              "sha256": "b6ea8e1dd069f88dfa048b0f20b6b7c684d35d4cc2da7bb4e143c6f10a97b3b5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 3,
+          "note": "Published specialty intake 3, state quota 1, NRI 0; not current vacancies or independent canonical MDS degree."
+        },
+        {
+          "catalogueProgrammeName": "MDS",
+          "title": "MDS — Oral Medicine and Radiology",
+          "unit": "Gorimedu, Puducherry",
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "2026 NEET MDS merit; MCC 12 all-India, CENTAC 11 state/NRI across MDS, subject to official specialty matrix.",
+          "eligibility": "CENTAC 2026–27 brochure requires recognised final BDS, compulsory one-year rotatory residential internship completed by 31 May 2026 as printed, and minimum qualifying NEET MDS score; check any subsequent official revisions.",
+          "admissionSources": [
+            {
+              "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+              "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://drive.google.com/uc?export=download&id=1WjDVqNb-zsDzlr6UsOJKLBQFZxeQ6Ac9",
+              "sha256": "ab79d952ef73683f077098f06984b33fb37b8cf13e28efb37f6c8dc0b40b29f3",
+              "method": "pdf",
+              "pages": [
+                13,
+                51
+              ]
+            },
+            {
+              "url": "https://mgpgi.py.gov.in/about-us",
+              "sha256": "b6ea8e1dd069f88dfa048b0f20b6b7c684d35d4cc2da7bb4e143c6f10a97b3b5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 2,
+          "note": "Published specialty intake 2, state quota 1, NRI 0; not current vacancies or independent canonical MDS degree."
+        },
+        {
+          "catalogueProgrammeName": "MDS",
+          "title": "MDS — Pediatric and Preventive Dentistry",
+          "unit": "Gorimedu, Puducherry",
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "2026 NEET MDS merit; MCC 12 all-India, CENTAC 11 state/NRI across MDS, subject to official specialty matrix.",
+          "eligibility": "CENTAC 2026–27 brochure requires recognised final BDS, compulsory one-year rotatory residential internship completed by 31 May 2026 as printed, and minimum qualifying NEET MDS score; check any subsequent official revisions.",
+          "admissionSources": [
+            {
+              "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+              "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://drive.google.com/uc?export=download&id=1WjDVqNb-zsDzlr6UsOJKLBQFZxeQ6Ac9",
+              "sha256": "ab79d952ef73683f077098f06984b33fb37b8cf13e28efb37f6c8dc0b40b29f3",
+              "method": "pdf",
+              "pages": [
+                13,
+                51
+              ]
+            },
+            {
+              "url": "https://mgpgi.py.gov.in/about-us",
+              "sha256": "b6ea8e1dd069f88dfa048b0f20b6b7c684d35d4cc2da7bb4e143c6f10a97b3b5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 2,
+          "note": "Published specialty intake 2, state quota 1, NRI 0; not current vacancies or independent canonical MDS degree."
+        },
+        {
+          "catalogueProgrammeName": "MDS",
+          "title": "MDS — Conservative Dentistry & Endodontics",
+          "unit": "Gorimedu, Puducherry",
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "2026 NEET MDS merit; MCC 12 all-India, CENTAC 11 state/NRI across MDS, subject to official specialty matrix.",
+          "eligibility": "CENTAC 2026–27 brochure requires recognised final BDS, compulsory one-year rotatory residential internship completed by 31 May 2026 as printed, and minimum qualifying NEET MDS score; check any subsequent official revisions.",
+          "admissionSources": [
+            {
+              "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+              "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://drive.google.com/uc?export=download&id=1WjDVqNb-zsDzlr6UsOJKLBQFZxeQ6Ac9",
+              "sha256": "ab79d952ef73683f077098f06984b33fb37b8cf13e28efb37f6c8dc0b40b29f3",
+              "method": "pdf",
+              "pages": [
+                13,
+                51
+              ]
+            },
+            {
+              "url": "https://mgpgi.py.gov.in/about-us",
+              "sha256": "b6ea8e1dd069f88dfa048b0f20b6b7c684d35d4cc2da7bb4e143c6f10a97b3b5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 3,
+          "note": "Published specialty intake 3, state quota 1, NRI 1; not current vacancies or independent canonical MDS degree."
+        },
+        {
+          "catalogueProgrammeName": "MDS",
+          "title": "MDS — Periodontology",
+          "unit": "Gorimedu, Puducherry",
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "2026 NEET MDS merit; MCC 12 all-India, CENTAC 11 state/NRI across MDS, subject to official specialty matrix.",
+          "eligibility": "CENTAC 2026–27 brochure requires recognised final BDS, compulsory one-year rotatory residential internship completed by 31 May 2026 as printed, and minimum qualifying NEET MDS score; check any subsequent official revisions.",
+          "admissionSources": [
+            {
+              "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+              "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://drive.google.com/uc?export=download&id=1WjDVqNb-zsDzlr6UsOJKLBQFZxeQ6Ac9",
+              "sha256": "ab79d952ef73683f077098f06984b33fb37b8cf13e28efb37f6c8dc0b40b29f3",
+              "method": "pdf",
+              "pages": [
+                13,
+                51
+              ]
+            },
+            {
+              "url": "https://mgpgi.py.gov.in/about-us",
+              "sha256": "b6ea8e1dd069f88dfa048b0f20b6b7c684d35d4cc2da7bb4e143c6f10a97b3b5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 3,
+          "note": "Published specialty intake 3, state quota 2, NRI 0; not current vacancies or independent canonical MDS degree."
+        },
+        {
+          "catalogueProgrammeName": "MDS",
+          "title": "MDS — Orthodontics and Dentofacial Orthopedics",
+          "unit": "Gorimedu, Puducherry",
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "2026 NEET MDS merit; MCC 12 all-India, CENTAC 11 state/NRI across MDS, subject to official specialty matrix.",
+          "eligibility": "CENTAC 2026–27 brochure requires recognised final BDS, compulsory one-year rotatory residential internship completed by 31 May 2026 as printed, and minimum qualifying NEET MDS score; check any subsequent official revisions.",
+          "admissionSources": [
+            {
+              "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+              "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://drive.google.com/uc?export=download&id=1WjDVqNb-zsDzlr6UsOJKLBQFZxeQ6Ac9",
+              "sha256": "ab79d952ef73683f077098f06984b33fb37b8cf13e28efb37f6c8dc0b40b29f3",
+              "method": "pdf",
+              "pages": [
+                13,
+                51
+              ]
+            },
+            {
+              "url": "https://mgpgi.py.gov.in/about-us",
+              "sha256": "b6ea8e1dd069f88dfa048b0f20b6b7c684d35d4cc2da7bb4e143c6f10a97b3b5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 2,
+          "note": "Published specialty intake 2, state quota 1, NRI 0; not current vacancies or independent canonical MDS degree."
+        },
+        {
+          "catalogueProgrammeName": "MDS",
+          "title": "MDS — Public Health Dentistry",
+          "unit": "Gorimedu, Puducherry",
+          "duration": "3 years",
+          "admissionCycle": "2026–27",
+          "route": "2026 NEET MDS merit; MCC 12 all-India, CENTAC 11 state/NRI across MDS, subject to official specialty matrix.",
+          "eligibility": "CENTAC 2026–27 brochure requires recognised final BDS, compulsory one-year rotatory residential internship completed by 31 May 2026 as printed, and minimum qualifying NEET MDS score; check any subsequent official revisions.",
+          "admissionSources": [
+            {
+              "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+              "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            },
+            {
+              "url": "https://drive.google.com/uc?export=download&id=1WjDVqNb-zsDzlr6UsOJKLBQFZxeQ6Ac9",
+              "sha256": "ab79d952ef73683f077098f06984b33fb37b8cf13e28efb37f6c8dc0b40b29f3",
+              "method": "pdf",
+              "pages": [
+                13,
+                51
+              ]
+            },
+            {
+              "url": "https://mgpgi.py.gov.in/about-us",
+              "sha256": "b6ea8e1dd069f88dfa048b0f20b6b7c684d35d4cc2da7bb4e143c6f10a97b3b5",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": null,
+          "curriculumSources": [],
+          "reportedIntake": 2,
+          "note": "Published specialty intake 2, state quota 1, NRI 0; not current vacancies or independent canonical MDS degree."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "BDS all-India quota institute fees",
+          "catalogueProgrammeNames": [
+            "BDS"
+          ],
+          "scope": "2026–27 all-India quota BDS candidates",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://mgpgi.py.gov.in/sites/default/files/bdsadm2627.pdf",
+            "sha256": "bba211415a3dc6e6d51d38bc3cbe0cc07d90c987e58934dea95a1b255bba06e7",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Admission fee",
+              "amount": 80000,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Tuition",
+              "amount": 21240,
+              "currency": "INR",
+              "basis": "2026–27 notice amount; recurrence not separately printed in this table"
+            },
+            {
+              "label": "Special fee",
+              "amount": 9430,
+              "currency": "INR",
+              "basis": "2026–27 notice amount; recurrence not separately printed"
+            },
+            {
+              "label": "Library fee",
+              "amount": 5900,
+              "currency": "INR",
+              "basis": "2026–27 notice amount; recurrence not separately printed"
+            },
+            {
+              "label": "Student council fee",
+              "amount": 700,
+              "currency": "INR",
+              "basis": "2026–27 notice amount; recurrence not separately printed"
+            },
+            {
+              "label": "Laboratory fee",
+              "amount": 9920,
+              "currency": "INR",
+              "basis": "2026–27 notice amount; recurrence not separately printed"
+            },
+            {
+              "label": "Identity card",
+              "amount": 190,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Caution deposit",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Sports fee",
+              "amount": 220,
+              "currency": "INR",
+              "basis": "2026–27 notice amount"
+            },
+            {
+              "label": "Alumni fee",
+              "amount": 300,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Student welfare / poor fund",
+              "amount": 350,
+              "currency": "INR",
+              "basis": "Per annum"
+            }
+          ],
+          "note": "Separate from university/examination/hostel fees. Notice includes withdrawal/refund and remaining-years fee conditions; do not infer tuition recurrence from other quota table."
+        },
+        {
+          "name": "BDS Puducherry domicile institute fees",
+          "catalogueProgrammeNames": [
+            "BDS"
+          ],
+          "scope": "2026–27 Puducherry UT domicile BDS candidates",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://mgpgi.py.gov.in/sites/default/files/bdsadm2627.pdf",
+            "sha256": "bba211415a3dc6e6d51d38bc3cbe0cc07d90c987e58934dea95a1b255bba06e7",
+            "method": "pdf",
+            "pages": [
+              2
+            ]
+          },
+          "fees": [
+            {
+              "label": "Admission fee",
+              "amount": 50000,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Tuition",
+              "amount": 21240,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Special fee",
+              "amount": 9430,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Library fee",
+              "amount": 5900,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Student council fee",
+              "amount": 700,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Laboratory fee",
+              "amount": 9920,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Identity card fee",
+              "amount": 190,
+              "currency": "INR",
+              "basis": "2026–27 notice amount, recurrence not printed"
+            },
+            {
+              "label": "Caution deposit",
+              "amount": 3000,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Sports fee",
+              "amount": 220,
+              "currency": "INR",
+              "basis": "2026–27 notice amount, recurrence not printed"
+            },
+            {
+              "label": "Alumni association fee",
+              "amount": 300,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Student welfare / poor fund",
+              "amount": 350,
+              "currency": "INR",
+              "basis": "Per annum"
+            }
+          ],
+          "note": "Puducherry domicile scope only. Other university/exam/hostel amounts separate."
+        },
+        {
+          "name": "BDS NRI / NRI-sponsored fees",
+          "catalogueProgrammeNames": [
+            "BDS"
+          ],
+          "scope": "2026–27 BDS NRI or NRI-sponsored allotment",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://mgpgi.py.gov.in/sites/default/files/bdsadm2627.pdf",
+            "sha256": "bba211415a3dc6e6d51d38bc3cbe0cc07d90c987e58934dea95a1b255bba06e7",
+            "method": "pdf",
+            "pages": [
+              2
+            ]
+          },
+          "fees": [
+            {
+              "label": "Admission fee",
+              "amount": 22000,
+              "currency": "USD",
+              "basis": "USD total, one-time or four equal annual instalments as printed"
+            },
+            {
+              "label": "Tuition",
+              "amount": 259390,
+              "currency": "INR",
+              "basis": "Per annum in INR"
+            }
+          ],
+          "note": "Currencies are distinct, no conversion or combined amount inferred. Notice warns remaining-years fee liability after admission deadline for specified categories."
+        },
+        {
+          "name": "BDS self-sustaining / financing seats",
+          "catalogueProgrammeNames": [
+            "BDS"
+          ],
+          "scope": "2026–27 BDS self-sustaining / financing category",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://mgpgi.py.gov.in/sites/default/files/bdsadm2627.pdf",
+            "sha256": "bba211415a3dc6e6d51d38bc3cbe0cc07d90c987e58934dea95a1b255bba06e7",
+            "method": "pdf",
+            "pages": [
+              2
+            ]
+          },
+          "fees": [
+            {
+              "label": "Tuition",
+              "amount": 350000,
+              "currency": "INR",
+              "basis": "Per annum"
+            }
+          ],
+          "note": "Distinct category, not universal tuition. Notice warns remaining-years fee liability after last admission date."
+        },
+        {
+          "name": "BDS hostel fees",
+          "catalogueProgrammeNames": [
+            "BDS"
+          ],
+          "scope": "2026–27 BDS hostel, subject to room availability",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://mgpgi.py.gov.in/sites/default/files/bdsadm2627.pdf",
+            "sha256": "bba211415a3dc6e6d51d38bc3cbe0cc07d90c987e58934dea95a1b255bba06e7",
+            "method": "pdf",
+            "pages": [
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "Hostel admission",
+              "amount": 250,
+              "currency": "INR",
+              "basis": "Only at hostel admission"
+            },
+            {
+              "label": "Electricity and water",
+              "amount": 300,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Double room rent",
+              "amount": 2500,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Hostel caution deposit",
+              "amount": 2000,
+              "currency": "INR",
+              "basis": "Only at hostel admission"
+            },
+            {
+              "label": "Establishment charges",
+              "amount": 2400,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Student welfare fund",
+              "amount": 100,
+              "currency": "INR",
+              "basis": "Per annum"
+            }
+          ],
+          "note": "Hostel allocation conditional; university and exam fees separate; no mess figure asserted."
+        },
+        {
+          "name": "MDS domicile and all-India institute fees",
+          "catalogueProgrammeNames": [
+            "MDS"
+          ],
+          "scope": "2026–27 MDS standard all-India and Puducherry domicile categories",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+            "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+            "method": "pdf",
+            "pages": [
+              2
+            ]
+          },
+          "fees": [
+            {
+              "label": "Admission, domicile",
+              "amount": 80000,
+              "currency": "INR",
+              "basis": "Only at admission, domicile"
+            },
+            {
+              "label": "Admission, all-India",
+              "amount": 100000,
+              "currency": "INR",
+              "basis": "Only at admission, all-India"
+            },
+            {
+              "label": "Tuition",
+              "amount": 46710,
+              "currency": "INR",
+              "basis": "2026–27 amount, recurrence not separately printed"
+            },
+            {
+              "label": "Library fee",
+              "amount": 7780,
+              "currency": "INR",
+              "basis": "2026–27 notice amount"
+            },
+            {
+              "label": "Identity card",
+              "amount": 150,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Library deposit",
+              "amount": 5500,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Caution deposit",
+              "amount": 3300,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Clinical / lab fee",
+              "amount": 12970,
+              "currency": "INR",
+              "basis": "2026–27 notice amount"
+            },
+            {
+              "label": "Alumni fee",
+              "amount": 275,
+              "currency": "INR",
+              "basis": "Only at admission"
+            }
+          ],
+          "note": "Category admission fees are alternatives. Notice specifies ₹5 lakh penalty for AIQ/state students discontinuing after last admission date; not a normally payable charge. Verify current rules."
+        },
+        {
+          "name": "MDS NRI / NRI-sponsored institute fees",
+          "catalogueProgrammeNames": [
+            "MDS"
+          ],
+          "scope": "2026–27 MDS NRI / NRI-sponsored allotment",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+            "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+            "method": "pdf",
+            "pages": [
+              2
+            ]
+          },
+          "fees": [
+            {
+              "label": "Admission fee",
+              "amount": 44000,
+              "currency": "USD",
+              "basis": "USD total, one-time or four equal instalments in first two years"
+            },
+            {
+              "label": "Tuition",
+              "amount": 324225,
+              "currency": "INR",
+              "basis": "Annual in INR"
+            }
+          ],
+          "note": "Distinct currencies; self-sustaining fee fixed separately by fee committee, no amount inferred. Notice warns remaining-years fees for specified discontinuation circumstances."
+        },
+        {
+          "name": "MDS hostel fees",
+          "catalogueProgrammeNames": [
+            "MDS"
+          ],
+          "scope": "2026–27 MDS hostel charges",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://mgpgi.py.gov.in/sites/default/files/mdsadm2627.pdf",
+            "sha256": "606d4205177db27495c281f306f9ba9d59b6e8a0616f62491ed946e224969226",
+            "method": "pdf",
+            "pages": [
+              2
+            ]
+          },
+          "fees": [
+            {
+              "label": "Hostel admission",
+              "amount": 250,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Electricity and water",
+              "amount": 300,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Single/double room rental",
+              "amount": 2500,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Hostel caution deposit",
+              "amount": 2000,
+              "currency": "INR",
+              "basis": "Only at admission"
+            },
+            {
+              "label": "Establishment",
+              "amount": 2400,
+              "currency": "INR",
+              "basis": "Per annum"
+            },
+            {
+              "label": "Student welfare fund",
+              "amount": 100,
+              "currency": "INR",
+              "basis": "2026–27 notice amount; recurrence not printed"
+            }
+          ],
+          "note": "Separate from tuition; no mess amount asserted."
+        }
+      ],
+      "identity": {
+        "sourceId": "IR-N-C-6548",
+        "name": "Mahatma Gandhi P.G. Institute of Dental Sciences",
+        "city": "Puducherry",
+        "state": "Puducherry",
+        "ownership": "Government",
+        "website": "https://mgpgi.py.gov.in/",
+        "exactSourceMarker": "(IR-N-C-6548): https://www.nirfindia.org/Rankings/2025/DentalRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "M.S.(Pharm.) – Pharmaceutics",
+          "title": "M.S.(Pharm.) – Pharmaceutics",
+          "unit": "Gandhinagar campus",
+          "duration": "4 semesters",
+          "admissionCycle": "Official ordinance / course listing (not cycle-specific)",
+          "route": "NIPER Ordinance requires master’s entrance test merit; 2025 updated rule, not a cycle-specific application notice.",
+          "eligibility": "B.Pharm. qualifying degree. 2025 updated NIPER Ordinance: 60% or CGPA 6.75/10 (SC/ST 55% or 6.25, disability category 50% or 5.75). GPAT/GATE/NET generally required, with explicit degree/nationality exceptions; current joint admission bulletin governs the cycle.",
+          "admissionSources": [
+            {
+              "url": "https://niperahm.ac.in/wp-content/uploads/2025/07/NIPER-Ordinance-2005-Updated-as-on-31_05_2025.pdf",
+              "sha256": "b637937ef8988bd5907cb6e51daaee5f9e5ccb16cc24b673f7a3d88388e08aad",
+              "method": "pdf",
+              "pages": [
+                4,
+                6,
+                7,
+                9
+              ]
+            }
+          ],
+          "curriculum": "Institution-posted 2020 syllabus: preformulation, biopharmaceutics, pharmacokinetics, product development, controlled/targeted drug delivery, analytical techniques, laboratory experience, 22-week project and thesis defense. 50 credits over four semesters.",
+          "curriculumSources": [
+            {
+              "url": "https://niperahm.ac.in/wp-content/uploads/2025/01/PE-Syllabus-03Nov2020.pdf",
+              "sha256": "2eb59b4d97b69715c6ba215bcb618db9ae8bbed9bc555d7f38847cc467cde6ee",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            },
+            {
+              "url": "https://niperahm.ac.in/programmes/master-of-science-in-pharmacy/",
+              "sha256": "cb406d242289f309b8384962923ce6008996a2d4b8a71430d0a222c8f02c11c7",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Institutional historical syllabus still linked; no new 2026 fee schedule or admissions state inferred; M.S.(Pharm.) not M.Pharm."
+        },
+        {
+          "catalogueProgrammeName": "M.S.(Pharm.) – Pharmacology & Toxicology",
+          "title": "M.S.(Pharm.) – Pharmacology & Toxicology",
+          "unit": "Gandhinagar campus",
+          "duration": "4 semesters",
+          "admissionCycle": "Official ordinance / course listing (not cycle-specific)",
+          "route": "NIPER Ordinance requires master’s entrance test merit; updated 2025, not cycle-specific.",
+          "eligibility": "B.Pharm., B.V.Sc. or MBBS qualifying degree. 2025 updated NIPER Ordinance: 60% or CGPA 6.75/10 (SC/ST 55% or 6.25, disability category 50% or 5.75). GPAT/GATE/NET generally required, with explicit degree/nationality exceptions; current joint admission bulletin governs the cycle.",
+          "admissionSources": [
+            {
+              "url": "https://niperahm.ac.in/wp-content/uploads/2025/07/NIPER-Ordinance-2005-Updated-as-on-31_05_2025.pdf",
+              "sha256": "b637937ef8988bd5907cb6e51daaee5f9e5ccb16cc24b673f7a3d88388e08aad",
+              "method": "pdf",
+              "pages": [
+                4,
+                6,
+                7,
+                9
+              ]
+            }
+          ],
+          "curriculum": "Institution-posted 2020 syllabus: pathophysiology, general/experimental pharmacology, drug metabolism, biopharmaceutics, clinical pharmacology and regulatory toxicology, laboratory work, project synopsis and thesis defense. 50 credits over four semesters.",
+          "curriculumSources": [
+            {
+              "url": "https://niperahm.ac.in/wp-content/uploads/2025/01/PC-Syllabus-03Nov2020.pdf",
+              "sha256": "2a2adaeab0d5afbe47da7fe8fa63ea9b5d7c5aaa42163e3e2a5887cf3486ab1f",
+              "method": "pdf",
+              "pages": [
+                1,
+                2
+              ]
+            },
+            {
+              "url": "https://niperahm.ac.in/programmes/master-of-science-in-pharmacy/",
+              "sha256": "cb406d242289f309b8384962923ce6008996a2d4b8a71430d0a222c8f02c11c7",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "B.V.Sc. and MBBS are among the Ordinance exam qualification exceptions; no 2026 selection/fee/seat assertion."
+        }
+      ],
+      "schedules": [],
+      "identity": {
+        "sourceId": "IR-P-N-14",
+        "name": "National Institute of Pharmaceutical Education and Research Ahmedabad",
+        "city": "Gandhinagar",
+        "state": "Gujarat",
+        "ownership": "Government",
+        "website": "https://www.niperahm.ac.in/",
+        "exactSourceMarker": "(IR-P-N-14): https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html."
+      }
+    },
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Bachelor of Medicine and Bachelor of Surgery (M.B.B.S.)",
+          "title": "Bachelor of Medicine and Bachelor of Surgery (M.B.B.S.)",
+          "unit": "AIIMS New Delhi",
+          "duration": "5.5 years including one-year compulsory internship",
+          "admissionCycle": "2026–27",
+          "route": "NEET UG 2026 rank and MCC counselling; MCC 2026 bulletin identifies 100% AIIMS MBBS seats within central counselling.",
+          "eligibility": "NTA NEET UG 2026 bulletin: minimum age 17 by 31 Dec 2026, recognised qualifying exam with required Physics, Chemistry, Biology/Biotechnology and English, subject to qualifying codes and admitting authority eligibility.",
+          "admissionSources": [
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/02/202602231394640855.pdf",
+              "sha256": "2b688f32bc58e5d5acdc4d61c8e6795a81419c40887a7e5c40b7d163174b4925",
+              "method": "pdf",
+              "pages": [
+                30,
+                31
+              ]
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/20260820667831297.pdf",
+              "sha256": "71e449939f8ecd1c7f4b76efd77ff7f6b30cbdcc48bea069e5582afe646be177",
+              "method": "pdf",
+              "pages": [
+                24
+              ]
+            }
+          ],
+          "curriculum": "AIIMS archived 2005 second-edition curriculum: anatomy, biochemistry and physiology foundations; pathology, microbiology, pharmacology and community/forensic medicine; clinical medical/surgical specialties and rotating internship.",
+          "curriculumSources": [
+            {
+              "url": "https://www.aiims.edu/aiims/academic/aiims-syllabus/Syllabus%20-%20MBBS.pdf",
+              "sha256": "a2f016c5aef4125a7d513260b2acb7ad911ca0ce4171d29f042d37bb6ed5d5d1",
+              "method": "pdf",
+              "pages": [
+                5,
+                8,
+                9
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "2005 archival institution syllabus, not a verified current semester scheme. 2025 fees not repeated."
+        },
+        {
+          "catalogueProgrammeName": "B.Sc. (Hons.) Nursing",
+          "title": "B.Sc. (Hons.) Nursing",
+          "unit": "College of Nursing, AIIMS New Delhi",
+          "duration": "4 years",
+          "admissionCycle": "2025",
+          "route": "Historical AIIMS B.Sc. 2025 prospectus entrance examination and seat allocation; no 2026 eligibility claim.",
+          "eligibility": "2025 prospectus: Indian citizens, female candidates, 10+2 English/Physics/Chemistry/Biology; aggregate 55% general/OBC-NCL/EWS, 50% SC/ST, minimum age 17 by year end as printed; current policy must be checked.",
+          "admissionSources": [
+            {
+              "url": "https://docs.aiimsexams.ac.in/sites/final%20B.Sc.%202025%20-V2.pdf",
+              "sha256": "da37e964b53f1801e30cadcc213e3ac486230f354fc47ca0e5dbc3cccc03c774",
+              "method": "pdf",
+              "pages": [
+                17,
+                18
+              ]
+            }
+          ],
+          "curriculum": "AIIMS second-edition 2009 nursing syllabus: nursing foundations, anatomy, physiology, nutrition, biochemistry, psychology, nursing care, community and clinical training; four-year programme goals.",
+          "curriculumSources": [
+            {
+              "url": "https://www.aiims.edu/aiims/academic/aiims-syllabus/BSC%20Hons_Nursing.PDF",
+              "sha256": "cf07eea1bc7756a5182092d65fdc4fa3395130468ff00b2afd81178411cf6cdb",
+              "method": "pdf",
+              "pages": [
+                2,
+                4,
+                5
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Archived 2009 curriculum and 2025 eligibility explicitly historical; no current 2026 fees or admissions-open status inferred."
+        }
+      ],
+      "schedules": [],
+      "identity": {
+        "sourceId": "IR-D-N-15",
+        "name": "All India Institute of Medical Sciences, Delhi",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "ownership": "Government",
+        "website": "https://www.aiims.edu/?lang=en",
+        "exactSourceMarker": "(IR-D-N-15): https://www.nirfindia.org/Rankings/2025/MedicalRanking.html."
+      }
+    }
+  ]
+}

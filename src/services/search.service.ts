@@ -368,7 +368,7 @@ export interface SearchInsights {
     topTerms: { _id: string; count: number; zero: number }[];
     zeroTerms: { _id: string; count: number }[];
     recent: Pick<SearchQueryDoc, '_id' | 'term' | 'resultCount' | 'zeroResults' | 'createdAt'>[];
-    synonyms: SearchSynonymDoc[];
+    synonyms: Pick<SearchSynonymDoc, '_id' | 'term' | 'synonyms' | 'promotedLabel' | 'promotedUrl'>[];
 }
 
 /**
@@ -387,7 +387,7 @@ export async function getSearchInsights(): Promise<SearchInsights> {
     return {
         topTerms, zeroTerms,
         recent: toPlain(recent.map(row => ({ _id: row._id, term: searchAnalyticsTopic(row.term), resultCount: row.resultCount, zeroResults: row.zeroResults, createdAt: row.createdAt }))),
-        synonyms: toPlain(synonyms),
+        synonyms: toPlain(synonyms.map(row => ({ _id: row._id, term: row.term, synonyms: row.synonyms, promotedLabel: row.promotedLabel, promotedUrl: row.promotedUrl }))),
     };
 }
 

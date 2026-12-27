@@ -2,7 +2,7 @@
 
 The /official-exam-calendar route is a server-paged, independent view over the seven validated expansion-cohort manifests and the exact UID/CMI supplemental evidence. It does not read the canonical MongoDB catalogue or alter published calendar records.
 
-Current coverage: **553 base source milestones, 1 additional later-edition UID DAT 2027 milestone, 554 displayed milestones, 191 distinct exam families with reviewed dates**. CMI's issuer-confirmed time refines its existing milestone in place (one preexisting milestone, not another row). Neither supplemental evidence nor repeated source dates creates any extra exam identity. Date-less source entries remain discoverable in the identity catalogue.
+Current coverage: **581 base source milestones, 1 additional later-edition UID DAT 2027 milestone, 582 displayed milestones, 205 distinct exam families with reviewed dates**. CMI's issuer-confirmed time refines its existing milestone in place (one preexisting milestone, not another row). Neither supplemental evidence nor repeated source dates creates any extra exam identity. Date-less source entries remain discoverable in the identity catalogue.
 
 Search by bounded exam name, short name, alias or issuer; exact reviewed slug deep links (no aliases/guessing), source edition, subject, inclusive overlapping India calendar day range and date position (today or later/past). A reversed date range returns no rows and explicitly asks for correction. Untrusted duplicate/non-scalar dates, unsupported slug, search URL/email, malformed dates and unsupported filters are discarded. Query and pagination variants are noindex with base canonical. Results are 36 server-rendered rows; no full data manifest is passed to client components.
 

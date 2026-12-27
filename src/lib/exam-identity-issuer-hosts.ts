@@ -1,5 +1,103 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "Manipur Nursing/Allied CEE": [
+        "manipurmc.mn.gov.in"
+    ],
+    "Manipur ANM Entrance": [
+        "manipurmc.mn.gov.in"
+    ],
+    "Manipur MSc Nursing Entrance": [
+        "manipurmc.mn.gov.in"
+    ],
+    "Mizoram GNM/ANM CEE": [
+        "health.mizoram.gov.in"
+    ],
+    "RIPANS PG Entrance": [
+        "www.ripans.ac.in"
+    ],
+    "CMC Vellore Entrance": [
+        "www.cmcvellore.ac.in"
+    ],
+    "CET-UG-AAU": [
+        "www.aau.ac.in",
+        "www.avfu.ac.in"
+    ],
+    "AAU PG CET": [
+        "aau.ac.in"
+    ],
+    "Kashmir University PG Entrance": [
+        "www.kashmiruniversity.ac.in"
+    ],
+    "KUET": [
+        "koppaluniversity.ac.in"
+    ],
+    "CLUJET": [
+        "admissions.clujammu.ac.in"
+    ],
+    "GNSU UET": [
+        "gnsu.ac.in"
+    ],
+    "Abhilashi AUCET": [
+        "www.abhilashiuniversity.ac.in"
+    ],
+    "AJUCET": [
+        "apply.arkajainuniversity.ac.in",
+        "arkajainuniversity.ac.in"
+    ],
+    "NCET-SGTU": [
+        "www.sgtuniversity.ac.in"
+    ],
+    "NIMHANS UG Entrance": [
+        "www.nimhans.ac.in"
+    ],
+    "NIMHANS PhD/PDF Entrance": [
+        "www.nimhans.ac.in"
+    ],
+    "SCTIMST Diploma Entrance": [
+        "www.sctimst.ac.in"
+    ],
+    "SCTIMST PhD Entrance": [
+        "www.sctimst.ac.in"
+    ],
+    "SCTIMST Nursing Diploma CET": [
+        "www.sctimst.ac.in"
+    ],
+    "GU M.Ed Entrance": [
+        "gauhati.ac.in"
+    ],
+    "HNBGU UET": [
+        "www.hnbgu.ac.in"
+    ],
+    "SNLU Entrance": [
+        "www.sikkimnlu.ac.in"
+    ],
+    "Sanskaram BVSc Entrance": [
+        "sanskaramuniversity.ac.in"
+    ],
+    "VKSU M.Ed Entrance": [
+        "vksu.ac.in"
+    ],
+    "VKSU MCA Entrance": [
+        "www.vksu.ac.in"
+    ],
+    "BRABU Law CET": [
+        "brabu.ac.in"
+    ],
+    "CCSU Entrance Test": [
+        "cdn.ccsuniversity.ac.in"
+    ],
+    "DU Law CAT": [
+        "www.dibru.ac.in"
+    ],
+    "DU PGDTTPM Entrance": [
+        "www.dibru.ac.in"
+    ],
+    "NMET (PG)": [
+        "nalsar.ac.in"
+    ],
+    "BGU BET": [
+        "bgu.ac.in"
+    ],
     "PULSE": [
         "pillai.edu.in"
     ],
@@ -822,6 +920,38 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "manipur-nursing-pharmacy-allied-cee": "Manipur Nursing/Allied CEE",
+    "manipur-anm-entrance": "Manipur ANM Entrance",
+    "manipur-msc-nursing-entrance": "Manipur MSc Nursing Entrance",
+    "mizoram-nursing-gnm-anm-cee": "Mizoram GNM/ANM CEE",
+    "ripans-pg-entrance": "RIPANS PG Entrance",
+    "cmc-vellore-entrance": "CMC Vellore Entrance",
+    "aau-ug-cet": "CET-UG-AAU",
+    "aau-pg-cet": "AAU PG CET",
+    "kashmir-pg-entrance": "Kashmir University PG Entrance",
+    "koppal-kuet": "KUET",
+    "clujammu-clujet": "CLUJET",
+    "gnsu-uet": "GNSU UET",
+    "abhilashi-aucet": "Abhilashi AUCET",
+    "arka-jain-ajucet": "AJUCET",
+    "sgt-ncet-sgtu": "NCET-SGTU",
+    "nimhans-ug-entrance": "NIMHANS UG Entrance",
+    "nimhans-phd-pdf-entrance": "NIMHANS PhD/PDF Entrance",
+    "sctimst-diploma-entrance": "SCTIMST Diploma Entrance",
+    "sctimst-phd-entrance": "SCTIMST PhD Entrance",
+    "sctimst-post-basic-nursing-entrance": "SCTIMST Nursing Diploma CET",
+    "gauhati-med-entrance": "GU M.Ed Entrance",
+    "hnbgu-uet": "HNBGU UET",
+    "sikkim-nlu-entrance": "SNLU Entrance",
+    "sanskaram-bvsc-entrance": "Sanskaram BVSc Entrance",
+    "vksu-med-entrance": "VKSU M.Ed Entrance",
+    "vksu-mca-entrance": "VKSU MCA Entrance",
+    "brabu-law-cet": "BRABU Law CET",
+    "ccsu-pg-entrance": "CCSU Entrance Test",
+    "dibrugarh-law-cat": "DU Law CAT",
+    "dibrugarh-pgdttpm-entrance": "DU PGDTTPM Entrance",
+    "nalsar-nmet-pg": "NMET (PG)",
+    "bgu-bet": "BGU BET",
     "pillai-pulse": "PULSE",
     "wpu-goa-entrance": "WPU Goa Entrance Exam",
     "iemjee": "IEMJEE",

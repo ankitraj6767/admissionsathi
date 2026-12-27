@@ -1,0 +1,1043 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Official issuer sourced distinct admission examination families cohort 9; regional, nursing, allied-health and university tests, no invented recurrence.",
+  "notes": [
+    "Manipur 2026 notice explicitly identifies three separate examinations; the undergraduate CEE remains one family across nursing/pharmacy/allied programmes. RIPANS allied and nursing postgraduate tests grouped into one family.",
+    "SCTIMST diploma, specifically described common post-basic nursing diploma, and Ph.D. test are distinct admission scopes; prospectus dates as initially announced, not current availability. MD/DM/MCh excluded.",
+    "No query-bearing direct source URLs added; PGIMER and SKUAST Kashmir source records omitted where only query URLs confirmed. No dates inferred from month-only, result publication or tentative schedules."
+  ],
+  "exams": [
+    {
+      "slug": "manipur-nursing-pharmacy-allied-cee",
+      "name": "Manipur Common Entrance Examination for Nursing, Pharmacy and Allied Healthcare",
+      "shortName": "Manipur Nursing/Allied CEE",
+      "examYear": 2026,
+      "conductingBody": "Directorate of Medical Education, Government of Manipur",
+      "level": "State",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://manipurmc.mn.gov.in/",
+      "identitySource": "https://manipurmc.mn.gov.in/pdf/Notification%20for%20Entrance%20Examinations%20for%20Nursing%20and%20Para%20courses%202026-%2027.pdf#page=1",
+      "purpose": "State issuer May 2026 notice groups B.Sc Nursing, Pharmacy and Allied Healthcare in one CEE. Scheduled date as announced, no later edition inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "CEE as announced",
+          "date": "2026-06-07T10:00:00+05:30",
+          "sourceUrl": "https://manipurmc.mn.gov.in/pdf/Notification%20for%20Entrance%20Examinations%20for%20Nursing%20and%20Para%20courses%202026-%2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-07T12:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "manipur-anm-entrance",
+      "name": "Manipur ANM Entrance Examination",
+      "shortName": "Manipur ANM Entrance",
+      "examYear": 2026,
+      "conductingBody": "Directorate of Medical Education, Government of Manipur",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://manipurmc.mn.gov.in/",
+      "identitySource": "https://manipurmc.mn.gov.in/pdf/Notification%20for%20Entrance%20Examinations%20for%20Nursing%20and%20Para%20courses%202026-%2027.pdf#page=1",
+      "purpose": "State notification identifies separate ANM admission examination, distinct from combined B.Sc Nursing/Pharmacy/allied CEE and MSc Nursing test.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "ANM test as announced",
+          "date": "2026-06-07T14:00:00+05:30",
+          "sourceUrl": "https://manipurmc.mn.gov.in/pdf/Notification%20for%20Entrance%20Examinations%20for%20Nursing%20and%20Para%20courses%202026-%2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-07T16:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "manipur-msc-nursing-entrance",
+      "name": "Manipur M.Sc Nursing Entrance Examination",
+      "shortName": "Manipur MSc Nursing Entrance",
+      "examYear": 2026,
+      "conductingBody": "Directorate of Medical Education, Government of Manipur",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://manipurmc.mn.gov.in/",
+      "identitySource": "https://manipurmc.mn.gov.in/pdf/Notification%20for%20Entrance%20Examinations%20for%20Nursing%20and%20Para%20courses%202026-%2027.pdf#page=1",
+      "purpose": "State notification identifies separate postgraduate nursing entrance test, distinct from ANM and undergraduate CEE.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "M.Sc Nursing test as announced",
+          "date": "2026-06-07T14:00:00+05:30",
+          "sourceUrl": "https://manipurmc.mn.gov.in/pdf/Notification%20for%20Entrance%20Examinations%20for%20Nursing%20and%20Para%20courses%202026-%2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-07T16:00:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "mizoram-nursing-gnm-anm-cee",
+      "name": "Mizoram State Common Entrance Examination for Nursing GNM and ANM",
+      "shortName": "Mizoram GNM/ANM CEE",
+      "examYear": 2026,
+      "conductingBody": "Health and Family Welfare Department, Government of Mizoram",
+      "level": "State",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://health.mizoram.gov.in/",
+      "identitySource": "https://health.mizoram.gov.in/post/state-common-entrance-examination-for-nursing-2026-admission-on-gnm-anm-under-health-deptt-100726",
+      "purpose": "July 2026 government notice identifies one joint nursing examination for GNM and ANM admission. Notice date is not treated as examination date.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "ripans-pg-entrance",
+      "name": "RIPANS Postgraduate Nursing and Allied Health Entrance Examination",
+      "shortName": "RIPANS PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Regional Institute of Paramedical and Nursing Sciences",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.ripans.ac.in/",
+      "identitySource": "https://www.ripans.ac.in/pg-intake_capacity",
+      "purpose": "Single institute postgraduate entrance family across M.Sc Nursing and three allied masters programmes. M.Pharm excluded: issuer states GPAT only.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Regional Institute of Paramedical and Nursing Sciences",
+          "programmes": "M.Sc Nursing, M.MLS, M.MRIT and M.Optom",
+          "sourceUrl": "https://www.ripans.ac.in/pg-intake_capacity"
+        }
+      ],
+      "events": [
+        {
+          "key": "nursing-apply",
+          "event": "M.Sc Nursing application window",
+          "date": "2026-06-01",
+          "sourceUrl": "https://www.ripans.ac.in/pg-intake_capacity",
+          "tentative": false,
+          "endDate": "2026-07-10"
+        },
+        {
+          "key": "nursing-admit",
+          "event": "M.Sc Nursing admit card",
+          "date": "2026-07-17",
+          "sourceUrl": "https://www.ripans.ac.in/pg-intake_capacity",
+          "tentative": false
+        },
+        {
+          "key": "nursing-test",
+          "event": "M.Sc Nursing entrance test",
+          "date": "2026-07-20",
+          "sourceUrl": "https://www.ripans.ac.in/pg-intake_capacity",
+          "tentative": false
+        },
+        {
+          "key": "allied-apply",
+          "event": "Allied masters application window",
+          "date": "2026-07-15",
+          "sourceUrl": "https://www.ripans.ac.in/pg-intake_capacity",
+          "tentative": false,
+          "endDate": "2026-07-30"
+        },
+        {
+          "key": "allied-admit",
+          "event": "Allied masters admit card",
+          "date": "2026-08-04",
+          "sourceUrl": "https://www.ripans.ac.in/pg-intake_capacity",
+          "tentative": false
+        },
+        {
+          "key": "allied-test",
+          "event": "M.MLS/M.MRIT/M.Optom entrance test",
+          "date": "2026-08-06",
+          "sourceUrl": "https://www.ripans.ac.in/pg-intake_capacity",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "cmc-vellore-entrance",
+      "name": "Christian Medical College Vellore Group A and B Entrance Test",
+      "shortName": "CMC Vellore Entrance",
+      "examYear": 2026,
+      "conductingBody": "Christian Medical College Vellore",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.cmcvellore.ac.in/",
+      "identitySource": "https://www.cmcvellore.ac.in/wp-content/uploads/sites/14/2026/02/CMC-Vellore-Admission-Notice-2026.pdf#page=1",
+      "purpose": "Historical 2026 notice identifies its own entrance examination for notified courses. MBBS and Chittoor campus nursing use separately specified pathways; BOT/BPT NEET policy noted. No blanket testing eligibility assumed.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Christian Medical College Vellore",
+          "programmes": "Applicable Group A and Group B non-MBBS courses",
+          "sourceUrl": "https://www.cmcvellore.ac.in/wp-content/uploads/sites/14/2026/02/CMC-Vellore-Admission-Notice-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application deadline in initial admission notice",
+          "date": "2026-03-30",
+          "sourceUrl": "https://www.cmcvellore.ac.in/wp-content/uploads/sites/14/2026/02/CMC-Vellore-Admission-Notice-2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aau-ug-cet",
+      "name": "Assam Agricultural University Common Entrance Test for Undergraduate Programmes",
+      "shortName": "CET-UG-AAU",
+      "examYear": 2026,
+      "conductingBody": "Assam Agricultural University",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.aau.ac.in/",
+      "identitySource": "https://www.aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf#page=11",
+      "purpose": "2026–27 issuer information bulletin names CET-UG-AAU26 for undergraduate admission; state-specific admission and separate higher-level routes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.avfu.ac.in/admission/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Assam Agricultural University",
+          "programmes": "Notified undergraduate agriculture and allied degree programmes",
+          "sourceUrl": "https://www.aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf#page=11"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "aau-pg-cet",
+      "name": "Assam Agricultural University Postgraduate Common Entrance Test",
+      "shortName": "AAU PG CET",
+      "examYear": 2026,
+      "conductingBody": "Assam Agricultural University",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://aau.ac.in/",
+      "identitySource": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf#page=12",
+      "purpose": "2026–27 bulletin provides second admission channel through university CET for Faculty of Agriculture when ICAR NTA route does not place a candidate in desired department. Separate from UG CET; no exam date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Assam Agricultural University",
+          "programmes": "Applicable master’s programmes",
+          "sourceUrl": "https://aau.ac.in/assets/files/prospectus/AAU-Information-Bulletin-2026-2027.pdf#page=12"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kashmir-pg-entrance",
+      "name": "University of Kashmir Postgraduate Entrance Test",
+      "shortName": "Kashmir University PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Kashmir",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.kashmiruniversity.ac.in/",
+      "identitySource": "https://www.kashmiruniversity.ac.in/Download/Admission_Policy_2026.pdf#page=57",
+      "purpose": "Official 2026 admission policy identifies university PG entrance, with common and extra paper for different durations. National-test and merit exceptions apply; not counted separately by paper.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Kashmir",
+          "programmes": "Notified PG programmes",
+          "sourceUrl": "https://www.kashmiruniversity.ac.in/Download/Admission_Policy_2026.pdf#page=57"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "koppal-kuet",
+      "name": "Koppal University Entrance Examination",
+      "shortName": "KUET",
+      "examYear": 2026,
+      "conductingBody": "Koppal University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://koppaluniversity.ac.in/",
+      "identitySource": "https://koppaluniversity.ac.in/admissions",
+      "purpose": "Official admission calendar 2026–27 identifies KUET in April but no specific day. Application dates stated; no 2027 recurrence inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Koppal University",
+          "programmes": "Applicable UG/PG admission programmes",
+          "sourceUrl": "https://koppaluniversity.ac.in/admissions"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Admissions calendar application window",
+          "date": "2026-02-01",
+          "sourceUrl": "https://koppaluniversity.ac.in/admissions",
+          "tentative": false,
+          "endDate": "2026-05-15"
+        }
+      ]
+    },
+    {
+      "slug": "clujammu-clujet",
+      "name": "Cluster University of Jammu Entrance Test",
+      "shortName": "CLUJET",
+      "examYear": 2026,
+      "conductingBody": "Cluster University of Jammu",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admissions.clujammu.ac.in/",
+      "identitySource": "https://admissions.clujammu.ac.in/faq.php",
+      "purpose": "Separate university-level PG and integrated entrance, second preference after CUET as described in issuer FAQ. Exam date FAQ is tentative, not actual held date.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Cluster University of Jammu",
+          "programmes": "Notified PG and integrated programmes",
+          "sourceUrl": "https://admissions.clujammu.ac.in/faq.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "registration",
+          "event": "Registration window",
+          "date": "2026-03-16",
+          "sourceUrl": "https://admissions.clujammu.ac.in/faq.php",
+          "tentative": false,
+          "endDate": "2026-06-03"
+        },
+        {
+          "key": "correction",
+          "event": "Correction window",
+          "date": "2026-04-13",
+          "sourceUrl": "https://admissions.clujammu.ac.in/faq.php",
+          "tentative": false,
+          "endDate": "2026-05-31"
+        },
+        {
+          "key": "exam",
+          "event": "Tentative examination notice",
+          "date": "2026-06-10",
+          "sourceUrl": "https://admissions.clujammu.ac.in/faq.php",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "gnsu-uet",
+      "name": "Gopal Narayan Singh University Entrance Test",
+      "shortName": "GNSU UET",
+      "examYear": 2026,
+      "conductingBody": "Gopal Narayan Singh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://gnsu.ac.in/",
+      "identitySource": "https://gnsu.ac.in/Docs/Information-Bulletin-2026.pdf#page=2",
+      "purpose": "2026 UG/PG admission bulletin describes common CBT entrance for notified non-MBBS and non-MD/MS programmes; subject-specific criteria apply.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gopal Narayan Singh University",
+          "programmes": "Notified UG and PG programmes",
+          "sourceUrl": "https://gnsu.ac.in/Docs/Information-Bulletin-2026.pdf#page=2"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "abhilashi-aucet",
+      "name": "Abhilashi University AUCET Admission Test",
+      "shortName": "Abhilashi AUCET",
+      "examYear": 2026,
+      "conductingBody": "Abhilashi University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.abhilashiuniversity.ac.in/",
+      "identitySource": "https://www.abhilashiuniversity.ac.in/AUCET",
+      "purpose": "2026–27 issuer entrance page identifies AUCET across admission disciplines. No generic claim covering NEET-regulated courses or guessed subsequent date.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Abhilashi University",
+          "programmes": "Notified applicable university courses",
+          "sourceUrl": "https://www.abhilashiuniversity.ac.in/AUCET"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "arka-jain-ajucet",
+      "name": "AJU Combined Entrance Test",
+      "shortName": "AJUCET",
+      "examYear": 2026,
+      "conductingBody": "Arka Jain University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://apply.arkajainuniversity.ac.in/",
+      "identitySource": "https://apply.arkajainuniversity.ac.in/",
+      "purpose": "2026–27 official admission page identifies AJUCET with alternative recognised tests. Not the JAIN University JET.",
+      "aliases": [],
+      "additionalSources": [
+        "https://arkajainuniversity.ac.in/admissions/eligibility-criteria"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://apply.arkajainuniversity.ac.in/"
+        },
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://apply.arkajainuniversity.ac.in/"
+        },
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://apply.arkajainuniversity.ac.in/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Arka Jain University",
+          "programmes": "BBA, BCA, and B.Tech",
+          "sourceUrl": "https://apply.arkajainuniversity.ac.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "sgt-ncet-sgtu",
+      "name": "SGT University NCET-SGTU Nursing Entrance Test",
+      "shortName": "NCET-SGTU",
+      "examYear": 2026,
+      "conductingBody": "SGT University",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.sgtuniversity.ac.in/",
+      "identitySource": "https://www.sgtuniversity.ac.in/life-at-sgt/blogs/ug-admission-delhi-ncr-fees-dates-how-to-apply",
+      "purpose": "Issuer 2026 UG admissions guide explicitly names in-house NCET-SGTU nursing route. Not NTA NCET teacher education; no day inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "SGT University",
+          "programmes": "Applicable nursing programmes",
+          "sourceUrl": "https://www.sgtuniversity.ac.in/life-at-sgt/blogs/ug-admission-delhi-ncr-fees-dates-how-to-apply"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nimhans-ug-entrance",
+      "name": "NIMHANS Undergraduate Entrance Examination",
+      "shortName": "NIMHANS UG Entrance",
+      "examYear": 2026,
+      "conductingBody": "National Institute of Mental Health and Neurosciences",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.nimhans.ac.in/",
+      "identitySource": "https://www.nimhans.ac.in/announcements/academics-and-admissions-announcement",
+      "purpose": "Issuer notice board records UG entrance test held 26 July 2026 for academic session 2026–27. Aggregate event only; no candidate results.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Mental Health and Neurosciences",
+          "programmes": "Notified UG admission courses",
+          "sourceUrl": "https://www.nimhans.ac.in/announcements/academics-and-admissions-announcement"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Entrance test held",
+          "date": "2026-07-26",
+          "sourceUrl": "https://www.nimhans.ac.in/announcements/academics-and-admissions-announcement",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "nimhans-phd-pdf-entrance",
+      "name": "NIMHANS Ph.D. and Postdoctoral Fellowship Entrance Examination",
+      "shortName": "NIMHANS PhD/PDF Entrance",
+      "examYear": 2027,
+      "conductingBody": "National Institute of Mental Health and Neurosciences",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.nimhans.ac.in/",
+      "identitySource": "https://www.nimhans.ac.in/announcements/academics-and-admissions-announcement",
+      "purpose": "Issuer notice board identifies Ph.D. and PDF entrance timetable and exam held on 12 and 13 December 2026 for January 2027 intake. One family; no individual subject papers counted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Mental Health and Neurosciences",
+          "programmes": "Notified Ph.D. and PDF programmes",
+          "sourceUrl": "https://www.nimhans.ac.in/announcements/academics-and-admissions-announcement"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "January 2027 intake entrance examination",
+          "date": "2026-12-12",
+          "sourceUrl": "https://www.nimhans.ac.in/announcements/academics-and-admissions-announcement",
+          "tentative": false,
+          "endDate": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "slug": "sctimst-diploma-entrance",
+      "name": "SCTIMST Diploma and PG Diploma Entrance Examination",
+      "shortName": "SCTIMST Diploma Entrance",
+      "examYear": 2027,
+      "conductingBody": "Sree Chitra Tirunal Institute for Medical Sciences and Technology",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.sctimst.ac.in/",
+      "identitySource": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56",
+      "purpose": "January 2027 prospectus sets separate November days by programme for diploma and PG diploma admissions. Dates from prospectus as published; MD/DM/MCh via INI-CET/INI-SS, not this family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sree Chitra Tirunal Institute for Medical Sciences and Technology",
+          "programmes": "Applicable allied health diploma and PG diploma programmes",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as announced",
+          "date": "2026-09-01",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56",
+          "tentative": false,
+          "endDate": "2026-09-30T17:00:00+05:30"
+        },
+        {
+          "key": "nov11",
+          "event": "Diploma/PG diploma test group as announced",
+          "date": "2026-11-11",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56",
+          "tentative": false
+        },
+        {
+          "key": "nov13",
+          "event": "PG diploma test group as announced",
+          "date": "2026-11-13",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sctimst-phd-entrance",
+      "name": "SCTIMST Ph.D. Entrance Examination",
+      "shortName": "SCTIMST PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Sree Chitra Tirunal Institute for Medical Sciences and Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.sctimst.ac.in/",
+      "identitySource": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56",
+      "purpose": "Separate Ph.D. selection (written test and interview) in January 2027 academic session; subject papers are not additional families. Dates from prospectus as announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sree Chitra Tirunal Institute for Medical Sciences and Technology",
+          "programmes": "Notified Ph.D. programmes",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as announced",
+          "date": "2026-09-01",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56",
+          "tentative": false,
+          "endDate": "2026-09-30T17:00:00+05:30"
+        },
+        {
+          "key": "exam",
+          "event": "Ph.D. written test as announced",
+          "date": "2026-11-13",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Ph.D. interview as announced",
+          "date": "2026-11-16",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sctimst-post-basic-nursing-entrance",
+      "name": "SCTIMST Post Basic Nursing Diploma Common Entrance Examination",
+      "shortName": "SCTIMST Nursing Diploma CET",
+      "examYear": 2027,
+      "conductingBody": "Sree Chitra Tirunal Institute for Medical Sciences and Technology",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.sctimst.ac.in/",
+      "identitySource": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56",
+      "purpose": "Prospectus explicitly describes a combined common entrance for post-basic cardio-thoracic and neuro science nursing diplomas; application window differs from other diploma admissions. One joint family.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sree Chitra Tirunal Institute for Medical Sciences and Technology",
+          "programmes": "Post Basic Diploma in Cardio-Thoracic Nursing and Neuro Science Nursing",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Common entrance test as announced",
+          "date": "2026-11-13",
+          "sourceUrl": "https://www.sctimst.ac.in/wp-content/uploads/academic/admissions/PROSPECTUS-January-2027.pdf#page=56",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gauhati-med-entrance",
+      "name": "Gauhati University M.Ed Entrance Test",
+      "shortName": "GU M.Ed Entrance",
+      "examYear": 2027,
+      "conductingBody": "Gauhati University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://gauhati.ac.in/",
+      "identitySource": "https://gauhati.ac.in/wp-content/uploads/2026/11/M.Ed_.-Admission-Notification-Session-2027-28.pdf#page=1",
+      "purpose": "Separate department of education admission test for M.Ed 2027–28 at GU and affiliated colleges, as identified by 25 November 2026 notice.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gauhati University",
+          "programmes": "M.Ed",
+          "sourceUrl": "https://gauhati.ac.in/wp-content/uploads/2026/11/M.Ed_.-Admission-Notification-Session-2027-28.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window",
+          "date": "2026-11-25T11:00:00+05:30",
+          "sourceUrl": "https://gauhati.ac.in/wp-content/uploads/2026/11/M.Ed_.-Admission-Notification-Session-2027-28.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-12-15T23:55:00+05:30"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card release from",
+          "date": "2026-12-28T17:00:00+05:30",
+          "sourceUrl": "https://gauhati.ac.in/wp-content/uploads/2026/11/M.Ed_.-Admission-Notification-Session-2027-28.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Offline entrance test",
+          "date": "2027-01-03T10:30:00+05:30",
+          "sourceUrl": "https://gauhati.ac.in/wp-content/uploads/2026/11/M.Ed_.-Admission-Notification-Session-2027-28.pdf#page=1",
+          "tentative": false,
+          "endDate": "2027-01-03T12:30:00+05:30"
+        }
+      ]
+    },
+    {
+      "slug": "hnbgu-uet",
+      "name": "Hemvati Nandan Bahuguna Garhwal University Entrance Test",
+      "shortName": "HNBGU UET",
+      "examYear": 2026,
+      "conductingBody": "Hemvati Nandan Bahuguna Garhwal University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.hnbgu.ac.in/",
+      "identitySource": "https://www.hnbgu.ac.in/sites/default/files/2026-05/Information%20Brochure%20University%20Entrance%20Test%202025-26.pdf#page=26",
+      "purpose": "Document heading identifies 2026–27 UET despite prior-year text in filename. M.Ed selection route for Srinagar campus and affiliated institutions, no single date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Hemvati Nandan Bahuguna Garhwal University",
+          "programmes": "Notified UET programmes including M.Ed",
+          "sourceUrl": "https://www.hnbgu.ac.in/sites/default/files/2026-05/Information%20Brochure%20University%20Entrance%20Test%202025-26.pdf#page=26"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "sikkim-nlu-entrance",
+      "name": "Sikkim National Law University Entrance Test",
+      "shortName": "SNLU Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sikkim National Law University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.sikkimnlu.ac.in/",
+      "identitySource": "https://www.sikkimnlu.ac.in/admission-2026",
+      "purpose": "Issuer 2026 archive identifies separate entrance test and revised schedules, with exemptions for CLAT applicants. No latest date inferred; 3-year LL.B admission closed per archive.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sikkim National Law University",
+          "programmes": "Notified law admissions only",
+          "sourceUrl": "https://www.sikkimnlu.ac.in/admission-2026"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "sanskaram-bvsc-entrance",
+      "name": "Sanskaram University Veterinary Science Entrance Test",
+      "shortName": "Sanskaram BVSc Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sanskaram University",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://sanskaramuniversity.ac.in/",
+      "identitySource": "https://sanskaramuniversity.ac.in/uploads/all/3245/Admission-Notice-compressed.pdf#page=1",
+      "purpose": "Official 24 April 2026 admission notice identifies university entrance examination for B.V.Sc & Animal Husbandry. Dates are as notified, not a 2027 claim.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sanskaram University",
+          "programmes": "B.V.Sc & Animal Husbandry",
+          "sourceUrl": "https://sanskaramuniversity.ac.in/uploads/all/3245/Admission-Notice-compressed.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Registration deadline",
+          "date": "2026-05-08",
+          "sourceUrl": "https://sanskaramuniversity.ac.in/uploads/all/3245/Admission-Notice-compressed.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test begins",
+          "date": "2026-05-10T10:00:00+05:30",
+          "sourceUrl": "https://sanskaramuniversity.ac.in/uploads/all/3245/Admission-Notice-compressed.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "vksu-med-entrance",
+      "name": "Veer Kunwar Singh University M.Ed Entrance Examination",
+      "shortName": "VKSU M.Ed Entrance",
+      "examYear": 2026,
+      "conductingBody": "Veer Kunwar Singh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://vksu.ac.in/",
+      "identitySource": "https://vksu.ac.in/home/notification",
+      "purpose": "Issuer notice dated 26 October 2026 names M.Ed Entrance Examination Test 2026. No confirmed test day read from the archive index.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Veer Kunwar Singh University",
+          "programmes": "M.Ed",
+          "sourceUrl": "https://vksu.ac.in/home/notification"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "vksu-mca-entrance",
+      "name": "Veer Kunwar Singh University MCA Entrance Test",
+      "shortName": "VKSU MCA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Veer Kunwar Singh University",
+      "level": "University",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://www.vksu.ac.in/",
+      "identitySource": "https://www.vksu.ac.in/home/notification",
+      "purpose": "2026 archive identifies revised MCA Entrance Test result on 26 August; not treating publication date as test day. Separate specifically named test.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.vksu.ac.in/home/notification"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Veer Kunwar Singh University",
+          "programmes": "MCA",
+          "sourceUrl": "https://www.vksu.ac.in/home/notification"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "brabu-law-cet",
+      "name": "Babasaheb Bhimrao Ambedkar Bihar University Law Common Entrance Test",
+      "shortName": "BRABU Law CET",
+      "examYear": 2025,
+      "conductingBody": "Babasaheb Bhimrao Ambedkar Bihar University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://brabu.ac.in/",
+      "identitySource": "https://brabu.ac.in/home/notification",
+      "purpose": "Issuer index explicitly names BRABU LAW COMMON ENTRANCE TEST 2025 admit card notice and answer key. No newer edition date assumed.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Babasaheb Bhimrao Ambedkar Bihar University",
+          "programmes": "Notified law admission programmes",
+          "sourceUrl": "https://brabu.ac.in/home/notification"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ccsu-pg-entrance",
+      "name": "Chaudhary Charan Singh University Admission Entrance Tests",
+      "shortName": "CCSU Entrance Test",
+      "examYear": 2026,
+      "conductingBody": "Chaudhary Charan Singh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cdn.ccsuniversity.ac.in/",
+      "identitySource": "https://cdn.ccsuniversity.ac.in/public/pdf/2026/06/University%20Campus%20Admission%20Brochure%20%282026-27%29%20Updated%200n%2018-06-2026.pdf#page=77",
+      "purpose": "2026–27 updated brochure identifies university-conducted M.P.Ed, B.P.Ed, M.Ed and LLM admission entrance tests. Grouped in one institutional family rather than counted per course.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chaudhary Charan Singh University",
+          "programmes": "Notified M.P.Ed, B.P.Ed, M.Ed and LLM programmes",
+          "sourceUrl": "https://cdn.ccsuniversity.ac.in/public/pdf/2026/06/University%20Campus%20Admission%20Brochure%20%282026-27%29%20Updated%200n%2018-06-2026.pdf#page=77"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dibrugarh-law-cat",
+      "name": "Dibrugarh University LL.B Common Admission Test",
+      "shortName": "DU Law CAT",
+      "examYear": 2026,
+      "conductingBody": "Dibrugarh University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.dibru.ac.in/",
+      "identitySource": "https://www.dibru.ac.in/posts/admission-notification-for-llb-common-admission-test-llb-cat-2026-for-the-three-year-llb-programme",
+      "purpose": "Official 2026 admission notice names LL.B CAT for three-year LL.B. Separate five-year integrated law CAT notification included as same institutional law-test family to avoid inflation; distinct from general DUAT.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.dibru.ac.in/posts/notification-regarding-availability-of-admit-card-for-common-admission-test-for-ba-llbbballbhonours-non-honours"
+      ],
+      "courseLinks": [
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.dibru.ac.in/posts/admission-notification-for-llb-common-admission-test-llb-cat-2026-for-the-three-year-llb-programme"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Dibrugarh University",
+          "programmes": "3-year LL.B and separately notified 5-year integrated legal programmes",
+          "sourceUrl": "https://www.dibru.ac.in/posts/admission-notification-for-llb-common-admission-test-llb-cat-2026-for-the-three-year-llb-programme"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dibrugarh-pgdttpm-entrance",
+      "name": "Dibrugarh University Tea Technology and Plantation Management Entrance Test",
+      "shortName": "DU PGDTTPM Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dibrugarh University",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://www.dibru.ac.in/",
+      "identitySource": "https://www.dibru.ac.in/posts/admission-notification-for-pg-diploma-in-tea-technology-and-plantation-management-programme-for-the-academic-session-2026-2027",
+      "purpose": "Separate specialist one-year PG diploma admission notification identifies entrance test. No common date inferred from older notices or individual results.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dibrugarh University",
+          "programmes": "PG Diploma in Tea Technology and Plantation Management",
+          "sourceUrl": "https://www.dibru.ac.in/posts/admission-notification-for-pg-diploma-in-tea-technology-and-plantation-management-programme-for-the-academic-session-2026-2027"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "nalsar-nmet-pg",
+      "name": "NALSAR Management Entrance Test Postgraduate",
+      "shortName": "NMET (PG)",
+      "examYear": 2027,
+      "conductingBody": "NALSAR University of Law",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://nalsar.ac.in/",
+      "identitySource": "https://nalsar.ac.in/news/admission-notification-for-2-year-mba-programme-2027-2029-batch/",
+      "purpose": "Issuer MBA 2027–29 admission notification explicitly names NMET (PG) online proctored test; alternative CAT/XAT/GMAT rules apply. Common test date not read from accessible text.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://nalsar.ac.in/news/admission-notification-for-2-year-mba-programme-2027-2029-batch/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "NALSAR University of Law",
+          "programmes": "MBA",
+          "sourceUrl": "https://nalsar.ac.in/news/admission-notification-for-2-year-mba-programme-2027-2029-batch/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bgu-bet",
+      "name": "Birla Global University Entrance Test",
+      "shortName": "BGU BET",
+      "examYear": 2027,
+      "conductingBody": "Birla Global University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://bgu.ac.in/",
+      "identitySource": "https://bgu.ac.in/bgu-admissions-2027-28-full-guide-to-eligibility-dates-entrance-exam-application-process/",
+      "purpose": "2027 university admission guide and policy identify BET as internal entrance pathway for specified programmes, including MBA. Not Brainware BET or national Biotechnology Eligibility Test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://bgu.ac.in/mba-selection-process/",
+        "https://bgu.ac.in/admission-policies/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://bgu.ac.in/bgu-admissions-2027-28-full-guide-to-eligibility-dates-entrance-exam-application-process/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Birla Global University",
+          "programmes": "Applicable notified MBA, B.Tech CSE, LLM programmes",
+          "sourceUrl": "https://bgu.ac.in/bgu-admissions-2027-28-full-guide-to-eligibility-dates-entrance-exam-application-process/"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

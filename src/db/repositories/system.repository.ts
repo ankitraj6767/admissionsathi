@@ -435,8 +435,12 @@ export async function createSearchQueries(rows: Record<string, unknown>[]): Prom
     await SearchQuery.insertMany(rows, { ordered: false });
 }
 
-export async function listRecentSearchQueries(limit = 20): Promise<SearchQueryDoc[]> {
-    return findLean<SearchQueryDoc>(SearchQuery, {}, { sort: { createdAt: -1 }, limit });
+export type RecentSearchSummary = Pick<SearchQueryDoc, '_id' | 'term' | 'resultCount' | 'zeroResults' | 'createdAt'>;
+export async function listRecentSearchQueries(limit = 20): Promise<RecentSearchSummary[]> {
+    // The admin service buckets the term using its exact allowlist. Do not
+    // retrieve user/anonymous IDs, click URLs or other raw analytics metadata.
+    return findLean<SearchQueryDoc>(SearchQuery, {}, { sort: { createdAt: -1 }, limit,
+        projection: { _id: 1, term: 1, resultCount: 1, zeroResults: 1, createdAt: 1 } });
 }
 
 export async function aggregateSearchQueries<T>(pipeline: PipelineStage[]): Promise<T[]> {
@@ -496,8 +500,11 @@ export async function listActiveSynonyms(limit = 200): Promise<SearchSynonymDoc[
     );
 }
 
-export async function listAllSynonyms(limit = 50): Promise<SearchSynonymDoc[]> {
-    return findLean<SearchSynonymDoc>(SearchSynonym, {}, { sort: { term: 1 }, limit });
+export type SearchSynonymSummary = Pick<SearchSynonymDoc, '_id' | 'term' | 'synonyms' | 'promotedLabel' | 'promotedUrl'>;
+export async function listAllSynonyms(limit = 50): Promise<SearchSynonymSummary[]> {
+    // Include all rule statuses as before, but no audit or unrelated IDs.
+    return findLean<SearchSynonymDoc>(SearchSynonym, {}, { sort: { term: 1 }, limit,
+        projection: { _id: 1, term: 1, synonyms: 1, promotedLabel: 1, promotedUrl: 1 } });
 }
 
 /* ---------------------------- ai conversations ---------------------------- */

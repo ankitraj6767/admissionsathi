@@ -1,3 +1,4 @@
+import { HealthSciencesProgrammeEvidence } from '@/components/colleges/health-sciences-programme-evidence';
 import { ManagementCurriculumProgrammeEvidence } from '@/components/colleges/management-curriculum-programme-evidence';
 import { ArchitectureDesignProgrammeEvidence } from '@/components/colleges/architecture-design-programme-evidence';
 import { getNonrankedAdmissionHandbookReference } from '@/lib/nonranked-admission-handbook-references';
@@ -76,6 +77,7 @@ export default async function CollegeAdmissionsPage({
             <SpecializedFoodProgrammeEvidence college={college} view="admissions" />
             <ArchitectureDesignProgrammeEvidence college={college} view="admissions" />
             <ManagementCurriculumProgrammeEvidence college={college} view="admissions" />
+            <HealthSciencesProgrammeEvidence college={college} view="admissions" />
             {handbookReference && <NonrankedAdmissionHandbookReferencePanel reference={handbookReference} />}
             <JoSaaBTechProgrammeEvidence college={college} view="admissions" />
             <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">

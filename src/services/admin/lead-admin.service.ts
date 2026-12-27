@@ -112,13 +112,21 @@ export interface LeadDetailData {
     counsellors: CounsellorOption[];
 }
 
-export async function getLeadDetailData(id: string): Promise<LeadDetailData | null> {
+export async function getLeadDetailData(actor: Pick<SessionActor, 'roles' | 'permissions'>, id: string): Promise<LeadDetailData | null> {
+    // The route already checks a live actor. Require the same staff/read
+    // scope here before any identity or timeline lookup, preventing accidental
+    // unguarded reuse (including metadata or speculative reads).
+    if (!isStaff(actor) || !can(actor, 'lead.read')) throw new AuthorizationError();
     if (!Types.ObjectId.isValid(id)) return null;
 
     const lead = await getLeadById(id);
     if (!lead) return null;
 
-    const [activities, counsellors] = await Promise.all([listLeadActivities(id, 60), counsellorOptions()]);
+    // Only the authorized assignment selector consumes this data. A
+    // read-only, update-without-assign, or owner-withdrawn lead never needs
+    // unrelated counsellor options or their operational load counters.
+    const canChoose = lead.ownerWithdrawnAt === undefined && can(actor, 'lead.update') && can(actor, 'lead.assign');
+    const [activities, counsellors] = await Promise.all([listLeadActivities(id, 60), canChoose ? counsellorOptions() : Promise.resolve([])]);
     return { lead: toPlain(lead), activities: toPlain(activities), counsellors };
 }
 

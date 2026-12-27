@@ -176,6 +176,7 @@ export default async function CatalogueQualityPage({ searchParams }: { searchPar
             <Link href="/admin/catalogue-quality/inventory" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
                 <Icon name="ShieldCheck" /> Cross-catalogue evidence inventory <Icon name="ChevronRight" />
             </Link>
+            {can(actor, 'college.create') ? <Link href="/admin/catalogue-quality/ugc-intake" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">UGC one-source intake preview <Icon name="ChevronRight" /></Link> : null}
             <Link href="/admin/catalogue-quality/imports" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 text-sm font-bold text-navy-700 shadow-card hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-600">
                 <Icon name="BookOpenCheck" /> Verified-source import review <Icon name="ChevronRight" />
             </Link>
