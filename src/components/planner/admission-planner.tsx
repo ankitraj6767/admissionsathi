@@ -67,6 +67,16 @@ function displayDate(date: string) {
     }).format(new Date(Date.UTC(year, month - 1, day)));
 }
 
+function planIdentityChanged(from: PlanInput, to: PlanInput) {
+    const normalize = (value: string) => value.trim().replace(/\s+/g, ' ').toLowerCase();
+    return normalize(from.college) !== normalize(to.college)
+        || normalize(from.programme) !== normalize(to.programme);
+}
+
+function hasProgress(item: PlanItem) {
+    return item.status !== 'planning' || item.completed.length > 0;
+}
+
 function PlanCard({
     item,
     today,
@@ -80,7 +90,11 @@ function PlanCard({
 }) {
     const [editing, setEditing] = useState(false);
     const [draft, setDraft] = useState<PlanInput>(item);
-    const [editBase, setEditBase] = useState<PlanInput>(item);
+    const [editBase, setEditBase] = useState<PlanItem>(item);
+    const [progressChoice, setProgressChoice] = useState<'keep' | 'reset' | null>(null);
+    const progressChoiceName = useId();
+    const identityChanged = planIdentityChanged(editBase, draft);
+    const reviewProgress = identityChanged && hasProgress(editBase);
     const editButton = useRef<HTMLButtonElement>(null);
     const editForm = useRef<HTMLFormElement>(null);
     const removeButton = useRef<HTMLButtonElement>(null);
@@ -105,8 +119,17 @@ function PlanCard({
                 return 'Details changed in another tab. Cancel editing and reopen the latest details.';
             }
             if (isDuplicatePlan(all, draft, item.id)) return 'This college and programme are already on your plan.';
+            if (identityChanged && (current.status !== editBase.status
+                || current.completed.length !== editBase.completed.length
+                || current.completed.some(step => !editBase.completed.includes(step)))) {
+                return 'Application progress changed while editing. Cancel editing and reopen the latest details before changing the application.';
+            }
+            if (identityChanged && hasProgress(current) && !progressChoice) {
+                return 'Choose whether to keep or reset the existing application progress.';
+            }
+            const resetProgress = identityChanged && progressChoice === 'reset';
             return { ...current, college: draft.college.trim(), programme: draft.programme.trim(), targetDate: draft.targetDate,
-                catalogueSlug: draft.catalogueSlug };
+                catalogueSlug: draft.catalogueSlug, ...(resetProgress ? { status: 'planning' as const, completed: [] } : {}) };
         });
         if (!result.ok) { setError(result.error); return; }
         setEditing(false);
@@ -134,6 +157,7 @@ function PlanCard({
                         onClick={() => {
                             setDraft(item);
                             setEditBase(item);
+                            setProgressChoice(null);
                             setEditing(!editing);
                             setError('');
                             setConfirmRemove(null);
@@ -144,7 +168,25 @@ function PlanCard({
             </div>
             {editing && (
                 <form id={editPanel} ref={editForm} onSubmit={saveEdit} className="mt-4 space-y-3 rounded-xl border border-line bg-muted p-3">
-                    <PlanFields input={draft} onChange={(value) => { setDraft(value); setError(''); }} />
+                    <PlanFields input={draft} onChange={(value) => {
+                        if (planIdentityChanged(draft, value)) setProgressChoice(null);
+                        setDraft(value);
+                        setError('');
+                    }} />
+                    {reviewProgress && <fieldset className="rounded-xl border border-orange-200 bg-orange-50 p-3">
+                        <legend className="text-sm font-bold text-ink">Review existing application progress</legend>
+                        <p className="text-xs leading-relaxed text-ink">Changing the college or programme may mean a different application. Current status: {PLAN_STATUSES.find(status => status.id === editBase.status)?.label}; {editBase.completed.length} checklist steps completed. Your personal target date remains {draft.targetDate ? displayDate(draft.targetDate) : 'not set'} unless you change it above.</p>
+                        <label className="mt-2 flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink">
+                            <input type="radio" name={progressChoiceName} value="keep" checked={progressChoice === 'keep'}
+                                onChange={() => { setProgressChoice('keep'); setError(''); }} className="h-5 w-5 shrink-0 accent-navy-700" />
+                            This corrects the name; keep my status and checklist
+                        </label>
+                        <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink">
+                            <input type="radio" name={progressChoiceName} value="reset" checked={progressChoice === 'reset'}
+                                onChange={() => { setProgressChoice('reset'); setError(''); }} className="h-5 w-5 shrink-0 accent-navy-700" />
+                            This is a different application; reset status to Planning and clear completed steps
+                        </label>
+                    </fieldset>}
                     {error && <p role="alert" className="text-sm font-semibold text-red-alert">{error}</p>}
                     <button className={primaryButton} type="submit">Save details</button>
                 </form>

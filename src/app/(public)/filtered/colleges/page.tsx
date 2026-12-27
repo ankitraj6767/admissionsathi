@@ -5,6 +5,7 @@ import { Suspense } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
+import { DirectoryQueryScope } from '@/components/shared/directory-query-scope';
 import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
@@ -137,6 +138,7 @@ export default async function CollegesPage({
                 {facetsRead.unavailable && <p role="status" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Filter options are temporarily unavailable. Your existing selections can still be changed or removed.</p>}
                 <Suspense><CollegeFacetShortcuts categories={facets.categories.slice(0, 8)} initialParams={params} showCounts={!directoryOnly && !facetsRead.unavailable} /></Suspense>
 
+                <DirectoryQueryScope basePath="/colleges">
                 <div className="grid gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
                     <Suspense><FilterPanel groups={shownFilterGroups} basePath="/colleges" contextFilters={[{ key: 'course', label: 'Course' }, ...Object.entries(COLLEGE_FILTER_LABELS).filter(([key]) => key !== 'course' && !!params[key as keyof CollegeSearchParams] && !shownFilterGroups.some((group) => group.key === key)).map(([key,label]) => ({key,label}))]} className="sticky top-24 self-start" /></Suspense>
 
@@ -201,6 +203,7 @@ export default async function CollegesPage({
                         />}
                     </section>
                 </div>
+                </DirectoryQueryScope>
             </div>
         </>
     );

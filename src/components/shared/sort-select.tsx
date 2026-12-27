@@ -4,6 +4,7 @@ import { useTransition } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { ArrowUpDown, Loader2 } from 'lucide-react';
 import { directoryHref } from '@/lib/directory-query';
+import { useDirectoryQueryScope } from './directory-query-scope';
 import type { SortOption } from '@/types/common';
 
 /** Sort control that writes to the query string (keeps listings server-rendered). */
@@ -20,13 +21,21 @@ export function SortSelect({
 }) {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const [pending, startTransition] = useTransition();
-    const requested = searchParams?.get('sort') ?? defaultValue;
+    const [localPending, startTransition] = useTransition();
+    const scope = useDirectoryQueryScope(basePath);
+    const pending = scope?.pending ?? localPending;
+    const query = scope?.optimisticQuery ?? searchParams?.toString() ?? '';
+    const requested = new URLSearchParams(query).get('sort') ?? defaultValue;
     const value = options.some((option) => option.value === requested) ? requested : defaultValue;
 
     const onChange = (next: string) => {
-        const params = new URLSearchParams(searchParams?.toString() ?? '');
+        const params = new URLSearchParams(query);
         if (!options.some((option) => option.value === next)) return;
+        if (scope) {
+            if (next === defaultValue) params.delete('sort'); else params.set('sort', next);
+            scope.navigate(params, href => router.push(href, { scroll: false }));
+            return;
+        }
         startTransition(() => router.push(directoryHref(basePath, params, { sort: next === defaultValue ? undefined : next }), { scroll: false }));
     };
 

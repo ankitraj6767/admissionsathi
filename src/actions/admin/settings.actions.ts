@@ -33,11 +33,25 @@ export async function updateSettingsAction(input: unknown): Promise<ActionResult
         const result = await saveSettings(data.values, actor.id);
 
         if (!result.ok) {
+            if (result.code === 'WRITE_CONFLICT' || result.code === 'WRITE_UNCONFIRMED') {
+                // A batch can fail after earlier writes. Audit only confirmed
+                // changes and reload cached public/editor state even if the
+                // final write's transport outcome is uncertain.
+                if (result.updated > 0) await recordAudit({
+                    actor, action: 'settings.update', entity: 'SiteSetting',
+                    entityLabel: String(result.updated) + ' confirmed settings before a failed save',
+                    previousValues: result.previous, newValues: result.next,
+                });
+                invalidateTags([CACHE_TAGS.settings, CACHE_TAGS.homepage]);
+                revalidatePath('/admin/settings');
+                return fail(result.updated + ' setting(s) confirmed saved before the update stopped. Reload and review before retrying.', result.code === 'WRITE_CONFLICT' ? 'CONFLICT' : 'INTERNAL');
+            }
             if(result.code==='INVALID_CONTACT')return fail(result.message,'VALIDATION',{[result.key]:[result.message]});
             if(result.code==='INVALID_NUMBER')return fail(`${result.label} must be a finite number.`,'VALIDATION',{[result.key]:['Enter a finite number']});
-            return fail(`${result.label} contains invalid JSON.`, 'VALIDATION', {
+            if (result.code === 'INVALID_JSON') return fail(`${result.label} contains invalid JSON.`, 'VALIDATION', {
                 [result.key]: ['Invalid JSON'],
             });
+            return fail('Settings could not be saved. Reload and review before retrying.', 'INTERNAL');
         }
 
         if (result.updated === 0) {

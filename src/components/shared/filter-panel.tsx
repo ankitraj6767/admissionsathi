@@ -6,6 +6,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { ChevronDown, Filter, Loader2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { directoryHref } from '@/lib/directory-query';
+import { useDirectoryQueryScope } from './directory-query-scope';
 import { cn } from '@/lib/utils';
 
 export interface FilterOption {
@@ -53,9 +54,12 @@ export function FilterPanel({
 }) {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const [pending, startTransition] = useTransition();
+    const [localPending, startTransition] = useTransition();
+    const scope = useDirectoryQueryScope(basePath);
+    const pending = scope?.pending ?? localPending;
     const query = searchParams?.toString() ?? '';
-    const [optimisticQuery, setOptimisticQuery] = useOptimistic(query);
+    const [localOptimisticQuery, setOptimisticQuery] = useOptimistic(query);
+    const optimisticQuery = scope ? scope.optimisticQuery ?? query : localOptimisticQuery;
     const committed = new URLSearchParams(optimisticQuery);
     const controlId = useId();
     const [sheet, setSheet] = useState<{ source: string; params: URLSearchParams } | null>(null);
@@ -94,6 +98,7 @@ export function FilterPanel({
     function apply(params: URLSearchParams) {
         if (params.toString() === optimisticQuery) return;
         params.delete('page');
+        if (scope) { scope.navigate(params, href => router.push(href, { scroll: false })); return; }
         startTransition(() => {
             setOptimisticQuery(params.toString());
             router.push(directoryHref(basePath, params), { scroll: false });

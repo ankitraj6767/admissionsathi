@@ -47,6 +47,7 @@ const settings: SettingRow[] = [
 
 describe('SettingsForm', () => {
     beforeEach(() => {
+        vi.clearAllMocks();
         actionMocks.updateSettingsAction.mockResolvedValue({
             ok: true,
             data: { updated: 2 },
@@ -61,7 +62,7 @@ describe('SettingsForm', () => {
             target: { value: '+91 90000 00000' },
         });
         fireEvent.click(screen.getByRole('checkbox', { name: 'Enable newsletter' }));
-        fireEvent.click(screen.getByRole('button', { name: 'Save all settings' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Save changed settings' }));
 
         await waitFor(() => expect(actionMocks.updateSettingsAction).toHaveBeenCalledTimes(1));
         expect(actionMocks.updateSettingsAction).toHaveBeenCalledWith({
@@ -78,11 +79,35 @@ describe('SettingsForm', () => {
         render(<SettingsForm settings={settings} />);
 
         expect(screen.getByRole('textbox', { name: 'Private token' })).toBeDisabled();
-        fireEvent.click(screen.getByRole('button', { name: 'Save all settings' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Save changed settings' }));
 
-        await waitFor(() => expect(actionMocks.updateSettingsAction).toHaveBeenCalledTimes(1));
-        expect(actionMocks.updateSettingsAction.mock.calls[0]?.[0].values).not.toHaveProperty(
-            'integrations.privateToken',
-        );
+        await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('No settings changed.'));
+        expect(actionMocks.updateSettingsAction).not.toHaveBeenCalled();
     });
+    it('does not overwrite other admin changes when a stale tab edits one field', async () => {
+        const staleTab = [...settings];
+        const { rerender } = render(<SettingsForm settings={staleTab} />);
+        fireEvent.change(screen.getByRole('textbox', { name: 'Support phone' }), { target: { value: '+91 90000 00000' } });
+        // Another admin saved newsletter=false; stale tab still has the old
+        // default true. Only the actually dirty phone field may be submitted.
+        fireEvent.click(screen.getByRole('button', { name: 'Save changed settings' }));
+        await waitFor(() => expect(actionMocks.updateSettingsAction).toHaveBeenCalledExactlyOnceWith({ values: { 'contact.phone': '+91 90000 00000' } }));
+        await screen.findByRole('status');
+        rerender(<SettingsForm settings={[{ ...settings[1], value: false }, { ...settings[0], value: '+91 90000 00000' }, settings[2]]} />);
+        await waitFor(() => expect(screen.getByRole('checkbox', { name: 'Enable newsletter' })).not.toBeChecked());
+        fireEvent.click(screen.getByRole('button', { name: 'Save changed settings' }));
+        await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('No settings changed.'));
+        expect(actionMocks.updateSettingsAction).toHaveBeenCalledTimes(1);
+    });
+
+    it('retains a dirty field across reordered server refresh and submits it under its stable exact key', async () => {
+        const { rerender } = render(<SettingsForm settings={settings} />);
+        fireEvent.change(screen.getByRole('textbox', { name: 'Support phone' }), { target: { value: '+91 90000 00000' } });
+        rerender(<SettingsForm settings={[{ ...settings[1], value: false }, settings[0], settings[2]]} />);
+        await waitFor(() => expect(screen.getByRole('checkbox', { name: 'Enable newsletter' })).not.toBeChecked());
+        expect(screen.getByRole('textbox', { name: 'Support phone' })).toHaveValue('+91 90000 00000');
+        fireEvent.click(screen.getByRole('button', { name: 'Save changed settings' }));
+        await waitFor(() => expect(actionMocks.updateSettingsAction).toHaveBeenCalledExactlyOnceWith({ values: { 'contact.phone': '+91 90000 00000' } }));
+    });
+
 });

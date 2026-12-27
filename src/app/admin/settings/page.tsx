@@ -20,8 +20,8 @@ export default async function AdminSettingsPage() {
         description: row.description,
         valueType: row.valueType,
         // Secret values must never cross the Server Component boundary.
-        value: row.isSecret ? null : row.value,
-        isSecret: row.isSecret,
+        value: row.isSecret !== false ? null : row.value,
+        isSecret: row.isSecret !== false,
     }));
 
     return (

@@ -1,3 +1,4 @@
+import { IitBombayUgProgrammeEvidence } from '@/components/colleges/iit-bombay-ug-programme-evidence';
 import { IitDelhiUgProgrammeEvidence } from '@/components/colleges/iit-delhi-ug-programme-evidence';
 import { FisheriesPgProgrammeEvidence } from '@/components/colleges/fisheries-pg-programme-evidence';
 import { EngineeringSpecializedProgrammeEvidence } from '@/components/colleges/engineering-specialized-programme-evidence';
@@ -94,6 +95,7 @@ export default async function CollegeAdmissionsPage({
             <EngineeringSpecializedProgrammeEvidence college={college} view="admissions" />
             <FisheriesPgProgrammeEvidence college={college} view="admissions" />
             <IitDelhiUgProgrammeEvidence college={college} view="admissions" />
+            <IitBombayUgProgrammeEvidence college={college} view="admissions" />
             {handbookReference && <NonrankedAdmissionHandbookReferencePanel reference={handbookReference} />}
             <JoSaaBTechProgrammeEvidence college={college} view="admissions" />
             <section className="rounded-2xl border border-line bg-white p-4 shadow-card sm:p-5" aria-labelledby="admissions-heading">

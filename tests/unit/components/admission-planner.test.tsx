@@ -135,3 +135,69 @@ describe('portable planner backup integration', () => {
         expect(within(screen.getByRole('article', { name: 'Imported college' })).getByLabelText('Application status')).toHaveValue('applied');
     });
 });
+
+describe('planner application identity review', () => {
+    const progressed = () => ({
+        ...createPlan({ college: 'Reviewed college', programme: 'MBA', targetDate: '2030-01-01' }, 'reviewed'),
+        status: 'applied' as const, completed: ['submit' as const, 'research' as const],
+    });
+
+    async function openEdit() {
+        const first = progressed();
+        window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans([first]));
+        render(<AdmissionPlanner />);
+        const card = await screen.findByRole('article', { name: first.college });
+        fireEvent.click(within(card).getByRole('button', { name: 'Edit details' }));
+        return { first, card };
+    }
+
+    it('requires a fresh explicit choice before moving completed steps to another application', async () => {
+        const { first, card } = await openEdit();
+        const edit = within(card);
+        fireEvent.change(edit.getByLabelText(/Programme \(optional\)/i), { target: { value: 'MCA' } });
+        const keep = edit.getByRole('radio', { name: /corrects the name/i });
+        const reset = edit.getByRole('radio', { name: /different application/i });
+        expect(keep).not.toBeChecked();
+        expect(reset).not.toBeChecked();
+        expect(edit.getByText(/Current status: Applied; 2 checklist steps completed/)).toBeInTheDocument();
+        fireEvent.click(edit.getByRole('button', { name: 'Save details' }));
+        expect(edit.getByRole('alert')).toHaveTextContent('Choose whether to keep or reset');
+        expect(decodePlans(window.localStorage.getItem(PLANNER_STORAGE_KEY))).toEqual([first]);
+        fireEvent.click(reset);
+        fireEvent.change(edit.getByLabelText(/Programme \(optional\)/i), { target: { value: 'M.Tech' } });
+        expect(reset).not.toBeChecked();
+        fireEvent.click(reset);
+        fireEvent.click(edit.getByRole('button', { name: 'Save details' }));
+        expect(decodePlans(window.localStorage.getItem(PLANNER_STORAGE_KEY))).toEqual([
+            { ...first, programme: 'M.Tech', status: 'planning', completed: [] },
+        ]);
+    });
+
+    it('preserves progress only on an explicit correction and leaves date-only edits unblocked', async () => {
+        const { first, card } = await openEdit();
+        const edit = within(card);
+        fireEvent.change(edit.getByLabelText(/Personal target date/i), { target: { value: '2030-02-01' } });
+        expect(edit.queryByRole('radio')).not.toBeInTheDocument();
+        fireEvent.click(edit.getByRole('button', { name: 'Save details' }));
+        expect(decodePlans(window.localStorage.getItem(PLANNER_STORAGE_KEY))).toEqual([{ ...first, targetDate: '2030-02-01' }]);
+        fireEvent.click(edit.getByRole('button', { name: 'Edit details' }));
+        fireEvent.change(edit.getByLabelText('College or university'), { target: { value: 'Corrected college' } });
+        fireEvent.click(edit.getByRole('radio', { name: /corrects the name/i }));
+        fireEvent.click(edit.getByRole('button', { name: 'Save details' }));
+        expect(decodePlans(window.localStorage.getItem(PLANNER_STORAGE_KEY))).toEqual([
+            { ...first, college: 'Corrected college', targetDate: '2030-02-01' },
+        ]);
+    });
+
+    it('rejects clearing progress advanced in another tab after the edit opened', async () => {
+        const { first, card } = await openEdit();
+        const edit = within(card);
+        fireEvent.change(edit.getByLabelText('College or university'), { target: { value: 'Different college' } });
+        fireEvent.click(edit.getByRole('radio', { name: /different application/i }));
+        const updated = { ...first, status: 'offered' as const, completed: [...first.completed, 'funding' as const] };
+        window.localStorage.setItem(PLANNER_STORAGE_KEY, encodePlans([updated]));
+        fireEvent.click(edit.getByRole('button', { name: 'Save details' }));
+        expect(edit.getByRole('alert')).toHaveTextContent('Application progress changed while editing');
+        expect(decodePlans(window.localStorage.getItem(PLANNER_STORAGE_KEY))).toEqual([updated]);
+    });
+});

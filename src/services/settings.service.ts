@@ -1,5 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
+import { isDeepStrictEqual } from 'node:util';
+import { ConflictError } from '@/lib/action-helpers';
 import {
     getPublicSettings,
     listEditableSettings,
@@ -100,7 +102,8 @@ export type SaveSettingsResult =
         next: Record<string, unknown>;
     }
     | { ok: false; code: 'INVALID_JSON' | 'INVALID_NUMBER'; key: string; label: string }
-    | { ok: false; code: 'INVALID_CONTACT'; key: string; label: string; message: string };
+    | { ok: false; code: 'INVALID_CONTACT'; key: string; label: string; message: string }
+    | { ok: false; code: 'WRITE_CONFLICT' | 'WRITE_UNCONFIRMED'; updated: number; previous: Record<string, unknown>; next: Record<string, unknown> };
 
 /**
  * Persists a batch of settings.
@@ -115,11 +118,12 @@ export async function saveSettings(
 ): Promise<SaveSettingsResult> {
     const definitions = await listEditableSettings();
 
-    const pending: {key:string;value:unknown}[] = [];
+    const pending: {key:string;value:unknown;previous:unknown}[] = [];
     const previous: Record<string, unknown> = {};
     const next: Record<string, unknown> = {};
 
     for (const definition of definitions) {
+        if (definition.isSecret !== false || typeof definition.key !== 'string') continue;
         const submitted = readSubmittedSettingValue(values, definition.key);
         if (!submitted.found) continue;
 
@@ -156,13 +160,27 @@ export async function saveSettings(
                 return {ok:false,code:'INVALID_CONTACT',key,label:definition.label,message};
             }
         }
-        previous[key] = definition.value;
-        next[key] = value;
-        pending.push({key,value});
+        // Compare after type coercion/validation. An unchanged boolean,
+        // numeric string or equivalent JSON object is not a write or audit.
+        if (isDeepStrictEqual(value, definition.value)) continue;
+        pending.push({ key, value, previous: definition.value });
     }
 
     // Validate the complete requested batch before the first upsert. A later
     // invalid JSON/contact field must not leave earlier settings changed.
-    for(const setting of pending)await upsertSetting(setting.key,setting.value,actorId);
-    return { ok: true, updated:pending.length, previous, next };
+    let updated = 0;
+    for (const setting of pending) {
+        try {
+            await upsertSetting(setting.key, setting.value, actorId);
+        } catch (error) {
+            // Existing writes are serial, not atomic. Report and audit only
+            // confirmed prior writes; a transport error may leave the latest
+            // write uncertain. The action invalidates and asks for reload.
+            return { ok: false, code: error instanceof ConflictError ? 'WRITE_CONFLICT' : 'WRITE_UNCONFIRMED', updated, previous, next };
+        }
+        previous[setting.key] = setting.previous;
+        next[setting.key] = setting.value;
+        updated++;
+    }
+    return { ok: true, updated, previous, next };
 }

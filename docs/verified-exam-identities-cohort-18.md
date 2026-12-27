@@ -1,0 +1,6 @@
+# Official exam identities cohort 18
+Reviewed 27 December 2026. 25 additional distinct issuer-backed exam families: 6 2027 exam-year entries, 19 historical 2026; 23 issuer-date milestones across 9 exam families, 12 canonical course candidates and 25 contextual institution references. Combined source catalogue totals 601 distinct exams, 878 base/879 official calendar milestones, 323 exam families with dates, 284 course link candidates, 435 contextual institution references (not unique colleges).
+
+Includes JD GAT, Parul University Goa PUCET, MANUU ET, Raheja B.Voc aptitude, Sandip SU-JEE, SOIL SAT, GKCIET GET, DEI entrance, KKUCET, Alliance AMAT, Lucknow PGET, Homi Bhabha State University PG entrance, Bongaigaon, Solapur, Dhanamanjuri and Kokrajhar postgraduate exams, DES Pune UCET and PCET, Audisankara AUCET, Malla Reddy MRSAT, LNMI institute test and doctoral entry exams at DTU, Assam Don Bosco, Manav Rachna and Vidyashilp. Explicit programme scope and calendar precision in each notice. No date inferred from counselling or postponed notice; no school, recruitment, or incidental screening padding. MANUU and Dhanamanjuri test-paper families grouped; campus variants not duplicated.
+
+No candidate personal records. No live DB writes. Source-only importer candidates pending canonical matching and review. Focused tests staged pending exclusive root gate.

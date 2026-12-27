@@ -1,5 +1,85 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "JD GAT": [
+        "jdinstitute.ac.in"
+    ],
+    "PU Goa PUCET": [
+        "goa.paruluniversity.ac.in"
+    ],
+    "MANUU ET": [
+        "manuu.edu.in",
+        "www.manuu.edu.in"
+    ],
+    "Raheja B.Voc ID Aptitude Test": [
+        "lsrsa.edu.in"
+    ],
+    "SU-JEE": [
+        "sijoul.sandipuniversity.edu.in",
+        "www.sandipuniversity.edu.in"
+    ],
+    "SOIL SAT": [
+        "www.soil.edu.in"
+    ],
+    "GKCIET GET": [
+        "www.gkciet.ac.in"
+    ],
+    "DEI Entrance Test": [
+        "adms.dei.ac.in"
+    ],
+    "KKUCET": [
+        "www.kkuniversity.ac.in"
+    ],
+    "Alliance AMAT": [
+        "www.alliance.edu.in"
+    ],
+    "Lucknow PGET": [
+        "lkouniv.ac.in",
+        "www.lkouniv.ac.in"
+    ],
+    "HBSU PG Entrance": [
+        "hbsu.ac.in"
+    ],
+    "Bongaigaon PG Entrance": [
+        "www.bongaigaonuniversity.ac.in"
+    ],
+    "PAHSU PG Entrance": [
+        "www.sus.ac.in"
+    ],
+    "DMU PGET": [
+        "admission.dmu.ac.in",
+        "dmu.ac.in"
+    ],
+    "Kokrajhar PGEE": [
+        "kokrajharuniversity.ac.in"
+    ],
+    "DES PU UCET": [
+        "school.despu.edu.in"
+    ],
+    "DES PU PCET": [
+        "school.despu.edu.in"
+    ],
+    "Audisankara AUCET": [
+        "audisankarauniversity.edu.in"
+    ],
+    "Malla Reddy MRSAT": [
+        "admissions.mrdu.edu.in",
+        "mrdu.edu.in"
+    ],
+    "LNMI Entrance Test": [
+        "www.lnmipat.ac.in"
+    ],
+    "DTU PhD Entrance Test": [
+        "dtu.ac.in"
+    ],
+    "ADBU PhD Entrance Test": [
+        "dbuniversity.ac.in"
+    ],
+    "MRU PhD Entrance Test": [
+        "manavrachna.edu.in"
+    ],
+    "Vidyashilp PET": [
+        "vidyashilp.edu.in"
+    ],
     "AMSOM MBA Aptitude Test": [
         "ahduni.edu.in"
     ],
@@ -1605,6 +1685,31 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "jd-gat": "JD GAT",
+    "parul-goa-pucet": "PU Goa PUCET",
+    "manuu-entrance": "MANUU ET",
+    "raheja-bvoc-id-aptitude": "Raheja B.Voc ID Aptitude Test",
+    "sandip-sujee": "SU-JEE",
+    "soil-sat": "SOIL SAT",
+    "gkciet-get": "GKCIET GET",
+    "dei-entrance": "DEI Entrance Test",
+    "kku-cet": "KKUCET",
+    "alliance-amat": "Alliance AMAT",
+    "lucknow-pget": "Lucknow PGET",
+    "hbsu-pg-entrance": "HBSU PG Entrance",
+    "bongaigaon-pg-entrance": "Bongaigaon PG Entrance",
+    "solapur-pg-entrance": "PAHSU PG Entrance",
+    "dhanamanjuri-pget": "DMU PGET",
+    "kokrajhar-pgee": "Kokrajhar PGEE",
+    "des-pu-ucet": "DES PU UCET",
+    "des-pu-pcet": "DES PU PCET",
+    "audisankara-aucet": "Audisankara AUCET",
+    "malla-reddy-mrsat": "Malla Reddy MRSAT",
+    "lnmi-entrance": "LNMI Entrance Test",
+    "dtu-phd-entrance": "DTU PhD Entrance Test",
+    "adbu-phd-entrance": "ADBU PhD Entrance Test",
+    "mru-phd-entrance": "MRU PhD Entrance Test",
+    "vidyashilp-phd-pet": "Vidyashilp PET",
     "ahmedabad-amsom-mba-aptitude": "AMSOM MBA Aptitude Test",
     "ahmedabad-amsom-economics-test": "AMSOM Economics Test",
     "gmu-admission-test": "GMU Admission Test",

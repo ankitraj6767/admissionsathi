@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "B.Tech. in Computer Science & Engineering",
+          "title": "B.Tech. in Computer Science & Engineering",
+          "unit": "IIT Bombay, Powai, Mumbai",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026 for institute 102, programme code 4110.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile; JEE Advanced qualification and applicable allocation conditions also apply.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=102",
+              "sha256": "28895573bfc9f0a1de27cdb3b1df8cfbe64e3fc13cf20bedc74ddae14f6a2888",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Official CSE 2023-batch curriculum PDF shows B.Tech graduation table 266 credits (prescribed range 252–276), selected areas data structures and algorithms, architecture, operating systems, AI/ML, programming paradigms, and networks with labs. Separate dual-degree additions shown in issuer document.",
+          "curriculumSources": [
+            {
+              "url": "https://www.cse.iitb.ac.in/infoczar/lib/exe/fetch.php?media=public%3Adugc%3Acurriculum_2023batch_cse.pdf",
+              "sha256": "37e76e851ac6acc88e622159840fcbb5551e586c6b320339c6cc5978ad2d8f1c",
+              "method": "pdf",
+              "pages": [
+                2,
+                3,
+                9
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Historical file labelled 2023 batch, not the 2025+ revised curriculum or a guaranteed 2026/2027 schedule."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. in Electrical Engineering",
+          "title": "B.Tech. in Electrical Engineering",
+          "unit": "IIT Bombay, Powai, Mumbai",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026 for institute 102, programme code 4111.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile; JEE Advanced qualification and applicable allocation conditions also apply.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=102",
+              "sha256": "28895573bfc9f0a1de27cdb3b1df8cfbe64e3fc13cf20bedc74ddae14f6a2888",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Official Electrical Engineering 2023-batch semester tables include circuits, power, digital systems, signal processing, electronics design, control, communication, labs and elective/project options. Eight-semester standard B.Tech programme, not dual degree.",
+          "curriculumSources": [
+            {
+              "url": "https://www.ee.iitb.ac.in/programs/btech/curriculum/2023/",
+              "sha256": "5c3cf39d5a692948bf440ca91749a1af0367fc9d90ff9b8757420273baf4045e",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://www.ee.iitb.ac.in/programs/btech/",
+              "sha256": "48a0603617505205c637beeb299a2dae187775939c132b197aa44337a966ba11",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Historical 2023-batch semester table, no inferred current curriculum or independently summed total credit requirement."
+        },
+        {
+          "catalogueProgrammeName": "B.Tech. in Mechanical Engineering",
+          "title": "B.Tech. in Mechanical Engineering",
+          "unit": "IIT Bombay, Powai, Mumbai",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Advanced and JoSAA 2026 for institute 102, programme code 4125.",
+          "eligibility": "Class XII/equivalent pass in ≥5 subjects including physics, chemistry and mathematics, ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile; JEE Advanced qualification and applicable allocation conditions also apply.",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=102",
+              "sha256": "28895573bfc9f0a1de27cdb3b1df8cfbe64e3fc13cf20bedc74ddae14f6a2888",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                88
+              ]
+            }
+          ],
+          "curriculum": "Mechanical Engineering August 2025 document applies to 2024-onward batch: standard B.Tech 266 credits; 5 department, 5 flexible, 2 HASMED and 2 STEM electives. Selected areas include thermodynamics, design, fluids, manufacturing and laboratories. Optional honours 24 extra credits (18 project +6 elective).",
+          "curriculumSources": [
+            {
+              "url": "https://www.me.iitb.ac.in/sites/default/files/UG-Curriculum-Mechanical-2024Batch-Onwards-Aug-2025.pdf",
+              "sha256": "8b20c1d4de58e15e8b6375db2eac6fc2347541ae341fb32e684019a496ac5b0e",
+              "method": "pdf",
+              "pages": [
+                1,
+                3,
+                4
+              ]
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Standard B.Tech separate from compulsory honours/dual degree; dual-degree footnote contains contradictory intermediate figure, not inferred. Existing autumn new-entry fees are not repeated."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "Spring 2026–27 academic fee, continuing 2026 entry",
+          "catalogueProgrammeNames": [
+            "B.Tech. in Computer Science & Engineering",
+            "B.Tech. in Electrical Engineering",
+            "B.Tech. in Mechanical Engineering"
+          ],
+          "scope": "29 September 2026 academic circular, on-roll standard B.Tech 2026 entrant batch, Spring semester 2026–27",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://acad.iitb.ac.in/sites/default/files/Fee_Circular_Spring_2026-27_0.pdf",
+            "sha256": "98ec055070c36e71b4283f34904be92c99bd668e8c1876bd2979bbc8b909bf03",
+            "method": "pdf",
+            "pages": [
+              1,
+              2
+            ]
+          },
+          "fees": [
+            {
+              "label": "Statutory tuition fee, domestic standard",
+              "amount": 100000,
+              "currency": "INR",
+              "basis": "Spring semester, 2026 batch; before applicable waivers"
+            },
+            {
+              "label": "Tuition SC/ST/PwD",
+              "amount": 0,
+              "currency": "INR",
+              "basis": "Explicit tuition exemption; other charges remain applicable"
+            },
+            {
+              "label": "Medical fee",
+              "amount": 2150,
+              "currency": "INR",
+              "basis": "Spring semester, 2026 batch"
+            },
+            {
+              "label": "Examination and registration combined",
+              "amount": 2400,
+              "currency": "INR",
+              "basis": "Spring semester combined cell for 2026 batch; not two separate 2400 charges"
+            },
+            {
+              "label": "Gymkhana fee",
+              "amount": 2400,
+              "currency": "INR",
+              "basis": "Spring semester, 2026 batch"
+            },
+            {
+              "label": "Student benevolent fund",
+              "amount": 800,
+              "currency": "INR",
+              "basis": "Spring semester, 2026 batch"
+            },
+            {
+              "label": "Student accident insurance fund",
+              "amount": 400,
+              "currency": "INR",
+              "basis": "Spring semester, 2026 batch"
+            },
+            {
+              "label": "Published domestic academic fee total",
+              "amount": 108150,
+              "currency": "INR",
+              "basis": "Spring semester, 2026 batch, before waivers; includes above applicable components"
+            },
+            {
+              "label": "Foreign national tuition fee",
+              "amount": 300000,
+              "currency": "INR",
+              "basis": "Spring semester tuition only, issuer footnote; no foreign total inferred"
+            }
+          ],
+          "note": "Explicit rupees. This is continuing semester 2026 entrants, not fresh admission or full annual price. Tuition waiver does not mean charges zero. Separate hostel/mess circular; no duplicate autumn new-entry fee or conditional remission amount inferred."
+        },
+        {
+          "name": "Spring 2026–27 hostel and mess fee, continuing 2026 entry",
+          "catalogueProgrammeNames": [
+            "B.Tech. in Computer Science & Engineering",
+            "B.Tech. in Electrical Engineering",
+            "B.Tech. in Mechanical Engineering"
+          ],
+          "scope": "On-roll UG 2026–27 batch hostellers, Spring 2026–27; only students opting for hostel",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://acad.iitb.ac.in/sites/default/files/Hostel%20Fee%20circular%20for%20On%20Roll%20UG%2C%20PG%20%26%20Ph.D%20students%20for%20Spring%202026-27.pdf",
+            "sha256": "45ea72982421d268ea8be4912dfcb2ad2aa2755865362c36ec929ca64b376e59",
+            "method": "pdf",
+            "pages": [
+              2,
+              3
+            ]
+          },
+          "fees": [
+            {
+              "label": "Electricity and water",
+              "amount": 4000,
+              "currency": "INR",
+              "basis": "Spring semester, 2026–27 entry batch"
+            },
+            {
+              "label": "Hostel amenities",
+              "amount": 1800,
+              "currency": "INR",
+              "basis": "Spring semester, 2026–27 entry batch"
+            },
+            {
+              "label": "Hostel charges",
+              "amount": 9150,
+              "currency": "INR",
+              "basis": "Spring semester combined component; rent included"
+            },
+            {
+              "label": "Hostel rent portion",
+              "amount": 2750,
+              "currency": "INR",
+              "basis": "Included in hostel charges, not additional"
+            },
+            {
+              "label": "Total hostel fee",
+              "amount": 14950,
+              "currency": "INR",
+              "basis": "Published hostel fee aggregate before mess advance"
+            },
+            {
+              "label": "Semester mess advance",
+              "amount": 22500,
+              "currency": "INR",
+              "basis": "Spring semester advance, not final food cost"
+            },
+            {
+              "label": "Total hostel fee and mess advance",
+              "amount": 37450,
+              "currency": "INR",
+              "basis": "Published aggregate, not additional to rows above"
+            }
+          ],
+          "note": "Explicit rupee amounts; students not opting for hostel have no listed hostel component charges. No assured allocation, annual estimate or later-entry cost. Separate academic fee and autumn new-admission schedule."
+        }
+      ],
+      "feeReferences": [],
+      "identity": {
+        "sourceId": "IR-E-U-0306",
+        "name": "Indian Institute of Technology Bombay",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "ownership": "Government",
+        "website": "https://www.iitb.ac.in/",
+        "exactSourceMarker": "(IR-E-U-0306): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html."
+      }
+    }
+  ]
+}

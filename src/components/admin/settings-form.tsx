@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Controller, useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 import { Save } from 'lucide-react';
@@ -39,13 +39,15 @@ export function SettingsForm({ settings }: { settings: SettingRow[] }) {
     const router = useRouter();
     const [message, setMessage] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const fieldNameByKey = new Map(
-        settings.map((setting, index) => [setting.key, `setting_${index}`]),
-    );
+    // Flat, stable field IDs survive a reordered settings snapshot without
+    // turning dotted keys into nested RHF paths or moving a dirty edit.
+    const fieldNameByKey = useMemo(() => new Map(
+        settings.map(setting => [setting.key, 'setting_' + Array.from(setting.key).map(c => c.codePointAt(0)!.toString(16)).join('_')]),
+    ), [settings]);
 
-    const defaults = Object.fromEntries(
+    const defaults = useMemo(() => Object.fromEntries(
         settings.flatMap((setting) =>
-            setting.isSecret
+            setting.isSecret !== false
                 ? []
                 : [[
                     fieldNameByKey.get(setting.key)!,
@@ -56,14 +58,22 @@ export function SettingsForm({ settings }: { settings: SettingRow[] }) {
                             : (setting.value ?? ''),
                 ]],
         ),
-    );
+    ), [settings, fieldNameByKey]);
 
     const {
         register,
         control,
         handleSubmit,
-        formState: { isSubmitting },
+        getValues,
+        reset,
+        resetField,
+        setValue,
+        formState: { isSubmitting, dirtyFields },
     } = useForm<Record<string, unknown>>({ defaultValues: defaults });
+
+    // Refresh pristine controls from the latest server snapshot while
+    // retaining unsaved local inputs (including an edit during a save).
+    useEffect(() => { reset(defaults, { keepDirtyValues: true }); }, [defaults, reset]);
 
     const groups = Array.from(new Set(settings.map((setting) => setting.group)));
 
@@ -71,14 +81,26 @@ export function SettingsForm({ settings }: { settings: SettingRow[] }) {
         setMessage(null);
         setError(null);
         const flatValues = Object.fromEntries(
-            settings.flatMap((setting) =>
-                setting.isSecret
-                    ? []
-                    : [[setting.key, values[fieldNameByKey.get(setting.key)!]]],
-            ),
+            settings.flatMap((setting) => {
+                const name = fieldNameByKey.get(setting.key)!;
+                return setting.isSecret !== false || !dirtyFields[name] || !Object.hasOwn(values, name)
+                    ? [] : [[setting.key, values[name]]];
+            }),
         );
+        if (Object.keys(flatValues).length === 0) {
+            setMessage('No settings changed.');
+            return;
+        }
         const result = await updateSettingsAction({ values: flatValues });
         if (result.ok) {
+            for (const [key, submitted] of Object.entries(flatValues)) {
+                const name = fieldNameByKey.get(key)!;
+                const current = getValues(name);
+                resetField(name, { defaultValue: submitted });
+                // A newer edit made while the write was in flight remains
+                // dirty relative to the value just saved.
+                if (!Object.is(current, submitted)) setValue(name, current, { shouldDirty: true });
+            }
             setMessage(result.message ?? 'Saved.');
             // Re-render the active root/admin layouts so branding changes are
             // visible immediately without a manual browser refresh.
@@ -112,7 +134,7 @@ export function SettingsForm({ settings }: { settings: SettingRow[] }) {
                                 const id = `setting-${setting.key.replace(/\./g, '-')}`;
                                 const fieldName = fieldNameByKey.get(setting.key)!;
 
-                                if (setting.isSecret) {
+                                if (setting.isSecret !== false) {
                                     return (
                                         <Field
                                             key={setting.key}
@@ -203,7 +225,7 @@ export function SettingsForm({ settings }: { settings: SettingRow[] }) {
             <div className="sticky bottom-0 rounded-panel border border-line bg-white/95 p-3 shadow-raised backdrop-blur">
                 <Button type="submit" variant="primary" loading={isSubmitting} loadingText="Saving…">
                     <Save className="h-4 w-4" aria-hidden />
-                    Save all settings
+                    Save changed settings
                 </Button>
             </div>
         </form>

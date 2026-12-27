@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Additional independently documented higher-education exam families; source-only reviewed catalogue and dry-run import candidates.",
+  "notes": [
+    "Exact issuer evidence with cycle-specific date scope. No guessed deadlines or exam occurrence from counselling notices.",
+    "MANUU papers, DMU one/two-year PGET, repeated rounds and Sandip campus variants grouped rather than padded. DES undergraduate UCET and postgraduate PCET separately named.",
+    "No individual candidate information or unrelated school/recruitment examinations."
+  ],
+  "exams": [
+    {
+      "slug": "jd-gat",
+      "name": "JD Institute General Aptitude Test",
+      "shortName": "JD GAT",
+      "examYear": 2027,
+      "conductingBody": "JD Institute of Fashion Technology",
+      "level": "University",
+      "category": "Design",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://jdinstitute.ac.in/",
+      "identitySource": "https://jdinstitute.ac.in/gat-entrance-exam/",
+      "purpose": "Creative aptitude entrance test for stated undergraduate and postgraduate design pathways, including the partner-university B.Des communication design programme.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-des",
+          "name": "Bachelor of Design (B.Des.)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://jdinstitute.ac.in/gat-entrance-exam/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "JD Institute of Fashion Technology",
+          "programmes": "Applicable design programmes",
+          "sourceUrl": "https://jdinstitute.ac.in/gat-entrance-exam/"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "Online GAT date",
+          "date": "2027-01-16",
+          "sourceUrl": "https://jdinstitute.ac.in/gat-entrance-exam/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "parul-goa-pucet",
+      "name": "Parul University Goa Common Entrance Test",
+      "shortName": "PU Goa PUCET",
+      "examYear": 2026,
+      "conductingBody": "Parul University Goa",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://goa.paruluniversity.ac.in/",
+      "identitySource": "https://goa.paruluniversity.ac.in/admissions",
+      "purpose": "2026 intake institutional common entrance process concluded according to the official admissions page; current 2027–28 intake dates not inferred. Distinct from design-specific PUDAT.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Parul University Goa",
+          "programmes": "Applicable programmes",
+          "sourceUrl": "https://goa.paruluniversity.ac.in/admissions"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "manuu-entrance",
+      "name": "Maulana Azad National Urdu University Entrance Test",
+      "shortName": "MANUU ET",
+      "examYear": 2026,
+      "conductingBody": "Maulana Azad National Urdu University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://manuu.edu.in/",
+      "identitySource": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2",
+      "purpose": "University entrance tests for specified regular and distance courses; programme-specific papers and schedules not counted as separate exam families. Dates below explicitly apply to regular admission tests.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.manuu.edu.in/cdoe/sites/default/files/self_regulation_disclosures/BEd-Prospectus-2026-27-English.pdf#page=32"
+      ],
+      "courseLinks": [
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2"
+        },
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2"
+        },
+        {
+          "slug": "llb",
+          "name": "Bachelor of Legislative Law (LLB)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2"
+        },
+        {
+          "slug": "llm",
+          "name": "LLM",
+          "level": "Postgraduate",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2"
+        },
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2"
+        },
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Maulana Azad National Urdu University",
+          "programmes": "Applicable UG, PG, doctoral and B.Ed programmes",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "regular-prelim-key",
+          "event": "Scheduled preliminary answer key for regular entrance tests",
+          "date": "2026-05-22",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "regular-challenge",
+          "event": "Scheduled regular entrance key challenge",
+          "date": "2026-05-23",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-05-24"
+        },
+        {
+          "key": "regular-final-key",
+          "event": "Scheduled regular final answer key",
+          "date": "2026-05-26",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "regular-result",
+          "event": "Scheduled non-PhD results",
+          "date": "2026-06-02",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-06-03"
+        },
+        {
+          "key": "phd-result",
+          "event": "Scheduled PhD entrance results",
+          "date": "2026-06-08",
+          "sourceUrl": "https://manuu.edu.in/sites/default/files/MoreNotifications/2026-04/MANUU_Regular_Admission_Schedule_of_ET__%26_Online_Certificate_Verification_of_ET%2C_Merit_%2CPh.D._and_Part-time_Programmes_2026-27.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "raheja-bvoc-id-aptitude",
+      "name": "L.S. Raheja School of Architecture B.Voc Interior Design Aptitude Test",
+      "shortName": "Raheja B.Voc ID Aptitude Test",
+      "examYear": 2026,
+      "conductingBody": "L.S. Raheja School of Architecture (on behalf of University of Mumbai)",
+      "level": "University",
+      "category": "Design",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://lsrsa.edu.in/",
+      "identitySource": "https://lsrsa.edu.in/courses/bachelors-of-vocation-in-interior-design/admission-process/",
+      "purpose": "Offline institute-conducted aptitude test for B.Voc Interior Design admission on behalf of University of Mumbai; distinct from NATA and BArch admissions.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "L.S. Raheja School of Architecture (on behalf of University of Mumbai)",
+          "programmes": "B.Voc Interior Design",
+          "sourceUrl": "https://lsrsa.edu.in/courses/bachelors-of-vocation-in-interior-design/admission-process/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "sandip-sujee",
+      "name": "Sandip University Joint Entrance Examination",
+      "shortName": "SU-JEE",
+      "examYear": 2026,
+      "conductingBody": "Sandip University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.sandipuniversity.edu.in/",
+      "identitySource": "https://www.sandipuniversity.edu.in/su-jee-exam/sujee_exam-sijoul-engineering.php",
+      "purpose": "Institutional entrance and scholarship selection, not national JEE; exact Sijoul engineering test date below, other pathways have their own schedule.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.sandipuniversity.edu.in/su-jee-exam/sujee_exam.php",
+        "https://sijoul.sandipuniversity.edu.in/sujee-2026-27.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sandip University",
+          "programmes": "Sijoul engineering programmes",
+          "sourceUrl": "https://www.sandipuniversity.edu.in/su-jee-exam/sujee_exam-sijoul-engineering.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "engineering-test",
+          "event": "Sijoul engineering entrance test",
+          "date": "2026-05-02",
+          "sourceUrl": "https://www.sandipuniversity.edu.in/su-jee-exam/sujee_exam-sijoul-engineering.php",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "soil-sat",
+      "name": "SOIL Aptitude Test",
+      "shortName": "SOIL SAT",
+      "examYear": 2027,
+      "conductingBody": "SOIL Institute of Management",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.soil.edu.in/",
+      "identitySource": "https://www.soil.edu.in/pdf/pgpm-hr-brochure.pdf#page=19",
+      "purpose": "Alternative admission aptitude test in 2027 PGPM HR selection for candidates without accepted management exam scores; not College Board SAT.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.soil.edu.in/pgpm/admissions-process/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "SOIL Institute of Management",
+          "programmes": "PGPM and PGPM HR",
+          "sourceUrl": "https://www.soil.edu.in/pdf/pgpm-hr-brochure.pdf#page=19"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "gkciet-get",
+      "name": "Ghani Khan Choudhury Institute of Engineering and Technology Entrance Test",
+      "shortName": "GKCIET GET",
+      "examYear": 2026,
+      "conductingBody": "Ghani Khan Choudhury Institute of Engineering and Technology",
+      "level": "National",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.gkciet.ac.in/",
+      "identitySource": "https://www.gkciet.ac.in/static_doc/academic/Degree%20Diploma%20M.Tech%20Admission%20Prospectus%20A.Y.%202026-27%20v2.pdf#page=1",
+      "purpose": "All-India institutional entrance route for the specified portion of diploma seats in the 2026–27 prospectus; separate state admission/lateral procedures are not counted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Ghani Khan Choudhury Institute of Engineering and Technology",
+          "programmes": "Diploma programmes",
+          "sourceUrl": "https://www.gkciet.ac.in/static_doc/academic/Degree%20Diploma%20M.Tech%20Admission%20Prospectus%20A.Y.%202026-27%20v2.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dei-entrance",
+      "name": "Dayalbagh Educational Institute Entrance Written Test",
+      "shortName": "DEI Entrance Test",
+      "examYear": 2026,
+      "conductingBody": "Dayalbagh Educational Institute",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://adms.dei.ac.in/",
+      "identitySource": "https://adms.dei.ac.in/",
+      "purpose": "Entrance written test for specified academic programmes; programme grouping and lateral progression are not separate exam identities.",
+      "aliases": [],
+      "additionalSources": [
+        "https://adms.dei.ac.in/files/admission%202026-27/Syllabus%20Test%20-%202026-27.pdf#page=4"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dayalbagh Educational Institute",
+          "programmes": "Applicable programmes",
+          "sourceUrl": "https://adms.dei.ac.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kku-cet",
+      "name": "K.K. University Combined Entrance Test",
+      "shortName": "KKUCET",
+      "examYear": 2026,
+      "conductingBody": "K.K. University, Nalanda",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.kkuniversity.ac.in/",
+      "identitySource": "https://www.kkuniversity.ac.in/doc/PROSPECTUS-2026.pdf#page=17",
+      "purpose": "Combined entrance or other applicable admissions assessment for prospective engineering diploma, MBA and MCA students under the 2026 prospectus; merit-list alternatives exist.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.kkuniversity.ac.in/doc/PROSPECTUS-2026.pdf#page=17"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.kkuniversity.ac.in/doc/PROSPECTUS-2026.pdf#page=17"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "K.K. University, Nalanda",
+          "programmes": "Applicable diploma, MBA and MCA programmes",
+          "sourceUrl": "https://www.kkuniversity.ac.in/doc/PROSPECTUS-2026.pdf#page=17"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "alliance-amat",
+      "name": "Alliance Management Aptitude Test",
+      "shortName": "Alliance AMAT",
+      "examYear": 2027,
+      "conductingBody": "Alliance University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.alliance.edu.in/",
+      "identitySource": "https://www.alliance.edu.in/program/master-of-business-administration-mba/",
+      "purpose": "MBA-specific management aptitude test in the January 2027 intake selection process, separately identified from the university undergraduate AUSAT.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.alliance.edu.in/program/master-of-business-administration-mba/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Alliance University",
+          "programmes": "MBA",
+          "sourceUrl": "https://www.alliance.edu.in/program/master-of-business-administration-mba/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "lucknow-pget",
+      "name": "University of Lucknow Post Graduate Entrance Test",
+      "shortName": "Lucknow PGET",
+      "examYear": 2026,
+      "conductingBody": "University of Lucknow",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://lkouniv.ac.in/",
+      "identitySource": "https://lkouniv.ac.in/site/writereaddata/siteContent/202604271329582438PG-Admission-Information-Brochure_270426.pdf#page=12",
+      "purpose": "Postgraduate entrance for specified faculties under 2026–27 admissions, subject to programme exemptions and applicant counts; distinct from the undergraduate UGET.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202604271329582438PG-Admission-Information-Brochure_270426.pdf#page=39"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Lucknow",
+          "programmes": "Applicable postgraduate programmes",
+          "sourceUrl": "https://lkouniv.ac.in/site/writereaddata/siteContent/202604271329582438PG-Admission-Information-Brochure_270426.pdf#page=12"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "hbsu-pg-entrance",
+      "name": "Dr Homi Bhabha State University PG Entrance Examination",
+      "shortName": "HBSU PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dr. Homi Bhabha State University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://hbsu.ac.in/",
+      "identitySource": "https://hbsu.ac.in/uploads/PG-Admission-Schedule-2026-2027.pdf#page=1",
+      "purpose": "Postgraduate entrance exam for MSc Biotechnology, Environmental Science and Data Science; other programmes may use different admissions routes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. Homi Bhabha State University",
+          "programmes": "MSc Biotechnology, Environmental Science and Data Science",
+          "sourceUrl": "https://hbsu.ac.in/uploads/PG-Admission-Schedule-2026-2027.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-window",
+          "event": "Online application and registration window",
+          "date": "2026-05-02",
+          "sourceUrl": "https://hbsu.ac.in/uploads/PG-Admission-Schedule-2026-2027.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-09"
+        },
+        {
+          "key": "test",
+          "event": "Entrance examination",
+          "date": "2026-06-15",
+          "sourceUrl": "https://hbsu.ac.in/uploads/PG-Admission-Schedule-2026-2027.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bongaigaon-pg-entrance",
+      "name": "Bongaigaon University Entrance Examination",
+      "shortName": "Bongaigaon PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Bongaigaon University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bongaigaonuniversity.ac.in/",
+      "identitySource": "https://www.bongaigaonuniversity.ac.in/upload/notice/1786444358.pdf#page=2",
+      "purpose": "2026 PG admission entrance examination confirmed by the issuer spot admission notice; no exact original examination date inferred from spot registration.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bongaigaon University",
+          "programmes": "Postgraduate programmes",
+          "sourceUrl": "https://www.bongaigaonuniversity.ac.in/upload/notice/1786444358.pdf#page=2"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "solapur-pg-entrance",
+      "name": "Punyashlok Ahilyadevi Holkar Solapur University PG Entrance Exam",
+      "shortName": "PAHSU PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Punyashlok Ahilyadevi Holkar Solapur University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.sus.ac.in/",
+      "identitySource": "https://www.sus.ac.in/admission/Admission-2026-27",
+      "purpose": "Institutional PG entrance exam in the 2026–27 admission cycle; repeated entrance rounds are not separate identities.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Punyashlok Ahilyadevi Holkar Solapur University",
+          "programmes": "Applicable postgraduate programmes",
+          "sourceUrl": "https://www.sus.ac.in/admission/Admission-2026-27"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dhanamanjuri-pget",
+      "name": "Dhanamanjuri University Postgraduate Entrance Test",
+      "shortName": "DMU PGET",
+      "examYear": 2026,
+      "conductingBody": "Dhanamanjuri University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://dmu.ac.in/",
+      "identitySource": "https://dmu.ac.in/dmu/assets/pages/img/notice/whatsnew/1782905440.pdf#page=1",
+      "purpose": "2026 PG entrance selection; one-year and two-year PGET programmes retained as one exam family. Botany postponed test date not treated as occurring.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dmu.ac.in/public/doc/1785503095.pdf#page=1",
+        "https://dmu.ac.in/doc/1787023052.pdf#page=1",
+        "https://admission.dmu.ac.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dhanamanjuri University",
+          "programmes": "Applicable postgraduate programmes",
+          "sourceUrl": "https://dmu.ac.in/dmu/assets/pages/img/notice/whatsnew/1782905440.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kokrajhar-pgee",
+      "name": "Kokrajhar University Post Graduate Entrance Examination",
+      "shortName": "Kokrajhar PGEE",
+      "examYear": 2026,
+      "conductingBody": "Kokrajhar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://kokrajharuniversity.ac.in/",
+      "identitySource": "https://kokrajharuniversity.ac.in/2026/06/13/notice-regarding-post-graduate-entrance-examination-pgee-2026-for-admission-into-pg-pgdjmc-for-the-academic-session-2026-27-under-kokrajhar-university/",
+      "purpose": "Named PG entrance examination for PG and PG diploma in journalism/mass communication admission in 2026–27.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kokrajhar University",
+          "programmes": "Postgraduate and PGDJMC programmes",
+          "sourceUrl": "https://kokrajharuniversity.ac.in/2026/06/13/notice-regarding-post-graduate-entrance-examination-pgee-2026-for-admission-into-pg-pgdjmc-for-the-academic-session-2026-27-under-kokrajhar-university/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "des-pu-ucet",
+      "name": "DES Pune University Undergraduate Common Entrance Test",
+      "shortName": "DES PU UCET",
+      "examYear": 2026,
+      "conductingBody": "DES Pune University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://school.despu.edu.in/",
+      "identitySource": "https://school.despu.edu.in/admission/entrance-exam-guidelines-syllabus",
+      "purpose": "Named undergraduate common entrance test for eligible applicants without alternative accepted qualifications; distinct from the postgraduate PCET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "DES Pune University",
+          "programmes": "Applicable undergraduate programmes",
+          "sourceUrl": "https://school.despu.edu.in/admission/entrance-exam-guidelines-syllabus"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "des-pu-pcet",
+      "name": "DES Pune University Postgraduate Common Entrance Test",
+      "shortName": "DES PU PCET",
+      "examYear": 2026,
+      "conductingBody": "DES Pune University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://school.despu.edu.in/",
+      "identitySource": "https://school.despu.edu.in/admission/entrance-exam-guidelines-syllabus",
+      "purpose": "Named postgraduate common entrance test for eligible applicants without alternative accepted qualifications; distinct from the undergraduate UCET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "DES Pune University",
+          "programmes": "Applicable postgraduate programmes",
+          "sourceUrl": "https://school.despu.edu.in/admission/entrance-exam-guidelines-syllabus"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "audisankara-aucet",
+      "name": "Audisankara University Common Entrance Test",
+      "shortName": "Audisankara AUCET",
+      "examYear": 2026,
+      "conductingBody": "Audisankara University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://audisankarauniversity.edu.in/",
+      "identitySource": "https://audisankarauniversity.edu.in/aucet-2026/",
+      "purpose": "University common entrance assessment used where applicable alongside accepted national or state exam and direct-merit alternatives.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Audisankara University",
+          "programmes": "Applicable university programmes",
+          "sourceUrl": "https://audisankarauniversity.edu.in/aucet-2026/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-start",
+          "event": "Application start",
+          "date": "2026-03-30",
+          "sourceUrl": "https://audisankarauniversity.edu.in/aucet-2026/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-04-06",
+          "sourceUrl": "https://audisankarauniversity.edu.in/aucet-2026/",
+          "tentative": false
+        },
+        {
+          "key": "hall-ticket",
+          "event": "Hall ticket issue date",
+          "date": "2026-04-08",
+          "sourceUrl": "https://audisankarauniversity.edu.in/aucet-2026/",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Listed AUCET exam date",
+          "date": "2026-04-15",
+          "sourceUrl": "https://audisankarauniversity.edu.in/aucet-2026/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "malla-reddy-mrsat",
+      "name": "Malla Reddy University MRSAT Entrance Test",
+      "shortName": "Malla Reddy MRSAT",
+      "examYear": 2027,
+      "conductingBody": "Malla Reddy (MR) Deemed to be University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://admissions.mrdu.edu.in/",
+      "identitySource": "https://admissions.mrdu.edu.in/",
+      "purpose": "Institutional admissions test for 2027–28 admission; phase I occurs in December 2026, other dates unannounced in the reviewed source.",
+      "aliases": [],
+      "additionalSources": [
+        "https://mrdu.edu.in/faq"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://admissions.mrdu.edu.in/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Malla Reddy (MR) Deemed to be University",
+          "programmes": "BTech programmes",
+          "sourceUrl": "https://admissions.mrdu.edu.in/"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1-deadline",
+          "event": "Phase I application deadline",
+          "date": "2026-12-26",
+          "sourceUrl": "https://admissions.mrdu.edu.in/",
+          "tentative": false
+        },
+        {
+          "key": "phase1-test",
+          "event": "Phase I entrance examination",
+          "date": "2026-12-27",
+          "sourceUrl": "https://admissions.mrdu.edu.in/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "lnmi-entrance",
+      "name": "Lalit Narayan Mishra Institute Written Entrance Test",
+      "shortName": "LNMI Entrance Test",
+      "examYear": 2026,
+      "conductingBody": "Lalit Narayan Mishra Institute of Economic Development and Social Change",
+      "level": "University",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://www.lnmipat.ac.in/",
+      "identitySource": "https://www.lnmipat.ac.in/wp-content/uploads/2026/02/PROSPECTUS-2026.pdf#page=17",
+      "purpose": "Institute-written entrance selection for MCA, undergraduate and integrated programmes; MBA entrance follows published external-test route.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.lnmipat.ac.in/wp-content/uploads/2026/02/PROSPECTUS-2026.pdf#page=17"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Lalit Narayan Mishra Institute of Economic Development and Social Change",
+          "programmes": "MCA, undergraduate and integrated programmes",
+          "sourceUrl": "https://www.lnmipat.ac.in/wp-content/uploads/2026/02/PROSPECTUS-2026.pdf#page=17"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "dtu-phd-entrance",
+      "name": "Delhi Technological University PhD Entrance Test",
+      "shortName": "DTU PhD Entrance Test",
+      "examYear": 2026,
+      "conductingBody": "Delhi Technological University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://dtu.ac.in/",
+      "identitySource": "https://dtu.ac.in/Web/AcademicsPG/brochure/2025-26/PHD%20JANUARY%202027.pdf#page=2",
+      "purpose": "Written entrance examination held in November 2026 for January 2027 doctoral intake; follow eligibility/exemption rules in prospectus.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Delhi Technological University",
+          "programmes": "PhD",
+          "sourceUrl": "https://dtu.ac.in/Web/AcademicsPG/brochure/2025-26/PHD%20JANUARY%202027.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Online registration deadline",
+          "date": "2026-11-08",
+          "sourceUrl": "https://dtu.ac.in/Web/AcademicsPG/brochure/2025-26/PHD%20JANUARY%202027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "test-window",
+          "event": "Scheduled doctoral entrance examination dates",
+          "date": "2026-11-26",
+          "sourceUrl": "https://dtu.ac.in/Web/AcademicsPG/brochure/2025-26/PHD%20JANUARY%202027.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-11-27"
+        }
+      ]
+    },
+    {
+      "slug": "adbu-phd-entrance",
+      "name": "Assam Don Bosco University PhD Entrance Test",
+      "shortName": "ADBU PhD Entrance Test",
+      "examYear": 2027,
+      "conductingBody": "Assam Don Bosco University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://dbuniversity.ac.in/",
+      "identitySource": "https://dbuniversity.ac.in/pdfs/PHD-Brochure-2027.pdf#page=11",
+      "purpose": "Tentative doctoral entrance and interviews for 2027 intake; exact programme dates to be published.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dbuniversity.ac.in/pdfs/PHD-Brochure-2027.pdf#page=10"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Assam Don Bosco University",
+          "programmes": "PhD",
+          "sourceUrl": "https://dbuniversity.ac.in/pdfs/PHD-Brochure-2027.pdf#page=11"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2027-01-31",
+          "sourceUrl": "https://dbuniversity.ac.in/pdfs/PHD-Brochure-2027.pdf#page=11",
+          "tentative": false
+        },
+        {
+          "key": "test-interview-window",
+          "event": "Tentative entrance test and interview window",
+          "date": "2027-02-22",
+          "sourceUrl": "https://dbuniversity.ac.in/pdfs/PHD-Brochure-2027.pdf#page=11",
+          "tentative": true,
+          "endDate": "2027-02-27"
+        }
+      ]
+    },
+    {
+      "slug": "mru-phd-entrance",
+      "name": "Manav Rachna University PhD Entrance Test",
+      "shortName": "MRU PhD Entrance Test",
+      "examYear": 2027,
+      "conductingBody": "Manav Rachna University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://manavrachna.edu.in/",
+      "identitySource": "https://manavrachna.edu.in/mru/academics/cdp",
+      "purpose": "Doctoral written examination for the January 2027 intake, subject to published exemption and research-interview rules.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Manav Rachna University",
+          "programmes": "PhD",
+          "sourceUrl": "https://manavrachna.edu.in/mru/academics/cdp"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-start",
+          "event": "Application form open",
+          "date": "2026-10-15",
+          "sourceUrl": "https://manavrachna.edu.in/mru/academics/cdp",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "E-form deadline",
+          "date": "2027-01-13",
+          "sourceUrl": "https://manavrachna.edu.in/mru/academics/cdp",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Entrance test and interview date",
+          "date": "2027-01-16",
+          "sourceUrl": "https://manavrachna.edu.in/mru/academics/cdp",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled results",
+          "date": "2027-01-22",
+          "sourceUrl": "https://manavrachna.edu.in/mru/academics/cdp",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "vidyashilp-phd-pet",
+      "name": "Vidyashilp University PhD Entrance Test",
+      "shortName": "Vidyashilp PET",
+      "examYear": 2026,
+      "conductingBody": "Vidyashilp University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://vidyashilp.edu.in/",
+      "identitySource": "https://vidyashilp.edu.in/phd-program/",
+      "purpose": "Doctoral entrance exam with interview/viva, subject to exemption rules in the 2026 source schedule.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Vidyashilp University",
+          "programmes": "PhD",
+          "sourceUrl": "https://vidyashilp.edu.in/phd-program/"
+        }
+      ],
+      "events": []
+    }
+  ]
+}
