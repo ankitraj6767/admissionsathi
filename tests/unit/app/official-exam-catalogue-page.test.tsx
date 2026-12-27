@@ -11,7 +11,7 @@ describe('official source catalogue page',()=>{
         const props={searchParams:Promise.resolve({})};
         const {container}=render(await Page(props));
         expect(screen.getByRole('heading',{name:'Exam identity catalogue'})).toBeInTheDocument();
-        expect(screen.getByRole('heading',{name:'1–24 of 944 source exam identities'})).toBeInTheDocument();
+        expect(screen.getByRole('heading',{name:'1–24 of 1003 source exam identities'})).toBeInTheDocument();
         expect(screen.getAllByRole('heading',{level:3})).toHaveLength(24);
         expect(screen.getByText(/not the live published exam count/)).toBeInTheDocument();
         expect(screen.getByRole('link',{name:'Next'})).toHaveAttribute('href','/official-exam-catalogue?page=2');

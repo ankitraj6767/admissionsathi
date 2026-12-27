@@ -1,3 +1,4 @@
+import { universityHyderabadRegistryProgrammeHref } from '@/lib/university-hyderabad-programme-review';
 import Form from 'next/form';
 import { ShieldCheck, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
@@ -25,6 +26,7 @@ function Fact({label,value}:{label:string;value:string}){
 }
 function InstitutionCard({row}:{row:UgcRegistryRecord}){
     const detailHref=ugcRegistryDetailHref(row);
+    const programmeHref=universityHyderabadRegistryProgrammeHref(row,UGC_REGISTRY_SOURCE.retrievedOn);
     const website=row.kind==='university'?safeUgcListedWebsite(row.websiteListed):null;
     const source=row.kind==='college'?UGC_REGISTRY_SOURCE.sources.collegeTable:UGC_REGISTRY_SOURCE.sources.universityTable;
     return <article className="min-w-0 rounded-panel border border-line bg-white p-4 shadow-card sm:p-5">
@@ -50,6 +52,7 @@ function InstitutionCard({row}:{row:UgcRegistryRecord}){
         </dl>
         <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-2">
             {detailHref?<Link className={buttonClass} href={detailHref}>View source record <ChevronRight className="h-4 w-4" aria-hidden/></Link>:null}
+            {programmeHref?<Link className={buttonClass} href={programmeHref}>10 reviewed historical programme references <ChevronRight className="h-4 w-4" aria-hidden/></Link>:null}
             <a className={buttonClass} href={source} target="_blank" rel="noopener noreferrer">Check UGC listing <ArrowUpRight className="h-4 w-4" aria-hidden/></a>
             {website?<a className={buttonClass} href={website} target="_blank" rel="noopener noreferrer">Website listed by UGC <ArrowUpRight className="h-4 w-4" aria-hidden/></a>:<span className="text-xs text-ink-soft">Secure institution website not recorded in this snapshot.</span>}
         </div>

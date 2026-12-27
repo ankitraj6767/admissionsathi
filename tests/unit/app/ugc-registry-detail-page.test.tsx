@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render,screen } from '@testing-library/react';
+import { cleanup,render,screen,within } from '@testing-library/react';
 import { describe,expect,it,vi } from 'vitest';
 import SourceInstitutionPage,{dynamic,generateMetadata} from '@/app/(public)/official-institution-catalogue/[kind]/[sourceId]/page';
 import * as detailRoute from '@/app/(public)/official-institution-catalogue/[kind]/[sourceId]/page';
@@ -25,6 +25,30 @@ describe('UGC detail route renders one on-demand source reference',()=>{
         const metadata=await generateMetadata(props);
         expect(metadata.robots).toMatchObject({index:false,follow:true});
         expect(metadata.alternates?.canonical).toBe(ugcRegistryDetailHref(row));
+    });
+    it('exact University of Hyderabad source row exposes existing 10 historical references without a canonical profile or current offerings',async()=>{
+        const props={params:Promise.resolve({kind:'university',sourceId:'ugc-university-4'})};
+        const {container}=render(await SourceInstitutionPage(props));
+        expect(screen.getByRole('heading',{name:'University of Hyderabad',level:1})).toBeInTheDocument();
+        expect(screen.getByText(/This is not an independently completed Admissionsathi college profile/)).toBeInTheDocument();
+        const section=container.querySelector('#university-hyderabad-programme-references') as HTMLElement;
+        expect(section).toBeInTheDocument();expect(section.querySelectorAll('details')).toHaveLength(10);
+        expect(within(section).getByText(/Additional historical university-issued references, reviewed independently of the UGC listing above/)).toBeInTheDocument();
+        expect(within(section).getByText(/3 exact catalogue degree candidates; 7 distinct awards not mapped/)).toBeInTheDocument();
+        const general=within(section).getByText('MBA (General)').closest('details')!;general.open=true;
+        expect(within(general).getByText('One of CAT 2025, MAT 2025 or CMAT 2026 for shortlisting')).toBeInTheDocument();
+        expect(within(general).getByRole('link',{name:/General MBA admission notice/})).toHaveAttribute('href','https://acad.uohyd.ac.in/mba26.html');
+        expect(section.querySelector('a[href^="/colleges/"]')).toBeNull();expect(section.querySelector('a[href^="/courses/"]')).toBeNull();expect(screen.getAllByText('Not verified in this source record')).toHaveLength(8);
+        expect((await generateMetadata(props)).robots).toMatchObject({index:false,follow:true});
+        cleanup();render(await SourceInstitutionPage({params:Promise.resolve({kind:'university',sourceId:'ugc-university-1'})}));
+        expect(screen.queryByRole('heading',{name:'University of Hyderabad · 2026–27 programme references'})).toBeNull();
+    });
+    it('links the historical references only on the exact matching university source card',async()=>{
+        render(await CataloguePage({searchParams:Promise.resolve({kind:'university',q:'University of Hyderabad'})}));
+        expect(screen.getAllByRole('link',{name:'10 reviewed historical programme references'})).toHaveLength(1);
+        expect(screen.getByRole('link',{name:'10 reviewed historical programme references'})).toHaveAttribute('href','/official-institution-catalogue/university/ugc-university-4#university-hyderabad-programme-references');
+        cleanup();render(await CataloguePage({searchParams:Promise.resolve({kind:'college',q:'University of Hyderabad'})}));
+        expect(screen.queryByRole('link',{name:'10 reviewed historical programme references'})).toBeNull();
     });
     it('uses one dynamic route, no static enumeration, and fails closed on invalid record',async()=>{
         expect(dynamic).toBe('force-dynamic');

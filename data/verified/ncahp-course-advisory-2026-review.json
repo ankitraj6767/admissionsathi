@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "state": "source-only-course-advisory-no-course-or-admission-update",
+  "reviewedOn": "2026-12-28",
+  "source": {
+    "base2014": {
+      "url": "https://www.ugc.gov.in/pdfnews/1061840_specification-of-degrees-july-2014.pdf",
+      "sha256": "edd022ef61b408e98a6468824a611a567a0ab4c181867dba6bb8e8228e9405ad",
+      "date": "2014-07-05"
+    },
+    "fourth2022": {
+      "url": "https://www.ugc.gov.in/pdfnews/9499660_Specification-of-new-degree.pdf",
+      "sha256": "10cffa67b5e2d9118afd35c941b43005943b0d5e421206baab4ad3432dd2ed9f",
+      "date": "2022-03-03"
+    },
+    "fifth2026": {
+      "url": "https://www.ugc.gov.in/pdfnews/3b94684bb3344fd5aa26ee2035ad23c3.pdf",
+      "sha256": "61168d0761fabf181b8b98108e90e8f88d951d06886702405cee491d1d54cbef",
+      "date": "2026-08-27",
+      "verifiedManifest": "data/verified/ugc-ncahp-degree-nomenclature-2026-amendment5.json"
+    }
+  },
+  "entries": [
+    {
+      "canonical": {
+        "slug": "bpt",
+        "name": "Bachelor of Physiotherapy (BPT)",
+        "level": "Undergraduate",
+        "categoryName": "Paramedical"
+      },
+      "kind": "duration-minimum",
+      "base": {
+        "serial": 104,
+        "abbreviated": "BPT",
+        "expanded": "Bachelor of Physiotherapy",
+        "level": "BACHELOR’S",
+        "minimumDurationYears": 4.5,
+        "physicalPdfPage": 15,
+        "printedGazettePage": 2991
+      },
+      "gazetteSerial": 104,
+      "canonicalProof": [
+        "src/db/seeds/data/course.data.ts",
+        "scripts/import-verified-programmes.mjs",
+        "data/verified/programmes-1.json"
+      ],
+      "publicObservation": {
+        "status": 200,
+        "displayedDuration": "4.5 years"
+      }
+    },
+    {
+      "canonical": {
+        "slug": "b-optometry",
+        "name": "B.Optometry",
+        "level": "Undergraduate",
+        "categoryName": "Paramedical"
+      },
+      "kind": "duration-minimum",
+      "base": {
+        "serial": 100,
+        "abbreviated": "B. Optom",
+        "expanded": "Bachelor of Optometry",
+        "level": "BACHELOR’S",
+        "minimumDurationYears": 4,
+        "physicalPdfPage": 15,
+        "printedGazettePage": 2991
+      },
+      "gazetteSerial": 100,
+      "canonicalProof": [
+        "src/db/seeds/data/course.data.ts"
+      ],
+      "exactIssuerLabelBridge": {
+        "sourceUrl": "https://www.bvuniversity.edu.in/optometry/ug-programmes",
+        "sha256": "6a3d3e9dd6ed08e708d5dcb6fe8da79d9f3ab4d1098cb5856c30f54cc3fefef0",
+        "literalLabel": "Bachelor of Optometry (B.Optometry)",
+        "reviewedOn": "2026-12-28",
+        "scope": "Exact issuer title spelling only; this does not establish institution-level duration, present offer, canonical relationship or eligibility."
+      },
+      "publicObservation": {
+        "status": 200,
+        "displayedDuration": "4 years"
+      }
+    },
+    {
+      "canonical": {
+        "slug": "bot",
+        "name": "Bachelor of Occupational Therapy (BOT)",
+        "level": "Undergraduate",
+        "categoryName": "Paramedical"
+      },
+      "kind": "duration-minimum",
+      "base": {
+        "serial": 102,
+        "abbreviated": "BOT",
+        "expanded": "Bachelor of Occupational Therapy",
+        "level": "BACHELOR’S",
+        "minimumDurationYears": 4,
+        "physicalPdfPage": 15,
+        "printedGazettePage": 2991
+      },
+      "fourthAmendment": {
+        "serial": 102,
+        "abbreviated": "BOT",
+        "expanded": "Bachelor of Occupational Therapy",
+        "minimumDurationYears": 4.5,
+        "physicalPdfPage": 6,
+        "printedGazettePage": 3
+      },
+      "gazetteSerial": 102,
+      "canonicalProof": [
+        "scripts/import-verified-programmes.mjs",
+        "data/verified/programmes-1.json"
+      ],
+      "publicObservation": {
+        "status": 200,
+        "displayedDuration": "5 years",
+        "note": "No current displayed conflict; advisory remains hidden at or above five-year minimum."
+      }
+    },
+    {
+      "canonical": {
+        "slug": "mpt",
+        "name": "Master of Physiotherapy (MPT)",
+        "level": "Postgraduate",
+        "categoryName": "Paramedical"
+      },
+      "kind": "generic-specialization-rule",
+      "base": {
+        "serial": 105,
+        "abbreviated": "MPT",
+        "expanded": "Master of Physiotherapy",
+        "level": "MASTER’S",
+        "minimumDurationYears": 2,
+        "physicalPdfPage": 15,
+        "printedGazettePage": 2991
+      },
+      "gazetteSerial": 105,
+      "canonicalProof": [
+        "src/db/seeds/data/course.data.ts"
+      ],
+      "publicObservation": {
+        "status": 200,
+        "displayedDuration": "2 years",
+        "note": "Duration is not the advisory trigger; specialized award distinction from AY 2026–27 is."
+      }
+    }
+  ],
+  "withheld": [
+    {
+      "slug": "mot",
+      "reason": "No exact reviewed canonical Course seed/import identity confirmed; public route 404. UGC rule still applies at source-taxonomy level; no generic live Course matching."
+    }
+  ],
+  "policy": {
+    "durationComparison": "Only exact published nondeleted scalar course identity and valid recorded integer months below printed five-year minimum. Equal or greater is not a mismatch; malformed/unknown duration yields no duration-comparison claim. Minimum duration is not a guaranteed individual programme duration.",
+    "specializationRule": "MPT generic-title advisory uses the explicit 2026–27 specialization rule, with earlier admissions exception only as printed. No generic-to-specialty canonical mapping or duration change.",
+    "noLiveWrite": "No canonical change, fees, institution offerings, admission eligibility, approval, current-intake claim or extra data lookups."
+  }
+}

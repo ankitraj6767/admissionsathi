@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Further independently evidenced health, allied health, nursing and academic admission entrance families.",
+  "notes": [
+    "Jointly administered undergraduate/PG, institutional, state and doctoral admission families remain one identity per separately evidenced mechanism; no course, subject, quota, sitting, alias, qualifying-only, recruitment or merit-only inflation.",
+    "Exact published schedule dates remain scheduled or tentative as indicated. Only admission-specific documents and dates retained, no candidate identities, scores, answer content, broad URL exceptions, canonical course links or current admission claims."
+  ],
+  "exams": [
+    {
+      "slug": "aiims-mangalagiri-phd-entrance",
+      "name": "AIIMS Mangalagiri PhD Entrance Examination",
+      "shortName": "AIIMS Mangalagiri PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "All India Institute of Medical Sciences, Mangalagiri",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.aiimsmangalagiri.edu.in/",
+      "identitySource": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/PhD-Prospectus-January-2027-AIIMS-Mangalagiri-1.pdf#page=4",
+      "purpose": "Independent institution-run January 2027 written MCQ doctoral admission examination, followed by interview. National fellowship test exemptions do not represent extra local examinations. Announced dates only; tentative result explicitly marked.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/PhD-Prospectus-January-2027-AIIMS-Mangalagiri-1.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Mangalagiri",
+          "programmes": "PhD",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/PhD-Prospectus-January-2027-AIIMS-Mangalagiri-1.pdf#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Prospectus and application opening",
+          "date": "2026-12-14",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/PhD-Prospectus-January-2027-AIIMS-Mangalagiri-1.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application deadline",
+          "date": "2027-01-15",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/PhD-Prospectus-January-2027-AIIMS-Mangalagiri-1.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled admit card issue",
+          "date": "2027-01-25",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/PhD-Prospectus-January-2027-AIIMS-Mangalagiri-1.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance examination",
+          "date": "2027-01-27",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/PhD-Prospectus-January-2027-AIIMS-Mangalagiri-1.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled board interview",
+          "date": "2027-01-28",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/PhD-Prospectus-January-2027-AIIMS-Mangalagiri-1.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Tentative result declaration",
+          "date": "2027-01-28",
+          "sourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2026/12/PhD-Prospectus-January-2027-AIIMS-Mangalagiri-1.pdf#page=3",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "pgibams-mclinpsy-entrance",
+      "name": "PGIBAMS Master in Clinical Psychology Entrance Examination",
+      "shortName": "PGIBAMS M Clin Psy Entrance",
+      "examYear": 2026,
+      "conductingBody": "Post Graduate Institute of Behavioural and Medical Sciences, Raipur",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.pgibams.ac.in/",
+      "identitySource": "https://pgibams.ac.in/course_offered1.html",
+      "purpose": "Institutional screening test and interview for 2026–28 clinical psychology admission affiliated with Pt. Ravishankar Shukla University. Issuer notice confirms the written exam date and revised deadline. No candidate results or personal records used.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.pgibams.ac.in/index.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Post Graduate Institute of Behavioural and Medical Sciences, Raipur",
+          "programmes": "Master in Clinical Psychology",
+          "sourceUrl": "https://pgibams.ac.in/course_offered1.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opening",
+          "date": "2026-09-19",
+          "sourceUrl": "https://www.pgibams.ac.in/index.html",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Extended online application deadline",
+          "date": "2026-10-19",
+          "sourceUrl": "https://www.pgibams.ac.in/index.html",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Written entrance test held",
+          "date": "2026-10-24",
+          "sourceUrl": "https://www.pgibams.ac.in/index.html",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled interview",
+          "date": "2026-10-25",
+          "sourceUrl": "https://www.pgibams.ac.in/index.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mgmu-rci-clinical-psychology-entrance",
+      "name": "MGM University RCI Clinical Psychology Entrance Examination",
+      "shortName": "MGMU RCI Psychology Entrance",
+      "examYear": 2026,
+      "conductingBody": "MGM University, Chhatrapati Sambhajinagar",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.mgmu.ac.in/",
+      "identitySource": "https://admissions.mgmu.ac.in/psychology/",
+      "purpose": "Specific institutional clinical psychology admission assessment distinct from general MGM University CET: one combined written examination, group discussion and interview process for master and professional diploma, as the issuer explicitly describes. Not RCI registration/qualification examination and not separate papers.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "MGM University, Chhatrapati Sambhajinagar",
+          "programmes": "Master of Clinical Psychology and Professional Diploma in Clinical Psychology",
+          "sourceUrl": "https://admissions.mgmu.ac.in/psychology/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled written examination, group discussion and interview",
+          "date": "2026-10-30",
+          "sourceUrl": "https://admissions.mgmu.ac.in/psychology/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "vmrf-all-india-entrance",
+      "name": "Vinayaka Mission Research Foundation All India Entrance Examination",
+      "shortName": "VMRF All India Entrance",
+      "examYear": 2026,
+      "conductingBody": "Vinayaka Mission's Research Foundation (Deemed to be University), Salem",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.vmrfdu.edu.in/",
+      "identitySource": "https://www.vmrfdu.edu.in/files/admission/instruction2026/M.Sc%20Clinical%20Psychology%20.pdf#page=1",
+      "purpose": "One university-level All India Entrance Examination family, across separately documented admission papers, not individual programme papers. Representative dates refer only to MSc Clinical Psychology 2026–27, Puducherry constituent school; other course dates not inferred. No duplication with separate Vinayaka Mission Law School VLAT.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.vmrfdu.edu.in/rehabilitation.php",
+        "https://www.vmrfdu.edu.in/registration_form2026.php",
+        "https://www.vmrfdu.edu.in/files/admission/instruction2026/M.Sc%20Clinical%20Psychology%20.pdf#page=7"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "School of Rehabilitation and Behavioral Sciences, Puducherry",
+          "programmes": "MSc Clinical Psychology",
+          "sourceUrl": "https://www.vmrfdu.edu.in/files/admission/instruction2026/M.Sc%20Clinical%20Psychology%20.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "MSc Clinical Psychology application deadline",
+          "date": "2026-06-13",
+          "sourceUrl": "https://www.vmrfdu.edu.in/files/admission/instruction2026/M.Sc%20Clinical%20Psychology%20.pdf#page=7",
+          "tentative": false
+        },
+        {
+          "key": "hall-ticket",
+          "event": "MSc Clinical Psychology hall ticket availability",
+          "date": "2026-06-18",
+          "sourceUrl": "https://www.vmrfdu.edu.in/files/admission/instruction2026/M.Sc%20Clinical%20Psychology%20.pdf#page=7",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "MSc Clinical Psychology scheduled entrance examination",
+          "date": "2026-06-21",
+          "sourceUrl": "https://www.vmrfdu.edu.in/files/admission/instruction2026/M.Sc%20Clinical%20Psychology%20.pdf#page=7",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mody-mclinpsy-entrance",
+      "name": "Mody University Master in Clinical Psychology Entrance Examination",
+      "shortName": "Mody M Clin Psy Entrance",
+      "examYear": 2026,
+      "conductingBody": "Mody University of Science and Technology",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.modyuniversity.ac.in/",
+      "identitySource": "https://www.modyuniversity.ac.in/announcement/eligible-candidate-list-for-entrance-examination-of-m-cli-psy-2026/",
+      "purpose": "Distinct online postgraduate clinical psychology admission examination. Only dated public announcement headings establish entrance activity and result; actual examination/interview dates withheld from this catalogue because underlying candidate rosters are not needed. No personal records retained.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.modyuniversity.ac.in/announcement/interview-schedule-for-admission-to-the-m-clin-psy-programme/",
+        "https://www.modyuniversity.ac.in/announcement/result-m-clin-psycho-entrance-test-2026-28/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mody University of Science and Technology",
+          "programmes": "Master in Clinical Psychology",
+          "sourceUrl": "https://www.modyuniversity.ac.in/announcement/eligible-candidate-list-for-entrance-examination-of-m-cli-psy-2026/"
+        }
+      ],
+      "events": [
+        {
+          "key": "eligibility-notice",
+          "event": "Entrance eligibility announcement published",
+          "date": "2026-12-14",
+          "sourceUrl": "https://www.modyuniversity.ac.in/announcement/eligible-candidate-list-for-entrance-examination-of-m-cli-psy-2026/",
+          "tentative": false
+        },
+        {
+          "key": "interview-notice",
+          "event": "Interview schedule announcement published",
+          "date": "2026-12-16",
+          "sourceUrl": "https://www.modyuniversity.ac.in/announcement/interview-schedule-for-admission-to-the-m-clin-psy-programme/",
+          "tentative": false
+        },
+        {
+          "key": "result-notice",
+          "event": "Entrance result announcement published",
+          "date": "2026-12-19",
+          "sourceUrl": "https://www.modyuniversity.ac.in/announcement/result-m-clin-psycho-entrance-test-2026-28/",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

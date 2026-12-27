@@ -8,6 +8,11 @@ import cohort5 from '../../data/verified/exam-identities-cohort-5.json';
 import cohort6 from '../../data/verified/exam-identities-cohort-6.json';
 import cohort7 from '../../data/verified/exam-identities-cohort-7.json';
 import cohort8 from '../../data/verified/exam-identities-cohort-8.json';
+import cohort46 from "../../data/verified/exam-identities-cohort-46.json";
+import cohort45 from "../../data/verified/exam-identities-cohort-45.json";
+import cohort44 from "../../data/verified/exam-identities-cohort-44.json";
+import cohort43 from "../../data/verified/exam-identities-cohort-43.json";
+import cohort42 from "../../data/verified/exam-identities-cohort-42.json";
 import cohort41 from "../../data/verified/exam-identities-cohort-41.json";
 import cohort40 from "../../data/verified/exam-identities-cohort-40.json";
 import cohort39 from "../../data/verified/exam-identities-cohort-39.json";
@@ -112,7 +117,7 @@ export function readOfficialExamManifests(inputs: readonly unknown[]): OfficialE
         });
     });
 }
-const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6,cohort7,cohort8,cohort9,cohort10,cohort11,cohort12,cohort13,cohort14,cohort15,cohort16,cohort17,cohort18,cohort19,cohort20,cohort21,cohort22,cohort23,cohort24,cohort25,cohort26,cohort27,cohort28,cohort29,cohort30,cohort31,cohort32,cohort33,cohort34,cohort35,cohort36,cohort37,cohort38,cohort39,cohort40,cohort41]);
+const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6,cohort7,cohort8,cohort9,cohort10,cohort11,cohort12,cohort13,cohort14,cohort15,cohort16,cohort17,cohort18,cohort19,cohort20,cohort21,cohort22,cohort23,cohort24,cohort25,cohort26,cohort27,cohort28,cohort29,cohort30,cohort31,cohort32,cohort33,cohort34,cohort35,cohort36,cohort37,cohort38,cohort39,cohort40,cohort41,cohort42,cohort43,cohort44,cohort45,cohort46]);
 export function getOfficialExamCatalogueRecords(): readonly OfficialExamRecord[] { return catalogue; }
 /** One reviewed retired duplicate source slug. This is not general alias resolution. */
 export function resolveRetiredOfficialExamSlug(slug:string):string { return slug==='dpu-gbsrc-entrance'?'dpu-aie-test':slug; }

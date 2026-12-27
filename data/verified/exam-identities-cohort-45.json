@@ -1,0 +1,944 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official institutional and association-administered postgraduate, technical, design, arts and doctoral admissions test families.",
+  "notes": [
+    "Unknown exact dates and modes are left absent. Original historical schedule notices do not prove occurrence. Tentative dates remain tentative.",
+    "Separate distinct entrance mechanisms only; papers, campuses, sittings and selection stages do not increase family counts. No canonical course associations or candidate identifiers.",
+    "No new query-string exceptions."
+  ],
+  "exams": [
+    {
+      "slug": "iimk-bms-aptitude-test",
+      "name": "IIM Kozhikode Bachelor of Management Studies Aptitude Test",
+      "shortName": "IIMK BMS Aptitude Test",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Kozhikode",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.iimk.ac.in/",
+      "identitySource": "https://www.iimk.ac.in/academic-programmes/BMS/bms-admission-overview",
+      "purpose": "BMS admission-specific aptitude test, distinct from executive management EMAT; dates are the 2027 published schedule.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iimk.ac.in/academic-programmes/BMS/bms-key-dates"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Kozhikode",
+          "programmes": "Bachelor of Management Studies",
+          "sourceUrl": "https://www.iimk.ac.in/academic-programmes/BMS/bms-admission-overview"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Applications open",
+          "date": "2026-11-25",
+          "sourceUrl": "https://www.iimk.ac.in/academic-programmes/BMS/bms-key-dates",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2027-02-20",
+          "sourceUrl": "https://www.iimk.ac.in/academic-programmes/BMS/bms-key-dates",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Aptitude test",
+          "date": "2027-04-11T14:00:00+05:30",
+          "sourceUrl": "https://www.iimk.ac.in/academic-programmes/BMS/bms-key-dates",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Result announcement",
+          "date": "2027-04-25",
+          "sourceUrl": "https://www.iimk.ac.in/academic-programmes/BMS/bms-key-dates",
+          "tentative": false
+        },
+        {
+          "key": "offer",
+          "event": "Admission offers",
+          "date": "2027-06-25",
+          "sourceUrl": "https://www.iimk.ac.in/academic-programmes/BMS/bms-key-dates",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "nism-aptitude-test",
+      "name": "National Institute of Securities Markets Aptitude Test",
+      "shortName": "NISM Aptitude Test",
+      "examYear": 2027,
+      "conductingBody": "National Institute of Securities Markets",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.nism.ac.in/",
+      "identitySource": "https://www.nism.ac.in/lp/llm-investments-and-securities-law/",
+      "purpose": "Named institute aptitude assessment for LL.M Batch VII; CPDS admissions also use its own named aptitude test. One institutional family, and dates below concern LL.M only, expressly tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.nism.ac.in/long-term-programs/cpds-advance/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Securities Markets",
+          "programmes": "LL.M. (Investments and Securities Law); applicable CPDS route",
+          "sourceUrl": "https://www.nism.ac.in/lp/llm-investments-and-securities-law/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "LL.M tentative application opening",
+          "date": "2026-12-21T17:30:00+05:30",
+          "sourceUrl": "https://www.nism.ac.in/lp/llm-investments-and-securities-law/",
+          "tentative": true
+        },
+        {
+          "key": "application-deadline",
+          "event": "LL.M tentative application deadline",
+          "date": "2027-03-31T23:59:00+05:30",
+          "sourceUrl": "https://www.nism.ac.in/lp/llm-investments-and-securities-law/",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "LL.M tentative aptitude test",
+          "date": "2027-04-18T14:30:00+05:30",
+          "sourceUrl": "https://www.nism.ac.in/lp/llm-investments-and-securities-law/",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "gsfcu-umat",
+      "name": "GSFC University Management Aptitude Test",
+      "shortName": "UMAT-GSFCU",
+      "examYear": 2025,
+      "conductingBody": "GSFC University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.gsfcuniversity.ac.in/",
+      "identitySource": "https://www.gsfcuniversity.ac.in/upload/file/Circular_%20MBA_Key%20Dates_13.06.2025.pdf#page=1",
+      "purpose": "Historical institutional MBA management quota alternative to listed national examinations; the 2025 notice supplies exact dates. No claim about 2027 date or state ACPC admission.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.gsfcuniversity.ac.in/masters-of-business-administration-mba"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "GSFC University",
+          "programmes": "MBA (applicable management quota route)",
+          "sourceUrl": "https://www.gsfcuniversity.ac.in/upload/file/Circular_%20MBA_Key%20Dates_13.06.2025.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Historical application deadline",
+          "date": "2025-06-15T17:00:00+05:30",
+          "sourceUrl": "https://www.gsfcuniversity.ac.in/upload/file/Circular_%20MBA_Key%20Dates_13.06.2025.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Historical UMAT",
+          "date": "2025-06-20",
+          "sourceUrl": "https://www.gsfcuniversity.ac.in/upload/file/Circular_%20MBA_Key%20Dates_13.06.2025.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "merit",
+          "event": "Historical merit list",
+          "date": "2025-06-25",
+          "sourceUrl": "https://www.gsfcuniversity.ac.in/upload/file/Circular_%20MBA_Key%20Dates_13.06.2025.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "edii-eat",
+      "name": "Entrepreneurship Development Institute of India Entrepreneurial Aptitude Test",
+      "shortName": "EDII EAT",
+      "examYear": 2027,
+      "conductingBody": "Entrepreneurship Development Institute of India",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://ediindia.ac.in/",
+      "identitySource": "https://ediindia.ac.in/programmes/post-graduate-diploma-in-management-iev/",
+      "purpose": "2027–29 programme details identify an entrepreneurial aptitude stage in addition to national entrance score requirements. Historical disclosure corroborates the test; no date or admission guarantee inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://ediindia.ac.in/wp-content/uploads/2024/12/Mandatory-Disclosure.pdf#page=10"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Entrepreneurship Development Institute of India",
+          "programmes": "PGDM Innovation, Entrepreneurship and Venture Development",
+          "sourceUrl": "https://ediindia.ac.in/programmes/post-graduate-diploma-in-management-iev/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "firebird-aptitude-test",
+      "name": "Firebird Institute of Research in Management Aptitude Test",
+      "shortName": "Firebird Aptitude Test",
+      "examYear": 2027,
+      "conductingBody": "Firebird Institute of Research in Management",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.firebird.ac.in/",
+      "identitySource": "https://www.firebird.ac.in/pgdm-international-mba-admission-open-2027/",
+      "purpose": "Official 2027–29 programme admission page names institutional aptitude assessment alongside recognised external admission scores. Dates not specified.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Firebird Institute of Research in Management",
+          "programmes": "PGDM International MBA admission selection",
+          "sourceUrl": "https://www.firebird.ac.in/pgdm-international-mba-admission-open-2027/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "navrachana-bba-nuvet",
+      "name": "Navrachana University BBA Entrance Test",
+      "shortName": "BBA NUVET",
+      "examYear": 2027,
+      "conductingBody": "Navrachana University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://nuv.ac.in/",
+      "identitySource": "https://nuv.ac.in/e-brochure/bba-business-analytics/",
+      "purpose": "2027–28 BBA programme brochure names BBA-NUVET; general and analytics programme variants share one family. No exact dates reported.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nuv.ac.in/e-brochure/bba-hons/",
+        "https://nuv.ac.in/apply-now/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Navrachana University",
+          "programmes": "BBA (Hons); BBA Business Analytics",
+          "sourceUrl": "https://nuv.ac.in/e-brochure/bba-business-analytics/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "deccan-college-ma-entrance",
+      "name": "Deccan College M.A. Entrance Examination",
+      "shortName": "Deccan College MA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Deccan College Post-Graduate and Research Institute",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://dcpune.ac.in/",
+      "identitySource": "https://dcpune.ac.in/News.aspx",
+      "purpose": "2026–27 official archive titles establish M.A. entrance schedule and AIHC and Archaeology result publication. Dates below are notices, not exam dates; no candidate list is linked. Separate from PG Diploma Museology route.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Deccan College Post-Graduate and Research Institute",
+          "programmes": "Notified M.A. programmes including AIHC and Archaeology",
+          "sourceUrl": "https://dcpune.ac.in/News.aspx"
+        }
+      ],
+      "events": [
+        {
+          "key": "schedule-notice",
+          "event": "MA entrance schedule notice published",
+          "date": "2026-06-11",
+          "sourceUrl": "https://dcpune.ac.in/News.aspx",
+          "tentative": false
+        },
+        {
+          "key": "result-notice",
+          "event": "AIHC and Archaeology result notice published",
+          "date": "2026-07-02",
+          "sourceUrl": "https://dcpune.ac.in/News.aspx",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "shivaji-university-admission-entrance",
+      "name": "Shivaji University Institutional Admission Entrance Examination",
+      "shortName": "Shivaji University Admission Entrance",
+      "examYear": 2026,
+      "conductingBody": "Shivaji University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.unishivaji.ac.in/",
+      "identitySource": "https://www.unishivaji.ac.in/uploads/admission/2026/May/12-may/Final-Admission-Notification-2026-2027.pdf#page=2",
+      "purpose": "2026–27 Part A admission notification covers specified general UG, PG and integrated entrance programmes; separate from doctoral PET. Subsequent re-entrance stages are not separate families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.unishivaji.ac.in/mscadmission/for-student-information"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Shivaji University",
+          "programmes": "Applicable Part A notified entrance programmes",
+          "sourceUrl": "https://www.unishivaji.ac.in/uploads/admission/2026/May/12-may/Final-Admission-Notification-2026-2027.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original application opening",
+          "date": "2026-03-01",
+          "sourceUrl": "https://www.unishivaji.ac.in/uploads/admission/2026/May/12-may/Final-Admission-Notification-2026-2027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Original application deadline",
+          "date": "2026-04-27",
+          "sourceUrl": "https://www.unishivaji.ac.in/uploads/admission/2026/May/12-may/Final-Admission-Notification-2026-2027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative original entrance window",
+          "date": "2026-05-12",
+          "sourceUrl": "https://www.unishivaji.ac.in/uploads/admission/2026/May/12-may/Final-Admission-Notification-2026-2027.pdf#page=2",
+          "tentative": true,
+          "endDate": "2026-05-15"
+        }
+      ]
+    },
+    {
+      "slug": "du-grs-advanced-diploma-entrance",
+      "name": "University of Delhi Germanic and Romance Studies Advanced Diploma Entrance Test",
+      "shortName": "DU GRS Advanced Diploma Test",
+      "examYear": 2026,
+      "conductingBody": "University of Delhi Department of Germanic and Romance Studies",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://grs.du.ac.in/",
+      "identitySource": "https://www.dr.du.ac.in/sites/default/files/2026-07/information%20bulletin%2026-27%20drc%20Final%29.pdf#page=79",
+      "purpose": "Participating college 2026–27 bulletin specifies university department-administered entrance test for applicants with older or external relevant diplomas. Language variants are not separate families, and this is not CUET.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dr.du.ac.in/node/1538"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Delhi Department of Germanic and Romance Studies",
+          "programmes": "Applicable advanced diploma language programmes",
+          "sourceUrl": "https://www.dr.du.ac.in/sites/default/files/2026-07/information%20bulletin%2026-27%20drc%20Final%29.pdf#page=79"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kmc-language-diploma-entrance",
+      "name": "Kirori Mal College Foreign Language Diploma Entrance Test",
+      "shortName": "KMC Language Diploma Entrance",
+      "examYear": 2026,
+      "conductingBody": "Kirori Mal College, University of Delhi",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://kmc.du.ac.in/",
+      "identitySource": "https://kmc.du.ac.in/media/LinkedContents/60492800178089683366.pdf#page=3",
+      "purpose": "2026–27 college brochure says the entrance for applicants with older certificates is conducted in college, unlike certificate merit admission and central Germanic and Romance Studies Advanced Diploma test. One family across French and German.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kirori Mal College, University of Delhi",
+          "programmes": "Applicable French and German foreign language diploma entry",
+          "sourceUrl": "https://kmc.du.ac.in/media/LinkedContents/60492800178089683366.pdf#page=3"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "gjust-phd-entrance",
+      "name": "Guru Jambheshwar University of Science and Technology Ph.D. Entrance Test",
+      "shortName": "GJUST PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Guru Jambheshwar University of Science and Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://gjust.ac.in/",
+      "identitySource": "https://gjust.ac.in/portal/upload/6159fb7614b24267be303a60d51b9c43.pdf#page=1",
+      "purpose": "Winter 2027 doctoral notice identifies entrance for applicable non-exempt applicants, separate from general university entrance. No count per discipline.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Guru Jambheshwar University of Science and Technology",
+          "programmes": "Notified Ph.D. disciplines",
+          "sourceUrl": "https://gjust.ac.in/portal/upload/6159fb7614b24267be303a60d51b9c43.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opens",
+          "date": "2026-12-23",
+          "sourceUrl": "https://gjust.ac.in/portal/upload/6159fb7614b24267be303a60d51b9c43.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Fee payment deadline",
+          "date": "2027-01-06T17:00:00+05:30",
+          "sourceUrl": "https://gjust.ac.in/portal/upload/6159fb7614b24267be303a60d51b9c43.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2027-01-06",
+          "sourceUrl": "https://gjust.ac.in/portal/upload/6159fb7614b24267be303a60d51b9c43.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test window",
+          "date": "2027-01-16",
+          "sourceUrl": "https://gjust.ac.in/portal/upload/6159fb7614b24267be303a60d51b9c43.pdf#page=1",
+          "tentative": false,
+          "endDate": "2027-01-17"
+        },
+        {
+          "key": "result",
+          "event": "Entrance test result",
+          "date": "2027-01-19",
+          "sourceUrl": "https://gjust.ac.in/portal/upload/6159fb7614b24267be303a60d51b9c43.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gangadhar-meher-phd-entrance",
+      "name": "Gangadhar Meher University Ph.D. Entrance Test",
+      "shortName": "GMU PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Gangadhar Meher University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.gmuniversity.ac.in/",
+      "identitySource": "https://www.gmuniversity.ac.in/images/documents/docs_1777476368.pdf#page=5",
+      "purpose": "2026 doctoral brochure and schedule establish university entrance for applicable candidates. Interview stage timing that differs by paragraph/table is omitted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.gmuniversity.ac.in/images/documents/docs_1777476368.pdf#page=8"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gangadhar Meher University",
+          "programmes": "Notified Ph.D. disciplines",
+          "sourceUrl": "https://www.gmuniversity.ac.in/images/documents/docs_1777476368.pdf#page=5"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-05-15T17:00:00+05:30",
+          "sourceUrl": "https://www.gmuniversity.ac.in/images/documents/docs_1777476368.pdf#page=8",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2026-07-08T10:00:00+05:30",
+          "sourceUrl": "https://www.gmuniversity.ac.in/images/documents/docs_1777476368.pdf#page=8",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bharathidasan-phd-entrance",
+      "name": "Bharathidasan University Ph.D. Qualifying Entrance Examination",
+      "shortName": "BDU PhD Qualifying Entrance",
+      "examYear": 2026,
+      "conductingBody": "Bharathidasan University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bdu.ac.in/",
+      "identitySource": "https://oms.bdu.ac.in/phd-entrance/",
+      "purpose": "Exact 2026 department-wide doctoral entrance portal names qualifying examination. One family across notified disciplines.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bharathidasan University",
+          "programmes": "Applicable Ph.D. programmes",
+          "sourceUrl": "https://oms.bdu.ac.in/phd-entrance/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opening",
+          "date": "2026-07-28",
+          "sourceUrl": "https://oms.bdu.ac.in/phd-entrance/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-08-21",
+          "sourceUrl": "https://oms.bdu.ac.in/phd-entrance/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Qualifying entrance examination",
+          "date": "2026-08-30",
+          "sourceUrl": "https://oms.bdu.ac.in/phd-entrance/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Interview schedule",
+          "date": "2026-10-09",
+          "sourceUrl": "https://oms.bdu.ac.in/phd-entrance/",
+          "tentative": false,
+          "endDate": "2026-10-10"
+        },
+        {
+          "key": "result",
+          "event": "Result publication",
+          "date": "2026-10-23",
+          "sourceUrl": "https://oms.bdu.ac.in/phd-entrance/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "madurai-kamaraj-phd-cet",
+      "name": "Madurai Kamaraj University Ph.D. Common Entrance Test",
+      "shortName": "MKU PhD CET",
+      "examYear": 2026,
+      "conductingBody": "Madurai Kamaraj University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://mkuniversity.ac.in/",
+      "identitySource": "https://mkuniversity.ac.in/research/researchregistration/registration/index.html",
+      "purpose": "Doctoral registration portal identifies 2026 common entrance test; separate from reviewed PG entrance family. Exact regular/late close dates only; no exam date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Madurai Kamaraj University",
+          "programmes": "Applicable Ph.D. programmes",
+          "sourceUrl": "https://mkuniversity.ac.in/research/researchregistration/registration/index.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Regular application deadline",
+          "date": "2026-10-23",
+          "sourceUrl": "https://mkuniversity.ac.in/research/researchregistration/registration/index.html",
+          "tentative": false
+        },
+        {
+          "key": "late-deadline",
+          "event": "Late application deadline",
+          "date": "2026-10-31",
+          "sourceUrl": "https://mkuniversity.ac.in/research/researchregistration/registration/index.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bput-phd-entrance",
+      "name": "Biju Patnaik University of Technology Ph.D. Entrance Examination",
+      "shortName": "BPUT PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Biju Patnaik University of Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bput.ac.in/",
+      "identitySource": "https://www.bput.ac.in/research-development.php",
+      "purpose": "2026–27 issuer research archive names second-phase Ph.D. admission entrance and explicitly dates test in public notice title. No individual candidate list or identifiers retained; phase only, not a separate identity.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Biju Patnaik University of Technology",
+          "programmes": "Applicable Ph.D. programmes",
+          "sourceUrl": "https://www.bput.ac.in/research-development.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "schedule-notice",
+          "event": "Second-phase schedule notice publication",
+          "date": "2026-11-11",
+          "sourceUrl": "https://www.bput.ac.in/research-development.php",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Second-phase entrance date",
+          "date": "2026-11-15",
+          "sourceUrl": "https://www.bput.ac.in/research-development.php",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iiit-nagpur-phd-entrance",
+      "name": "Indian Institute of Information Technology Nagpur Ph.D. Entrance Test",
+      "shortName": "IIIT Nagpur PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Information Technology Nagpur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://iiitnagpur.ac.in/",
+      "identitySource": "https://iiitnagpur.ac.in/admissions/doctoral-programs-phd",
+      "purpose": "2026–27 doctoral admission page identifies institute entrance at campus and subsequent interview; page publication metadata not treated as entrance dates.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Information Technology Nagpur",
+          "programmes": "Applicable Ph.D. programmes",
+          "sourceUrl": "https://iiitnagpur.ac.in/admissions/doctoral-programs-phd"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "vit-law-aiat",
+      "name": "VIT School of Law All India Admission Test",
+      "shortName": "VIT Law AIAT",
+      "examYear": 2026,
+      "conductingBody": "Vellore Institute of Technology",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://vit.ac.in/",
+      "identitySource": "https://vit.ac.in/all-courses/pg/llm-degree-programmes",
+      "purpose": "Historical 2026–27 VIT Chennai LLM admission section specifies two-part institutional written AIAT and interview or listed external scores. Distinct from VITMEE and similarly named other university exams. 2027 admission policy not extrapolated.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Vellore Institute of Technology",
+          "programmes": "LL.M. (applicable 2026–27 route)",
+          "sourceUrl": "https://vit.ac.in/all-courses/pg/llm-degree-programmes"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "lnmiit-mtech-entrance",
+      "name": "LNM Institute of Information Technology M.Tech. Admission Written Test",
+      "shortName": "LNMIIT MTech Entrance",
+      "examYear": 2026,
+      "conductingBody": "The LNM Institute of Information Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://lnmiit.ac.in/",
+      "identitySource": "https://lnmiit.ac.in/admissions/pg-engineering/",
+      "purpose": "Institute publishes Winter Session 2026 ECE-only written examination dates. Earlier rounds and other engineering disciplines are not independent families, and January 2027 reporting is not included in the 2026 edition.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "The LNM Institute of Information Technology",
+          "programmes": "M.Tech. Electronics and Communication Engineering (Winter 2026)",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/pg-engineering/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Winter application opening",
+          "date": "2026-10-21",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/pg-engineering/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Winter application closing",
+          "date": "2026-11-30",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/pg-engineering/",
+          "tentative": false
+        },
+        {
+          "key": "call-letter",
+          "event": "Winter call letter dispatch",
+          "date": "2026-12-02",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/pg-engineering/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Winter written test",
+          "date": "2026-12-10",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/pg-engineering/",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Winter result",
+          "date": "2026-12-14",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/pg-engineering/",
+          "tentative": false
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Winter fee deadline",
+          "date": "2026-12-30",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/pg-engineering/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "lnmiit-phd-entrance",
+      "name": "LNM Institute of Information Technology Ph.D. Admission Examination",
+      "shortName": "LNMIIT PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "The LNM Institute of Information Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://lnmiit.ac.in/",
+      "identitySource": "https://lnmiit.ac.in/admissions/phd/hss/",
+      "purpose": "Department of HSS and other doctoral department pages supply same 2026 institutional doctoral entrance schedule, counted once; January 2027 reporting omitted from structured 2026 edition.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lnmiit.ac.in/admissions/phd/cce/",
+        "https://lnmiit.ac.in/admissions/phd/maths/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "The LNM Institute of Information Technology",
+          "programmes": "Applicable institutional doctoral programmes",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/phd/hss/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opening",
+          "date": "2026-09-28",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/phd/hss/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-11-15",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/phd/hss/",
+          "tentative": false
+        },
+        {
+          "key": "call-letter",
+          "event": "Call letter dispatch",
+          "date": "2026-11-20",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/phd/hss/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination dates",
+          "date": "2026-12-02",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/phd/hss/",
+          "tentative": false,
+          "endDate": "2026-12-03"
+        },
+        {
+          "key": "result",
+          "event": "Result announcement",
+          "date": "2026-12-14",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/phd/hss/",
+          "tentative": false
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Fee payment deadline",
+          "date": "2026-12-30",
+          "sourceUrl": "https://lnmiit.ac.in/admissions/phd/hss/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gulbarga-phd-entrance",
+      "name": "Gulbarga University Ph.D. Entrance Examination",
+      "shortName": "Gulbarga PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Gulbarga University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://gug.ac.in/",
+      "identitySource": "https://minioapi.gug.ac.in/gug/ums_notification/2026-09-30-15-41-18-092_phdrevised2.pdf#page=1",
+      "purpose": "Revised 29 September 2026 doctoral admission notice names one entrance exam across listed subjects. Only revised schedule is represented.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gulbarga University",
+          "programmes": "Notified Ph.D. disciplines",
+          "sourceUrl": "https://minioapi.gug.ac.in/gug/ums_notification/2026-09-30-15-41-18-092_phdrevised2.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application commencement",
+          "date": "2026-07-15",
+          "sourceUrl": "https://minioapi.gug.ac.in/gug/ums_notification/2026-09-30-15-41-18-092_phdrevised2.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Revised online application deadline",
+          "date": "2026-10-30",
+          "sourceUrl": "https://minioapi.gug.ac.in/gug/ums_notification/2026-09-30-15-41-18-092_phdrevised2.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "hard-copy-deadline",
+          "event": "Revised hard-copy deadline",
+          "date": "2026-11-11",
+          "sourceUrl": "https://minioapi.gug.ac.in/gug/ums_notification/2026-09-30-15-41-18-092_phdrevised2.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Revised entrance examination date",
+          "date": "2026-12-28",
+          "sourceUrl": "https://minioapi.gug.ac.in/gug/ums_notification/2026-09-30-15-41-18-092_phdrevised2.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iiitdm-kurnool-phd-entrance",
+      "name": "IIIT Design and Manufacturing Kurnool Ph.D. Entrance Examination",
+      "shortName": "IIITDM Kurnool PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Information Technology Design and Manufacturing Kurnool",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://iiitk.ac.in/",
+      "identitySource": "https://files.iiitk.ac.in/uploads/academics/2026/REVISED1_Phd_Dec2026_DS.pdf#page=3",
+      "purpose": "January 2027 session science department brochure states institutional written exam subject to specified external qualification exemptions. One institutional family, no separate science papers. Published 2026 dates apply to science department only; test dates tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://files.iiitk.ac.in/uploads/academics/2026/REVISED1_Phd_Dec2026_DS.pdf#page=5"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Information Technology Design and Manufacturing Kurnool",
+          "programmes": "Ph.D. (applicable institutional route, Sciences dates shown)",
+          "sourceUrl": "https://files.iiitk.ac.in/uploads/academics/2026/REVISED1_Phd_Dec2026_DS.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Sciences application opening",
+          "date": "2026-09-25",
+          "sourceUrl": "https://files.iiitk.ac.in/uploads/academics/2026/REVISED1_Phd_Dec2026_DS.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Sciences application closing",
+          "date": "2026-10-18",
+          "sourceUrl": "https://files.iiitk.ac.in/uploads/academics/2026/REVISED1_Phd_Dec2026_DS.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "shortlist",
+          "event": "Sciences shortlist notification",
+          "date": "2026-10-28",
+          "sourceUrl": "https://files.iiitk.ac.in/uploads/academics/2026/REVISED1_Phd_Dec2026_DS.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Sciences tentative written test/interview window",
+          "date": "2026-11-12",
+          "sourceUrl": "https://files.iiitk.ac.in/uploads/academics/2026/REVISED1_Phd_Dec2026_DS.pdf#page=5",
+          "tentative": true,
+          "endDate": "2026-11-13"
+        },
+        {
+          "key": "result",
+          "event": "Sciences final results",
+          "date": "2026-11-29",
+          "sourceUrl": "https://files.iiitk.ac.in/uploads/academics/2026/REVISED1_Phd_Dec2026_DS.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Sciences acceptance and fee deadline",
+          "date": "2026-12-05",
+          "sourceUrl": "https://files.iiitk.ac.in/uploads/academics/2026/REVISED1_Phd_Dec2026_DS.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "reporting",
+          "event": "Sciences reporting",
+          "date": "2026-12-14",
+          "sourceUrl": "https://files.iiitk.ac.in/uploads/academics/2026/REVISED1_Phd_Dec2026_DS.pdf#page=5",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

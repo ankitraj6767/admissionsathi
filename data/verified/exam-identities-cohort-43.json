@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official institutional and association-administered postgraduate, technical, design, arts and doctoral admissions test families.",
+  "notes": [
+    "Unknown exact dates and modes are left absent. Original historical schedule notices do not prove occurrence. Tentative dates remain tentative.",
+    "Separate distinct entrance mechanisms only; papers, campuses, sittings and selection stages do not increase family counts. No canonical course associations or candidate identifiers.",
+    "No new query-string exceptions."
+  ],
+  "exams": [
+    {
+      "slug": "gri-pg-diploma-entrance",
+      "name": "Gandhigram Rural Institute Postgraduate Diploma Entrance Test",
+      "shortName": "GRI PG Diploma Entrance",
+      "examYear": 2026,
+      "conductingBody": "Gandhigram Rural Institute",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ruraluniv.ac.in/",
+      "identitySource": "https://www.ruraluniv.ac.in/files/includes/academics/calendar/Calendar2026_2027.pdf#page=27",
+      "purpose": "2026–27 academic calendar states institutional entrance for postgraduate diplomas, unlike CUET or merit-based other levels. Scope is general PG diploma as notified; not a separate sanitary inspector/health route. Exact test dates are individually notified, not inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://ruraluniv.ac.in/includes/griims1/app/instruction"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gandhigram Rural Institute",
+          "programmes": "Applicable institute-administered PG diploma programmes",
+          "sourceUrl": "https://www.ruraluniv.ac.in/files/includes/academics/calendar/Calendar2026_2027.pdf#page=27"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bptpia-cet",
+      "name": "Bihar Private Technical and Professional Institutions Association Common Entrance Test",
+      "shortName": "BPTPIA CET / BPCCE",
+      "examYear": 2026,
+      "conductingBody": "Bihar Private Technical & Professional Institutions Association",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.bihartechassociation.com/",
+      "identitySource": "https://bihartechassociation.com/about/bptpia",
+      "purpose": "Association identifies its own combined admissions test for private technical institutes. Official participating institution RITM describes 2026 BPCCE with same organizer and purpose; alias only, no separate first-year or lateral-entry identities. Published participating-institution dates are scoped to that advertised sitting.",
+      "aliases": [
+        "BPCCE",
+        "Bihar Private Combined Competitive Exam"
+      ],
+      "additionalSources": [
+        "https://www.ritm.ac.in/news/bihar-private-combined-competitive-exam-bpcce-2026"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bihar Private Technical & Professional Institutions Association",
+          "programmes": "B.Tech and engineering diploma programmes in participating private institutions",
+          "sourceUrl": "https://bihartechassociation.com/about/bptpia"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "RITM advertised 2026 sitting application deadline",
+          "date": "2026-08-01",
+          "sourceUrl": "https://www.ritm.ac.in/news/bihar-private-combined-competitive-exam-bpcce-2026",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "RITM advertised 2026 sitting date",
+          "date": "2026-08-03",
+          "sourceUrl": "https://www.ritm.ac.in/news/bihar-private-combined-competitive-exam-bpcce-2026",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "igrms-igntu-museology-entrance",
+      "name": "IGRMS and IGNTU Postgraduate Diploma in Museology Entrance Examination",
+      "shortName": "IGRMS–IGNTU Museology Entrance",
+      "examYear": 2026,
+      "conductingBody": "Indira Gandhi Rashtriya Manav Sangrahalaya, Bhopal with Indira Gandhi National Tribal University",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://igrms.org.in/",
+      "identitySource": "https://igrms.org.in/documents/pgdm/PGDM_entranceForm_2026_27.pdf#page=1",
+      "purpose": "Joint blank 2026–27 entrance form specifies application deadline and online test date; museum issuer home page confirms entrance result. No candidate-level result URL or identifiers retained. Distinct from Deccan College Museology.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indira Gandhi Rashtriya Manav Sangrahalaya, Bhopal with Indira Gandhi National Tribal University",
+          "programmes": "PG Diploma in Museology",
+          "sourceUrl": "https://igrms.org.in/documents/pgdm/PGDM_entranceForm_2026_27.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Original application deadline",
+          "date": "2026-07-14",
+          "sourceUrl": "https://igrms.org.in/documents/pgdm/PGDM_entranceForm_2026_27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Original scheduled online entrance",
+          "date": "2026-07-25",
+          "sourceUrl": "https://igrms.org.in/documents/pgdm/PGDM_entranceForm_2026_27.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "avinashilingam-mba-entrance",
+      "name": "Avinashilingam Institute MBA Institutional Entrance Examination",
+      "shortName": "Avinashilingam MBA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Avinashilingam Institute for Home Science and Higher Education for Women",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.avinuty.ac.in/",
+      "identitySource": "https://www.avinuty.ac.in/admission/mba-admission",
+      "purpose": "Institute entrance expressly applies to self-supported IT and Systems Management and HRM MBA routes in 2026–27; aided MBA requires listed external scores. One internal test family, no date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://avinuty.ac.in/sites/avinuty.ac.in/files/2026-04/PG%20Progra%20Offer%202026-27.pdf#page=10"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Avinashilingam Institute for Home Science and Higher Education for Women",
+          "programmes": "MBA (Information Technology and Systems Management); MBA (Human Resource Management)",
+          "sourceUrl": "https://www.avinuty.ac.in/admission/mba-admission"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "satyam-fashion-cet",
+      "name": "Satyam Fashion Institute Common Entrance Test",
+      "shortName": "SFI CET",
+      "examYear": 2026,
+      "conductingBody": "Satyam Fashion Institute, Noida",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.satyamfashion.ac.in/",
+      "identitySource": "https://www.satyamfashion.ac.in/Prospectus.pdf#page=44",
+      "purpose": "2026 prospectus describes institute merit-seat CET followed by interview. General March/April description gives no exact day and is not converted to a date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://satyamfashion.ac.in/blog/fashion-design-entrance-exam-guide/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Satyam Fashion Institute, Noida",
+          "programmes": "Applicable design admissions",
+          "sourceUrl": "https://www.satyamfashion.ac.in/Prospectus.pdf#page=44"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "mitadt-sft-creative-aptitude-test",
+      "name": "MIT Art Design and Technology University Film and Theatre Admission Aptitude Test",
+      "shortName": "MIT ADT SFT Aptitude Test",
+      "examYear": 2026,
+      "conductingBody": "MIT Art, Design and Technology University, Pune",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://mituniversity.ac.in/",
+      "identitySource": "https://sft.mituniversity.ac.in/admission",
+      "purpose": "School of Film and Television names its Filmmaking Creative Aptitude Test and the university publishes 2026–27 programme details covering film and drama assessments. Conservatively one school-level family; stages and specialisations not independent exam identities. No exact dates inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://mituniversity.ac.in/academics/faculty/faculty-of-art-fine-art-and-performing-art/mit-school-of-film-and-theatre/programs-offered/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "MIT Art, Design and Technology University, Pune",
+          "programmes": "Applicable filmmaking and dramatics routes",
+          "sourceUrl": "https://sft.mituniversity.ac.in/admission"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "indus-idat",
+      "name": "Indus University Design Aptitude Test",
+      "shortName": "Indus IDAT",
+      "examYear": 2026,
+      "conductingBody": "Indus University",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://indusuni.ac.in/",
+      "identitySource": "https://ids.indusuni.ac.in/",
+      "purpose": "Design School names Indus Design Aptitude Test (IDAT); 2026 admission guide calls it Indus-DAT. One design selection family distinct from reviewed Indus-MAT and doctoral IURAT; portfolio and interview not separate.",
+      "aliases": [
+        "Indus-DAT"
+      ],
+      "additionalSources": [
+        "https://indusuni.ac.in/indus-university-admission-2026-gujcet-indus-mat-indus-dat.php",
+        "https://indusuni.ac.in/ids/facilities-and-eligibility-criteria.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indus University",
+          "programmes": "B.Des programmes",
+          "sourceUrl": "https://ids.indusuni.ac.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "vnsgu-statistics-entrance",
+      "name": "Veer Narmad South Gujarat University M.Sc. Statistics Entrance Examination",
+      "shortName": "VNSGU Statistics Entrance",
+      "examYear": 2026,
+      "conductingBody": "Veer Narmad South Gujarat University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.vnsgu.ac.in/",
+      "identitySource": "https://www.vnsgu.ac.in/uploads/assetlinks/a8a13a28-639a-49ef-a8ab-baaf3722fa6d.pdf#page=1",
+      "purpose": "Issuer second sitting notice for conditional alternate-entry MSc Statistics admission, after merit route fills eligible degree-subject applicants. One family, no independent count for sittings or second unnamed programme.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Veer Narmad South Gujarat University",
+          "programmes": "M.Sc. Statistics (notified entrance route)",
+          "sourceUrl": "https://www.vnsgu.ac.in/uploads/assetlinks/a8a13a28-639a-49ef-a8ab-baaf3722fa6d.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "registration-deadline",
+          "event": "Second sitting registration before 10 PM",
+          "date": "2026-06-25T22:00:00+05:30",
+          "sourceUrl": "https://www.vnsgu.ac.in/uploads/assetlinks/a8a13a28-639a-49ef-a8ab-baaf3722fa6d.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Second sitting entrance examination",
+          "date": "2026-06-27T11:30:00+05:30",
+          "sourceUrl": "https://www.vnsgu.ac.in/uploads/assetlinks/a8a13a28-639a-49ef-a8ab-baaf3722fa6d.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bborooah-bbcret",
+      "name": "B. Borooah College Research Eligibility Test",
+      "shortName": "BBCRET",
+      "examYear": 2027,
+      "conductingBody": "B. Borooah College (Autonomous), Guwahati",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://bborooahcollege.ac.in/",
+      "identitySource": "https://bborooahcollege.ac.in/upload/notice/1798044912.pdf#page=1",
+      "purpose": "College 2026–27 December intake specifically names BBCRET and January 2027 test date; NET exemptions apply. Single college doctoral family across listed subjects, not Gauhati University GURET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "B. Borooah College (Autonomous), Guwahati",
+          "programmes": "Doctoral programmes in notified subjects",
+          "sourceUrl": "https://bborooahcollege.ac.in/upload/notice/1798044912.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opening",
+          "date": "2026-12-20",
+          "sourceUrl": "https://bborooahcollege.ac.in/upload/notice/1798044912.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2027-01-10",
+          "sourceUrl": "https://bborooahcollege.ac.in/upload/notice/1798044912.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled BBCRET",
+          "date": "2027-01-22",
+          "sourceUrl": "https://bborooahcollege.ac.in/upload/notice/1798044912.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gipe-executive-phd-entrance",
+      "name": "Gokhale Institute of Politics and Economics Executive Ph.D. Admission Test",
+      "shortName": "GIPE Executive PhD Test",
+      "examYear": 2026,
+      "conductingBody": "Gokhale Institute of Politics and Economics",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.gipe.ac.in/",
+      "identitySource": "https://www.gipe.ac.in/admissions",
+      "purpose": "Official 2026–27 admission page explicitly identifies an institutional examination for Executive Ph.D. working professionals, unlike regular PhD JRF/NET routes. Dates solely those printed in issuer timeline.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gokhale Institute of Politics and Economics",
+          "programmes": "Executive Ph.D. Programme for Working Professionals (Part Time)",
+          "sourceUrl": "https://www.gipe.ac.in/admissions"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opening",
+          "date": "2026-09-17",
+          "sourceUrl": "https://www.gipe.ac.in/admissions",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2026-10-20",
+          "sourceUrl": "https://www.gipe.ac.in/admissions",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Executive PhD admission test",
+          "date": "2026-11-01",
+          "sourceUrl": "https://www.gipe.ac.in/admissions",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled interviews for all candidates",
+          "date": "2026-11-01",
+          "sourceUrl": "https://www.gipe.ac.in/admissions",
+          "tentative": false,
+          "endDate": "2026-11-02"
+        },
+        {
+          "key": "classes",
+          "event": "Scheduled coursework commencement",
+          "date": "2026-11-26",
+          "sourceUrl": "https://www.gipe.ac.in/admissions",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iiser-kolkata-msc-mathematics-entrance",
+      "name": "IISER Kolkata M.Sc. Mathematics Entrance Test",
+      "shortName": "IISER Kolkata MSc Math Entrance",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Science Education and Research Kolkata",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.iiserkol.ac.in/",
+      "identitySource": "https://apply.iiserkol.ac.in/mp/dms_application.html",
+      "purpose": "Autumn 2026 Institute channel includes a three-hour subjective MSc Mathematics test; not national JAM/CCMN route or undergraduate IAT. Exact calendar published; first-week July pre-registration not converted to a day.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Science Education and Research Kolkata",
+          "programmes": "M.Sc. Mathematics (Institute channel)",
+          "sourceUrl": "https://apply.iiserkol.ac.in/mp/dms_application.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application portal opening",
+          "date": "2026-03-15",
+          "sourceUrl": "https://apply.iiserkol.ac.in/mp/dms_application.html",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application portal closing",
+          "date": "2026-05-22",
+          "sourceUrl": "https://apply.iiserkol.ac.in/mp/dms_application.html",
+          "tentative": false
+        },
+        {
+          "key": "shortlist",
+          "event": "Scheduled entrance shortlist",
+          "date": "2026-05-29",
+          "sourceUrl": "https://apply.iiserkol.ac.in/mp/dms_application.html",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled MSc Mathematics entrance",
+          "date": "2026-06-12",
+          "sourceUrl": "https://apply.iiserkol.ac.in/mp/dms_application.html",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled entrance result",
+          "date": "2026-06-30",
+          "sourceUrl": "https://apply.iiserkol.ac.in/mp/dms_application.html",
+          "tentative": false
+        },
+        {
+          "key": "registration",
+          "event": "Scheduled registration",
+          "date": "2026-07-29",
+          "sourceUrl": "https://apply.iiserkol.ac.in/mp/dms_application.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "bongaigaon-phd-entrance",
+      "name": "Bongaigaon University Ph.D. Entrance Test",
+      "shortName": "Bongaigaon PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Bongaigaon University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bongaigaonuniversity.ac.in/",
+      "identitySource": "https://www.bongaigaonuniversity.ac.in/upload/notice/1790400777.pdf#page=1",
+      "purpose": "25 September signed doctoral notice details separate written entrance and interview from existing PG admission test. Original calendar subsequently revised in issuer archive; retain original application/exam schedule labels but omit superseded result/admission dates.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.bongaigaonuniversity.ac.in/upload/notice/1790400777.pdf#page=2",
+        "https://www.bongaigaonuniversity.ac.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bongaigaon University",
+          "programmes": "Doctoral programmes in six notified departments/faculties",
+          "sourceUrl": "https://www.bongaigaonuniversity.ac.in/upload/notice/1790400777.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original application opening",
+          "date": "2026-09-26",
+          "sourceUrl": "https://www.bongaigaonuniversity.ac.in/upload/notice/1790400777.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Original application deadline",
+          "date": "2026-10-10",
+          "sourceUrl": "https://www.bongaigaonuniversity.ac.in/upload/notice/1790400777.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Original written entrance and interview schedule",
+          "date": "2026-11-02",
+          "sourceUrl": "https://www.bongaigaonuniversity.ac.in/upload/notice/1790400777.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "astu-ret",
+      "name": "Assam Science and Technology University Research Entrance Test",
+      "shortName": "ASTU RET",
+      "examYear": 2025,
+      "conductingBody": "Assam Science and Technology University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://astu.ac.in/",
+      "identitySource": "https://astu.ac.in/wp-content/uploads/PhD-Admission-ASTU-RET-2025-26-11-12-2025-Final.pdf",
+      "purpose": "Original signed notice expressly names ASTU-RET 2025. Proposed January 2026 date was postponed and application deadline subsequently extended; preserve historical edition and original source, do not infer final dates or count phases as families. Distinct from state CEE/JLEE/JMEE and in-campus UG.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Assam Science and Technology University",
+          "programmes": "Doctoral programmes across notified research centres",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/PhD-Admission-ASTU-RET-2025-26-11-12-2025-Final.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original application opening",
+          "date": "2025-12-12",
+          "sourceUrl": "https://astu.ac.in/wp-content/uploads/PhD-Admission-ASTU-RET-2025-26-11-12-2025-Final.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dtu-mtech-nongate-cbt",
+      "name": "Delhi Technological University M.Tech. and M.Tech. by Research Non-GATE Admission Test",
+      "shortName": "DTU M.Tech Non-GATE CBT",
+      "examYear": 2026,
+      "conductingBody": "Delhi Technological University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://dtu.ac.in/",
+      "identitySource": "https://dtu.ac.in/Web/upload/admissions/2026/MTech_by_Research_Admision_Brochure__2026-27__%20Final_signed.pdf#page=27",
+      "purpose": "Official M.Tech by Research brochure specifies CBT for non-GATE route. University archive confirms common M.Tech and M.Tech by Research CBT held July 11, 2026; count once. Other dates in research brochure are explicitly revised tentative and not extrapolated to conventional M.Tech.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dtu.ac.in/Web/upload/admissions/2026/MTech_by_Research_Admision_Brochure__2026-27__%20Final_signed.pdf#page=2",
+        "https://dtu.ac.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Delhi Technological University",
+          "programmes": "M.Tech and M.Tech by Research (eligible Non-GATE/part-time routes)",
+          "sourceUrl": "https://dtu.ac.in/Web/upload/admissions/2026/MTech_by_Research_Admision_Brochure__2026-27__%20Final_signed.pdf#page=27"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Research-route tentative registration opening",
+          "date": "2026-05-26",
+          "sourceUrl": "https://dtu.ac.in/Web/upload/admissions/2026/MTech_by_Research_Admision_Brochure__2026-27__%20Final_signed.pdf#page=2",
+          "tentative": true
+        },
+        {
+          "key": "application-deadline",
+          "event": "Research-route tentative registration deadline",
+          "date": "2026-06-23",
+          "sourceUrl": "https://dtu.ac.in/Web/upload/admissions/2026/MTech_by_Research_Admision_Brochure__2026-27__%20Final_signed.pdf#page=2",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "CBT held on published date",
+          "date": "2026-07-11",
+          "sourceUrl": "https://dtu.ac.in/",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

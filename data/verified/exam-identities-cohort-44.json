@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Further independently evidenced health, allied health, nursing and academic admission entrance families.",
+  "notes": [
+    "Jointly administered undergraduate/PG, institutional, state and doctoral admission families remain one identity per separately evidenced mechanism; no course, subject, quota, sitting, alias, qualifying-only, recruitment or merit-only inflation.",
+    "Exact published schedule dates remain scheduled or tentative as indicated. Only admission-specific documents and dates retained, no candidate identities, scores, answer content, broad URL exceptions, canonical course links or current admission claims."
+  ],
+  "exams": [
+    {
+      "slug": "aiims-bilaspur-phd-entrance",
+      "name": "AIIMS Bilaspur PhD Entrance Examination",
+      "shortName": "AIIMS Bilaspur PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Bilaspur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.aiimsbilaspur.edu.in/",
+      "identitySource": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-08/Prospectus%20for%20Publication%20on%20Website.pdf#page=2",
+      "purpose": "Independent institutional written examination for July 2026 PhD admission, second application cycle. Hardcopy deadline internally conflicts with August online application opening and is omitted. Historical scheduled dates, not current vacancies.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.aiimsbilaspur.edu.in/index.php/academics/notices"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Bilaspur",
+          "programmes": "PhD",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-08/Prospectus%20for%20Publication%20on%20Website.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Revised online application opening",
+          "date": "2026-08-07",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-08/Prospectus%20for%20Publication%20on%20Website.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2026-08-17",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-08/Prospectus%20for%20Publication%20on%20Website.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "correction",
+          "event": "Last date to regularize rejected applications",
+          "date": "2026-08-20",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-08/Prospectus%20for%20Publication%20on%20Website.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled admit card release",
+          "date": "2026-08-22",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-08/Prospectus%20for%20Publication%20on%20Website.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written test",
+          "date": "2026-08-25",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-08/Prospectus%20for%20Publication%20on%20Website.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-bilaspur-pdf-entrance",
+      "name": "AIIMS Bilaspur Postdoctoral Fellowship Entrance Examination",
+      "shortName": "AIIMS Bilaspur PDF Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Bilaspur",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.aiimsbilaspur.edu.in/",
+      "identitySource": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/Fellowship.pdf#page=2",
+      "purpose": "Distinct institute-run July 2026 postdoctoral fellowship written admission examination and departmental assessment, one shared selection mechanism rather than specialty papers. Exam schedule explicitly tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.aiimsbilaspur.edu.in/index.php/academics/notices"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Bilaspur",
+          "programmes": "Postdoctoral fellowship",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/Fellowship.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2026-07-13",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/Fellowship.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "hardcopy-deadline",
+          "event": "Hardcopy application receipt deadline",
+          "date": "2026-07-18",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/Fellowship.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled admit card release",
+          "date": "2026-07-24",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/Fellowship.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative written test and departmental assessment",
+          "date": "2026-07-28",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/Fellowship.pdf#page=2",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "aiims-bilaspur-postbasic-nursing-diploma-entrance",
+      "name": "AIIMS Bilaspur Post Basic Nursing Diploma Entrance Examination",
+      "shortName": "AIIMS Bilaspur Nursing Diploma Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Bilaspur",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.aiimsbilaspur.edu.in/",
+      "identitySource": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/prospectus_merged_0.pdf#page=2",
+      "purpose": "Separate institutional written admission test for the listed post basic nursing diploma courses. One family across specialties. Undated result/counselling dates not inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Bilaspur",
+          "programmes": "Post Basic Nursing Diploma",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/prospectus_merged_0.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opening",
+          "date": "2026-06-13",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/prospectus_merged_0.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online application deadline",
+          "date": "2026-07-12",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/prospectus_merged_0.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "hall-ticket",
+          "event": "Scheduled hall ticket release",
+          "date": "2026-07-15",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/prospectus_merged_0.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written admission examination",
+          "date": "2026-07-21",
+          "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-07/prospectus_merged_0.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-gorakhpur-phd-entrance",
+      "name": "AIIMS Gorakhpur PhD Entrance Examination",
+      "shortName": "AIIMS Gorakhpur PhD Entrance",
+      "examYear": 2023,
+      "conductingBody": "All India Institute of Medical Sciences, Gorakhpur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://aiimsgorakhpur.edu.in/",
+      "identitySource": "https://aiimsgorakhpur.edu.in/wp-content/uploads/2023/04/PROSPECTUS-PhD-2023.pdf#page=7",
+      "purpose": "Independent 2023 institutional PhD written entrance mechanism. Historical edition only, no assumption that later rules or exemption policy remain unchanged.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsgorakhpur.edu.in/wp-content/uploads/2023/04/PROSPECTUS-PhD-2023.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Gorakhpur",
+          "programmes": "PhD",
+          "sourceUrl": "https://aiimsgorakhpur.edu.in/wp-content/uploads/2023/04/PROSPECTUS-PhD-2023.pdf#page=7"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2023-04-16",
+          "sourceUrl": "https://aiimsgorakhpur.edu.in/wp-content/uploads/2023/04/PROSPECTUS-PhD-2023.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2023-05-01",
+          "sourceUrl": "https://aiimsgorakhpur.edu.in/wp-content/uploads/2023/04/PROSPECTUS-PhD-2023.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Listed admit card date",
+          "date": "2023-05-15",
+          "sourceUrl": "https://aiimsgorakhpur.edu.in/wp-content/uploads/2023/04/PROSPECTUS-PhD-2023.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Proposed entrance examination",
+          "date": "2023-06-01",
+          "sourceUrl": "https://aiimsgorakhpur.edu.in/wp-content/uploads/2023/04/PROSPECTUS-PhD-2023.pdf#page=2",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "kapmi-mclinpsy-entrance",
+      "name": "KAPMI Master in Clinical Psychology Entrance Examination",
+      "shortName": "KAPMI M Clin Psy Entrance",
+      "examYear": 2026,
+      "conductingBody": "Kateel Ashok Pai Memorial Institute of Allied Health Sciences",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://ahs.kapmi.edu.in/",
+      "identitySource": "https://ahs.kapmi.edu.in/M.Clin.Psy",
+      "purpose": "Institution-specific in-person written entrance examination and interview for the 2026–27 clinical psychology admission cycle. No inferred current seat or eligibility information.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kateel Ashok Pai Memorial Institute of Allied Health Sciences",
+          "programmes": "Master in Clinical Psychology",
+          "sourceUrl": "https://ahs.kapmi.edu.in/M.Clin.Psy"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-11-07",
+          "sourceUrl": "https://ahs.kapmi.edu.in/M.Clin.Psy",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-11-15",
+          "sourceUrl": "https://ahs.kapmi.edu.in/M.Clin.Psy",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written test and personal interview",
+          "date": "2026-11-18",
+          "sourceUrl": "https://ahs.kapmi.edu.in/M.Clin.Psy",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled results",
+          "date": "2026-11-20",
+          "sourceUrl": "https://ahs.kapmi.edu.in/M.Clin.Psy",
+          "tentative": false
+        },
+        {
+          "key": "admission",
+          "event": "Scheduled admission date",
+          "date": "2026-11-23",
+          "sourceUrl": "https://ahs.kapmi.edu.in/M.Clin.Psy",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "alay-fatima-hai-nursing-college-entrance",
+      "name": "Alay Fatima Hai College of Nursing College-Level Entrance Examination",
+      "shortName": "AFHCN College Entrance",
+      "examYear": 2026,
+      "conductingBody": "Alay Fatima Hai College of Nursing, Patna",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.afhcn.in/",
+      "identitySource": "https://afhcn.in/images/Pamphlet_2026-2027.pdf#page=2",
+      "purpose": "The prospectus separately requires a college-level admission examination and BUHSJET eligibility; the local examination is not a replacement for the university test. Revised signed July notice supersedes original tentative schedule. No candidate lists or later sitting counted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.afhcn.in/images/Important%20Notice_Admission_2026-2027.jpeg"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Alay Fatima Hai College of Nursing, Patna",
+          "programmes": "Nursing admissions",
+          "sourceUrl": "https://afhcn.in/images/Pamphlet_2026-2027.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Revised application deadline",
+          "date": "2026-07-31",
+          "sourceUrl": "https://www.afhcn.in/images/Important%20Notice_Admission_2026-2027.jpeg",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled college-level entrance test",
+          "date": "2026-08-02",
+          "sourceUrl": "https://www.afhcn.in/images/Important%20Notice_Admission_2026-2027.jpeg",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled result",
+          "date": "2026-08-06",
+          "sourceUrl": "https://www.afhcn.in/images/Important%20Notice_Admission_2026-2027.jpeg",
+          "tentative": false
+        },
+        {
+          "key": "counselling",
+          "event": "Scheduled counselling window",
+          "date": "2026-08-10",
+          "sourceUrl": "https://www.afhcn.in/images/Important%20Notice_Admission_2026-2027.jpeg",
+          "tentative": false,
+          "endDate": "2026-08-12"
+        },
+        {
+          "key": "classes",
+          "event": "Scheduled class commencement",
+          "date": "2026-08-17",
+          "sourceUrl": "https://www.afhcn.in/images/Important%20Notice_Admission_2026-2027.jpeg",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "himalaya-university-patna-entrance",
+      "name": "Himalaya University Patna Entrance Examination",
+      "shortName": "Himalaya University Patna Entrance",
+      "examYear": 2026,
+      "conductingBody": "Himalaya University, Paliganj, Patna",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://himalayauniversity.org/",
+      "identitySource": "https://himalayauniversity.org/pdf/Notification_for_Entrance_Examination_Final.pdf#page=1",
+      "purpose": "One university-run entrance examination across listed UG, PG and diploma admissions, including health programmes. Distinct Paliganj Patna issuer, not similarly named Himalayan University. No programme-paper duplication.",
+      "aliases": [],
+      "additionalSources": [
+        "https://himalayauniversity.org/pdf/Notification_for_Entrance_Examination_Final.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Himalaya University, Paliganj, Patna",
+          "programmes": "Listed UG, PG and diploma programmes including nursing and hospital administration",
+          "sourceUrl": "https://himalayauniversity.org/pdf/Notification_for_Entrance_Examination_Final.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-09-16",
+          "sourceUrl": "https://himalayauniversity.org/pdf/Notification_for_Entrance_Examination_Final.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-09-24",
+          "sourceUrl": "https://himalayauniversity.org/pdf/Notification_for_Entrance_Examination_Final.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-09-27",
+          "sourceUrl": "https://himalayauniversity.org/pdf/Notification_for_Entrance_Examination_Final.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admission",
+          "event": "Scheduled admission commencement",
+          "date": "2026-10-01",
+          "sourceUrl": "https://himalayauniversity.org/pdf/Notification_for_Entrance_Examination_Final.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "st-johns-mclinpsy-entrance",
+      "name": "St John's Master in Clinical Psychology Entrance Examination",
+      "shortName": "St John's M Clin Psy Entrance",
+      "examYear": 2026,
+      "conductingBody": "St John's College of Allied Health Sciences",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.stjohns.in/healthscience",
+      "identitySource": "https://www.stjohns.in/healthscience/uploads/courses-admission/courses/Admission-Bulletin-for-M-Clin-Psychology-2026.pdf#page=7",
+      "purpose": "Separate modified November bulletin specifies written entrance and interview for the clinical psychology programme, not the earlier BSc/MSc allied health entrance tests. Extended deadline supersedes earlier announcement; schedule dates only.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.stjohns.in/announcements/applications-open-for-master-of-clinical-psychology-20262027",
+        "https://www.stjohns.in/healthscience/uploads/courses-admission/courses/Admission-Bulletin-for-M-Clin-Psychology-2026.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St John's College of Allied Health Sciences",
+          "programmes": "Master in Clinical Psychology",
+          "sourceUrl": "https://www.stjohns.in/healthscience/uploads/courses-admission/courses/Admission-Bulletin-for-M-Clin-Psychology-2026.pdf#page=7"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-11-05",
+          "sourceUrl": "https://www.stjohns.in/healthscience/uploads/courses-admission/courses/Admission-Bulletin-for-M-Clin-Psychology-2026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-11-19",
+          "sourceUrl": "https://www.stjohns.in/healthscience/uploads/courses-admission/courses/Admission-Bulletin-for-M-Clin-Psychology-2026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance and interview",
+          "date": "2026-11-25",
+          "sourceUrl": "https://www.stjohns.in/healthscience/uploads/courses-admission/courses/Admission-Bulletin-for-M-Clin-Psychology-2026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled result",
+          "date": "2026-11-25",
+          "sourceUrl": "https://www.stjohns.in/healthscience/uploads/courses-admission/courses/Admission-Bulletin-for-M-Clin-Psychology-2026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admission",
+          "event": "Scheduled admission",
+          "date": "2026-11-26",
+          "sourceUrl": "https://www.stjohns.in/healthscience/uploads/courses-admission/courses/Admission-Bulletin-for-M-Clin-Psychology-2026.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "st-johns-research-institute-phd-entrance",
+      "name": "St John's Research Institute PhD Entrance Examination",
+      "shortName": "SJRI PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "St John's Research Institute",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.stjohns.in/research-institute",
+      "identitySource": "https://www.stjohns.in/announcements/phd-admissions-2026-shortlisted-candidates-entrance-examination",
+      "purpose": "SJRI conducts its own doctoral entrance under MAHE registration, independent of central MET. Prior prospectus establishes institute-run examination; 2026 admission announcement establishes exact test date. No candidate list or exemption-based interview counted as separate test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://sjri.res.in/pdfdoc/Institution_Doctoral_Programme%20Prospectus-registration%20for%20MAHE-%20APRIL%202025.pdf#page=5",
+        "https://www.stjohns.in/research-institute/academics/phd-program",
+        "https://www.stjohns.in/research-institute/announcements/phd-admissions-open"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "St John's Research Institute",
+          "programmes": "PhD under MAHE registration",
+          "sourceUrl": "https://www.stjohns.in/announcements/phd-admissions-2026-shortlisted-candidates-entrance-examination"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-05-15",
+          "sourceUrl": "https://www.stjohns.in/research-institute/announcements/phd-admissions-open",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-05-29",
+          "sourceUrl": "https://www.stjohns.in/announcements/phd-admissions-2026-shortlisted-candidates-entrance-examination",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

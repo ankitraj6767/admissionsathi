@@ -1,6 +1,10 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import registryBridge from '../../../data/verified/university-hyderabad-ugc-source-crosswalk.json';
+import { getUgcRegistrySourceRecord, UGC_REGISTRY_SOURCE } from '@/lib/ugc-registry-data';
 import { describe, expect, it } from 'vitest';
 import manifest from '../../../data/verified/university-hyderabad-programme-review-2026-27.json';
-import { matchUniversityHyderabadProgrammeReview, universityHyderabadProgrammeSources, validateUniversityHyderabadProgrammeReview } from '@/lib/university-hyderabad-programme-review';
+import { matchUniversityHyderabadProgrammeReview, universityHyderabadProgrammeSources, validateUniversityHyderabadProgrammeReview, matchUniversityHyderabadRegistryProgrammeReview, universityHyderabadRegistryProgrammeHref } from '@/lib/university-hyderabad-programme-review';
 
 export const fixture = {
     _id: 'reviewed-uoh', slug: 'university-of-hyderabad', name: 'University of Hyderabad', cityName: 'Hyderabad', stateName: 'Telangana',
@@ -37,6 +41,26 @@ describe('exact UoH source-only historical programme snapshot', () => {
         expect(p.find(x=>x.key==='mtech-bioinformatics')?.admissionRoute.examFamilyCandidates[0]).not.toHaveProperty('paperCodes');
         expect(p.find(x=>x.key==='mtech-computer-science')?.admissionRoute.examFamilyCandidates[0]).toMatchObject({paperCodes:['CS','DA']});
         expect(p.find(x=>x.key==='integrated-mtech-cse')).toMatchObject({level:'Integrated',explicitDurationMonths:60,explicitDurationSemesters:10,studyMode:null,canonicalCourseCandidate:null});
+    });
+    it('separately reconciles exact UGC registry snapshot row, source hashes and existing historical review without a fake College',()=>{
+        const row=getUgcRegistrySourceRecord('university','ugc-university-4')!;
+        expect(row).toEqual(registryBridge.ugcSource.record);
+        expect(createHash('sha256').update(readFileSync(new URL('../../../data/verified/ugc-registry/universities-09.json',import.meta.url))).digest('hex')).toBe(registryBridge.ugcSource.sha256);
+        expect(createHash('sha256').update(readFileSync(new URL('../../../data/verified/university-hyderabad-programme-review-2026-27.json',import.meta.url))).digest('hex')).toBe(registryBridge.programmeReviewSha256);
+        expect(UGC_REGISTRY_SOURCE.retrievedOn).toBe(registryBridge.ugcSource.retrievedOn);
+        const review=matchUniversityHyderabadRegistryProgrammeReview(row,UGC_REGISTRY_SOURCE.retrievedOn)!;
+        expect(review).toEqual(manifest);expect(review.programmes).toHaveLength(10);expect(review.programmes.filter(p=>p.canonicalCourseCandidate)).toHaveLength(3);
+        expect(universityHyderabadRegistryProgrammeHref(row,UGC_REGISTRY_SOURCE.retrievedOn)).toBe('/official-institution-catalogue/university/ugc-university-4#university-hyderabad-programme-references');
+        // Source access cannot stand in for a missing published canonical profile.
+        expect(matchUniversityHyderabadProgrammeReview({...fixture,_id:''})).toBeNull();
+        expect(matchUniversityHyderabadProgrammeReview({...fixture,status:'draft'})).toBeNull();
+        if(row.kind!=='university')throw Error('wrong source kind');
+        for(const change of [{sourceId:'ugc-university-5'},{sourceRow:'5'},{name:'Hyderabad University'},{address:'Another campus'},{pincode:'500001'},{state:'Andhra Pradesh'},{status:'2(f)'},{universityType:'State'},{websiteListed:'https://www.uohyd.ac.in/'}]) {
+            const altered={...row,...change};expect(matchUniversityHyderabadRegistryProgrammeReview(altered,UGC_REGISTRY_SOURCE.retrievedOn)).toBeNull();expect(universityHyderabadRegistryProgrammeHref(altered,UGC_REGISTRY_SOURCE.retrievedOn)).toBeNull();
+        }
+        expect(matchUniversityHyderabadRegistryProgrammeReview(row,'2026-12-28')).toBeNull();
+        expect(matchUniversityHyderabadRegistryProgrammeReview(getUgcRegistrySourceRecord('university','ugc-university-1')!,UGC_REGISTRY_SOURCE.retrievedOn)).toBeNull();
+        review.programmes.pop();expect(matchUniversityHyderabadRegistryProgrammeReview(row,UGC_REGISTRY_SOURCE.retrievedOn)?.programmes).toHaveLength(10);
     });
     it('fails closed on source, scope or exact identity edits without claiming current data', () => {
         expect(matchUniversityHyderabadProgrammeReview(fixture)?.programmes).toHaveLength(10);

@@ -376,6 +376,7 @@ export const RESERVED_PAGE_SLUGS = [
     'clat-historical-ranks',
     'neet-ug-score-evidence',
     'neet-ug-mcc-historical-ranks',
+    'neet-ug-mcc-round2-historical-ranks',
     'neet-pg-mcc-historical-ranks',
     'du-cuet-historical-scores',
     'official-distance-programme-prospectus',

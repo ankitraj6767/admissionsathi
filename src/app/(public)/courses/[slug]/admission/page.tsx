@@ -1,3 +1,4 @@
+import { NcahpCourseAdvisory } from '@/components/courses/ncahp-course-advisory';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { SectionCard } from '@/components/shared/content-blocks';
@@ -36,6 +37,7 @@ export default async function CourseAdmissionPage({
 
                 return (
                     <>
+                        <NcahpCourseAdvisory course={course} />
                         <CourseProgrammeSourceExamples rows={colleges} courseSlug={course.slug} kind="admission" />
 
                         <SectionCard id="course-eligibility" title="Eligibility" icon="ShieldCheck" description="General course guidance only. Exact entry qualifications and selection criteria depend on the institution and admission cycle.">

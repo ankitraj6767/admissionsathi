@@ -190,7 +190,7 @@ export const getCourseSection = cache(cached(
                 ? await listCourseCollegeFeeOptions(id, { curriculum: section === 'syllabus' }) : [],
         });
     },
-    ['course-section-programme-sources-v7-exact-course-context'],
+    ['course-section-programme-sources-v8-ncahp-advisory-context'],
     { tags: [CACHE_TAGS.courses, CACHE_TAGS.colleges, CACHE_TAGS.exams], revalidate: CACHE_TTL.long },
 ));
 

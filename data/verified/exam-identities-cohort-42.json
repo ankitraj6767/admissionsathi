@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Further independently evidenced health, allied health, nursing and academic admission entrance families.",
+  "notes": [
+    "Jointly administered undergraduate/PG, institutional, state and doctoral admission families remain one identity per separately evidenced mechanism; no course, subject, quota, sitting, alias, qualifying-only, recruitment or merit-only inflation.",
+    "Exact published schedule dates remain scheduled or tentative as indicated. Only admission-specific documents and dates retained, no candidate identities, scores, answer content, broad URL exceptions, canonical course links or current admission claims."
+  ],
+  "exams": [
+    {
+      "slug": "aiims-nagpur-phd-entrance",
+      "name": "AIIMS Nagpur Ph.D. Entrance Examination",
+      "shortName": "AIIMS Nagpur PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "All India Institute of Medical Sciences, Nagpur",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://aiimsnagpur.edu.in/",
+      "identitySource": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+      "purpose": "Independent Nagpur institute doctoral admission for January 2027, with own application, offline test and departmental assessment. Not the common Delhi AIIMS test or another autonomous institute. Published dates subject to change; recorded as announced, with expected result explicitly tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsnagpur.edu.in/notices_and_circular_for_phd"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Nagpur",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-12-05",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "email-deadline",
+          "event": "Listed email submission deadline",
+          "date": "2026-12-17",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "hardcopy-deadline",
+          "event": "Listed hardcopy receipt deadline",
+          "date": "2026-12-21",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "correction-deadline",
+          "event": "Listed rejected-application correction deadline",
+          "date": "2027-01-04",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Listed hall-ticket issue",
+          "date": "2027-01-09",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled offline written test",
+          "date": "2027-01-12",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Expected written result",
+          "date": "2027-01-14",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+          "tentative": true
+        },
+        {
+          "key": "assessment",
+          "event": "Scheduled departmental assessment",
+          "date": "2027-01-18",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "final-result",
+          "event": "Listed final result",
+          "date": "2027-01-20",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "joining-deadline",
+          "event": "Listed joining deadline",
+          "date": "2027-01-30",
+          "sourceUrl": "https://aiimsnagpur.edu.in/upload/recruitment/Prospectus_PhD_Programme_January_2027.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-bhubaneswar-phd-entrance",
+      "name": "AIIMS Bhubaneswar Ph.D. Entrance Examination",
+      "shortName": "AIIMS Bhubaneswar PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Bhubaneswar",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://aiimsbhubaneswar.nic.in/",
+      "identitySource": "https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/03/PhD-instructions-Notice-to-be-uploaded.pdf#page=1",
+      "purpose": "Independent Bhubaneswar institute academic doctoral selection, stage-I examination for Ph.D. Programme 2025 scheduled in calendar year 2026. Distinct from Delhi AIIMS and Bhubaneswar fellowship. Not recruitment despite the archive classification.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsbhubaneswar.nic.in/whatsnew/notice-for-exam-schedule-for-ph-d-program-2025/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Bhubaneswar",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/03/PhD-instructions-Notice-to-be-uploaded.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled doctoral entrance examination",
+          "date": "2026-03-08",
+          "sourceUrl": "https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/03/PhD-instructions-Notice-to-be-uploaded.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-bhubaneswar-pdf-entrance",
+      "name": "AIIMS Bhubaneswar Post-Doctoral Fellowship Entrance Examination",
+      "shortName": "AIIMS Bhubaneswar PDF Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Bhubaneswar",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://aiimsbhubaneswar.nic.in/",
+      "identitySource": "https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/03/Approved-Notice-PDF.pdf#page=1",
+      "purpose": "Separate Bhubaneswar institute academic postdoctoral fellowship admission screening, not recruitment or the national NBEMS FET. All three shifts and listed specialties are grouped as one family. The official title identifies January 2026 session; no candidate lists retained.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsbhubaneswar.nic.in/whatsnew/written-screening-test-for-admission-to-pdf-course-for-january-2026-session-will-be-held-on-22nd-march-2026sunday/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Bhubaneswar",
+          "programmes": "Listed Post-Doctoral Fellowship Courses",
+          "sourceUrl": "https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/03/Approved-Notice-PDF.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled written screening examination",
+          "date": "2026-03-22",
+          "sourceUrl": "https://aiimsbhubaneswar.nic.in/wp-content/uploads/2026/03/Approved-Notice-PDF.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-bhopal-phd-entrance",
+      "name": "AIIMS Bhopal Ph.D. Entrance Examination",
+      "shortName": "AIIMS Bhopal PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "All India Institute of Medical Sciences, Bhopal",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.aiimsbhopal.edu.in/",
+      "identitySource": "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/Download/PROSPECTUS_PHD_JANUARY-_2027_SESSION_(Final).pdf#page=4",
+      "purpose": "One autonomous Bhopal institute Ph.D. admission instrument for January 2027 session. The prospectus identifies the December 2026 written test for category A project-fellowship seats specifically; category B has a distinct selection structure and no blanket written exam claim. Not Delhi AIIMS or recruitment.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/Download/PROSPECTUS_PHD_JANUARY-_2027_SESSION_(Final).pdf#page=7"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Bhopal",
+          "programmes": "Ph.D. programme (Category A written test route)",
+          "sourceUrl": "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/Download/PROSPECTUS_PHD_JANUARY-_2027_SESSION_(Final).pdf#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application commencement",
+          "date": "2026-11-02",
+          "sourceUrl": "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/Download/PROSPECTUS_PHD_JANUARY-_2027_SESSION_(Final).pdf#page=7",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed online and offline submission deadline",
+          "date": "2026-11-23",
+          "sourceUrl": "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/Download/PROSPECTUS_PHD_JANUARY-_2027_SESSION_(Final).pdf#page=7",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled category A written entrance test",
+          "date": "2026-12-14",
+          "sourceUrl": "https://www.aiimsbhopal.edu.in/AIIMSFiles/career/Download/PROSPECTUS_PHD_JANUARY-_2027_SESSION_(Final).pdf#page=4",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-jodhpur-mph-entrance",
+      "name": "AIIMS Jodhpur Master of Public Health Entrance Examination",
+      "shortName": "AIIMS Jodhpur MPH Entrance",
+      "examYear": 2027,
+      "conductingBody": "All India Institute of Medical Sciences, Jodhpur",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://aiimsjodhpur.edu.in/",
+      "identitySource": "https://rec.aiimsjodhpur.edu.in/MPH/MPH_2026/PDF/Prospectus%20MPH%20Jan%202027.pdf#page=5",
+      "purpose": "Current January 2027 prospectus explicitly establishes independent institute-run written entrance only for Jodhpur MPH. January examination and hall-ticket day remain TBD; only exact disclosed December application milestones included. No INI-SS or prior-year equivalence assumed.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsjodhpur.edu.in/sph.php",
+        "https://rec.aiimsjodhpur.edu.in/MPH/MPH_2026/PDF/Prospectus%20MPH%20Jan%202027.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Jodhpur",
+          "programmes": "Master of Public Health",
+          "sourceUrl": "https://rec.aiimsjodhpur.edu.in/MPH/MPH_2026/PDF/Prospectus%20MPH%20Jan%202027.pdf#page=5"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed online registration opening",
+          "date": "2026-12-01",
+          "sourceUrl": "https://rec.aiimsjodhpur.edu.in/MPH/MPH_2026/PDF/Prospectus%20MPH%20Jan%202027.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed online registration deadline",
+          "date": "2026-12-30",
+          "sourceUrl": "https://rec.aiimsjodhpur.edu.in/MPH/MPH_2026/PDF/Prospectus%20MPH%20Jan%202027.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-raipur-mph-entrance",
+      "name": "AIIMS Raipur Master of Public Health Entrance Examination",
+      "shortName": "AIIMS Raipur MPH Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, Raipur",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.aiimsraipur.edu.in/",
+      "identitySource": "https://www.aiimsraipur.edu.in/upload/courses/eng/6a018e009cd0bMPH%20Enrtrance%20Examination%202026%20Session.pdf#page=1",
+      "purpose": "Independent Raipur institute MPH written admission route with separate May application and June exam; not its Ph.D., PDCC or post-basic nursing entrance, not AIIMS Delhi common admissions. Only scheduled source milestones; no individual result rows retained.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, Raipur",
+          "programmes": "Master of Public Health",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/courses/eng/6a018e009cd0bMPH%20Enrtrance%20Examination%202026%20Session.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-05-11",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/courses/eng/6a018e009cd0bMPH%20Enrtrance%20Examination%202026%20Session.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-06-05",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/courses/eng/6a018e009cd0bMPH%20Enrtrance%20Examination%202026%20Session.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance examination",
+          "date": "2026-06-18",
+          "sourceUrl": "https://www.aiimsraipur.edu.in/upload/courses/eng/6a018e009cd0bMPH%20Enrtrance%20Examination%202026%20Session.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tnmgrmu-epidemiology-msc-screening",
+      "name": "Tamil Nadu Dr. M.G.R. Medical University M.Sc. Epidemiology Department Admission Screening Test",
+      "shortName": "TNMGRMU MSc Admission Screening",
+      "examYear": 2026,
+      "conductingBody": "The Tamil Nadu Dr. M.G.R. Medical University, Chennai",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.tnmgrmu.ac.in/",
+      "identitySource": "https://www.tnmgrmu.ac.in/news-event/screening-test-for-admission-to-m-sc-programmes-2026-2027-conducted-by-the-department-of-epidemiology/",
+      "purpose": "One university department screening test expressly for admission selection across three listed M.Sc. programmes, followed by certificate verification. Not course-completion, recruitment, separate papers or generic merit-only route.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "The Tamil Nadu Dr. M.G.R. Medical University, Chennai",
+          "programmes": "M.Sc. Epidemiology, M.Sc. Public Health, M.Sc. Biostatistics",
+          "sourceUrl": "https://www.tnmgrmu.ac.in/news-event/screening-test-for-admission-to-m-sc-programmes-2026-2027-conducted-by-the-department-of-epidemiology/"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Official notice publication",
+          "date": "2026-09-08",
+          "sourceUrl": "https://www.tnmgrmu.ac.in/news-event/screening-test-for-admission-to-m-sc-programmes-2026-2027-conducted-by-the-department-of-epidemiology/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled screening test and certificate verification",
+          "date": "2026-09-17",
+          "sourceUrl": "https://www.tnmgrmu.ac.in/news-event/screening-test-for-admission-to-m-sc-programmes-2026-2027-conducted-by-the-department-of-epidemiology/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "drmgr-edu-research-phd-entrance",
+      "name": "Dr. M.G.R. Educational and Research Institute Ph.D. Entrance Examination",
+      "shortName": "Dr MGR E&RI PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Dr. M.G.R. Educational and Research Institute (Deemed to be University), Chennai",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://drmgrdu.ac.in/",
+      "identitySource": "https://drmgrdu.ac.in/uploads/news_events/2027/Research/Ph.D%20Admission%20Jan2027.pdf#page=1",
+      "purpose": "One deemed university-wide research admission instrument including healthcare schools, not the separately established Tamil Nadu Dr. M.G.R. Medical University. Session January 2027, research circular expressly labels entrance date tentative. No discipline padding.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. M.G.R. Educational and Research Institute (Deemed to be University), Chennai",
+          "programmes": "Ph.D. programmes including listed health sciences schools",
+          "sourceUrl": "https://drmgrdu.ac.in/uploads/news_events/2027/Research/Ph.D%20Admission%20Jan2027.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed registration opening",
+          "date": "2026-12-04",
+          "sourceUrl": "https://drmgrdu.ac.in/uploads/news_events/2027/Research/Ph.D%20Admission%20Jan2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed offline application deadline",
+          "date": "2027-02-13",
+          "sourceUrl": "https://drmgrdu.ac.in/uploads/news_events/2027/Research/Ph.D%20Admission%20Jan2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2027-02-20",
+          "sourceUrl": "https://drmgrdu.ac.in/uploads/news_events/2027/Research/Ph.D%20Admission%20Jan2027.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "selection",
+          "event": "Listed commencement of selection intimation",
+          "date": "2027-03-06",
+          "sourceUrl": "https://drmgrdu.ac.in/uploads/news_events/2027/Research/Ph.D%20Admission%20Jan2027.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admission-deadline",
+          "event": "Listed admission due date",
+          "date": "2027-04-06",
+          "sourceUrl": "https://drmgrdu.ac.in/uploads/news_events/2027/Research/Ph.D%20Admission%20Jan2027.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ssahe-st-at",
+      "name": "Sri Siddhartha Academy Ph.D. Technical Aptitude Test",
+      "shortName": "SSAHE S-TAT",
+      "examYear": 2026,
+      "conductingBody": "Sri Siddhartha Academy of Higher Education, Tumakuru",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://ssahe.edu.in/",
+      "identitySource": "https://ssahe.edu.in/research-programs.html",
+      "purpose": "Named university-wide doctoral S-TAT, with listed medical, dental and other research areas, held on a separate scheduled date at medical college campus. Subjects, sample papers and 2027 batch naming are not separate families.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Siddhartha Academy of Higher Education, Tumakuru",
+          "programmes": "Ph.D. programmes including health sciences",
+          "sourceUrl": "https://ssahe.edu.in/research-programs.html"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-10-15",
+          "sourceUrl": "https://ssahe.edu.in/research-programs.html",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed regular application deadline",
+          "date": "2026-11-15",
+          "sourceUrl": "https://ssahe.edu.in/research-programs.html",
+          "tentative": false
+        },
+        {
+          "key": "late-deadline",
+          "event": "Listed late application deadline",
+          "date": "2026-11-20",
+          "sourceUrl": "https://ssahe.edu.in/research-programs.html",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled Ph.D. Technical Aptitude Test",
+          "date": "2026-12-05",
+          "sourceUrl": "https://ssahe.edu.in/research-programs.html",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mgumst-jaipur-phd-entrance",
+      "name": "MGUMST Jaipur Ph.D. Admission Entrance Examination",
+      "shortName": "MGUMST Jaipur PhD Entrance",
+      "examYear": 2027,
+      "conductingBody": "Mahatma Gandhi University of Medical Sciences and Technology, Jaipur",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.mgumst.org/",
+      "identitySource": "https://www.mgumst.org/uploads/files/PhD2026-27.pdf#page=2",
+      "purpose": "Separate doctoral admission instrument from the institution’s undergraduate and postgraduate nursing/allied written admissions. One Ph.D. examination across medical, dental, nursing and allied health faculties; specializations are not extra families. The later registrar notice labels the January–February calendar tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.mgumst.org/uploads/files/TentativeSchedule-AdmissiontoPhDProgram2026-27.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mahatma Gandhi University of Medical Sciences and Technology, Jaipur",
+          "programmes": "Ph.D. programmes in medical, dental, nursing and allied healthcare faculties",
+          "sourceUrl": "https://www.mgumst.org/uploads/files/PhD2026-27.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-11-25",
+          "sourceUrl": "https://www.mgumst.org/uploads/files/PhD2026-27.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed online submission deadline",
+          "date": "2026-12-31",
+          "sourceUrl": "https://www.mgumst.org/uploads/files/PhD2026-27.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative Ph.D. entrance examination",
+          "date": "2027-01-18",
+          "sourceUrl": "https://www.mgumst.org/uploads/files/TentativeSchedule-AdmissiontoPhDProgram2026-27.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Tentative entrance result",
+          "date": "2027-01-19",
+          "sourceUrl": "https://www.mgumst.org/uploads/files/TentativeSchedule-AdmissiontoPhDProgram2026-27.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "interaction",
+          "event": "Tentative admission board interaction window",
+          "date": "2027-01-20",
+          "sourceUrl": "https://www.mgumst.org/uploads/files/TentativeSchedule-AdmissiontoPhDProgram2026-27.pdf#page=1",
+          "tentative": true,
+          "endDate": "2027-01-21"
+        },
+        {
+          "key": "final-result",
+          "event": "Tentative final result",
+          "date": "2027-01-27",
+          "sourceUrl": "https://www.mgumst.org/uploads/files/TentativeSchedule-AdmissiontoPhDProgram2026-27.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "fee-deadline",
+          "event": "Tentative fee deposit deadline",
+          "date": "2027-02-06",
+          "sourceUrl": "https://www.mgumst.org/uploads/files/TentativeSchedule-AdmissiontoPhDProgram2026-27.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "joining-deadline",
+          "event": "Tentative joining deadline",
+          "date": "2027-02-08",
+          "sourceUrl": "https://www.mgumst.org/uploads/files/TentativeSchedule-AdmissiontoPhDProgram2026-27.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "coursework",
+          "event": "Tentative coursework commencement",
+          "date": "2027-02-09",
+          "sourceUrl": "https://www.mgumst.org/uploads/files/TentativeSchedule-AdmissiontoPhDProgram2026-27.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    }
+  ]
+}

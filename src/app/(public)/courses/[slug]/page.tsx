@@ -1,3 +1,4 @@
+import { NcahpCourseAdvisory } from '@/components/courses/ncahp-course-advisory';
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { DuHistoricalProgrammeCoverage } from '@/components/courses/du-historical-programme-coverage';
@@ -114,6 +115,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
             <div className="shell py-6">
                 <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
                     <div className="min-w-0 space-y-5">
+                        <NcahpCourseAdvisory course={course} />
                         <SectionCard title="Course overview" icon={course.icon ?? 'GraduationCap'}>
                             <GuideFacts
                                 className="mb-4"

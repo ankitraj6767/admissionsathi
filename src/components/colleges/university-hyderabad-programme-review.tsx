@@ -1,5 +1,5 @@
 import { SectionCard } from '@/components/shared/content-blocks';
-import { matchUniversityHyderabadProgrammeReview, universityHyderabadProgrammeSources } from '@/lib/university-hyderabad-programme-review';
+import { matchUniversityHyderabadProgrammeReview, matchUniversityHyderabadRegistryProgrammeReview, universityHyderabadProgrammeSources, UNIVERSITY_HYDERABAD_REGISTRY_PROGRAMME_SECTION } from '@/lib/university-hyderabad-programme-review';
 
 type College = Parameters<typeof matchUniversityHyderabadProgrammeReview>[0];
 const labels: Record<string, string> = {
@@ -11,11 +11,19 @@ const labels: Record<string, string> = {
 /** Historical source references remain separate from live Course/CollegeCourse/Exam records. */
 export function UniversityHyderabadProgrammeReview({ college }: { college: College }) {
     const review = matchUniversityHyderabadProgrammeReview(college);
-    if (!review) return null;
-    return <SectionCard title="University of Hyderabad · 2026–27 programme references" icon="BookOpen">
+    return review?<UniversityHyderabadReviewedProgrammePanel review={review}/>:null;
+}
+/** An official registry reference gets its own exact source gate and never masquerades as a published College. */
+export function UniversityHyderabadRegistryProgrammeReview({row,retrievedOn}:{row:Parameters<typeof matchUniversityHyderabadRegistryProgrammeReview>[0];retrievedOn:unknown}){
+    const review=matchUniversityHyderabadRegistryProgrammeReview(row,retrievedOn);
+    return review?<UniversityHyderabadReviewedProgrammePanel review={review} registryContext/>:null;
+}
+function UniversityHyderabadReviewedProgrammePanel({review,registryContext=false}:{review:NonNullable<ReturnType<typeof matchUniversityHyderabadProgrammeReview>>;registryContext?:boolean}){
+    return <SectionCard id={registryContext?UNIVERSITY_HYDERABAD_REGISTRY_PROGRAMME_SECTION:undefined} title="University of Hyderabad · 2026–27 programme references" icon="BookOpen">
         <div className="space-y-3">
             <div className="rounded-xl border border-navy-100 bg-muted/30 p-3">
                 <p className="text-xs font-bold uppercase tracking-wide text-navy-700">Historical issuer evidence · reviewed {review.reviewedOn}</p>
+                {registryContext&&<p className="mt-2 text-sm font-semibold text-ink">Additional historical university-issued references, reviewed independently of the UGC listing above. This source record is not a published Admissionsathi college profile or verification of any current offering.</p>}
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">10 reviewed programme references from official university documents, not a complete programme list or current admission openings. Fees, seats and live college-course or exam relationships are not established by this review.</p>
                 <p className="mt-2 text-sm font-semibold text-ink">3 exact catalogue degree candidates; 7 distinct awards not mapped. No candidate is a verified live programme relationship.</p>
             </div>

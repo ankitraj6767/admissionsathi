@@ -173,7 +173,7 @@ const sectionFields = {
     career: { averageSalary: 1, careerHtml: 1, jobRoles: 1, topRecruiters: 1, overview: 1 },
     syllabus: { syllabusHtml: 1, skills: 1 },
     fees: { averageFee: 1, durationLabel: 1 },
-    admission: { entranceExams: 1, eligibility: 1, admissionProcess: 1, level: 1 },
+    admission: { entranceExams: 1, eligibility: 1, admissionProcess: 1, level: 1, durationMonths: 1, status: 1, isDeleted: 1 },
     specializations: {},
 } as const;
 

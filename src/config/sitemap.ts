@@ -77,6 +77,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/clat-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/neet-ug-score-evidence', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/neet-ug-mcc-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/neet-ug-mcc-round2-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/neet-pg-mcc-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/du-cuet-historical-scores', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/official-distance-programme-prospectus', priority: 0.8, changeFrequency: 'monthly' },

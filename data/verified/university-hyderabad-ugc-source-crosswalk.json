@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "state": "source-row-to-reviewed-historical-issuer-reference-not-canonical-college",
+  "reviewedOn": "2026-12-28",
+  "ugcSource": {
+    "retrievedOn": "2026-12-27",
+    "sourceFile": "data/verified/ugc-registry/universities-09.json",
+    "sha256": "d267cf65affdfc58eed9e33f049e1c9ebea445327e0d955ca2b006ed411578b7",
+    "sourceTableUrl": "https://www.ugc.gov.in/universitydetails/university?type=LZ1FUMk6U2JWGNLvhWfVSA%3D%3D",
+    "record": {
+      "kind": "university",
+      "sourceId": "ugc-university-4",
+      "sourceRow": "4",
+      "name": "University of Hyderabad",
+      "address": "P.O. Central University Campus, PROFESSOR C.R. RAO RAOD, GACHIBOWLI,Hyderabad",
+      "pincode": "500046",
+      "state": "Telangana",
+      "status": "2(f) & 12B",
+      "universityType": "Central",
+      "websiteListed": "http://www.uohyd.ac.in"
+    }
+  },
+  "reviewedInstitution": {
+    "sourceId": "IR-O-U-0042",
+    "name": "University of Hyderabad",
+    "city": "Hyderabad",
+    "state": "Telangana",
+    "website": "https://www.uohyd.ac.in/",
+    "identityManifest": "data/verified/nirf-2025-cohort-4.json",
+    "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html"
+  },
+  "programmeReviewFile": "data/verified/university-hyderabad-programme-review-2026-27.json",
+  "programmeReviewSha256": "5e8c8d093ccf5bd102f462d843860ee847c7c727895a87afa232379334e914c5",
+  "programmeReferenceCount": 10,
+  "scope": "Exact listed University of Hyderabad source row 4, historical university-issued degree reference. The literal UGC-listed HTTP website is not upgraded or linked by this crosswalk; the independent reviewed NIRF/issuer HTTPS identity and programme sources remain separate. No published College, Course, CollegeCourse or Exam identity, active offering, admission status, fees or seats inferred."
+}

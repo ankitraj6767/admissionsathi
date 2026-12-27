@@ -35,6 +35,7 @@ export default async function NeetPgMccHistoricalRanksPage({searchParams}:{searc
                     <a href={MCC_UG_SOURCE_INDEX} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Official MCC result notice ↗</a>
                     <a href={MCC_UG_SOURCE} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Full official {fmt(MCC_UG_COUNTS.sourcePages)}-page source PDF ↗</a>
                 </div>
+                <Link href="/neet-ug-mcc-round2-historical-ranks" className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Explore separate MCC UG Round 2 fresh and upgraded ranks →</Link>
                 <p className="text-xs text-ink-soft">Reviewed {MCC_UG_REVIEWED} IST · {fmt(MCC_UG_COUNTS.sourceRecords)} source serials checked.</p>
             </section>
 

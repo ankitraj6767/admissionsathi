@@ -32,10 +32,10 @@ describe('getPublishedCourseSummary', () => {
 });
 
 it('projects only the selected course section and populates exams for admission', async () => {
-    const exam = await Exam.collection.insertOne({ name: 'Entrance Test', slug: 'entrance-test' });
+    const exam = await Exam.collection.insertOne({ name: 'Entrance Test', slug: 'entrance-test', status: 'published', isDeleted: false });
     const common = { _id: new Types.ObjectId(), name: 'Engineering', slug: 'engineering', categoryName: 'Technology' };
     await Course.collection.insertOne({
-        ...common, status: 'published', entranceExams: [exam.insertedId], eligibility: 'Class XII',
+        ...common, status: 'published', isDeleted: false, level: 'Undergraduate', durationMonths: 48, entranceExams: [exam.insertedId], eligibility: 'Class XII',
         syllabusHtml: '<p>Modules</p>', careerHtml: '<p>Career</p>', durationLabel: '4 years',
     });
     expect(await getCourseSectionBySlug(common.slug, 'career')).toEqual({ ...common, careerHtml: '<p>Career</p>' });
@@ -43,7 +43,7 @@ it('projects only the selected course section and populates exams for admission'
     expect(await getCourseSectionBySlug(common.slug, 'fees')).toEqual({ ...common, durationLabel: '4 years' });
     expect(await getCourseSectionBySlug(common.slug, 'specializations')).toEqual(common);
     expect(await getCourseSectionBySlug(common.slug, 'admission')).toEqual({
-        ...common, eligibility: 'Class XII',
+        ...common, eligibility: 'Class XII', level: 'Undergraduate', durationMonths: 48, status: 'published', isDeleted: false,
         entranceExams: [{ _id: exam.insertedId, name: 'Entrance Test', slug: 'entrance-test' }],
     });
 });
