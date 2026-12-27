@@ -1,5 +1,6 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
+import raw4 from '../../data/verified/bhu-pg-programme-catalogue-cohort4-2026-27.json';
 import raw3 from '../../data/verified/bhu-pg-programme-catalogue-cohort3-2026-27.json';
 import raw2 from '../../data/verified/bhu-pg-programme-catalogue-cohort2-2026-27.json';
 import raw from '../../data/verified/bhu-pg-programme-catalogue-2026-27.json';
@@ -93,7 +94,31 @@ export function validateBhuPgProgrammeCatalogue3(input:unknown):typeof raw3 {
     return structuredClone(raw3);
 }
 const reviewed3=validateBhuPgProgrammeCatalogue3(raw3);
-const records=[...reviewed.records,...reviewed2.records,...reviewed3.records];
+const digest4='4b3c8a45ecb892b9b4ae2ce563c7cf96f1af4e0b8eb12d6d380e540313b7ba5a';
+const acharyaPages:Record<string,readonly number[]>={'8.1':[99],'8.2':[100],'8.3':[101],'8.4':[102],'8.5':[102,103],'8.6':[103,104,105,106],'8.7':[106,107],'8.8':[107]};
+export function validateBhuPgProgrammeCatalogue4(input:unknown):typeof raw4 {
+    const serialized=JSON.stringify(input);
+    if(!serialized||createHash('sha256').update(serialized).digest('hex')!==digest4)
+        throw Error('Reviewed BHU programme cohort4 differs');
+    if(raw4.prospectusUrl!==pdf||raw4.admissionsUrl!==admission||raw4.academicCycle!==reviewed.academicCycle||
+        raw4.institution!==reviewed.institution||raw4.prospectusSha256!==reviewed.prospectusSha256||raw4.records.length!==19)
+        throw Error('Reviewed cohort4 source context differs');
+    const codes=new Set([...reviewed.records,...reviewed2.records,...reviewed3.records].map(r=>r.code));
+    for(const r of raw4.records){
+        if(codes.has(r.code)||!/^PG0(?:28[1-9]|29[0-9]|300)$/.test(r.code)||r.code==='PG0293'||r.level!=='Postgraduate'||r.studyMode!==null||
+            !/^(?:ACHARYA|ACHARAYA) IN /.test(r.title)||r.additionalSelection!==null||
+            r.programmeType!==(r.code==='PG0300'?'Special Fee Program':'General Program')||
+            r.durationYears!==2||r.durationSemesters!==4||r.cuetPgPaperCodes.length!==1||
+            (r.code==='PG0300'?r.cuetPgPaperCodes[0]!=='COQP21':!/^ACQP[0-9]{2}$/.test(r.cuetPgPaperCodes[0]))||
+            r.pdfPages.length<1||r.pdfPages.length>2||new Set(r.pdfPages).size!==r.pdfPages.length||
+            r.pdfPages.some(p=>!acharyaPages[r.section]?.includes(p)))
+            throw Error('Invalid reviewed BHU Acharya programme identity');
+        codes.add(r.code);
+    }
+    return structuredClone(raw4);
+}
+const reviewed4=validateBhuPgProgrammeCatalogue4(raw4);
+const records=[...reviewed.records,...reviewed2.records,...reviewed3.records,...reviewed4.records];
 export const bhuPgCatalogueInfo={
     institution:reviewed.institution,academicCycle:reviewed.academicCycle,reviewedOn:reviewed.reviewedOn,
     prospectusUrl:reviewed.prospectusUrl,admissionsUrl:reviewed.admissionsUrl,total:records.length,

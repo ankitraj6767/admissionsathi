@@ -15,16 +15,19 @@ export default async function BhuPgProgrammesPage({searchParams}:{searchParams:P
     const info=bhuPgCatalogueInfo;
     return <>
         <PageHeader variant="directory" eyebrow="Official historical university programme evidence" title="BHU postgraduate programme catalogue"
-            description="2026–27 historical bulletin · 96 reviewed programme codes across selected Science, Agriculture, Arts, Commerce, Education, Management, Medical Sciences, Performing Arts, Social Sciences, Visual Arts and Vocational sections."
+            description="2026–27 historical bulletin · 115 reviewed programme codes across selected Science, Agriculture, Arts, Commerce, Education, Management, Medical Sciences, Performing Arts, Social Sciences, Visual Arts, Vocational and Acharya sections."
             breadcrumbs={[{label:'Home',href:'/'},{label:'Courses',href:'/courses'},{label:'BHU PG programme catalogue',href:BHU_PG_PROGRAMME_ROUTE}]}/>
         <div className="shell space-y-5 py-6">
             <section aria-labelledby="scope" className="rounded-2xl border border-line bg-white p-4 sm:p-5">
                 <h2 id="scope" className="font-extrabold text-ink">What this historical source covers</h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">The 2026–27 BHU postgraduate admission bulletin names these programmes, durations, institutional programme codes and NTA CUET-PG test-paper codes. The bulletin contains regular-student admission guidance, but programme-level delivery modes are not stated in the reviewed rows. General, Special, Professional, Special Fee and Vocational are the issuer’s programme types, not delivery modes. Multiple degree alternatives under one code are kept as one source record; campus, seat-category, fee and placement facts are not inferred.</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">Not canonical course records, current 2027 eligibility, a prediction or a claim of current admission availability. For regular Indian applicants, the historical bulletin describes programme-specific CUET-PG papers and BHU’s separate CAP-PG process. The foreign-student route is separate and the 2026 bulletin states foreign nationals are exempt from CUET-PG. Confirm the current edition, specific entry conditions and location/preference table before applying.</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">Acharya award names and Shastri entry pathways are shown as the 2026–27 issuer published them; no equivalence to another degree is inferred. One Puranetihas programme code is withheld because its published NEP and non-NEP subject clauses name different disciplines. Verify the issuer’s clarification rather than infer eligibility.</p>
                 <div className="flex flex-wrap gap-x-4">
                     <SafeLink href={info.prospectusUrl} className={sourceClass}>Official 2026–27 bulletin</SafeLink>
                     <SafeLink href={info.prospectusUrl+'#page=15'} className={sourceClass}>Historical admission instructions, PDF p15</SafeLink>
+                    <SafeLink href={info.prospectusUrl+'#page=104'} className={sourceClass}>Puranetihas source, PDF p104</SafeLink>
+                    <SafeLink href={info.prospectusUrl+'#page=105'} className={sourceClass}>Puranetihas continuation, PDF p105</SafeLink>
                     <SafeLink href={info.admissionsUrl} className={sourceClass}>Check current BHU admission information</SafeLink>
                 </div>
             </section>

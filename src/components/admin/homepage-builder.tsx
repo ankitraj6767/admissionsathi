@@ -1,9 +1,11 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useLayoutEffect, useRef, useState, useTransition } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
 import {
+    ArrowUp,
+    ArrowDown,
     ChevronDown,
     Eye,
     GripVertical,
@@ -51,27 +53,71 @@ export function HomepageBuilder({ sections }: { sections: BuilderSection[] }) {
     const [openKey, setOpenKey] = useState<string | null>(null);
     const [notice, setNotice] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
+    const [orderAnnouncement, setOrderAnnouncement] = useState('');
+    const [orderError, setOrderError] = useState<string | null>(null);
+    const [orderUncertain, setOrderUncertain] = useState(false);
+    const orderSaveState = useRef<'idle' | 'saving' | 'uncertain'>('idle');
+    const focusAfterMove = useRef<HTMLButtonElement | null>(null);
+    const orderBlocked = pending || orderUncertain;
+
+    // React can physically move keyed DOM nodes during reconciliation.
+    // Restore focus to the same move control, including at a boundary.
+    useLayoutEffect(() => {
+        const target = focusAfterMove.current;
+        focusAfterMove.current = null;
+        if (target?.isConnected && document.activeElement !== target) target.focus({ preventScroll: true });
+    }, [order]);
 
     const ordered = order
         .map((key) => sections.find((section) => section.key === key))
         .filter((section): section is BuilderSection => Boolean(section));
 
-    const onDrop = (targetKey: HomepageSectionKey) => {
-        if (!dragKey || dragKey === targetKey) return;
+    const moveSection = (sourceKey: HomepageSectionKey, targetKey: HomepageSectionKey, focus?: HTMLButtonElement) => {
+        if (orderBlocked || orderSaveState.current !== 'idle' || sourceKey === targetKey) return;
+        const from = order.indexOf(sourceKey), to = order.indexOf(targetKey);
+        if (from < 0 || to < 0) return;
         const next = [...order];
-        const from = next.indexOf(dragKey as HomepageSectionKey);
-        const to = next.indexOf(targetKey);
         next.splice(to, 0, next.splice(from, 1)[0]!);
+        if (focus) focusAfterMove.current = focus;
         setOrder(next);
+        const moved = sections.find(section => section.key === sourceKey);
+        const visible = next.filter(key => sections.some(section => section.key === key));
+        setOrderAnnouncement(`Moved ${moved?.name ?? sourceKey} to position ${visible.indexOf(sourceKey) + 1} of ${visible.length}. Save order to apply.`);
+    };
+
+    const moveAdjacent = (key: HomepageSectionKey, direction: -1 | 1, focus: HTMLButtonElement) => {
+        const index = ordered.findIndex(section => section.key === key);
+        const target = ordered[index + direction];
+        if (index < 0 || !target) return;
+        moveSection(key, target.key, focus);
+    };
+
+    const onDrop = (targetKey: HomepageSectionKey) => {
+        if (dragKey) moveSection(dragKey as HomepageSectionKey, targetKey);
         setDragKey(null);
     };
 
-    const saveOrder = () =>
+    const saveOrder = () => {
+        if (orderBlocked || orderSaveState.current !== 'idle') return;
+        orderSaveState.current = 'saving';
+        setOrderError(null);
+        setNotice(null);
         startTransition(async () => {
-            const result = await reorderHomepageSectionsAction({ order });
-            setNotice(result.ok ? (result.message ?? 'Order saved.') : result.error);
-            router.refresh();
+            try {
+                const result = await reorderHomepageSectionsAction({ order });
+                if (result.ok) {
+                    setNotice(result.message ?? 'Order saved.');
+                    router.refresh();
+                } else setOrderError(result.error);
+            } catch {
+                orderSaveState.current = 'uncertain';
+                setOrderUncertain(true);
+                setOrderError('The order save could not be confirmed. It may already have been saved. Reload and review the current order before trying again.');
+            } finally {
+                if (orderSaveState.current === 'saving') orderSaveState.current = 'idle';
+            }
         });
+    };
 
     const toggle = (key: HomepageSectionKey, isEnabled: boolean) =>
         startTransition(async () => {
@@ -99,11 +145,11 @@ export function HomepageBuilder({ sections }: { sections: BuilderSection[] }) {
         <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2 rounded-panel border border-line bg-white p-3 shadow-card">
                 <p className="text-[12.5px] text-ink-soft">
-                    Drag sections to reorder, then save. Toggling a section hides it from the live homepage instantly.
+                    Drag sections or use the Move buttons, then save the order. Prebuilt public pages require a fresh deployment to reflect changes.
                 </p>
                 <span className="ml-auto flex items-center gap-2">
                     {pending ? <Loader2 className="h-4 w-4 animate-spin text-ink-soft" aria-hidden /> : null}
-                    <Button variant="navy" size="sm" onClick={saveOrder}>
+                    <Button type="button" variant="navy" size="sm" onClick={saveOrder} disabled={orderBlocked}>
                         <Save className="h-3.5 w-3.5" aria-hidden />
                         Save order
                     </Button>
@@ -116,6 +162,13 @@ export function HomepageBuilder({ sections }: { sections: BuilderSection[] }) {
                 </span>
             </div>
 
+            <p className="sr-only" aria-live="polite" aria-atomic="true">{orderAnnouncement}</p>
+            {orderError ? <div role="alert" className="rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>{orderError}</p>
+                {orderUncertain ? <Button type="button" variant="outline" size="sm" onClick={() => {
+                    if (window.confirm('Reload homepage editor? Unsaved local changes will be discarded.')) window.location.reload();
+                }}>Reload current homepage order</Button> : null}
+            </div> : null}
             {notice ? (
                 <p role="status" className="rounded-[10px] border border-green/30 bg-green-50 px-3 py-2 text-[12.5px] font-semibold text-green">
                     {notice}
@@ -126,8 +179,9 @@ export function HomepageBuilder({ sections }: { sections: BuilderSection[] }) {
                 {ordered.map((section, index) => (
                     <li
                         key={section.key}
-                        draggable
-                        onDragStart={() => setDragKey(section.key)}
+                        draggable={!orderBlocked}
+                        onDragStart={() => { if (!orderBlocked) setDragKey(section.key); }}
+                        onDragEnd={() => setDragKey(null)}
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={() => onDrop(section.key)}
                         className={cn(
@@ -150,6 +204,19 @@ export function HomepageBuilder({ sections }: { sections: BuilderSection[] }) {
                                     {section.heading ? ` • “${section.heading}”` : ''}
                                 </span>
                             </span>
+
+                            <div className="flex shrink-0 gap-1" aria-label={section.name + ' order controls'}>
+                                <Button type="button" variant="outline" className="h-11 w-11 p-0 aria-disabled:opacity-50"
+                                    aria-label={'Move ' + section.name + ' up'} aria-disabled={index === 0 || orderBlocked} disabled={orderBlocked}
+                                    onClick={event => moveAdjacent(section.key, -1, event.currentTarget)}>
+                                    <ArrowUp className="h-4 w-4" aria-hidden />
+                                </Button>
+                                <Button type="button" variant="outline" className="h-11 w-11 p-0 aria-disabled:opacity-50"
+                                    aria-label={'Move ' + section.name + ' down'} aria-disabled={index === ordered.length - 1 || orderBlocked} disabled={orderBlocked}
+                                    onClick={event => moveAdjacent(section.key, 1, event.currentTarget)}>
+                                    <ArrowDown className="h-4 w-4" aria-hidden />
+                                </Button>
+                            </div>
 
                             {section.hasUnpublishedChanges ? (
                                 <Badge tone="amber">Draft pending</Badge>

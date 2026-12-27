@@ -12,7 +12,7 @@ describe('reviewed additional BHU PG programme codes',()=>{
         expect(validateBhuPgProgrammeCatalogue2(raw2)).toEqual(raw2);
         expect(raw2.prospectusSha256).toBe(raw.prospectusSha256);
         expect(new Set([...raw.records,...raw2.records].map(r=>r.code)).size).toBe(66);
-        expect(bhuPgCatalogueInfo.total).toBe(96);
+        expect(bhuPgCatalogueInfo.total).toBe(115);
         expect(raw2.records.every(r=>r.studyMode===null&&r.durationYears===2&&r.durationSemesters===4)).toBe(true);
         expect(raw2.records.map(r=>r.code)).toEqual(['PG0470','PGA385S','PG0390','PG0391','PG0701','PG0366','PG0367','PG0369','PG0370','PG0371','PG0372','PG0373','PG0466','PG0709S','PG0460','PG0714S','PG0725S','PG0461','PG0464S','PG0497','PG0465S','PG0462','PG0463S','PG0707S','PG0724S','PG0467S','PG0703S','PG0708S','PG0361','PG0360','PG0364','PG0362','PG0363']);
         expect(raw2.records.filter(r=>r.section.startsWith('7.'))).toHaveLength(7);
@@ -44,7 +44,7 @@ describe('reviewed additional BHU PG programme codes',()=>{
     });
     it('retains all five exact MFA papers and source page coordinates on the bounded page',async()=>{
         render(await BhuPgProgrammesPage({searchParams:Promise.resolve({page:'6'})}));
-        expect(screen.getByText(/Showing 61–72 of 96 source records/)).toBeInTheDocument();
+        expect(screen.getByText(/Showing 61–72 of 115 source records/)).toBeInTheDocument();
         expect(screen.getAllByText(/portfolio\/original work presentation and interview/)).toHaveLength(5);
         const pottery=screen.getByRole('heading',{name:'MASTER OF FINE ARTS IN POTTERY AND CERAMICS'}).closest('li')!;
         expect(within(pottery).getByText('HUQP19')).toBeInTheDocument();

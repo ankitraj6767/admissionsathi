@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "institution": "Banaras Hindu University",
+  "academicCycle": "2026-27",
+  "prospectusUrl": "https://storage.bhu.ac.in/strapi-media/uploads/PG_Bulletin_2026_Final_compressed_51f86ccb53.pdf",
+  "prospectusSha256": "f3f6b3d99cdcff6e74e897ee3d9875ca89614bb39109785f06b783ea32f390ba",
+  "admissionsUrl": "https://admission.bhu.ac.in/",
+  "scope": "Historical 2026–27 PG admission bulletin, 19 additional distinct Acharya programme codes from section 8 (physical pages 99–107). Preserve literal issuer award names and paper codes; no modern-degree equivalence, delivery mode or current offering inferred. PG0293 Puranetihas withheld because non-NEP eligibility names Nyaya Vaisheshika while NEP eligibility names Puranetihas.",
+  "records": [
+    {
+      "code": "PG0298",
+      "title": "ACHARYA IN BAUDDHA DARSHAN",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Buddha and Jain Darshan",
+      "section": "8.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP04"
+      ],
+      "pdfPages": [
+        99
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies eligible Shastri subjects and a separate Sanskrit degree pathway with distinct NEP credit and non-NEP marks clauses. Review the exact subjects and qualification conditions in the source.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0291",
+      "title": "ACHARYA IN JAIN DARSHAN",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Buddha and Jain Darshan",
+      "section": "8.1",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP10"
+      ],
+      "pdfPages": [
+        99
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies eligible Shastri subjects and a separate Sanskrit degree pathway with distinct NEP credit and non-NEP marks clauses. Review the exact subjects and qualification conditions in the source.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0289",
+      "title": "ACHARYA IN DHARM VIJNAN",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Dharmagam",
+      "section": "8.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP06"
+      ],
+      "pdfPages": [
+        100
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Historical Shastri subject-specific eligibility with separate NEP/non-NEP conditions; the non-NEP clause also describes an alternative qualification plus a two-year Agamtantra postgraduate diploma. Check exact qualification and marks conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0299",
+      "title": "ACHARYA IN AGAM TANTRA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Dharmagam",
+      "section": "8.2",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP03"
+      ],
+      "pdfPages": [
+        100
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Historical Shastri subject-specific eligibility with separate NEP/non-NEP conditions; the non-NEP clause also describes an alternative qualification plus a two-year Agamtantra postgraduate diploma. Check exact qualification and marks conditions.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0290",
+      "title": "ACHARYA IN DHARMASHASTRA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Dharmashastra and Mimansa",
+      "section": "8.3",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP07"
+      ],
+      "pdfPages": [
+        101
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies eligible Shastri subjects and a separate Sanskrit degree pathway with distinct NEP credit and non-NEP marks clauses. Review the exact subjects and qualification conditions in the source.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0297",
+      "title": "ACHARYA IN MIMANSA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Dharmashastra and Mimansa",
+      "section": "8.3",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP24"
+      ],
+      "pdfPages": [
+        101
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies eligible Shastri subjects and a separate Sanskrit degree pathway with distinct NEP credit and non-NEP marks clauses. Review the exact subjects and qualification conditions in the source.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0287",
+      "title": "ACHARYA IN JYOTISH – GANIT",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Jyotish",
+      "section": "8.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP12"
+      ],
+      "pdfPages": [
+        102
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies subject-specific Shastri qualification conditions, with separate NEP credit and non-NEP marks clauses. Review the exact subject and qualification; do not assume any other degree is equivalent.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0288",
+      "title": "ACHARYA IN JYOTISH – FALIT",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Jyotish",
+      "section": "8.4",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP11"
+      ],
+      "pdfPages": [
+        102
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies subject-specific Shastri qualification conditions, with separate NEP credit and non-NEP marks clauses. Review the exact subject and qualification; do not assume any other degree is equivalent.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0286",
+      "title": "ACHARYA IN SAHITYA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Sahitya",
+      "section": "8.5",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP18"
+      ],
+      "pdfPages": [
+        102,
+        103
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies eligible Shastri subjects and a separate Sanskrit degree pathway with distinct NEP credit and non-NEP marks clauses. Review the exact subjects and qualification conditions in the source.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0292",
+      "title": "ACHARYA IN VEDANTA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Vaidic Darshan",
+      "section": "8.6",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP23"
+      ],
+      "pdfPages": [
+        103
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies eligible Shastri subjects and a separate Sanskrit degree pathway with distinct NEP credit and non-NEP marks clauses. Review the exact subjects and qualification conditions in the source.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0295",
+      "title": "ACHARYA IN PRACHIN NYAYA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Vaidic Darshan",
+      "section": "8.6",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP14"
+      ],
+      "pdfPages": [
+        103,
+        104
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies eligible Shastri subjects and a separate Sanskrit degree pathway with distinct NEP credit and non-NEP marks clauses. Review the exact subjects and qualification conditions in the source.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0296",
+      "title": "ACHARYA IN NAYAYA VAISHESHIKA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Vaidic Darshan",
+      "section": "8.6",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP14"
+      ],
+      "pdfPages": [
+        104
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies eligible Shastri subjects and a separate Sanskrit degree pathway with distinct NEP credit and non-NEP marks clauses. Review the exact subjects and qualification conditions in the source.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0294",
+      "title": "ACHARYA IN SANKHYAYOGA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Vaidic Darshan",
+      "section": "8.6",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP24"
+      ],
+      "pdfPages": [
+        105
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies eligible Shastri subjects and a separate Sanskrit degree pathway with distinct NEP credit and non-NEP marks clauses. Review the exact subjects and qualification conditions in the source.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0300",
+      "title": "ACHARYA IN YOGA SHIKSHA",
+      "level": "Postgraduate",
+      "programmeType": "Special Fee Program",
+      "department": "Department of Vaidic Darshan",
+      "section": "8.6",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "COQP21"
+      ],
+      "pdfPages": [
+        105,
+        106
+      ],
+      "studyMode": null,
+      "eligibilityReference": "Historical alternatives: a bachelor’s degree in Yoga/Sankhya Yoga, or a bachelor’s degree in any discipline with a one-year Yoga diploma. The bulletin states 50% aggregate/equivalent CGPA conditions; review both qualification clauses and current issuer guidance.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0281",
+      "title": "ACHARAYA IN SHUKLA YAJURVEDA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Veda",
+      "section": "8.7",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP21"
+      ],
+      "pdfPages": [
+        106
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies subject-specific Shastri qualification conditions, with separate NEP credit and non-NEP marks clauses. Review the exact subject and qualification; do not assume any other degree is equivalent.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0282",
+      "title": "ACHARYA IN KRISHNA YAJURVEDA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Veda",
+      "section": "8.7",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP13"
+      ],
+      "pdfPages": [
+        106
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies subject-specific Shastri qualification conditions, with separate NEP credit and non-NEP marks clauses. Review the exact subject and qualification; do not assume any other degree is equivalent.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0283",
+      "title": "ACHARYA IN SAMVEDA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Veda",
+      "section": "8.7",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP20"
+      ],
+      "pdfPages": [
+        106,
+        107
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies subject-specific Shastri qualification conditions, with separate NEP credit and non-NEP marks clauses. Review the exact subject and qualification; do not assume any other degree is equivalent.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0284",
+      "title": "ACHARYA IN RIGVEDA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Veda",
+      "section": "8.7",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP17"
+      ],
+      "pdfPages": [
+        107
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies subject-specific Shastri qualification conditions, with separate NEP credit and non-NEP marks clauses. Review the exact subject and qualification; do not assume any other degree is equivalent.",
+      "additionalSelection": null
+    },
+    {
+      "code": "PG0285",
+      "title": "ACHARYA IN VYAKARNA",
+      "level": "Postgraduate",
+      "programmeType": "General Program",
+      "department": "Department of Vyakarna",
+      "section": "8.8",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "cuetPgPaperCodes": [
+        "ACQP25"
+      ],
+      "pdfPages": [
+        107
+      ],
+      "studyMode": null,
+      "eligibilityReference": "The historical bulletin specifies subject-specific Shastri qualification conditions, with separate NEP credit and non-NEP marks clauses. Review the exact subject and qualification; do not assume any other degree is equivalent.",
+      "additionalSelection": null
+    }
+  ]
+}

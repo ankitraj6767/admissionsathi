@@ -14,7 +14,7 @@ describe('third historical BHU PG source cohort',()=>{
         expect(raw3.prospectusSha256).toBe(raw.prospectusSha256);
         const codes=[...raw.records,...raw2.records,...raw3.records].map(r=>r.code);
         expect(new Set(codes).size).toBe(96);
-        expect(bhuPgCatalogueInfo.total).toBe(96);
+        expect(bhuPgCatalogueInfo.total).toBe(115);
         expect(raw3.records.every(r=>r.studyMode===null&&r.durationYears===2&&r.durationSemesters===4)).toBe(true);
         expect(raw3.records.map(r=>r.code)).toEqual(['PG0340','PG0354','PG0715','PG0355S','PG0356S','PG0702S','PG0473S','PG0275','PG0303','PG0713','PG0381S','PG0493','PG0447','PG0442','PG0453','PG0445','PG0437','PG0458','PG0451','PG0450','PG0457','PG0446','PG0443','PG0444','PG0721','PG0704S','PG0705S','PG0706S','PG0710S','PG0723S']);
         for(const withheld of ['PG0727','PG0726','PG0352S','PGB475','PG0301'])expect(codes).not.toContain(withheld);
@@ -48,12 +48,12 @@ describe('third historical BHU PG source cohort',()=>{
     });
     it('preserves physical fitness and vocational selection alternatives plus exact source page bounds',async()=>{
         render(await BhuPgProgrammesPage({searchParams:Promise.resolve({page:'8'})}));
-        expect(screen.getByText(/Showing 85–96 of 96 source records/)).toBeInTheDocument();
+        expect(screen.getByText(/Showing 85–96 of 115 source records/)).toBeInTheDocument();
         expect(screen.getByText(/both a CBT and physical fitness test/)).toBeInTheDocument();
         expect(screen.getAllByText(/GD\/PI, practical tests or physical fitness as applicable/)).toHaveLength(5);
         const lab=screen.getByRole('heading',{name:'MASTER OF VOCATION IN MEDICAL LABORATORY TECHNOLOGY'}).closest('li')!;
         expect(within(lab).getByText('SCQP20')).toBeInTheDocument();
         expect(within(lab).getByRole('link',{name:/Bulletin PDF p73/})).toHaveAttribute('href',raw.prospectusUrl+'#page=73');
-        expect(getBhuPgProgrammePage('9').page).toBe(1);
+        expect(getBhuPgProgrammePage('11').page).toBe(1);
     });
 });
