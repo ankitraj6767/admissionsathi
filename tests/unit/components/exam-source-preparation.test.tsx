@@ -51,7 +51,7 @@ describe('exam official preparation journey', () => {
         expect(container.innerHTML).not.toContain('javascript:');
     });
     it('provides registration step links and correct historical GATE score context without predicting outcomes', () => {
-        render(<ExamResearchLinks slug="gate" portal="https://gate2027.iitm.ac.in/" section="application" />);
+        render(<ExamResearchLinks slug="gate" shortName="GATE" portal="https://gate2027.iitm.ac.in/" section="application" />);
         expect(screen.getByRole('link', { name: /Exam eligibility guide/ })).toHaveAttribute('href', '/exams/gate/eligibility');
         expect(screen.getByRole('link', { name: /Check dated references/ })).toHaveAttribute('href', '/exams/gate/dates');
         expect(screen.getByRole('link', { name: /Check admit card guidance/ })).toHaveAttribute('href', '/exams/gate/admit-card');

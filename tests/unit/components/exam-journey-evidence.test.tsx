@@ -34,10 +34,10 @@ describe('exam evidence journey', () => {
     });
 
     it('keeps historical evidence scoped to the correct exam and separate from predictions', () => {
-        const { rerender } = render(<ExamResearchLinks slug="neet-ug" portal={null} section="cutoff" />);
+        const { rerender } = render(<ExamResearchLinks slug="neet-ug" shortName="NEET UG" portal={null} section="cutoff" />);
         expect(screen.getByRole('link', { name: /MCC UG historical counselling sources/ })).toHaveAttribute('href', '/neet-historical-ranks');
         expect(screen.getByText(/not predictions/)).toBeInTheDocument();
-        rerender(<ExamResearchLinks slug="neet-pg" portal={null} section="application" />);
+        rerender(<ExamResearchLinks slug="neet-pg" shortName="NEET PG" portal={null} section="application" />);
         expect(screen.queryByRole('link', { name: /MCC UG historical counselling sources/ })).toBeNull();
         expect(screen.getByText(/exact session, eligibility, documents and fees/)).toBeInTheDocument();
         expect(screen.getByRole('link', { name: /Official counselling authorities/ })).toHaveAttribute('href', '/counselling-authorities');

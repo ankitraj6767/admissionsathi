@@ -176,7 +176,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                         {baseSource ? <BaseExamSchedule evidence={baseSource} /> : null}
                         {keyDates.length > 0 ? <SourceExamSchedule dates={keyDates} title="Exam calendar" /> : null}
 
-                        <ExamResearchLinks slug={exam.slug} portal={portalHref} />
+                        <ExamResearchLinks slug={exam.slug} shortName={exam.shortName} portal={portalHref} />
 
                         <SectionCard title="Overview" icon="FileText">
                             <GuideFacts

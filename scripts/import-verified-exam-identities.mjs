@@ -10,7 +10,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { MongoClient, BSON, ObjectId } from 'mongodb';
 import { z } from 'zod';
 
-const manifests = new Map([1,2,3,4,5,6,7,8,9,10,11,12,13].map(cohort=>[cohort,JSON.parse(readFileSync(new URL('../data/verified/exam-identities-cohort-'+cohort+'.json', import.meta.url),'utf8'))]));
+const manifests = new Map([1,2,3,4,5,6,7,8,9,10,11,12,13,14].map(cohort=>[cohort,JSON.parse(readFileSync(new URL('../data/verified/exam-identities-cohort-'+cohort+'.json', import.meta.url),'utf8'))]));
 function reviewedManifest(cohort=1){const manifest=manifests.get(cohort);if(!manifest)throw new Error('Unknown reviewed exam cohort');return manifest;}
 const approved = reviewedManifest();
 const sha = (value) => createHash('sha256').update(value).digest('hex');
@@ -19,6 +19,7 @@ const same = (a,b) => isDeepStrictEqual(a,b);
 const id = (value) => value instanceof ObjectId;
 const normalize = value => typeof value === 'string' ? value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'') : '';
 const officialHosts = new Set([
+ 'acad.uohyd.ac.in','admissions.gauhati.ac.in','admissions.karunya.edu','andhrapolytechnickakinada.com','apdeecet.apcfss.in','apply.hindustanuniv.ac.in','biharcetbed-brabu.in','buniv.edu.in','crescent.education','formapi.bsebdeled.com','govtpolyvijayawada.ac.in','hindustanuniv.ac.in','kare.kalasalingam.ac.in','kbvsasun.ac.in','pbbed2026.learnpunjabi.org','pbbed2026.punjabiuniversity.ac.in','quantumuniversity.edu.in','saeee2027.sathyabama.ac.in','scert.assam.gov.in','scert.samsodisha.gov.in','sibsagaruniversity.ac.in','te.samsodisha.gov.in','www.ametuniv.ac.in','www.aus.ac.in','www.bhatkhandeuniversity.ac.in','www.braou.ac.in','www.bsebdeled.com','www.buniv.edu.in','www.kluniversity.in','www.kmclu.ac.in','www.sathyabama.ac.in','www.srmap.edu.in','www.sxcepatna.edu.in','www.veltech.edu.in',
  'admissions.kalingauniversity.ac.in','admissions.mgmu.ac.in','admissions.sharda.ac.in','application.iimsambalpur.ac.in','apply.alliance.edu.in','apply.iimk.ac.in','apply.rishihood.edu.in','bitmesra.ac.in','dsu.edu.in','iimamritsar.ac.in','iimrohtak.ac.in','iimsambalpur.ac.in','international.collegeboard.org','meghalaya.gov.in','mrsptu.ac.in','nagalanduniversity.ac.in','rishihood.edu.in','satsuite.collegeboard.org','shooliniuniversity.com','test.icsi.edu','www.alliance.edu.in','www.anu.edu.in','www.dbuu.ac.in','www.icsi.edu','www.iimb.ac.in','www.iimj.ac.in','www.iiml.ac.in','www.iimtrichy.ac.in','www.matsuniversity.ac.in','www.meghealth.gov.in','www.mrsptu.ac.in','www.vignan.ac.in',
  'admission.mgug.ac.in','admission.somaiya.edu','admissions.gim.ac.in','admissions.mgmu.ac.in','admissions.nirmauni.ac.in','admissions.vit.ac.in','beta.nfsu.ac.in','design.nirmauni.ac.in','education.somaiya.edu','gim.ac.in','gjust.ac.in','iitg.ac.in','mcc.nic.in','mmmut.ac.in','myra.ac.in','niftem-t.ac.in','schoolofdesign.dpu.edu.in','study.iitm.ac.in','svu-files.somaiya.edu','webdisk.natboard.edu.in','www.atlasuniversity.edu.in','www.ignou.ac.in','www.igrua.gov.in','www.iitg.ac.in','www.jamiahamdard.ac.in','www.mgmu.ac.in','www.mmmut.ac.in','www.msruas.ac.in','www.natboard.edu.in','www.niftem.ac.in','www.niper.gov.in','www.peracet.in',
  'admission.cugujarat.ac.in','admissions.hau.ac.in','admissions.ibsindia.org','apply.xim.edu.in','csmu.ac.in','cujammu.ac.in','dduniversity.ac.in','esb.mp.gov.in','fpm.xlri.ac.in','general.ibsindia.org','handbook.pupadmissions.ac.in','ipu.ac.in','iqac.gndu.ac.in','kuk.ac.in','lnctu.ac.in','mhu.ac.in','music.du.ac.in','staging.ukssu.ac.in','unikbp.ac.in','vivekuniversity.ac.in','www.cdlu.ac.in','www.cugujarat.ac.in','www.dibru.ac.in','www.iqac.gndu.ac.in','www.mangaloreuniversity.ac.in','www.mica.ac.in','www.nsu.ac.in','www.pupadmissions.ac.in','www.ramauniversity.ac.in','www.sgbau.ac.in','www.ubkv.ac.in','www.ukssu.ac.in','www.ustm.ac.in','www.vupune.ac.in','www.xlri.ac.in','xim.edu.in','xup.ac.in',
@@ -167,7 +168,7 @@ async function main(){
   if(['--offline','--apply'].includes(key)){opts.set(key,true);continue;}
   const value=args[++i];if(!value||value.startsWith('--'))throw new Error('Missing option value: '+key);opts.set(key,value);
  }
- if(opts.has('--cohort')&&!['1','2','3','4','5','6','7','8','9','10','11','12','13'].includes(opts.get('--cohort')))throw new Error('Unknown reviewed exam cohort');
+ if(opts.has('--cohort')&&!['1','2','3','4','5','6','7','8','9','10','11','12','13','14'].includes(opts.get('--cohort')))throw new Error('Unknown reviewed exam cohort');
  const cohort=opts.has('--cohort')?Number(opts.get('--cohort')):1;
  const manifest=reviewedManifest(cohort);
  if(opts.has('--offline')){

@@ -292,7 +292,7 @@ export default async function ExamSectionPage({
                     </SectionCard>
                 ) : null}
 
-                {['application', 'cutoff', 'counselling', 'result'].includes(section) && <ExamResearchLinks slug={exam.slug} portal={portalHref} section={section} />}
+                {['application', 'cutoff', 'counselling', 'result'].includes(section) && <ExamResearchLinks slug={exam.slug} shortName={exam.shortName} portal={portalHref} section={section} />}
 
                 <CtaBanner
                     title={`Have questions about ${exam.shortName}?`}

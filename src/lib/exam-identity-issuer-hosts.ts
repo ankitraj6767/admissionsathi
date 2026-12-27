@@ -1,5 +1,114 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "Bihar CET B.Ed": [
+        "biharcetbed-brabu.in",
+        "www.sxcepatna.edu.in"
+    ],
+    "Punjab B.Ed CET": [
+        "pbbed2026.learnpunjabi.org",
+        "pbbed2026.punjabiuniversity.ac.in"
+    ],
+    "Odisha B.Ed/M.Ed/B.H.Ed ET": [
+        "te.samsodisha.gov.in"
+    ],
+    "Odisha D.El.Ed Entrance": [
+        "scert.samsodisha.gov.in"
+    ],
+    "GUBEDCET": [
+        "admissions.gauhati.ac.in"
+    ],
+    "Bodoland University CET": [
+        "buniv.edu.in",
+        "www.buniv.edu.in"
+    ],
+    "Sibsagar B.Ed ET": [
+        "sibsagaruniversity.ac.in"
+    ],
+    "Assam University B.Ed ET": [
+        "www.aus.ac.in"
+    ],
+    "Assam SCERT PET": [
+        "scert.assam.gov.in"
+    ],
+    "AP DEECET": [
+        "apdeecet.apcfss.in"
+    ],
+    "Bihar D.El.Ed JET": [
+        "formapi.bsebdeled.com",
+        "www.bsebdeled.com"
+    ],
+    "BRAOU B.Ed Entrance": [
+        "www.braou.ac.in"
+    ],
+    "KBVRET": [
+        "kbvsasun.ac.in"
+    ],
+    "UoH PhD Entrance": [
+        "acad.uohyd.ac.in"
+    ],
+    "KMCLU PhD Entrance": [
+        "www.kmclu.ac.in"
+    ],
+    "Bhatkhande PhD Entrance": [
+        "www.bhatkhandeuniversity.ac.in"
+    ],
+    "KEE": [
+        "admissions.karunya.edu"
+    ],
+    "Karunya KMAT": [
+        "admissions.karunya.edu"
+    ],
+    "VTUEEE": [
+        "www.veltech.edu.in"
+    ],
+    "SAEEE": [
+        "saeee2027.sathyabama.ac.in",
+        "www.sathyabama.ac.in"
+    ],
+    "HITSEEE": [
+        "apply.hindustanuniv.ac.in",
+        "hindustanuniv.ac.in"
+    ],
+    "HITSCAT": [
+        "apply.hindustanuniv.ac.in"
+    ],
+    "CIEAT": [
+        "crescent.education"
+    ],
+    "AMET CET": [
+        "www.ametuniv.ac.in"
+    ],
+    "Kalasalingam KEEE": [
+        "kare.kalasalingam.ac.in"
+    ],
+    "KLSAT": [
+        "kare.kalasalingam.ac.in"
+    ],
+    "Q-CARE": [
+        "quantumuniversity.edu.in"
+    ],
+    "KLEEE": [
+        "www.kluniversity.in"
+    ],
+    "KLECET": [
+        "www.kluniversity.in"
+    ],
+    "KLBSAT": [
+        "www.kluniversity.in"
+    ],
+    "KLGBS": [
+        "www.kluniversity.in"
+    ],
+    "KLNEET": [
+        "www.kluniversity.in"
+    ],
+    "AP POLYCET": [
+        "andhrapolytechnickakinada.com",
+        "govtpolyvijayawada.ac.in"
+    ],
+    "SRMAPET": [
+        "www.srmap.edu.in"
+    ],
     "IIMB Test": [
         "www.iimb.ac.in"
     ],
@@ -1287,6 +1396,40 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "bihar-cet-bed": "Bihar CET B.Ed",
+    "punjab-bed-cet": "Punjab B.Ed CET",
+    "odisha-bed-med-bhed-entrance": "Odisha B.Ed/M.Ed/B.H.Ed ET",
+    "odisha-deled-entrance": "Odisha D.El.Ed Entrance",
+    "gauhati-gubedcet": "GUBEDCET",
+    "bodoland-entrance": "Bodoland University CET",
+    "sibsagar-bed-entrance": "Sibsagar B.Ed ET",
+    "assam-university-bed-entrance": "Assam University B.Ed ET",
+    "assam-scert-pet": "Assam SCERT PET",
+    "ap-deecet": "AP DEECET",
+    "bihar-deled-jet": "Bihar D.El.Ed JET",
+    "braou-bed-entrance": "BRAOU B.Ed Entrance",
+    "kbvasu-kbvret": "KBVRET",
+    "uoh-phd-entrance": "UoH PhD Entrance",
+    "kmclu-phd-entrance": "KMCLU PhD Entrance",
+    "bhatkhande-phd-entrance": "Bhatkhande PhD Entrance",
+    "karunya-kee": "KEE",
+    "karunya-kmat": "Karunya KMAT",
+    "veltech-vtueee": "VTUEEE",
+    "sathyabama-saeee": "SAEEE",
+    "hits-hitseee": "HITSEEE",
+    "hits-hitscat": "HITSCAT",
+    "crescent-cieat": "CIEAT",
+    "amet-cet": "AMET CET",
+    "kalasalingam-keee": "Kalasalingam KEEE",
+    "kalasalingam-klsat": "KLSAT",
+    "quantum-qcare": "Q-CARE",
+    "kl-kleee": "KLEEE",
+    "kl-klecet": "KLECET",
+    "kl-klbsat": "KLBSAT",
+    "kl-klgbs": "KLGBS",
+    "kl-klneet": "KLNEET",
+    "ap-polycet": "AP POLYCET",
+    "srmap-srmapet": "SRMAPET",
     "iimb-pgpem-phd-test": "IIMB Test",
     "iimk-emat": "IIMK EMAT",
     "iiml-pgpwe-entrance": "IIML PGPWE Entrance",

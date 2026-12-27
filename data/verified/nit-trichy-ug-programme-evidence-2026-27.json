@@ -1,0 +1,229 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "Bachelor of Technology (Civil Engineering)",
+          "title": "Bachelor of Technology (Civil Engineering)",
+          "unit": "NIT Tiruchirappalli, Tiruchirappalli",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Main 2026 Paper 1 (B.E./B.Tech.) rank and JoSAA 2026 allocation; institute 226, programme code 4109 in official seat matrix.",
+          "eligibility": "JoSAA 2026 NIT+ board rule: first Class XII appearance in 2024/2025/2026; pass at least five subjects and ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile. Pass physics, mathematics, one of chemistry/biology/biotechnology/technical vocation, one language and one other subject. Additional applicable rules in Annexure 2(b).",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=226",
+              "sha256": "ae1e63280507b60bd8df7ad17d837f7ae1be0894b1d9e8af6f661558acda4d32",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                12,
+                13,
+                93,
+                94
+              ]
+            }
+          ],
+          "curriculum": "Civil Engineering 2024–25 onward curriculum, indexed also for 2026: 160 credits (56 general institute, 52 programme core, 36 elective, 16 lab); selected areas include structural analysis, concrete, soil and foundation engineering, highways, water and environmental engineering.",
+          "curriculumSources": [
+            {
+              "url": "https://www.nitt.edu/home/academics/curriculum/Civil%20Engineering_UG_Curriculum%20and%20Syllabus_2024-25.pdf",
+              "sha256": "ff8f8fad733bdac421a963e9d56385f6e63be31c3598c446d6f8aab31c58e222",
+              "method": "pdf",
+              "pages": [
+                1,
+                5,
+                8,
+                9
+              ]
+            },
+            {
+              "url": "https://www.nitt.edu/home/academics/curriculum/",
+              "sha256": "74b487ff2abed8246c506fce956cb71127b0edbcf0f6eebf0d779e6fd11a0b58",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Standard 4-year B.Tech. distinct from 3-year engineering exit or honours/minor. Existing institute fee schedule not repeated."
+        },
+        {
+          "catalogueProgrammeName": "Bachelor of Technology (Mechanical Engineering)",
+          "title": "Bachelor of Technology (Mechanical Engineering)",
+          "unit": "NIT Tiruchirappalli, Tiruchirappalli",
+          "duration": "4 years (8 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Main 2026 Paper 1 (B.E./B.Tech.) rank and JoSAA 2026 allocation; institute 226, programme code 4125 in official seat matrix.",
+          "eligibility": "JoSAA 2026 NIT+ board rule: first Class XII appearance in 2024/2025/2026; pass at least five subjects and ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile. Pass physics, mathematics, one of chemistry/biology/biotechnology/technical vocation, one language and one other subject. Additional applicable rules in Annexure 2(b).",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=226",
+              "sha256": "ae1e63280507b60bd8df7ad17d837f7ae1be0894b1d9e8af6f661558acda4d32",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                12,
+                13,
+                93,
+                94
+              ]
+            }
+          ],
+          "curriculum": "Mechanical Engineering 2025 onward curriculum, indexed also for 2026: 163 credits (56 general institute, 55 programme core, 36 elective, 16 lab); selected areas include thermodynamics, machine mechanics, manufacturing, thermal engineering, engineering materials, heat transfer and laboratory work.",
+          "curriculumSources": [
+            {
+              "url": "https://www.nitt.edu/home/academics/curriculum/UG_Mechanical%20Engineering_Curriculum-2025-26.pdf",
+              "sha256": "9a1e79baa360072f7735df3fd4a4a46f136e3a20113fd770b084c152ec3f72c7",
+              "method": "pdf",
+              "pages": [
+                1,
+                4,
+                7,
+                8
+              ]
+            },
+            {
+              "url": "https://www.nitt.edu/home/academics/curriculum/",
+              "sha256": "74b487ff2abed8246c506fce956cb71127b0edbcf0f6eebf0d779e6fd11a0b58",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "Standard 4-year B.Tech. distinct from 3-year engineering exit and optional honours. Minor paragraph in PDF refers to 160 credits but Mechanical table and semester framework show 163; do not infer minor total. Existing institute fee not repeated."
+        },
+        {
+          "catalogueProgrammeName": "Bachelor of Architecture",
+          "title": "Bachelor of Architecture",
+          "unit": "NIT Tiruchirappalli, Tiruchirappalli",
+          "duration": "5 years (10 semesters)",
+          "admissionCycle": "2026–27",
+          "route": "JEE Main 2026 Paper IIA (B.Arch.) rank and JoSAA 2026 allocation; institute 226, programme code 5101 in official seat matrix.",
+          "eligibility": "JoSAA 2026 NIT+ board rule: first Class XII appearance in 2024/2025/2026; pass at least five subjects and ≥75% aggregate (65% SC/ST/PwD) or category-wise top 20 percentile. Pass physics, chemistry, mathematics and two other subjects. Additional applicable rules in Annexure 2(b).",
+          "admissionSources": [
+            {
+              "url": "https://josaa.admissions.nic.in/applicant/seatmatrix/InstProfile.aspx?instcd=226",
+              "sha256": "ae1e63280507b60bd8df7ad17d837f7ae1be0894b1d9e8af6f661558acda4d32",
+              "method": "html",
+              "pages": []
+            },
+            {
+              "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf",
+              "sha256": "09e466ee727f0cce62be65bc409ab43f54158640c01325448a05ecc4ca678217",
+              "method": "pdf",
+              "pages": [
+                12,
+                13,
+                93,
+                94
+              ]
+            }
+          ],
+          "curriculum": "B.Arch. 2025–26 onward syllabus, indexed also for 2026: 275 credits across ten semesters, including architectural design studios, history, construction, environmental design, digital modelling, urban design; semester 8 professional training is 17 credits and semester 10 design thesis is 16 credits.",
+          "curriculumSources": [
+            {
+              "url": "https://www.nitt.edu/home/academics/curriculum/B.Arch._Curriculum%20and%20Syllabus_2025.pdf",
+              "sha256": "8ea15f22dfdbaa9993446bf7a37ff1a71cd9e99ce6df09b46f419e0363941d40",
+              "method": "pdf",
+              "pages": [
+                1,
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "url": "https://www.nitt.edu/home/academics/curriculum/",
+              "sha256": "74b487ff2abed8246c506fce956cb71127b0edbcf0f6eebf0d779e6fd11a0b58",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "reportedIntake": null,
+          "note": "B.Arch. distinct from B.E./B.Tech. and B.Plan. Existing institute fee not repeated."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "New UG hosteller odd-semester 2026–27 charges",
+          "catalogueProgrammeNames": [
+            "Bachelor of Technology (Civil Engineering)",
+            "Bachelor of Technology (Mechanical Engineering)",
+            "Bachelor of Architecture"
+          ],
+          "scope": "NIT Tiruchirappalli hostel administration 15 June 2026 notice, newly admitted UG 2026–27 B.Tech./B.Arch. hostellers",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://www.nitt.edu/home/students/facilitiesnservices/hostelsnmess/HOSTEL_FEES_ODD_SEM_2026-27_UG_FY.pdf",
+            "sha256": "5ffb62e85db4ca8cd3726fa2f733a8ad2213ff7e511711017925f6ff58b107ac",
+            "method": "pdf",
+            "pages": [
+              1
+            ]
+          },
+          "fees": [
+            {
+              "label": "Hostel admission fee",
+              "amount": 3600,
+              "currency": "INR",
+              "basis": "One-time nonrefundable admission charge in first-year odd-semester notice"
+            },
+            {
+              "label": "Caution fee deposit",
+              "amount": 4000,
+              "currency": "INR",
+              "basis": "One-time refundable"
+            },
+            {
+              "label": "Hostel establishment fee",
+              "amount": 10650,
+              "currency": "INR",
+              "basis": "New UG odd semester 2026–27"
+            },
+            {
+              "label": "Rent, licence, electricity, water and service charges",
+              "amount": 17700,
+              "currency": "INR",
+              "basis": "Published combined odd-semester charge"
+            },
+            {
+              "label": "Mess advance",
+              "amount": 24000,
+              "currency": "INR",
+              "basis": "Advance for 5 months, not final food cost"
+            },
+            {
+              "label": "Total hostel payment",
+              "amount": 59950,
+              "currency": "INR",
+              "basis": "Published aggregate includes preceding five components; not an additional charge"
+            }
+          ],
+          "note": "Historical odd-semester 2026–27 hostel schedule; separate from institute tuition and January even-semester hostel schedule already sourced. No guaranteed hostel allocation, later cost or 2027 price."
+        }
+      ],
+      "feeReferences": [],
+      "identity": {
+        "sourceId": "IR-E-U-0467",
+        "name": "National Institute of Technology Tiruchirappalli",
+        "city": "Tiruchirappalli",
+        "state": "Tamil Nadu",
+        "ownership": "Government",
+        "website": "https://www.nitt.edu/",
+        "exactSourceMarker": "(IR-E-U-0467): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html."
+      }
+    }
+  ]
+}

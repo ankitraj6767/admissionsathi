@@ -1,0 +1,1440 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Distinct official admission test families cohort 14; state teacher education, diploma and specialist regional engineering admissions.",
+  "notes": [
+    "Bihar B.Ed initial dates are proposed; conflicting late fee year omitted. Odisha integrated B.Ed-M.Ed merit-only pathway and NCET separate route are not added. Assam B.Ed issuer examinations and D.El.Ed state tests are genuine distinct routes.",
+    "KL 2027 official table names five separate test scopes. KLMAT text and KLBSAT management scope may overlap: no additional KLMAT identity. KEEE/KUEE orthographic alias treated as one family; KLNEET distinguished from national NEET UG.",
+    "SAEEE and CIEAT only exact current year confirmed; no invented date from month or mixed old table. Evidence-only, no database publication or admission guarantee."
+  ],
+  "exams": [
+    {
+      "slug": "bihar-cet-bed",
+      "name": "Bihar B.Ed Combined Entrance Test",
+      "shortName": "Bihar CET B.Ed",
+      "examYear": 2026,
+      "conductingBody": "Babasaheb Bhimrao Ambedkar Bihar University as state nodal university",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://biharcetbed-brabu.in/",
+      "identitySource": "https://biharcetbed-brabu.in/notices",
+      "purpose": "Official 2026 state entrance and counselling notice archive. Participating institution reproduces proposed schedule with late-fee year typo; omit inconsistent dates and retain verified opening, initial deadline and proposed exam.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.sxcepatna.edu.in/b_new/pdf/admission/B.Ed.%20Entrance%20Exam%20-%202026.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://biharcetbed-brabu.in/notices"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Initial application window as announced",
+          "date": "2026-04-27",
+          "sourceUrl": "https://www.sxcepatna.edu.in/b_new/pdf/admission/B.Ed.%20Entrance%20Exam%20-%202026.pdf#page=1",
+          "tentative": true,
+          "endDate": "2026-05-18"
+        },
+        {
+          "key": "exam",
+          "event": "Proposed test date",
+          "date": "2026-06-07",
+          "sourceUrl": "https://www.sxcepatna.edu.in/b_new/pdf/admission/B.Ed.%20Entrance%20Exam%20-%202026.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "punjab-bed-cet",
+      "name": "Punjab State B.Ed Common Entrance Test",
+      "shortName": "Punjab B.Ed CET",
+      "examYear": 2026,
+      "conductingBody": "Punjabi University Patiala as state nodal university",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://pbbed2026.punjabiuniversity.ac.in/",
+      "identitySource": "https://pbbed2026.punjabiuniversity.ac.in/",
+      "purpose": "Official university alias redirects to joint admissions authority portal; state common examination distinct from campus-specific tests.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pbbed2026.learnpunjabi.org/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://pbbed2026.punjabiuniversity.ac.in/"
+        }
+      ],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as announced",
+          "date": "2026-06-20",
+          "sourceUrl": "https://pbbed2026.punjabiuniversity.ac.in/",
+          "tentative": false,
+          "endDate": "2026-07-20"
+        },
+        {
+          "key": "late",
+          "event": "Late application window as announced",
+          "date": "2026-07-21",
+          "sourceUrl": "https://pbbed2026.punjabiuniversity.ac.in/",
+          "tentative": false,
+          "endDate": "2026-07-24"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability begins",
+          "date": "2026-07-26T10:00:00+05:30",
+          "sourceUrl": "https://pbbed2026.punjabiuniversity.ac.in/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test as announced",
+          "date": "2026-08-02T10:30:00+05:30",
+          "sourceUrl": "https://pbbed2026.punjabiuniversity.ac.in/",
+          "tentative": false,
+          "endDate": "2026-08-02T13:00:00+05:30"
+        },
+        {
+          "key": "objections",
+          "event": "Objection window",
+          "date": "2026-08-05",
+          "sourceUrl": "https://pbbed2026.punjabiuniversity.ac.in/",
+          "tentative": false,
+          "endDate": "2026-08-07"
+        }
+      ]
+    },
+    {
+      "slug": "odisha-bed-med-bhed-entrance",
+      "name": "Odisha SSB Teacher Education Entrance Test",
+      "shortName": "Odisha B.Ed/M.Ed/B.H.Ed ET",
+      "examYear": 2026,
+      "conductingBody": "State Selection Board Odisha and Higher Education Department",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://te.samsodisha.gov.in/",
+      "identitySource": "https://te.samsodisha.gov.in/Bedfaq.aspx",
+      "purpose": "2026 official FAQ identifies SSB entrance for two-year B.Ed, M.Ed and B.H.Ed. Grouped family, excludes integrated B.Ed-M.Ed merit-only admission and NCET ITEP.",
+      "aliases": [],
+      "additionalSources": [
+        "https://te.samsodisha.gov.in/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://te.samsodisha.gov.in/Bedfaq.aspx"
+        }
+      ],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "odisha-deled-entrance",
+      "name": "Odisha SCERT Diploma in Elementary Education Entrance Examination",
+      "shortName": "Odisha D.El.Ed Entrance",
+      "examYear": 2026,
+      "conductingBody": "Directorate of Teacher Education and SCERT Odisha",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://scert.samsodisha.gov.in/",
+      "identitySource": "https://scert.samsodisha.gov.in/viewKeyDatesBED.aspx",
+      "purpose": "Government timeline lists 2026–28 computerized D.El.Ed admission test and exact application/admit dates. No exact exam day established in retained timeline.",
+      "aliases": [],
+      "additionalSources": [
+        "https://scert.samsodisha.gov.in/PDF/commPros.pdf#page=4"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as announced",
+          "date": "2026-05-27T14:30:00+05:30",
+          "sourceUrl": "https://scert.samsodisha.gov.in/viewKeyDatesBED.aspx",
+          "tentative": false,
+          "endDate": "2026-06-18T23:59:00+05:30"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability begins",
+          "date": "2026-07-31T17:00:00+05:30",
+          "sourceUrl": "https://scert.samsodisha.gov.in/viewKeyDatesBED.aspx",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gauhati-gubedcet",
+      "name": "Gauhati University B.Ed Common Entrance Test",
+      "shortName": "GUBEDCET",
+      "examYear": 2026,
+      "conductingBody": "Gauhati University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://admissions.gauhati.ac.in/",
+      "identitySource": "https://admissions.gauhati.ac.in/",
+      "purpose": "Official 2026 GUBEDCET affiliated college admission notice; distinct from GUPGET. No dated examination day inferred from archive.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://admissions.gauhati.ac.in/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Gauhati University",
+          "programmes": "B.Ed",
+          "sourceUrl": "https://admissions.gauhati.ac.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bodoland-entrance",
+      "name": "Bodoland University Central Entrance Test",
+      "shortName": "Bodoland University CET",
+      "examYear": 2026,
+      "conductingBody": "Bodoland University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://buniv.edu.in/",
+      "identitySource": "https://buniv.edu.in/uploadfiles/prospectus_2026-27-updtd.pdf#page=33",
+      "purpose": "Updated 2026–27 prospectus names central entrance test for B.Ed, M.Ed and all PG programmes; July archive confirms B.Ed/M.Ed exam notice. One family across disciplines.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.buniv.edu.in/tender/admission-notice"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://buniv.edu.in/uploadfiles/prospectus_2026-27-updtd.pdf#page=33"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Bodoland University",
+          "programmes": "B.Ed, M.Ed and applicable PG programmes",
+          "sourceUrl": "https://buniv.edu.in/uploadfiles/prospectus_2026-27-updtd.pdf#page=33"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "sibsagar-bed-entrance",
+      "name": "Sibsagar University B.Ed Entrance Test",
+      "shortName": "Sibsagar B.Ed ET",
+      "examYear": 2026,
+      "conductingBody": "Sibsagar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://sibsagaruniversity.ac.in/",
+      "identitySource": "https://sibsagaruniversity.ac.in/upload/notice/1778139388.pdf#page=1",
+      "purpose": "Official 2026 notification names own B.Ed examination distinct from Assam University and Gauhati routes. Dates as announced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://sibsagaruniversity.ac.in/upload/notice/1778139388.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Sibsagar University",
+          "programmes": "B.Ed",
+          "sourceUrl": "https://sibsagaruniversity.ac.in/upload/notice/1778139388.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as notified",
+          "date": "2026-05-07",
+          "sourceUrl": "https://sibsagaruniversity.ac.in/upload/notice/1778139388.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-19"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card availability interval",
+          "date": "2026-06-25",
+          "sourceUrl": "https://sibsagaruniversity.ac.in/upload/notice/1778139388.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-27"
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test",
+          "date": "2026-06-28",
+          "sourceUrl": "https://sibsagaruniversity.ac.in/upload/notice/1778139388.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Result as announced",
+          "date": "2026-07-12",
+          "sourceUrl": "https://sibsagaruniversity.ac.in/upload/notice/1778139388.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "assam-university-bed-entrance",
+      "name": "Assam University Silchar B.Ed Entrance Examination",
+      "shortName": "Assam University B.Ed ET",
+      "examYear": 2026,
+      "conductingBody": "Assam University Silchar",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.aus.ac.in/",
+      "identitySource": "https://www.aus.ac.in/courses-admission/",
+      "purpose": "Official 2026 admission archive names separate B.Ed entrance exam portal; not Gauhati University or Bodoland CET. No dates inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.aus.ac.in/courses-admission/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Assam University Silchar",
+          "programmes": "B.Ed",
+          "sourceUrl": "https://www.aus.ac.in/courses-admission/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "assam-scert-pet",
+      "name": "Assam SCERT Pre-Entry Test",
+      "shortName": "Assam SCERT PET",
+      "examYear": 2026,
+      "conductingBody": "State Council of Educational Research and Training Assam",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://scert.assam.gov.in/",
+      "identitySource": "https://scert.assam.gov.in/sites/default/files/swf_utility_folder/departments/scert_medhassu_in_oid_6/latest/admission_notice_for_2_year_d.el_.ed_course_for_the_session_2026-28.pdf#page=1",
+      "purpose": "Official 2026–28 D.El.Ed entry test; dates exactly as notified, distinct from university B.Ed entrance.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as notified",
+          "date": "2026-05-21",
+          "sourceUrl": "https://scert.assam.gov.in/sites/default/files/swf_utility_folder/departments/scert_medhassu_in_oid_6/latest/admission_notice_for_2_year_d.el_.ed_course_for_the_session_2026-28.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-10"
+        },
+        {
+          "key": "admit",
+          "event": "Admit card download begins",
+          "date": "2026-07-05",
+          "sourceUrl": "https://scert.assam.gov.in/sites/default/files/swf_utility_folder/departments/scert_medhassu_in_oid_6/latest/admission_notice_for_2_year_d.el_.ed_course_for_the_session_2026-28.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Pre-entry test as notified",
+          "date": "2026-07-12",
+          "sourceUrl": "https://scert.assam.gov.in/sites/default/files/swf_utility_folder/departments/scert_medhassu_in_oid_6/latest/admission_notice_for_2_year_d.el_.ed_course_for_the_session_2026-28.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Result as notified",
+          "date": "2026-07-27",
+          "sourceUrl": "https://scert.assam.gov.in/sites/default/files/swf_utility_folder/departments/scert_medhassu_in_oid_6/latest/admission_notice_for_2_year_d.el_.ed_course_for_the_session_2026-28.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "ap-deecet",
+      "name": "Andhra Pradesh Diploma in Elementary Education Common Entrance Test",
+      "shortName": "AP DEECET",
+      "examYear": 2026,
+      "conductingBody": "Department of School Education Andhra Pradesh",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://apdeecet.apcfss.in/",
+      "identitySource": "https://apdeecet.apcfss.in/pdfs/DEECET2026/Notification%202026.pdf#page=1",
+      "purpose": "Official March 2026 notification identifies D.El.Ed diploma admission entrance; no test day announced in initial notice. Distinct from AP EDCET. ",
+      "aliases": [],
+      "additionalSources": [
+        "https://apdeecet.apcfss.in/pdfs/DEECET2026/Information%202026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Initial application window as announced",
+          "date": "2026-03-31",
+          "sourceUrl": "https://apdeecet.apcfss.in/pdfs/DEECET2026/Notification%202026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-04-15"
+        }
+      ]
+    },
+    {
+      "slug": "bihar-deled-jet",
+      "name": "Bihar Diploma in Elementary Education Joint Entrance Test",
+      "shortName": "Bihar D.El.Ed JET",
+      "examYear": 2026,
+      "conductingBody": "Bihar School Examination Board",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.bsebdeled.com/",
+      "identitySource": "https://www.bsebdeled.com/",
+      "purpose": "Official 2026 counselling portal and issuer application notification confirm D.El.Ed joint entrance. 2027 registration evidence not pinned to exact official source; no new dates inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://formapi.bsebdeled.com/files/others/deled-form-2026-vigyapti.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": []
+    },
+    {
+      "slug": "braou-bed-entrance",
+      "name": "Dr B R Ambedkar Open University B.Ed Entrance Test",
+      "shortName": "BRAOU B.Ed Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dr B R Ambedkar Open University Hyderabad",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.braou.ac.in/",
+      "identitySource": "https://www.braou.ac.in/preview/CMS/LatestNews/latestnews_03072026110102345_cad07864-dd20-49f9-a324-050793a51296.pdf#page=1",
+      "purpose": "Official 2026–27 B.Ed ODL prospectus identifies entrance test for this teacher education programme, distinct from TG EDCET and IGNOU entry.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-ed",
+          "name": "Bachelor of Education (B.Ed)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.braou.ac.in/preview/CMS/LatestNews/latestnews_03072026110102345_cad07864-dd20-49f9-a324-050793a51296.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Dr B R Ambedkar Open University Hyderabad",
+          "programmes": "B.Ed ODL",
+          "sourceUrl": "https://www.braou.ac.in/preview/CMS/LatestNews/latestnews_03072026110102345_cad07864-dd20-49f9-a324-050793a51296.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kbvasu-kbvret",
+      "name": "Kumar Bhaskar Varma Research Entrance Test",
+      "shortName": "KBVRET",
+      "examYear": 2026,
+      "conductingBody": "Kumar Bhaskar Varma Sanskrit and Ancient Studies University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://kbvsasun.ac.in/",
+      "identitySource": "https://kbvsasun.ac.in/wp-content/uploads/2026/05/2026_PhD-Admission-Notification.pdf#page=1",
+      "purpose": "Official 2026–27 doctoral screening entrance across disciplines; JRF exemptions specified.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kumar Bhaskar Varma Sanskrit and Ancient Studies University",
+          "programmes": "Applicable PhD programmes",
+          "sourceUrl": "https://kbvsasun.ac.in/wp-content/uploads/2026/05/2026_PhD-Admission-Notification.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as notified",
+          "date": "2026-05-13",
+          "sourceUrl": "https://kbvsasun.ac.in/wp-content/uploads/2026/05/2026_PhD-Admission-Notification.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-12"
+        },
+        {
+          "key": "exam",
+          "event": "KBVRET as notified",
+          "date": "2026-07-11",
+          "sourceUrl": "https://kbvsasun.ac.in/wp-content/uploads/2026/05/2026_PhD-Admission-Notification.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "uoh-phd-entrance",
+      "name": "University of Hyderabad PhD Entrance Examination",
+      "shortName": "UoH PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "University of Hyderabad",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://acad.uohyd.ac.in/",
+      "identitySource": "https://acad.uohyd.ac.in/downloads/pros2026.pdf#page=45",
+      "purpose": "Official 2026 prospectus identifies university-conducted PhD entrance for specified programmes; separate from executive MBA exam and CUET PG. No universal test requirement.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Hyderabad",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://acad.uohyd.ac.in/downloads/pros2026.pdf#page=45"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kmclu-phd-entrance",
+      "name": "Khwaja Moinuddin Chishti Language University PhD Entrance Examination",
+      "shortName": "KMCLU PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Khwaja Moinuddin Chishti Language University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.kmclu.ac.in/",
+      "identitySource": "https://www.kmclu.ac.in/pages/phd-entrance-examination",
+      "purpose": "Official 2026 entrance archive identifies doctoral exam and result announcements. No personal data read or exact exam date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Khwaja Moinuddin Chishti Language University",
+          "programmes": "Notified PhD programmes",
+          "sourceUrl": "https://www.kmclu.ac.in/pages/phd-entrance-examination"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bhatkhande-phd-entrance",
+      "name": "Bhatkhande Sanskriti University PhD Entrance Examination",
+      "shortName": "Bhatkhande PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Bhatkhande Sanskriti University",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://www.bhatkhandeuniversity.ac.in/",
+      "identitySource": "https://www.bhatkhandeuniversity.ac.in/en/feature/notices-announcements",
+      "purpose": "Official 2026 archive explicitly names pre-PhD entrance and subsequent interview for vocal music, Kathak and Tabla. No individual candidate files retained.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bhatkhande Sanskriti University",
+          "programmes": "Applicable performing arts doctoral programmes",
+          "sourceUrl": "https://www.bhatkhandeuniversity.ac.in/en/feature/notices-announcements"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "karunya-kee",
+      "name": "Karunya Entrance Examination",
+      "shortName": "KEE",
+      "examYear": 2027,
+      "conductingBody": "Karunya Institute of Technology and Sciences",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://admissions.karunya.edu/",
+      "identitySource": "https://admissions.karunya.edu/node/20",
+      "purpose": "Official 2027 entrance schedule identifies KEE as admissions test; candidate selects one date/slot. Grouped phases, not separate tests.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admissions.karunya.edu/ug"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://admissions.karunya.edu/node/20"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Karunya Institute of Technology and Sciences",
+          "programmes": "B.Tech",
+          "sourceUrl": "https://admissions.karunya.edu/node/20"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1",
+          "event": "Phase I exam dates",
+          "date": "2027-01-09",
+          "sourceUrl": "https://admissions.karunya.edu/node/20",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        },
+        {
+          "key": "phase2",
+          "event": "Phase II exam dates",
+          "date": "2027-04-09",
+          "sourceUrl": "https://admissions.karunya.edu/node/20",
+          "tentative": false,
+          "endDate": "2027-04-11"
+        }
+      ]
+    },
+    {
+      "slug": "karunya-kmat",
+      "name": "Karunya Management Aptitude Test",
+      "shortName": "Karunya KMAT",
+      "examYear": 2027,
+      "conductingBody": "Karunya Institute of Technology and Sciences",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://admissions.karunya.edu/",
+      "identitySource": "https://admissions.karunya.edu/kmat2027",
+      "purpose": "Official 2027 Karunya management aptitude dates distinct from KEE and Karnataka/Kerala KMAT. One family across phases.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Karunya Institute of Technology and Sciences",
+          "programmes": "Management admission programmes",
+          "sourceUrl": "https://admissions.karunya.edu/kmat2027"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1",
+          "event": "Phase I dates",
+          "date": "2027-01-09",
+          "sourceUrl": "https://admissions.karunya.edu/kmat2027",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        },
+        {
+          "key": "phase2",
+          "event": "Phase II dates",
+          "date": "2027-03-12",
+          "sourceUrl": "https://admissions.karunya.edu/kmat2027",
+          "tentative": false,
+          "endDate": "2027-03-13"
+        },
+        {
+          "key": "phase3",
+          "event": "Phase III dates",
+          "date": "2027-04-09",
+          "sourceUrl": "https://admissions.karunya.edu/kmat2027",
+          "tentative": false,
+          "endDate": "2027-04-11"
+        },
+        {
+          "key": "phase4",
+          "event": "Phase IV dates",
+          "date": "2027-05-14",
+          "sourceUrl": "https://admissions.karunya.edu/kmat2027",
+          "tentative": false,
+          "endDate": "2027-05-15"
+        }
+      ]
+    },
+    {
+      "slug": "veltech-vtueee",
+      "name": "Vel Tech Undergraduate Engineering Entrance Examination",
+      "shortName": "VTUEEE",
+      "examYear": 2027,
+      "conductingBody": "Vel Tech Rangarajan Dr Sagunthala R&D Institute of Science and Technology",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.veltech.edu.in/",
+      "identitySource": "https://www.veltech.edu.in/vtueee/vtueee/",
+      "purpose": "Official 2027 application information lists first two exam intervals. Phases treated as same test, not separate families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.veltech.edu.in/btech-admissions/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.veltech.edu.in/vtueee/vtueee/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Vel Tech Rangarajan Dr Sagunthala R&D Institute of Science and Technology",
+          "programmes": "B.Tech",
+          "sourceUrl": "https://www.veltech.edu.in/vtueee/vtueee/"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1",
+          "event": "First listed exam dates",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.veltech.edu.in/vtueee/vtueee/",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        },
+        {
+          "key": "phase2",
+          "event": "Second listed exam dates",
+          "date": "2027-02-13",
+          "sourceUrl": "https://www.veltech.edu.in/vtueee/vtueee/",
+          "tentative": false,
+          "endDate": "2027-02-14"
+        }
+      ]
+    },
+    {
+      "slug": "sathyabama-saeee",
+      "name": "Sathyabama All India Entrance Examination",
+      "shortName": "SAEEE",
+      "examYear": 2027,
+      "conductingBody": "Sathyabama Institute of Science and Technology",
+      "level": "National",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://saeee2027.sathyabama.ac.in/",
+      "identitySource": "https://saeee2027.sathyabama.ac.in/",
+      "purpose": "Official 2027 entrance portal specifies April 2027 month for engineering/architecture; exact test day not derived. NATA separately applies for architecture.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.sathyabama.ac.in/news/saeee-2027-entrance-exam-engineering-architecture-apply-now"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://saeee2027.sathyabama.ac.in/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Sathyabama Institute of Science and Technology",
+          "programmes": "Notified B.E./B.Tech and architecture programmes",
+          "sourceUrl": "https://saeee2027.sathyabama.ac.in/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "hits-hitseee",
+      "name": "Hindustan Institute of Technology and Science Engineering Entrance Examination",
+      "shortName": "HITSEEE",
+      "examYear": 2026,
+      "conductingBody": "Hindustan Institute of Technology and Science",
+      "level": "National",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://apply.hindustanuniv.ac.in/",
+      "identitySource": "https://apply.hindustanuniv.ac.in/hitseee",
+      "purpose": "Official 2026 engineering entrance portal and eligibility page confirm HITS national test; architecture additional regulations apply.",
+      "aliases": [],
+      "additionalSources": [
+        "https://hindustanuniv.ac.in/admissions-eligibility/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://apply.hindustanuniv.ac.in/hitseee"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Hindustan Institute of Technology and Science",
+          "programmes": "Applicable engineering programmes",
+          "sourceUrl": "https://apply.hindustanuniv.ac.in/hitseee"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "hits-hitscat",
+      "name": "Hindustan Institute of Technology and Science Common Aptitude Test",
+      "shortName": "HITSCAT",
+      "examYear": 2026,
+      "conductingBody": "Hindustan Institute of Technology and Science",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://apply.hindustanuniv.ac.in/",
+      "identitySource": "https://apply.hindustanuniv.ac.in/hitscat-solp",
+      "purpose": "Official 2026 law, management and science admission pages identify the nonengineering common test, separate from HITSEEE. Tests for different programmes not inflated.",
+      "aliases": [],
+      "additionalSources": [
+        "https://apply.hindustanuniv.ac.in/hitscat-b-b-a-application-form",
+        "https://apply.hindustanuniv.ac.in/basic-and-applied-sciences-ug"
+      ],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://apply.hindustanuniv.ac.in/hitscat-solp"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Hindustan Institute of Technology and Science",
+          "programmes": "Applicable nonengineering and law programmes",
+          "sourceUrl": "https://apply.hindustanuniv.ac.in/hitscat-solp"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Application window as notified",
+          "date": "2025-12-10",
+          "sourceUrl": "https://apply.hindustanuniv.ac.in/hitscat-solp",
+          "tentative": false,
+          "endDate": "2026-05-22"
+        },
+        {
+          "key": "exam",
+          "event": "Entrance dates as announced",
+          "date": "2026-05-25",
+          "sourceUrl": "https://apply.hindustanuniv.ac.in/hitscat-solp",
+          "tentative": false,
+          "endDate": "2026-05-26"
+        }
+      ]
+    },
+    {
+      "slug": "crescent-cieat",
+      "name": "Crescent Institute Engineering Admission Test",
+      "shortName": "CIEAT",
+      "examYear": 2027,
+      "conductingBody": "B S Abdur Rahman Crescent Institute of Science and Technology",
+      "level": "National",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://crescent.education/",
+      "identitySource": "https://crescent.education/engineering-admissions-2027/",
+      "purpose": "Official 2027 admission page names CIEAT for B.Tech, separate from JEE; older mixed page schedule not reused.",
+      "aliases": [],
+      "additionalSources": [
+        "https://crescent.education/eligibility-cse/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://crescent.education/engineering-admissions-2027/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "B S Abdur Rahman Crescent Institute of Science and Technology",
+          "programmes": "B.Tech",
+          "sourceUrl": "https://crescent.education/engineering-admissions-2027/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "amet-cet",
+      "name": "AMET University Common Entrance Test",
+      "shortName": "AMET CET",
+      "examYear": 2027,
+      "conductingBody": "Academy of Maritime Education and Training University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.ametuniv.ac.in/",
+      "identitySource": "https://www.ametuniv.ac.in/admissions",
+      "purpose": "Official 2027 admissions overview describes AMET CET for applicable candidates; relevant IMUCET, medical, APRO and other conditions remain separate. No exact test date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.ametuniv.ac.in/admissions/announcement"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Academy of Maritime Education and Training University",
+          "programmes": "Applicable maritime admission programmes",
+          "sourceUrl": "https://www.ametuniv.ac.in/admissions"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kalasalingam-keee",
+      "name": "Kalasalingam University Engineering Entrance Examination",
+      "shortName": "Kalasalingam KEEE",
+      "examYear": 2026,
+      "conductingBody": "Kalasalingam Academy of Research and Education",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://kare.kalasalingam.ac.in/",
+      "identitySource": "https://kare.kalasalingam.ac.in/admissions/",
+      "purpose": "2026–27 admission page and 2025 regulations describe institution engineering entrance, variously KEEE/KUEE. One canonical identity, not counted as two.",
+      "aliases": [
+        "Kalasalingam KUEE"
+      ],
+      "additionalSources": [
+        "https://kare.kalasalingam.ac.in/wp-content/uploads/2025/12/R2025.pdf#page=13",
+        "https://kare.kalasalingam.ac.in/programs/b-tech/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://kare.kalasalingam.ac.in/admissions/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Kalasalingam Academy of Research and Education",
+          "programmes": "B.Tech",
+          "sourceUrl": "https://kare.kalasalingam.ac.in/admissions/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kalasalingam-klsat",
+      "name": "Kalasalingam Law School Admission Test",
+      "shortName": "KLSAT",
+      "examYear": 2026,
+      "conductingBody": "Kalasalingam Academy of Research and Education",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://kare.kalasalingam.ac.in/",
+      "identitySource": "https://kare.kalasalingam.ac.in/admissions/",
+      "purpose": "Official 2026–27 Law admissions page specifically names KLSAT, distinct from engineering entrance and alternate national law pathways.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kalasalingam Academy of Research and Education",
+          "programmes": "Applicable law programmes",
+          "sourceUrl": "https://kare.kalasalingam.ac.in/admissions/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "quantum-qcare",
+      "name": "Quantum Entrance cum Scholarship Examination",
+      "shortName": "Q-CARE",
+      "examYear": 2027,
+      "conductingBody": "Quantum University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://quantumuniversity.edu.in/",
+      "identitySource": "https://quantumuniversity.edu.in/care",
+      "purpose": "Official 2027 admissions test is an admission and scholarship route, not scholarship-only. Exam window start explicit, no universal slot date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://quantumuniversity.edu.in/btech-admissions/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://quantumuniversity.edu.in/care"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Quantum University",
+          "programmes": "Applicable notified UG programmes",
+          "sourceUrl": "https://quantumuniversity.edu.in/care"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam-window",
+          "event": "Exam window begins",
+          "date": "2027-01-15",
+          "sourceUrl": "https://quantumuniversity.edu.in/care",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kl-kleee",
+      "name": "Koneru Lakshmaiah Engineering Entrance Examination",
+      "shortName": "KLEEE",
+      "examYear": 2027,
+      "conductingBody": "Koneru Lakshmaiah Education Foundation",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.kluniversity.in/",
+      "identitySource": "https://www.kluniversity.in/admissions/",
+      "purpose": "Official 2027 exam table distinguishes engineering and BCA entry from separate lateral, postgraduate, general and science tests; no counting phases separately.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        },
+        {
+          "slug": "bca",
+          "name": "Bachelor of Computer Applications (BCA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Koneru Lakshmaiah Education Foundation",
+          "programmes": "Applicable B.Tech and BCA programmes",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1-apply",
+          "event": "Phase I application deadline",
+          "date": "2026-12-02",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "phase1-test",
+          "event": "Phase I exam dates",
+          "date": "2026-12-03",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false,
+          "endDate": "2026-12-07"
+        },
+        {
+          "key": "phase2-apply",
+          "event": "Phase II application deadline",
+          "date": "2027-01-08",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "phase2-test",
+          "event": "Phase II exam dates",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "slug": "kl-klecet",
+      "name": "Koneru Lakshmaiah Engineering Common Entrance Test",
+      "shortName": "KLECET",
+      "examYear": 2027,
+      "conductingBody": "Koneru Lakshmaiah Education Foundation",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.kluniversity.in/",
+      "identitySource": "https://www.kluniversity.in/admissions/",
+      "purpose": "Official 2027 exam table identifies distinct lateral-entry test and paper, not ordinary KLEEE.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Koneru Lakshmaiah Education Foundation",
+          "programmes": "B.Tech lateral entry programmes",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1-apply",
+          "event": "Phase I application deadline",
+          "date": "2026-12-02",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "phase1-test",
+          "event": "Phase I exam dates",
+          "date": "2026-12-03",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false,
+          "endDate": "2026-12-07"
+        },
+        {
+          "key": "phase2-apply",
+          "event": "Phase II application deadline",
+          "date": "2027-01-08",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "phase2-test",
+          "event": "Phase II exam dates",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "slug": "kl-klbsat",
+      "name": "KL University Postgraduate Admission Test (KLBSAT)",
+      "shortName": "KLBSAT",
+      "examYear": 2027,
+      "conductingBody": "Koneru Lakshmaiah Education Foundation",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.kluniversity.in/",
+      "identitySource": "https://www.kluniversity.in/admissions/",
+      "purpose": "Official 2027 exam table identifies KLBSAT for MBA, M.Tech, MCA, M.Pharm and MSc. Page prose also names KLMAT for management; no separate KLMAT family added pending precise relationship.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "mba",
+          "name": "Master of Business Administration (MBA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        },
+        {
+          "slug": "m-tech",
+          "name": "Master of Technology (M.Tech)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        },
+        {
+          "slug": "mca",
+          "name": "Master of Computer Applications (MCA)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        },
+        {
+          "slug": "m-pharma",
+          "name": "Master of Pharmacy (M.Pharm)",
+          "level": "Postgraduate",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Koneru Lakshmaiah Education Foundation",
+          "programmes": "Applicable MBA, M.Tech, MCA, M.Pharm and MSc programmes",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1-apply",
+          "event": "Phase I application deadline",
+          "date": "2026-12-02",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "phase1-test",
+          "event": "Phase I exam dates",
+          "date": "2026-12-03",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false,
+          "endDate": "2026-12-07"
+        },
+        {
+          "key": "phase2-apply",
+          "event": "Phase II application deadline",
+          "date": "2027-01-08",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "phase2-test",
+          "event": "Phase II exam dates",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "slug": "kl-klgbs",
+      "name": "KL University General Admission Test (KLGBS)",
+      "shortName": "KLGBS",
+      "examYear": 2027,
+      "conductingBody": "Koneru Lakshmaiah Education Foundation",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.kluniversity.in/",
+      "identitySource": "https://www.kluniversity.in/admissions/",
+      "purpose": "Official 2027 exam table explicitly identifies KLGBS paper for BA, BBA, BBA-LLB, B.Com and BSc Animation/Gaming. Distinct named exam in issuer schedule.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "bba",
+          "name": "Bachelor of Business Administration (BBA)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        },
+        {
+          "slug": "bba-llb",
+          "name": "BBA LLB",
+          "level": "Integrated",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Koneru Lakshmaiah Education Foundation",
+          "programmes": "Applicable notified BA, BBA, law, commerce and animation programmes",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1-apply",
+          "event": "Phase I application deadline",
+          "date": "2026-12-02",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "phase1-test",
+          "event": "Phase I exam dates",
+          "date": "2026-12-03",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false,
+          "endDate": "2026-12-07"
+        },
+        {
+          "key": "phase2-apply",
+          "event": "Phase II application deadline",
+          "date": "2027-01-08",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "phase2-test",
+          "event": "Phase II exam dates",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "slug": "kl-klneet",
+      "name": "KL University Science Admission Test (KLNEET)",
+      "shortName": "KLNEET",
+      "examYear": 2027,
+      "conductingBody": "Koneru Lakshmaiah Education Foundation",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.kluniversity.in/",
+      "identitySource": "https://www.kluniversity.in/admissions/",
+      "purpose": "Official 2027 table identifies institution-specific science test for pharmacy, agriculture and food science. Not national NEET UG, no MBBS claims.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "b-pharma",
+          "name": "Bachelor of Pharmacy (B.Pharm)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Koneru Lakshmaiah Education Foundation",
+          "programmes": "Applicable B.Pharm, BSc Food Technology, Agriculture and Pharm.D programmes",
+          "sourceUrl": "https://www.kluniversity.in/admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "phase1-apply",
+          "event": "Phase I application deadline",
+          "date": "2026-12-02",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "phase1-test",
+          "event": "Phase I exam dates",
+          "date": "2026-12-03",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false,
+          "endDate": "2026-12-07"
+        },
+        {
+          "key": "phase2-apply",
+          "event": "Phase II application deadline",
+          "date": "2027-01-08",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "phase2-test",
+          "event": "Phase II exam dates",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.kluniversity.in/admissions/",
+          "tentative": false,
+          "endDate": "2027-01-10"
+        }
+      ]
+    },
+    {
+      "slug": "ap-polycet",
+      "name": "Andhra Pradesh Polytechnic Common Entrance Test",
+      "shortName": "AP POLYCET",
+      "examYear": 2026,
+      "conductingBody": "State Board of Technical Education and Training Andhra Pradesh",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://govtpolyvijayawada.ac.in/",
+      "identitySource": "https://govtpolyvijayawada.ac.in/post/polycet-2026-notification",
+      "purpose": "Government polytechnic publishes official POLYCET 2026 notice, Andhra Polytechnic admission notice corroborates dates. Distinct from TG POLYCET and AP ECET.",
+      "aliases": [],
+      "additionalSources": [
+        "https://andhrapolytechnickakinada.com/admission.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Online applications commence",
+          "date": "2026-03-03",
+          "sourceUrl": "https://andhrapolytechnickakinada.com/admission.php",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Examination as notified",
+          "date": "2026-04-25",
+          "sourceUrl": "https://andhrapolytechnickakinada.com/admission.php",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "srmap-srmapet",
+      "name": "SRM University Andhra Pradesh Entrance Test",
+      "shortName": "SRMAPET",
+      "examYear": 2026,
+      "conductingBody": "SRM University Andhra Pradesh",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://www.srmap.edu.in/",
+      "identitySource": "https://www.srmap.edu.in/wp-content/uploads/2026/09/Admission-Booklet-AY-2026-2027-Domestic.pdf#page=67",
+      "purpose": "2026–27 official admission booklet names SRMAPET as distinct internal option alongside SRMJEEE-UG. No exact date inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.srmap.edu.in/admission/seas-btech-eligibility/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.srmap.edu.in/wp-content/uploads/2026/09/Admission-Booklet-AY-2026-2027-Domestic.pdf#page=67"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "SRM University Andhra Pradesh",
+          "programmes": "Applicable B.Tech programmes",
+          "sourceUrl": "https://www.srmap.edu.in/wp-content/uploads/2026/09/Admission-Booklet-AY-2026-2027-Domestic.pdf#page=67"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

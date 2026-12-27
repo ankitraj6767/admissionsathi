@@ -63,7 +63,7 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                                 <h1 className="break-words font-display text-xl font-extrabold leading-[1.2] tracking-tight text-navy-900 sm:text-3xl lg:text-[32px]">{college.name}</h1>
                                 {logo && logoMode === 'source-only' ? <SafeLink href={logo} className="mt-1 text-xs text-navy-700 underline">Supplied logo source</SafeLink> : null}
                                 {college.shortName && college.shortName !== college.name ? <p className="mt-1 text-sm font-semibold text-navy-700">{college.shortName}</p> : null}
-                                <a href="#college-sections" className="mt-1 inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline underline-offset-2">Jump to college sections <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></a>
+                                <Link href="#college-sections" className="mt-1 inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline underline-offset-2">Jump to college sections <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden /></Link>
                             </div>
                         </div>
 

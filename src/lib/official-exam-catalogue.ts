@@ -8,6 +8,7 @@ import cohort5 from '../../data/verified/exam-identities-cohort-5.json';
 import cohort6 from '../../data/verified/exam-identities-cohort-6.json';
 import cohort7 from '../../data/verified/exam-identities-cohort-7.json';
 import cohort8 from '../../data/verified/exam-identities-cohort-8.json';
+import cohort14 from "../../data/verified/exam-identities-cohort-14.json";
 import cohort13 from "../../data/verified/exam-identities-cohort-13.json";
 import cohort12 from "../../data/verified/exam-identities-cohort-12.json";
 import cohort11 from "../../data/verified/exam-identities-cohort-11.json";
@@ -83,7 +84,7 @@ export function readOfficialExamManifests(inputs: readonly unknown[]): OfficialE
         });
     });
 }
-const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6,cohort7,cohort8,cohort9,cohort10,cohort11,cohort12,cohort13]);
+const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6,cohort7,cohort8,cohort9,cohort10,cohort11,cohort12,cohort13,cohort14]);
 export function getOfficialExamCatalogueRecords(): readonly OfficialExamRecord[] { return catalogue; }
 export const OFFICIAL_EXAM_COUNTS={
     identities:catalogue.length,events:catalogue.reduce((n,e)=>n+e.events.length,0),
