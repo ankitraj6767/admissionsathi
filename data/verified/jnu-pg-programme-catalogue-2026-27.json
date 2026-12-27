@@ -1,0 +1,671 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "institution": "Jawaharlal Nehru University",
+  "academicCycle": "2026-27",
+  "prospectusUrl": "https://www.jnu.ac.in/sites/default/files/admission/e-Prospectus-PG-ADOP-2026-27.pdf",
+  "prospectusSha256": "3e4fce65e8cfeb2aa64c05dc77e8b213ad55309712a46a220fdd04ca6e62d828",
+  "admissionsUrl": "https://www.jnu.ac.in/admissions",
+  "scope": "Historical 2026–27 selected CUET-PG admission degree references from eight JNU schools: 31 distinct alphabetic and numeric subject codes. Duration is stated in years and/or semesters where directly supported. Not current availability, mode, or canonical courses. No PG exit-only diplomas, non-CUET programmes or unreviewed separate same-award pathways counted.",
+  "records": [
+    {
+      "code": "PISM",
+      "codeNumber": 201,
+      "title": "M.A. in Politics (with specialization in International Relations)",
+      "school": "School of International Studies",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP18"
+      ],
+      "tablePage": 9,
+      "durationPage": 9,
+      "pdfPages": [
+        9
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 50% marks."
+    },
+    {
+      "code": "IRAM",
+      "codeNumber": 234,
+      "title": "M.A. in International Relations and Area Studies",
+      "school": "School of International Studies",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP18"
+      ],
+      "tablePage": 9,
+      "durationPage": 9,
+      "pdfPages": [
+        9
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 50% marks."
+    },
+    {
+      "code": "IRWM",
+      "codeNumber": 242,
+      "title": "M.A. in International Relations (West Asian Studies)",
+      "school": "School of International Studies",
+      "centre": "Centre for West Asian Studies",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP18"
+      ],
+      "tablePage": 9,
+      "durationPage": 9,
+      "pdfPages": [
+        9
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 50% marks."
+    },
+    {
+      "code": "ARBM",
+      "codeNumber": 204,
+      "title": "M.A. in Arabic",
+      "school": "School of Language, Literature and Culture Studies",
+      "centre": "Centre for Arabic and African Studies",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "LAQP05"
+      ],
+      "tablePage": 15,
+      "durationPage": 11,
+      "pdfPages": [
+        11,
+        15
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 45% marks and adequate proficiency in the concerned language."
+    },
+    {
+      "code": "JPNM",
+      "codeNumber": 205,
+      "title": "M.A. in Japanese Studies",
+      "school": "School of Language, Literature and Culture Studies",
+      "centre": "Centre for Japanese Studies",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "LAQP15"
+      ],
+      "tablePage": 15,
+      "durationPage": 12,
+      "pdfPages": [
+        12,
+        15
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 45% marks and adequate proficiency in the concerned language."
+    },
+    {
+      "code": "KORM",
+      "codeNumber": 206,
+      "title": "M.A. in Korean",
+      "school": "School of Language, Literature and Culture Studies",
+      "centre": "Centre for Korean Studies",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "LAQP20"
+      ],
+      "tablePage": 15,
+      "durationPage": 12,
+      "pdfPages": [
+        12,
+        15
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 45% marks and adequate proficiency in the concerned language."
+    },
+    {
+      "code": "CHNM",
+      "codeNumber": 207,
+      "title": "M.A. in Chinese",
+      "school": "School of Language, Literature and Culture Studies",
+      "centre": "Centre for Chinese & South-East Asian Studies",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "LAQP09"
+      ],
+      "tablePage": 15,
+      "durationPage": 12,
+      "pdfPages": [
+        12,
+        15
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 45% marks and adequate proficiency in the concerned language."
+    },
+    {
+      "code": "HNDM",
+      "codeNumber": 210,
+      "title": "M.A. in Hindi",
+      "school": "School of Language, Literature and Culture Studies",
+      "centre": "Centre for Indian Languages",
+      "level": "Postgraduate",
+      "durationYears": null,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "LAQP02"
+      ],
+      "tablePage": 15,
+      "durationPage": 13,
+      "pdfPages": [
+        13,
+        15
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 45% marks and adequate proficiency in the concerned language."
+    },
+    {
+      "code": "URDM",
+      "codeNumber": 211,
+      "title": "M.A. in Urdu",
+      "school": "School of Language, Literature and Culture Studies",
+      "centre": "Centre for Indian Languages",
+      "level": "Postgraduate",
+      "durationYears": null,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "LAQP37"
+      ],
+      "tablePage": 15,
+      "durationPage": 13,
+      "pdfPages": [
+        13,
+        15
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 45% marks and adequate proficiency in the concerned language."
+    },
+    {
+      "code": "HTLM",
+      "codeNumber": 240,
+      "title": "M.A. in Hindi Translation",
+      "school": "School of Language, Literature and Culture Studies",
+      "centre": "Centre for Indian Languages",
+      "level": "Postgraduate",
+      "durationYears": null,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "LAQP02"
+      ],
+      "tablePage": 15,
+      "durationPage": 13,
+      "pdfPages": [
+        13,
+        15
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3), at least 45% marks; adequate proficiency in Hindi, English and another Indian language."
+    },
+    {
+      "code": "RSNM",
+      "codeNumber": 212,
+      "title": "M.A. in Russian",
+      "school": "School of Language, Literature and Culture Studies",
+      "centre": "Centre of Russian Studies",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "LAQP34"
+      ],
+      "tablePage": 15,
+      "durationPage": 14,
+      "pdfPages": [
+        14,
+        15
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 45% marks and adequate proficiency in the concerned language."
+    },
+    {
+      "code": "SPNM",
+      "codeNumber": 213,
+      "title": "M.A. in Spanish",
+      "school": "School of Language, Literature and Culture Studies",
+      "centre": "Centre of Spanish, Portuguese, Italian and Latin American Studies",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "LAQP14"
+      ],
+      "tablePage": 15,
+      "durationPage": 14,
+      "pdfPages": [
+        14,
+        15
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 45% marks and adequate proficiency in the concerned language."
+    },
+    {
+      "code": "SLSM",
+      "codeNumber": 225,
+      "title": "M.Sc. in Life Sciences",
+      "school": "School of Life Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP17"
+      ],
+      "tablePage": 19,
+      "durationPage": 19,
+      "pdfPages": [
+        19
+      ],
+      "eligibilityReference": "Historical B.Sc./B.Tech or equivalent in listed biological, physical, agricultural sciences or biotechnology (10+2+3), at least 55% marks."
+    },
+    {
+      "code": "RLSM",
+      "codeNumber": 243,
+      "title": "M.Sc. (Research) in Life Sciences",
+      "school": "School of Life Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 1,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP17"
+      ],
+      "tablePage": 19,
+      "durationPage": 19,
+      "pdfPages": [
+        19
+      ],
+      "eligibilityReference": "Historical four-year UG or qualifying one-year M.Sc. pathway; prescribed prior courses and laboratory practicals with at least 75% aggregate. Check exact requirements."
+    },
+    {
+      "code": "ECOM",
+      "codeNumber": 216,
+      "title": "M.A. in Economics",
+      "school": "School of Social Sciences",
+      "centre": "Centre for Economic Studies and Planning",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "COQP10"
+      ],
+      "tablePage": 25,
+      "durationPage": 21,
+      "pdfPages": [
+        21,
+        25
+      ],
+      "eligibilityReference": "Historical bachelor’s degree with Economics as a subject and at least 50% aggregate; Mathematics at 10+2 compulsory."
+    },
+    {
+      "code": "POLM",
+      "codeNumber": 220,
+      "title": "M.A. in Political Science",
+      "school": "School of Social Sciences",
+      "centre": "Centre for Political Studies",
+      "level": "Postgraduate",
+      "durationYears": null,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP18"
+      ],
+      "tablePage": 25,
+      "durationPage": 21,
+      "pdfPages": [
+        21,
+        25
+      ],
+      "eligibilityReference": "Historical bachelor’s degree (10+2+3); 50% in Social Sciences/Humanities or 55% in Science/Technology disciplines."
+    },
+    {
+      "code": "SPHM",
+      "codeNumber": 229,
+      "title": "M.A. in Philosophy (Two Year)",
+      "school": "School of Social Sciences",
+      "centre": "Centre for Philosophy",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP16"
+      ],
+      "tablePage": 25,
+      "durationPage": 25,
+      "pdfPages": [
+        25
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3), at least 45% marks. One-year pathway not separately counted in this selection."
+    },
+    {
+      "code": "DLSM",
+      "codeNumber": 231,
+      "title": "M.A. in Development and Labour Studies",
+      "school": "School of Social Sciences",
+      "centre": "Centre for Informal Sector and Labour Studies",
+      "level": "Postgraduate",
+      "durationYears": null,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP06"
+      ],
+      "tablePage": 25,
+      "durationPage": 24,
+      "pdfPages": [
+        24,
+        25
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 50% marks."
+    },
+    {
+      "code": "EDUM",
+      "codeNumber": 248,
+      "title": "M.A. in Education (Two Year)",
+      "school": "School of Social Sciences",
+      "centre": "Zakir Husain Centre for Educational Studies",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP09",
+        "HUQP22",
+        "COQP10",
+        "HUQP20",
+        "HUQP18",
+        "HUQP16",
+        "COQP16"
+      ],
+      "tablePage": 26,
+      "durationPage": 26,
+      "pdfPages": [
+        26
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3 pattern), at least 50% marks."
+    },
+    {
+      "code": "CMSM",
+      "codeNumber": 252,
+      "title": "M.A. in Media Studies (Two Year)",
+      "school": "School of Social Sciences",
+      "centre": "Centre for Media Studies",
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP09",
+        "HUQP18",
+        "HUQP02",
+        "HUQP04",
+        "HUQP06",
+        "HUQP07",
+        "HUQP08",
+        "HUQP10",
+        "HUQP16",
+        "HUQP13",
+        "HUQP20",
+        "HUQP21",
+        "HUQP22",
+        "HUQP24",
+        "COQP09",
+        "COQP10",
+        "COQP17",
+        "COQP19",
+        "LAQP01",
+        "LAQP04"
+      ],
+      "tablePage": 26,
+      "durationPage": 26,
+      "pdfPages": [
+        26
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in any discipline (10+2+3), at least 45% marks. Review the exact eligible test-paper options in the source."
+    },
+    {
+      "code": "SESM",
+      "codeNumber": 223,
+      "title": "M.Sc. in Environmental Sciences",
+      "school": "School of Environmental Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP11"
+      ],
+      "tablePage": 29,
+      "durationPage": 28,
+      "pdfPages": [
+        28,
+        29
+      ],
+      "eligibilityReference": "Historical three-year B.Sc. with at least three courses from the listed subjects and at least 55% marks; separate lateral entry description is not counted again here."
+    },
+    {
+      "code": "MTCT",
+      "codeNumber": 157,
+      "title": "M.Tech. in Computer Science and Technology",
+      "school": "School of Computer & Systems Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "MTQP04"
+      ],
+      "tablePage": 30,
+      "durationPage": 30,
+      "pdfPages": [
+        30
+      ],
+      "eligibilityReference": "Historical master’s degree in listed subjects/MCA or bachelor’s degree in Engineering/Technology, at least 55% marks. Review exact list and programme preference order; separate merit lists for these two programmes."
+    },
+    {
+      "code": "MTIT",
+      "codeNumber": 192,
+      "title": "M.Tech. in Data Science",
+      "school": "School of Computer & Systems Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "MTQP04"
+      ],
+      "tablePage": 30,
+      "durationPage": 30,
+      "pdfPages": [
+        30
+      ],
+      "eligibilityReference": "Historical master’s degree in listed subjects/MCA or bachelor’s degree in Engineering/Technology, at least 55% marks. Review exact list and programme preference order; separate merit lists for these two programmes."
+    },
+    {
+      "code": "MCAM",
+      "codeNumber": 224,
+      "title": "Master of Computer Applications (MCA)",
+      "school": "School of Computer & Systems Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP09"
+      ],
+      "tablePage": 31,
+      "durationPage": 30,
+      "pdfPages": [
+        30,
+        31
+      ],
+      "eligibilityReference": "Historical BCA or equivalent computer-science-engineering bachelor’s degree; or B.Sc./B.Com./B.A. with Mathematics at 10+2 or graduation level; at least 55% marks."
+    },
+    {
+      "code": "SPSM",
+      "codeNumber": 226,
+      "title": "M.Sc. in Physics (Two Year)",
+      "school": "School of Physical Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP24"
+      ],
+      "tablePage": 33,
+      "durationPage": 33,
+      "pdfPages": [
+        33
+      ],
+      "eligibilityReference": "Historical bachelor’s degree with Physics and Mathematics, or specified B.E./B.Tech branches; source lists 55% qualifying grades or engineering CGPA 6/10."
+    },
+    {
+      "code": "RPSM",
+      "codeNumber": 244,
+      "title": "M.Sc. (Research) in Physics (One Year)",
+      "school": "School of Physical Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 1,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP24"
+      ],
+      "tablePage": 33,
+      "durationPage": 33,
+      "pdfPages": [
+        33
+      ],
+      "eligibilityReference": "Historical relevant four-year degree or qualifying existing regular-mode one-year M.Sc. pathway; 75% marks and laboratory practicals conditions. Check exact prerequisites."
+    },
+    {
+      "code": "CHEM",
+      "codeNumber": 227,
+      "title": "M.Sc. in Chemistry (Two Year)",
+      "school": "School of Physical Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP08"
+      ],
+      "tablePage": 33,
+      "durationPage": 33,
+      "pdfPages": [
+        33
+      ],
+      "eligibilityReference": "Historical bachelor’s degree with Chemistry, or listed engineering disciplines; source lists 55% qualifying grades or engineering CGPA 6/10."
+    },
+    {
+      "code": "RCHM",
+      "codeNumber": 245,
+      "title": "M.Sc. (Research) in Chemistry (One Year)",
+      "school": "School of Physical Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 1,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP08"
+      ],
+      "tablePage": 33,
+      "durationPage": 33,
+      "pdfPages": [
+        33
+      ],
+      "eligibilityReference": "Historical relevant four-year degree or qualifying regular-mode one-year M.Sc. pathway; 75% marks, specified prior courses and laboratory practicals conditions."
+    },
+    {
+      "code": "MATM",
+      "codeNumber": 237,
+      "title": "M.Sc. in Mathematics (Two Year)",
+      "school": "School of Physical Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP19"
+      ],
+      "tablePage": 34,
+      "durationPage": 34,
+      "pdfPages": [
+        34
+      ],
+      "eligibilityReference": "Historical Mathematics honours bachelor’s degree with 55% marks or equivalent grade, or B.Tech/B.E. with CGPA 6/10 or equivalent."
+    },
+    {
+      "code": "RMAM",
+      "codeNumber": 246,
+      "title": "M.Sc. (Research) in Mathematics (One Year)",
+      "school": "School of Physical Sciences",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": 1,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP19"
+      ],
+      "tablePage": 34,
+      "durationPage": 34,
+      "pdfPages": [
+        34
+      ],
+      "eligibilityReference": "Historical relevant four-year degree or qualifying regular-mode one-year M.Sc. pathway; 75% marks and specified prior courses."
+    },
+    {
+      "code": "SANM",
+      "codeNumber": 228,
+      "title": "M.A. in Sanskrit",
+      "school": "School of Sanskrit and Indic Studies",
+      "centre": null,
+      "level": "Postgraduate",
+      "durationYears": null,
+      "durationSemesters": 4,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "LAQP03"
+      ],
+      "tablePage": 40,
+      "durationPage": 40,
+      "pdfPages": [
+        40
+      ],
+      "eligibilityReference": "Historical bachelor’s degree in Sanskrit or any other subject (10+2+3 pattern), at least 45% marks."
+    }
+  ]
+}

@@ -15,6 +15,7 @@ import { Field, Input, Select } from '@/components/ui/field';
 import { Badge } from '@/components/ui/primitives';
 import { OPTIONAL_CUTOFF_COLUMNS, REQUIRED_CUTOFF_COLUMNS } from '@/schemas/predictor.schema';
 import { formatDate } from '@/lib/utils';
+import { autoMapCutoffColumns, CutoffCsvError, parseCutoffCsv } from '@/lib/admin/cutoff-csv';
 
 export interface DatasetRow {
     id: string;
@@ -28,40 +29,6 @@ export interface DatasetRow {
     invalidRowCount: number;
     publishedAt?: string;
     createdAt: string;
-}
-
-/** Minimal, dependency-free CSV parser (handles quoted values and commas). */
-function parseCsv(text: string): { headers: string[]; rows: Record<string, string>[] } {
-    const lines = text.replace(/\r\n?/g, '\n').split('\n').filter((line) => line.trim().length > 0);
-    if (lines.length === 0) return { headers: [], rows: [] };
-
-    const splitLine = (line: string): string[] => {
-        const out: string[] = [];
-        let current = '';
-        let quoted = false;
-        for (let i = 0; i < line.length; i += 1) {
-            const char = line[i];
-            if (char === '"') {
-                if (quoted && line[i + 1] === '"') {
-                    current += '"';
-                    i += 1;
-                } else quoted = !quoted;
-            } else if (char === ',' && !quoted) {
-                out.push(current.trim());
-                current = '';
-            } else current += char;
-        }
-        out.push(current.trim());
-        return out;
-    };
-
-    const headers = splitLine(lines[0]!);
-    const rows = lines.slice(1).map((line) => {
-        const values = splitLine(line);
-        return Object.fromEntries(headers.map((header, index) => [header, values[index] ?? '']));
-    });
-
-    return { headers, rows };
 }
 
 const ALL_COLUMNS = [...REQUIRED_CUTOFF_COLUMNS, ...OPTIONAL_CUTOFF_COLUMNS];
@@ -97,22 +64,14 @@ export function CutoffImport({
         setBusy(true);
         try {
             const text = await file.text();
-            const parsed = parseCsv(text);
+            const parsed = parseCutoffCsv(text);
             setHeaders(parsed.headers);
             setRows(parsed.rows);
             if (!name) setName(file.name.replace(/\.csv$/i, '') + ' import');
 
-            // Auto-map columns whose header resembles a known field.
-            const auto: Record<string, string> = {};
-            ALL_COLUMNS.forEach((column) => {
-                const match = parsed.headers.find(
-                    (header) => header.toLowerCase().replace(/[^a-z]/g, '') === column.toLowerCase().replace(/[^a-z]/g, ''),
-                );
-                if (match) auto[column] = match;
-            });
-            setMapping(auto);
-        } catch {
-            setError('The CSV could not be read. Select the file again.');
+            setMapping(autoMapCutoffColumns(parsed.headers, ALL_COLUMNS));
+        } catch (failure) {
+            setError(failure instanceof CutoffCsvError ? failure.message : 'The CSV could not be read. Select the file again.');
         } finally {
             setBusy(false);
         }
@@ -212,6 +171,7 @@ export function CutoffImport({
                         onChange={(e) => {
                             const file = e.target.files?.[0];
                             if (file) void onFile(file);
+                            else { invalidatePreview(); setRows([]); setHeaders([]); setMapping({}); }
                         }}
                         className="block w-full rounded-[10px] border border-line bg-white px-3 py-2 text-[12.5px] file:mr-3 file:rounded-[8px] file:border-0 file:bg-navy file:px-3 file:py-1.5 file:text-[12px] file:font-bold file:text-white"
                     />

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "notes": [
+    "Five exact previously-empty published gallery profiles, four historical issuer photo-document pages and one institution-hosted campus-tour page. No copied protected media, no local previews, no facility or current availability inference."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-M-U-1006",
+      "institutionName": "Indian Institute of Management Bodh Gaya",
+      "city": "Gaya",
+      "state": "Bihar",
+      "ownership": "Government",
+      "officialWebsite": "https://www.iimbg.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/ManagementRanking.html",
+      "sourceUrl": "https://iimbg.ac.in/wp-content/uploads/2024/10/International-FDP_Updated.pdf#page=3",
+      "kind": "photo-document",
+      "title": "IIM Bodh Gaya permanent campus entrance and building",
+      "sourceScope": "Historical December 2024 academic-leadership programme brochure, physical page 3 shows the signposted Bodh Gaya main entrance and permanent-campus building. Not the later Bihta satellite campus or a current programme claim."
+    },
+    {
+      "sourceId": "IR-O-U-0392",
+      "institutionName": "Central University of Rajasthan",
+      "city": "Kishangarh",
+      "state": "Rajasthan",
+      "ownership": "Government",
+      "officialWebsite": "https://curaj.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "sourceUrl": "https://www.curaj.ac.in/sites/default/files/CURaj%2016th%20Annual%20Report%202024-25.pdf#page=1",
+      "kind": "photo-document",
+      "title": "Central University of Rajasthan main campus photograph",
+      "sourceScope": "Historical 2024–25 institutional annual report cover, physical page 1 shows the signposted main academic building on the university campus at Bandarsindri near Kishangarh. No current facilities or access claim."
+    },
+    {
+      "sourceId": "IR-G-U-0060",
+      "institutionName": "Bihar Agriculture University",
+      "city": "Bhagalpur",
+      "state": "Bihar",
+      "ownership": "Government",
+      "officialWebsite": "https://bausabour.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "sourceUrl": "https://bausabour.ac.in/album/File129_06_202211_58_30PIMG1.pdf#page=1",
+      "kind": "photo-document",
+      "title": "Bihar Agricultural University Sabour campus photograph",
+      "sourceScope": "Historical 2020–21 university annual report, physical page 1 shows the signposted Sabour, Bhagalpur university building. Publication dated March 2022; not a constituent college or current facility-access claim."
+    },
+    {
+      "sourceId": "IR-L-U-1035",
+      "institutionName": "Himachal Pradesh National Law University, Shimla",
+      "city": "Shimla",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.hpnlu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/LawRanking.html",
+      "sourceUrl": "https://www.hpnlu.ac.in/PDF/b6e7c943-c37f-408f-854b-7a2f9deef80b.pdf#page=2",
+      "kind": "photo-document",
+      "title": "HPNLU Shimla hillside campus panorama",
+      "sourceScope": "Historical 2023–24 university prospectus, physical page 2 shows the labelled Shimla university campus on a wooded hillside. Not an admission notice for a current cycle or evidence of current facilities."
+    },
+    {
+      "sourceId": "IR-E-U-0197",
+      "institutionName": "National Institute of Technology Srinagar",
+      "city": "Srinagar",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "officialWebsite": "https://nitsri.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html",
+      "sourceUrl": "https://nitsri.ac.in/Pages/CampusTour.aspx",
+      "kind": "campus-tour-page",
+      "title": "NIT Srinagar official campus tour photographs",
+      "sourceScope": "Institutional Campus Tour page labelled National Institute of Technology Srinagar, with aerial views and department photographs. Capture date not specified; not NIT Uttarakhand or proof of current facility access."
+    }
+  ]
+}

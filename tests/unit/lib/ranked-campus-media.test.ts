@@ -2,7 +2,8 @@ import {describe,expect,it} from 'vitest';
 import data from '../../../data/verified/ranked-campus-media-4.json';
 import data5 from '../../../data/verified/ranked-campus-media-5.json';
 import data6 from '../../../data/verified/ranked-campus-media-6.json';
-import {getRankedCampusMedia,getRankedCampusMediaReviewedOn,validateRankedCampusMedia5,validateRankedCampusMedia6} from '@/lib/ranked-campus-media';
+import data7 from '../../../data/verified/ranked-campus-media-7.json';
+import {getRankedCampusMedia,getRankedCampusMediaReviewedOn,validateRankedCampusMedia5,validateRankedCampusMedia6,validateRankedCampusMedia7} from '@/lib/ranked-campus-media';
 const college=(row:typeof data.rows[number])=>({name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,status:'published',isDeleted:false,contact:{website:row.officialWebsite},dataSourceNote:'NIRF 2025 ('+row.sourceId+'): '+row.rankingSource+'.'});
 describe('ranked campus media source links',()=>{
     it('resolves all 25 exact published fingerprints only',()=>{
@@ -87,6 +88,38 @@ describe('cohort6 exact historical issuer photograph-document references',()=>{
             (m:typeof data6)=>{m.rows[1]=m.rows[0]!;}
         ]){
             const altered=structuredClone(data6);mutate(altered);expect(validateRankedCampusMedia6(altered)).toBe(false);
+        }
+    });
+});
+
+describe('cohort7 exact issuer photograph documents and named Srinagar campus tour',()=>{
+    it('resolves five exact published profiles, no older cohort overrides and no copied media',()=>{
+        expect(validateRankedCampusMedia7(data7)).toBe(true);
+        expect(data7.rows.map(r=>r.sourceId)).toEqual(['IR-M-U-1006','IR-O-U-0392','IR-G-U-0060','IR-L-U-1035','IR-E-U-0197']);
+        expect(data7.rows.filter(r=>r.kind==='photo-document')).toHaveLength(4);
+        expect(data7.rows.filter(r=>r.kind==='campus-tour-page')).toHaveLength(1);
+        for(const row of data7.rows){
+            const p=college(row);
+            expect(getRankedCampusMedia(p)).toEqual([row]);
+            expect(getRankedCampusMediaReviewedOn(getRankedCampusMedia(p)[0]!)).toBe('2026-12-28');
+            for(const patch of [{name:'Other institution'},{cityName:'Other city'},{stateName:'Other state'},{ownership:'Private'},{status:'draft'},{isDeleted:true},{dataSourceNote:'No marker'},{dataSourceNote:p.dataSourceNote+' Demo data'},{contact:{website:'https://wrong.example/'}}]){
+                expect(getRankedCampusMedia({...p,...patch})).toEqual([]);
+            }
+            expect(row).not.toHaveProperty('photos');expect(row).not.toHaveProperty('thumbnail');expect(row).not.toHaveProperty('embed');
+        }
+        expect(data7.rows[4]!.sourceScope).toContain('Capture date not specified');
+        expect(getRankedCampusMedia(college(data6.rows[0]!))).toEqual([data6.rows[0]]);
+    });
+    it('rejects changed manifest, wrong PDF page, query-bearing link, wrong campus, duplicate and invented category',()=>{
+        for(const mutate of [
+            (m:typeof data7)=>{m.rows[0]!.sourceUrl=m.rows[0]!.sourceUrl.replace('#page=3','#page=4');},
+            (m:typeof data7)=>{m.rows[4]!.sourceUrl+='?lang=en';},
+            (m:typeof data7)=>{m.rows[0]!.city='Patna';},
+            (m:typeof data7)=>{m.rows[1]=m.rows[0]!;},
+            (m:typeof data7)=>{m.reviewedOn='2027-01-01';},
+            (m:typeof data7)=>{m.rows[4]!.kind='photo-gallery';}
+        ]){
+            const altered=structuredClone(data7);mutate(altered);expect(validateRankedCampusMedia7(altered)).toBe(false);
         }
     });
 });

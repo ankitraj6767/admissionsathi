@@ -2,6 +2,9 @@ import 'server-only';
 import data from '../../data/verified/ranked-campus-media-4.json';
 import data5 from '../../data/verified/ranked-campus-media-5.json';
 import data6 from '../../data/verified/ranked-campus-media-6.json';
+import data7 from '../../data/verified/ranked-campus-media-7.json';
+import {createHash} from 'node:crypto';
+import cohort3 from '../../data/verified/nirf-2025-cohort-3.json';
 import cohort2 from '../../data/verified/nirf-2025-cohort-2.json';
 import cohort5 from '../../data/verified/nirf-2025-cohort-5.json';
 import media1 from '../../data/verified/institution-media-references-1.json';
@@ -78,10 +81,29 @@ export function validateRankedCampusMedia6(value:typeof data6):boolean{
     return true;
 }
 const reviewed6=validateRankedCampusMedia6(data6)?data6.rows:[];
-export function getRankedCampusMediaReviewedOn(row:RankedCampusMedia){
-    return reviewed6.includes(row)?data6.reviewedOn:reviewed5.includes(row)?data5.reviewedOn:data.reviewedOn;
+// Cohort7 retains exact historical issuer pages and one named campus-tour page.
+const approved7Ids=new Set(['IR-M-U-1006','IR-O-U-0392','IR-G-U-0060','IR-L-U-1035','IR-E-U-0197']);
+const cohort7Pin='3f1aa36d81f3ebbfe9e0428ee2faf32fddcd9be18b9b48b89d7628ec66fe1136';
+export function validateRankedCampusMedia7(value:typeof data7):boolean{
+    if(!validateRankedCampusMedia6(data6)||value.schemaVersion!==1||value.reviewedOn!=='2026-12-28'||value.rows.length!==5
+        ||createHash('sha256').update(JSON.stringify(value,null,2)+'\n').digest('hex')!==cohort7Pin)return false;
+    const previousIds=new Set([...existingIds,...reviewed5.map(r=>r.sourceId),...reviewed6.map(r=>r.sourceId)]);
+    const ids=new Set<string>(),urls=new Set<string>();
+    for(const row of value.rows){
+        const matches=[...cohort3.institutions,...cohort5.institutions].filter(i=>i.sourceId===row.sourceId),i=matches[0];
+        if(!approved7Ids.has(row.sourceId)||previousIds.has(row.sourceId)||ids.has(row.sourceId)||urls.has(row.sourceUrl)
+            ||!i||matches.length!==1||i.name!==row.institutionName||i.city!==row.city||i.state!==row.state
+            ||i.ownership!==row.ownership||i.website!==row.officialWebsite||i.rankingSource!==row.rankingSource
+            ||row.kind!==(row.sourceId==='IR-E-U-0197'?'campus-tour-page':'photo-document')||!sourceLinkAllowed(row))return false;
+        ids.add(row.sourceId);urls.add(row.sourceUrl);
+    }
+    return true;
 }
-for(const row of [...data.rows,...reviewed5,...reviewed6]){
+const reviewed7=validateRankedCampusMedia7(data7)?data7.rows:[];
+export function getRankedCampusMediaReviewedOn(row:RankedCampusMedia){
+    return reviewed7.includes(row)?data7.reviewedOn:reviewed6.includes(row)?data6.reviewedOn:reviewed5.includes(row)?data5.reviewedOn:data.reviewedOn;
+}
+for(const row of [...data.rows,...reviewed5,...reviewed6,...reviewed7]){
     if(!sourceLinkAllowed(row))continue;
     const key=exactKey(row.institutionName,row.city,row.state),existing=byIdentity.get(key)??[];
     existing.push(row);byIdentity.set(key,existing);

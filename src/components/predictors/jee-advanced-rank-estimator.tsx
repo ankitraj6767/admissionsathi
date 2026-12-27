@@ -20,7 +20,7 @@ export function JeeAdvancedRankEstimator() {
     })) : [];
     return <section className="rounded-2xl border border-line bg-card p-4 shadow-sm sm:p-6" aria-labelledby="jee-rank-evidence-title">
         <div className="inline-flex rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-navy-700">Official score–rank evidence · 2021–2026</div>
-        <h2 id="jee-rank-evidence-title" className="mt-3 text-xl font-extrabold text-ink">JEE Advanced Common Rank List (CRL) planning range</h2>
+        <h2 id="jee-rank-evidence-title" tabIndex={-1} className="mt-3 scroll-mt-3 text-xl font-extrabold text-ink focus-visible:outline-2 focus-visible:outline-navy-600">JEE Advanced Common Rank List (CRL) planning range</h2>
         <p className="mt-2 text-sm leading-relaxed text-ink-soft">Enter a JEE Advanced aggregate score out of 360 (not JEE Main percentile). The comparison uses sampled ranks published in IIT Joint Implementation Committee reports. It does not predict your category rank, qualify you for CRL, or guarantee an IIT seat.</p>
         <div className="mt-4 rounded-xl border border-line bg-muted/40 p-3 text-sm text-ink">
             <p className="font-bold">{result.heldOutYear} held-out test: {result.coveredAnchors}/{result.testedAnchors} evaluated anchors covered</p>
