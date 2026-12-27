@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { useState } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 const { search } = vi.hoisted(() => ({ search: vi.fn() }));
@@ -57,5 +57,65 @@ describe('scalable admin reference picker', () => {
         await waitFor(() => expect(screen.getByRole('combobox', { name: 'College' })).toBeDisabled());
         expect(screen.queryByRole('option', { name: 'First listed college' })).not.toBeInTheDocument();
         expect(screen.getByRole('combobox', { name: 'College' })).toHaveValue(a);
+    });
+    it.each(['FORBIDDEN', 'UNAUTHENTICATED'])('honors %s from an in-flight search even after Reset, retaining only opaque current ID', async (code) => {
+        let resolve!: (result: unknown) => void;
+        search.mockReturnValueOnce(new Promise(result => { resolve = result; }));
+        render(<Fixture initial={a} />);
+        const select = screen.getByRole('combobox', { name: 'College' });
+        fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'Check access' } });
+        fireEvent.click(screen.getByRole('button', { name: 'Find College' }));
+        fireEvent.click(screen.getByRole('button', { name: 'Reset choices' }));
+        expect(screen.getByRole('option', { name: 'First listed college' })).toBeInTheDocument();
+        await act(async () => resolve({ ok: false, code, error: 'Denied' }));
+        expect(select).toBeDisabled();
+        expect(select).toHaveValue(a);
+        expect(screen.queryByRole('option', { name: 'First listed college' })).not.toBeInTheDocument();
+        expect(screen.getByRole('status')).toHaveTextContent('Target read permission is no longer available');
+    });
+
+    it('ignores any later success after a reset request returns permission denial', async () => {
+        let old!: (result: unknown) => void;
+        let later!: (result: unknown) => void;
+        search.mockReturnValueOnce(new Promise(result => { old = result; }));
+        search.mockReturnValueOnce(new Promise(result => { later = result; }));
+        render(<Fixture />);
+        const begin = (term: string) => {
+            fireEvent.change(screen.getByRole('searchbox'), { target: { value: term } });
+            fireEvent.click(screen.getByRole('button', { name: 'Find College' }));
+        };
+        begin('Old search');
+        fireEvent.click(screen.getByRole('button', { name: 'Reset choices' }));
+        begin('New search');
+        await act(async () => old({ ok: false, code: 'FORBIDDEN', error: 'Denied' }));
+        await act(async () => later({ ok: true, data: { options: [{ label: 'Late success', value: beyond }] } }));
+        expect(screen.getByRole('combobox', { name: 'College' })).toBeDisabled();
+        expect(screen.queryByRole('option', { name: 'Late success' })).not.toBeInTheDocument();
+    });
+
+    it('does not apply an unmounted reference identity denial to a different target model', async () => {
+        let resolve!: (result: unknown) => void;
+        search.mockReturnValueOnce(new Promise(result => { resolve = result; }));
+        const props = { id:'target', name:'target', label:'Target', labelField:'name', value:'', onChange:vi.fn() };
+        const { rerender } = render(<AdminReferencePicker {...props} refModel="College" initialOptions={[{ label:'College label', value:a }]} />);
+        fireEvent.change(screen.getByRole('searchbox'), { target: { value:'College' } });
+        fireEvent.click(screen.getByRole('button', { name:'Find Target' }));
+        rerender(<AdminReferencePicker {...props} refModel="Course" initialOptions={[{ label:'Course label', value:beyond }]} />);
+        await act(async () => resolve({ ok:false,code:'FORBIDDEN',error:'Denied' }));
+        expect(screen.getByRole('combobox')).not.toBeDisabled();
+        expect(screen.getByRole('option',{name:'Course label'})).toBeInTheDocument();
+        expect(screen.queryByRole('option',{name:'College label'})).not.toBeInTheDocument();
+    });
+    it('still ignores harmless results for a reset search without disabling selection', async () => {
+        let resolve!: (result: unknown) => void;
+        search.mockReturnValueOnce(new Promise(result => { resolve = result; }));
+        render(<Fixture />);
+        fireEvent.change(screen.getByRole('searchbox'), { target: { value:'Discarded query' } });
+        fireEvent.click(screen.getByRole('button', { name:'Find College' }));
+        fireEvent.click(screen.getByRole('button', { name:'Reset choices' }));
+        await act(async () => resolve({ ok:true,data:{options:[{label:'Discarded result',value:beyond}]} }));
+        expect(screen.getByRole('combobox')).not.toBeDisabled();
+        expect(screen.getByRole('option',{name:'First listed college'})).toBeInTheDocument();
+        expect(screen.queryByRole('option',{name:'Discarded result'})).not.toBeInTheDocument();
     });
 });

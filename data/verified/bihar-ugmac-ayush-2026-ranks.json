@@ -1,0 +1,2012 @@
+{
+  "schemaVersion": 1,
+  "issuer": "Bihar Combined Entrance Competitive Examination Board",
+  "exam": "UGMAC[AYUSH]-2026",
+  "metric": "NEET rank (source columns)",
+  "reviewedOn": "2026-12-28",
+  "portal": "https://www.bceceboard.bihar.gov.in/",
+  "rounds": [
+    {
+      "key": "round1",
+      "label": "Round 1",
+      "title": "OPENING AND CLOSING RANK OF UGMAC[AYUSH]-2026 ROUND-1",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/UGAAC26_OCR_R1.pdf",
+      "sourceSha256": "0aa562f7102373a57b3e8213e1ec7e7836984f1bdeaa8a9331cef8c8e34028c4",
+      "sourcePages": 2,
+      "sourceRows": 57,
+      "sourceColumns": 10,
+      "records": [
+        {
+          "page": 1,
+          "row": 1,
+          "institute": "ACHARYA DHRUBASHA AYURVEDA MEDICAL COLLEGE , HOSPITAL AND RESEARCH CENTER, SITAMARHI",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 414381,
+          "closingNeetRank": 1184438
+        },
+        {
+          "page": 1,
+          "row": 2,
+          "institute": "DAYANAND AYURVEDIC MEDICAL COLLEGE AND HOSPITAL, SIWAN",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 247042,
+          "closingNeetRank": 890519
+        },
+        {
+          "page": 1,
+          "row": 3,
+          "institute": "DR. PRAKASH CHANDRA AYURVED MEDICAL COLLEGE & HOSPITAL, BELA, NAUBATPUR, PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 216013,
+          "closingNeetRank": 1191289
+        },
+        {
+          "page": 1,
+          "row": 4,
+          "institute": "HIMALAYA AYURVEDIC MEDICAL COLLEGE AND HOSPITAL, CHIKSI, PALIGANJ",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 98731,
+          "closingNeetRank": 1184192
+        },
+        {
+          "page": 1,
+          "row": 5,
+          "institute": "J.P.INSTITUTE OF AYURVEDA MEDICAL SCIENCE, SARAI MANER, PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 137912,
+          "closingNeetRank": 1185098
+        },
+        {
+          "page": 1,
+          "row": 6,
+          "institute": "NITISHWAR AYURVED MEDICAL COLLEGE & HOSPITAL, MUZAFFARPUR",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 342604,
+          "closingNeetRank": 1191083
+        },
+        {
+          "page": 1,
+          "row": 7,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE",
+          "openingNeetRank": 49515,
+          "closingNeetRank": 49515
+        },
+        {
+          "page": 1,
+          "row": 8,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 225334,
+          "closingNeetRank": 226160
+        },
+        {
+          "page": 1,
+          "row": 9,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "BC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 55579,
+          "closingNeetRank": 57639
+        },
+        {
+          "page": 1,
+          "row": 10,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EBC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 58996,
+          "closingNeetRank": 63612
+        },
+        {
+          "page": 1,
+          "row": 11,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "FEMALE",
+          "openingNeetRank": 55682,
+          "closingNeetRank": 62501
+        },
+        {
+          "page": 1,
+          "row": 12,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "SC",
+          "seatType": "OPEN",
+          "openingNeetRank": 212312,
+          "closingNeetRank": 222564
+        },
+        {
+          "page": 1,
+          "row": 13,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "BC",
+          "seatType": "OPEN",
+          "openingNeetRank": 54747,
+          "closingNeetRank": 58451
+        },
+        {
+          "page": 1,
+          "row": 14,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EBC",
+          "seatType": "OPEN",
+          "openingNeetRank": 58370,
+          "closingNeetRank": 63984
+        },
+        {
+          "page": 1,
+          "row": 15,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "RCG",
+          "seatType": "OPEN",
+          "openingNeetRank": 58366,
+          "closingNeetRank": 58366
+        },
+        {
+          "page": 1,
+          "row": 16,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN",
+          "openingNeetRank": 55479,
+          "closingNeetRank": 63197
+        },
+        {
+          "page": 1,
+          "row": 17,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE",
+          "openingNeetRank": 37845,
+          "closingNeetRank": 48596
+        },
+        {
+          "page": 1,
+          "row": 18,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 184936,
+          "closingNeetRank": 222354
+        },
+        {
+          "page": 1,
+          "row": 19,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "BC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 49904,
+          "closingNeetRank": 52471
+        },
+        {
+          "page": 1,
+          "row": 20,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "EBC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 50146,
+          "closingNeetRank": 52600
+        },
+        {
+          "page": 1,
+          "row": 21,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "FEMALE",
+          "openingNeetRank": 49728,
+          "closingNeetRank": 52744
+        },
+        {
+          "page": 1,
+          "row": 22,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 36640,
+          "closingNeetRank": 49050
+        },
+        {
+          "page": 1,
+          "row": 23,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "ST",
+          "seatType": "OPEN",
+          "openingNeetRank": 247690,
+          "closingNeetRank": 247690
+        },
+        {
+          "page": 1,
+          "row": 24,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "SC",
+          "seatType": "OPEN",
+          "openingNeetRank": 156289,
+          "closingNeetRank": 198828
+        },
+        {
+          "page": 1,
+          "row": 25,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "BC",
+          "seatType": "OPEN",
+          "openingNeetRank": 49058,
+          "closingNeetRank": 53672
+        },
+        {
+          "page": 1,
+          "row": 26,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "EBC",
+          "seatType": "OPEN",
+          "openingNeetRank": 49398,
+          "closingNeetRank": 56552
+        },
+        {
+          "page": 1,
+          "row": 27,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "RCG",
+          "seatType": "OPEN",
+          "openingNeetRank": 54162,
+          "closingNeetRank": 54725
+        },
+        {
+          "page": 1,
+          "row": 28,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN",
+          "openingNeetRank": 49754,
+          "closingNeetRank": 55457
+        },
+        {
+          "page": 1,
+          "row": 29,
+          "institute": "SWAMI RAGHWENDRACHARYA TRIDANDI AYURVEDA MHAVIDYALAYA AND CHIKITSALAYA,KARJARA STATION, GAYA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 223517,
+          "closingNeetRank": 1191554
+        },
+        {
+          "page": 1,
+          "row": 30,
+          "institute": "GD MEMORIAL HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL (EAST RAMKRISHNA NAGAR, NEAR NEW BYPASS KANKARBAGH, PATNA-800027)",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 184200,
+          "closingNeetRank": 1193644
+        },
+        {
+          "page": 1,
+          "row": 31,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE",
+          "openingNeetRank": 60840,
+          "closingNeetRank": 102055
+        },
+        {
+          "page": 1,
+          "row": 32,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 272540,
+          "closingNeetRank": 284850
+        },
+        {
+          "page": 1,
+          "row": 33,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "BC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 109301,
+          "closingNeetRank": 113310
+        },
+        {
+          "page": 1,
+          "row": 34,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EBC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 111600,
+          "closingNeetRank": 136501
+        },
+        {
+          "page": 1,
+          "row": 35,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EWS",
+          "seatType": "FEMALE",
+          "openingNeetRank": 112472,
+          "closingNeetRank": 119221
+        },
+        {
+          "page": 1,
+          "row": 36,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 60858,
+          "closingNeetRank": 107286
+        },
+        {
+          "page": 1,
+          "row": 37,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "ST",
+          "seatType": "OPEN",
+          "openingNeetRank": 270983,
+          "closingNeetRank": 270983
+        },
+        {
+          "page": 1,
+          "row": 38,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "SC",
+          "seatType": "OPEN",
+          "openingNeetRank": 236931,
+          "closingNeetRank": 301717
+        },
+        {
+          "page": 1,
+          "row": 39,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "BC",
+          "seatType": "OPEN",
+          "openingNeetRank": 107682,
+          "closingNeetRank": 111580
+        },
+        {
+          "page": 1,
+          "row": 40,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EBC",
+          "seatType": "OPEN",
+          "openingNeetRank": 110134,
+          "closingNeetRank": 124163
+        },
+        {
+          "page": 1,
+          "row": 41,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "RCG",
+          "seatType": "OPEN",
+          "openingNeetRank": 115628,
+          "closingNeetRank": 115665
+        },
+        {
+          "page": 1,
+          "row": 42,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN",
+          "openingNeetRank": 110756,
+          "closingNeetRank": 127259
+        },
+        {
+          "page": 1,
+          "row": 43,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE",
+          "openingNeetRank": 41173,
+          "closingNeetRank": 88997
+        },
+        {
+          "page": 1,
+          "row": 44,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 329060,
+          "closingNeetRank": 368117
+        },
+        {
+          "page": 1,
+          "row": 45,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "BC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 126738,
+          "closingNeetRank": 145852
+        },
+        {
+          "page": 1,
+          "row": 46,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "EBC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 100545,
+          "closingNeetRank": 149870
+        },
+        {
+          "page": 1,
+          "row": 47,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "EWS",
+          "seatType": "FEMALE",
+          "openingNeetRank": 99274,
+          "closingNeetRank": 113142
+        },
+        {
+          "page": 1,
+          "row": 48,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 57560,
+          "closingNeetRank": 98949
+        },
+        {
+          "page": 1,
+          "row": 49,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "ST",
+          "seatType": "OPEN",
+          "openingNeetRank": 478335,
+          "closingNeetRank": 478335
+        },
+        {
+          "page": 1,
+          "row": 50,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "OPEN",
+          "openingNeetRank": 373966,
+          "closingNeetRank": 439367
+        },
+        {
+          "page": 1,
+          "row": 51,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "BC",
+          "seatType": "OPEN",
+          "openingNeetRank": 116543,
+          "closingNeetRank": 176885
+        },
+        {
+          "page": 1,
+          "row": 52,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "EBC",
+          "seatType": "OPEN",
+          "openingNeetRank": 99676,
+          "closingNeetRank": 124924
+        },
+        {
+          "page": 2,
+          "row": 1,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "RCG",
+          "seatType": "OPEN",
+          "openingNeetRank": 156444,
+          "closingNeetRank": 159876
+        },
+        {
+          "page": 2,
+          "row": 2,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN",
+          "openingNeetRank": 100177,
+          "closingNeetRank": 117070
+        },
+        {
+          "page": 2,
+          "row": 3,
+          "institute": "NEZAMIA UNANI MEDICAL COLLEGE & HOSPITAL, GAYA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 388988,
+          "closingNeetRank": 1184393
+        },
+        {
+          "page": 2,
+          "row": 4,
+          "institute": "SALFIA UNANI MEDICAL COLLEGE & HOSPITAL LAHARIYASARAI, DARBHANGA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 222824,
+          "closingNeetRank": 1082640
+        },
+        {
+          "page": 2,
+          "row": 5,
+          "institute": "ZULFEQUAR HAIDER UNANI MEDICAL COLLEGE AND HOSPITAL, SIWAN",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 335598,
+          "closingNeetRank": 1179389
+        }
+      ]
+    },
+    {
+      "key": "round2",
+      "label": "Round 2",
+      "title": "OPENING AND CLOSING RANK OF UGMAC[AYUSH]-2026 ROUND-2",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/UGAAC26_OCR_R2.pdf",
+      "sourceSha256": "6446c9cf1a2c04dfc5e9eb8ee9bc8219ba831f3e5c9bfef71b14aef0462c1ea9",
+      "sourcePages": 2,
+      "sourceRows": 55,
+      "sourceColumns": 10,
+      "records": [
+        {
+          "page": 1,
+          "row": 1,
+          "institute": "ACHARYA DHRUBASHA AYURVEDA MEDICAL COLLEGE , HOSPITAL AND RESEARCH CENTER, SITAMARHI",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 414381,
+          "closingNeetRank": 1178611
+        },
+        {
+          "page": 1,
+          "row": 2,
+          "institute": "DAYANAND AYURVEDIC MEDICAL COLLEGE AND HOSPITAL, SIWAN",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 216013,
+          "closingNeetRank": 904909
+        },
+        {
+          "page": 1,
+          "row": 3,
+          "institute": "DR. HALIM HOMOEO MEDICAL COLLEGE AND HOSPITAL LAHERIASARAI, DARBHANGA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 345610,
+          "closingNeetRank": 1141481
+        },
+        {
+          "page": 1,
+          "row": 4,
+          "institute": "DR. PRAKASH CHANDRA AYURVED MEDICAL COLLEGE & HOSPITAL, BELA, NAUBATPUR, PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 394013,
+          "closingNeetRank": 1191289
+        },
+        {
+          "page": 1,
+          "row": 5,
+          "institute": "DR. R.B. SINGH GAYA HOMOEOPATHIC MEDICAL COLLEGE AND HOSPITAL AMWAN, GAYA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 424302,
+          "closingNeetRank": 1097493
+        },
+        {
+          "page": 1,
+          "row": 6,
+          "institute": "DR. YADUBIR SINHA HOMOEOPATHIC MEDICAL COLLEGE AND HOSPITAL DARBHANGA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 287388,
+          "closingNeetRank": 1176878
+        },
+        {
+          "page": 1,
+          "row": 7,
+          "institute": "GD MEMORIAL HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL (EAST RAMKRISHNA NAGAR, NEAR NEW BYPASS KANKARBAGH, PATNA-800027)",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 184200,
+          "closingNeetRank": 1128491
+        },
+        {
+          "page": 1,
+          "row": 8,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE",
+          "openingNeetRank": 41732,
+          "closingNeetRank": 98458
+        },
+        {
+          "page": 1,
+          "row": 9,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 249766,
+          "closingNeetRank": 284850
+        },
+        {
+          "page": 1,
+          "row": 10,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EBC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 88263,
+          "closingNeetRank": 106162
+        },
+        {
+          "page": 1,
+          "row": 11,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EWS",
+          "seatType": "FEMALE",
+          "openingNeetRank": 100004,
+          "closingNeetRank": 112472
+        },
+        {
+          "page": 1,
+          "row": 12,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 68503,
+          "closingNeetRank": 105331
+        },
+        {
+          "page": 1,
+          "row": 13,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "ST",
+          "seatType": "OPEN",
+          "openingNeetRank": 338928,
+          "closingNeetRank": 338928
+        },
+        {
+          "page": 1,
+          "row": 14,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "SC",
+          "seatType": "OPEN",
+          "openingNeetRank": 230342,
+          "closingNeetRank": 298739
+        },
+        {
+          "page": 1,
+          "row": 15,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "BC",
+          "seatType": "OPEN",
+          "openingNeetRank": 80804,
+          "closingNeetRank": 109798
+        },
+        {
+          "page": 1,
+          "row": 16,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EBC",
+          "seatType": "OPEN",
+          "openingNeetRank": 100925,
+          "closingNeetRank": 118331
+        },
+        {
+          "page": 1,
+          "row": 17,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "RCG",
+          "seatType": "OPEN",
+          "openingNeetRank": 115628,
+          "closingNeetRank": 115628
+        },
+        {
+          "page": 1,
+          "row": 18,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN",
+          "openingNeetRank": 110756,
+          "closingNeetRank": 127259
+        },
+        {
+          "page": 1,
+          "row": 19,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE",
+          "openingNeetRank": 56445,
+          "closingNeetRank": 88302
+        },
+        {
+          "page": 1,
+          "row": 20,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 329060,
+          "closingNeetRank": 387957
+        },
+        {
+          "page": 1,
+          "row": 21,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "BC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 170711,
+          "closingNeetRank": 170711
+        },
+        {
+          "page": 1,
+          "row": 22,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "EBC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 140442,
+          "closingNeetRank": 145460
+        },
+        {
+          "page": 1,
+          "row": 23,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "EWS",
+          "seatType": "FEMALE",
+          "openingNeetRank": 99274,
+          "closingNeetRank": 117133
+        },
+        {
+          "page": 1,
+          "row": 24,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 57560,
+          "closingNeetRank": 95411
+        },
+        {
+          "page": 1,
+          "row": 25,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "ST",
+          "seatType": "OPEN",
+          "openingNeetRank": 478335,
+          "closingNeetRank": 478335
+        },
+        {
+          "page": 1,
+          "row": 26,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "OPEN",
+          "openingNeetRank": 236931,
+          "closingNeetRank": 447694
+        },
+        {
+          "page": 1,
+          "row": 27,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "BC",
+          "seatType": "OPEN",
+          "openingNeetRank": 151522,
+          "closingNeetRank": 181724
+        },
+        {
+          "page": 1,
+          "row": 28,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "EBC",
+          "seatType": "OPEN",
+          "openingNeetRank": 88475,
+          "closingNeetRank": 113581
+        },
+        {
+          "page": 1,
+          "row": 29,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN",
+          "openingNeetRank": 116463,
+          "closingNeetRank": 117610
+        },
+        {
+          "page": 1,
+          "row": 30,
+          "institute": "HIMALAYA AYURVEDIC MEDICAL COLLEGE AND HOSPITAL, CHIKSI, PALIGANJ",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 98731,
+          "closingNeetRank": 1190987
+        },
+        {
+          "page": 1,
+          "row": 31,
+          "institute": "J.P.INSTITUTE OF AYURVEDA MEDICAL SCIENCE, SARAI MANER, PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 137912,
+          "closingNeetRank": 1170258
+        },
+        {
+          "page": 1,
+          "row": 32,
+          "institute": "KENT HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL, HAJIPUR, VAISHALI",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 281442,
+          "closingNeetRank": 1150744
+        },
+        {
+          "page": 1,
+          "row": 33,
+          "institute": "MAHARSHI MENHI HOMOEO MEDICAL COLLEGE AND HOSPITAL KATIHAR",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 501267,
+          "closingNeetRank": 1124884
+        },
+        {
+          "page": 1,
+          "row": 34,
+          "institute": "MANGLA KAMLA HOMOEOPATHIC MEDICAL COLLEGE AND HOSPITAL SRI NAGAR, SIWAN",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 787133,
+          "closingNeetRank": 1177768
+        },
+        {
+          "page": 1,
+          "row": 35,
+          "institute": "NEZAMIA UNANI MEDICAL COLLEGE & HOSPITAL, GAYA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 226507,
+          "closingNeetRank": 940761
+        },
+        {
+          "page": 1,
+          "row": 36,
+          "institute": "NITISHWAR AYURVED MEDICAL COLLEGE & HOSPITAL, MUZAFFARPUR",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 350120,
+          "closingNeetRank": 1174582
+        },
+        {
+          "page": 1,
+          "row": 37,
+          "institute": "PATNA HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL , PATNA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 374913,
+          "closingNeetRank": 1151728
+        },
+        {
+          "page": 1,
+          "row": 38,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE",
+          "openingNeetRank": 58426,
+          "closingNeetRank": 58426
+        },
+        {
+          "page": 1,
+          "row": 39,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 225334,
+          "closingNeetRank": 226160
+        },
+        {
+          "page": 1,
+          "row": 40,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "BC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 55579,
+          "closingNeetRank": 57639
+        },
+        {
+          "page": 1,
+          "row": 41,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EBC",
+          "seatType": "FEMALE",
+          "openingNeetRank": 60622,
+          "closingNeetRank": 62959
+        },
+        {
+          "page": 1,
+          "row": 42,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "FEMALE",
+          "openingNeetRank": 58879,
+          "closingNeetRank": 62501
+        },
+        {
+          "page": 1,
+          "row": 43,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "SC",
+          "seatType": "OPEN",
+          "openingNeetRank": 212312,
+          "closingNeetRank": 222564
+        },
+        {
+          "page": 1,
+          "row": 44,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "BC",
+          "seatType": "OPEN",
+          "openingNeetRank": 53693,
+          "closingNeetRank": 58451
+        },
+        {
+          "page": 1,
+          "row": 45,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EBC",
+          "seatType": "OPEN",
+          "openingNeetRank": 48307,
+          "closingNeetRank": 63984
+        },
+        {
+          "page": 1,
+          "row": 46,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "RCG",
+          "seatType": "OPEN",
+          "openingNeetRank": 58366,
+          "closingNeetRank": 58366
+        },
+        {
+          "page": 1,
+          "row": 47,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN",
+          "openingNeetRank": 53800,
+          "closingNeetRank": 56440
+        },
+        {
+          "page": 1,
+          "row": 48,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE",
+          "openingNeetRank": 49515,
+          "closingNeetRank": 49728
+        },
+        {
+          "page": 1,
+          "row": 49,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 34751,
+          "closingNeetRank": 34751
+        },
+        {
+          "page": 1,
+          "row": 50,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "SC",
+          "seatType": "OPEN",
+          "openingNeetRank": 156289,
+          "closingNeetRank": 156289
+        },
+        {
+          "page": 1,
+          "row": 51,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "BC",
+          "seatType": "OPEN",
+          "openingNeetRank": 42792,
+          "closingNeetRank": 42792
+        },
+        {
+          "page": 2,
+          "row": 1,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN",
+          "openingNeetRank": 41644,
+          "closingNeetRank": 41644
+        },
+        {
+          "page": 2,
+          "row": 2,
+          "institute": "SALFIA UNANI MEDICAL COLLEGE & HOSPITAL LAHARIYASARAI, DARBHANGA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 222824,
+          "closingNeetRank": 857618
+        },
+        {
+          "page": 2,
+          "row": 3,
+          "institute": "SWAMI RAGHWENDRACHARYA TRIDANDI AYURVEDA MHAVIDYALAYA AND CHIKITSALAYA,KARJARA STATION, GAYA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 423297,
+          "closingNeetRank": 1180686
+        },
+        {
+          "page": 2,
+          "row": 4,
+          "institute": "ZULFEQUAR HAIDER UNANI MEDICAL COLLEGE AND HOSPITAL, SIWAN",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN",
+          "openingNeetRank": 290899,
+          "closingNeetRank": 1184393
+        }
+      ]
+    },
+    {
+      "key": "round3",
+      "label": "Round 3",
+      "title": "OPENING AND CLOSING RANK OF UGMAC[AYUSH]-2026 ROUND-3",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/UGAAC26_OCR_R3.pdf",
+      "sourceSha256": "c078ae0b729a2e704b67f5093604bf3ae9887fa8515208dd5d13d419f49936cd",
+      "sourcePages": 2,
+      "sourceRows": 47,
+      "sourceColumns": 10,
+      "records": [
+        {
+          "page": 1,
+          "row": 1,
+          "institute": "ACHARYA DHRUBASHA AYURVEDA MEDICAL COLLEGE , HOSPITAL AND RESEARCH CENTER, SITAMARHI",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 223517,
+          "closingNeetRank": 1192917
+        },
+        {
+          "page": 1,
+          "row": 2,
+          "institute": "DAYANAND AYURVEDIC MEDICAL COLLEGE AND HOSPITAL, SIWAN",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 740284,
+          "closingNeetRank": 740284
+        },
+        {
+          "page": 1,
+          "row": 3,
+          "institute": "DR. HALIM HOMOEO MEDICAL COLLEGE AND HOSPITAL LAHERIASARAI, DARBHANGA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 552291,
+          "closingNeetRank": 1153228
+        },
+        {
+          "page": 1,
+          "row": 4,
+          "institute": "DR. PRAKASH CHANDRA AYURVED MEDICAL COLLEGE & HOSPITAL, BELA, NAUBATPUR, PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 509930,
+          "closingNeetRank": 1067233
+        },
+        {
+          "page": 1,
+          "row": 5,
+          "institute": "DR. R.B. SINGH GAYA HOMOEOPATHIC MEDICAL COLLEGE AND HOSPITAL AMWAN, GAYA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 196243,
+          "closingNeetRank": 1147983
+        },
+        {
+          "page": 1,
+          "row": 6,
+          "institute": "DR. YADUBIR SINHA HOMOEOPATHIC MEDICAL COLLEGE AND HOSPITAL DARBHANGA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 518460,
+          "closingNeetRank": 903872
+        },
+        {
+          "page": 1,
+          "row": 7,
+          "institute": "GD MEMORIAL HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL (EAST RAMKRISHNA NAGAR, NEAR NEW BYPASS KANKARBAGH, PATNA-800027)",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 184200,
+          "closingNeetRank": 1126345
+        },
+        {
+          "page": 1,
+          "row": 8,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "BC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 60858,
+          "closingNeetRank": 109798
+        },
+        {
+          "page": 1,
+          "row": 9,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EBC",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 75276,
+          "closingNeetRank": 75276
+        },
+        {
+          "page": 1,
+          "row": 10,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EBC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 100925,
+          "closingNeetRank": 118331
+        },
+        {
+          "page": 1,
+          "row": 11,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EWS",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 100004,
+          "closingNeetRank": 112472
+        },
+        {
+          "page": 1,
+          "row": 12,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 124378,
+          "closingNeetRank": 127259
+        },
+        {
+          "page": 1,
+          "row": 13,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "RCG",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 75809,
+          "closingNeetRank": 75809
+        },
+        {
+          "page": 1,
+          "row": 14,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 249766,
+          "closingNeetRank": 284664
+        },
+        {
+          "page": 1,
+          "row": 15,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "SC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 230342,
+          "closingNeetRank": 275582
+        },
+        {
+          "page": 1,
+          "row": 16,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "ST",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 338928,
+          "closingNeetRank": 338928
+        },
+        {
+          "page": 1,
+          "row": 17,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 72941,
+          "closingNeetRank": 76585
+        },
+        {
+          "page": 1,
+          "row": 18,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 33843,
+          "closingNeetRank": 102592
+        },
+        {
+          "page": 1,
+          "row": 19,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "BC",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 170711,
+          "closingNeetRank": 170711
+        },
+        {
+          "page": 1,
+          "row": 20,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "BC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 156967,
+          "closingNeetRank": 189398
+        },
+        {
+          "page": 1,
+          "row": 21,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "EBC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 88475,
+          "closingNeetRank": 88475
+        },
+        {
+          "page": 1,
+          "row": 22,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 304664,
+          "closingNeetRank": 533806
+        },
+        {
+          "page": 1,
+          "row": 23,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 395533,
+          "closingNeetRank": 577770
+        },
+        {
+          "page": 1,
+          "row": 24,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 66115,
+          "closingNeetRank": 110886
+        },
+        {
+          "page": 1,
+          "row": 25,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 57560,
+          "closingNeetRank": 106346
+        },
+        {
+          "page": 1,
+          "row": 26,
+          "institute": "HIMALAYA AYURVEDIC MEDICAL COLLEGE AND HOSPITAL, CHIKSI, PALIGANJ",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 98731,
+          "closingNeetRank": 653889
+        },
+        {
+          "page": 1,
+          "row": 27,
+          "institute": "J.P.INSTITUTE OF AYURVEDA MEDICAL SCIENCE, SARAI MANER, PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 157877,
+          "closingNeetRank": 1107767
+        },
+        {
+          "page": 1,
+          "row": 28,
+          "institute": "KENT HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL, HAJIPUR, VAISHALI",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 442517,
+          "closingNeetRank": 442517
+        },
+        {
+          "page": 1,
+          "row": 29,
+          "institute": "MAHARSHI MENHI HOMOEO MEDICAL COLLEGE AND HOSPITAL KATIHAR",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 337496,
+          "closingNeetRank": 567135
+        },
+        {
+          "page": 1,
+          "row": 30,
+          "institute": "NEZAMIA UNANI MEDICAL COLLEGE & HOSPITAL, GAYA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 590397,
+          "closingNeetRank": 1118109
+        },
+        {
+          "page": 1,
+          "row": 31,
+          "institute": "NITISHWAR AYURVED MEDICAL COLLEGE & HOSPITAL, MUZAFFARPUR",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 521940,
+          "closingNeetRank": 925640
+        },
+        {
+          "page": 1,
+          "row": 32,
+          "institute": "PATNA HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL , PATNA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 191263,
+          "closingNeetRank": 1096121
+        },
+        {
+          "page": 1,
+          "row": 33,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "BC",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 55579,
+          "closingNeetRank": 55579
+        },
+        {
+          "page": 1,
+          "row": 34,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "BC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 53693,
+          "closingNeetRank": 58451
+        },
+        {
+          "page": 1,
+          "row": 35,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "DQ",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 1077417,
+          "closingNeetRank": 1077417
+        },
+        {
+          "page": 1,
+          "row": 36,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EBC",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 60622,
+          "closingNeetRank": 62959
+        },
+        {
+          "page": 1,
+          "row": 37,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EBC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 48307,
+          "closingNeetRank": 62689
+        },
+        {
+          "page": 1,
+          "row": 38,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 58879,
+          "closingNeetRank": 65632
+        },
+        {
+          "page": 1,
+          "row": 39,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 56016,
+          "closingNeetRank": 56016
+        },
+        {
+          "page": 1,
+          "row": 40,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "RCG",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 58366,
+          "closingNeetRank": 58366
+        },
+        {
+          "page": 1,
+          "row": 41,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 58426,
+          "closingNeetRank": 58426
+        },
+        {
+          "page": 2,
+          "row": 1,
+          "institute": "R.A.C. BEGUSARAI",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 33494,
+          "closingNeetRank": 33494
+        },
+        {
+          "page": 2,
+          "row": 2,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 57532,
+          "closingNeetRank": 57532
+        },
+        {
+          "page": 2,
+          "row": 3,
+          "institute": "R.A.C. PATNA",
+          "course": "B.A.M.S.",
+          "category": "EWS",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 55479,
+          "closingNeetRank": 55479
+        },
+        {
+          "page": 2,
+          "row": 4,
+          "institute": "SALFIA UNANI MEDICAL COLLEGE & HOSPITAL LAHARIYASARAI, DARBHANGA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 643197,
+          "closingNeetRank": 730372
+        },
+        {
+          "page": 2,
+          "row": 5,
+          "institute": "SWAMI RAGHWENDRACHARYA TRIDANDI AYURVEDA MHAVIDYALAYA AND CHIKITSALAYA,KARJARA STATION, GAYA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 792475,
+          "closingNeetRank": 1089707
+        },
+        {
+          "page": 2,
+          "row": 6,
+          "institute": "ZULFEQUAR HAIDER UNANI MEDICAL COLLEGE AND HOSPITAL, SIWAN",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 302020,
+          "closingNeetRank": 1174669
+        }
+      ]
+    },
+    {
+      "key": "stray1",
+      "label": "Stray vacancy round 1",
+      "title": "OPENING AND CLOSING RANK OF UGMAC[AYUSH]-2026 STRAY VACANCY ROUND-1",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/UGAAC26_OCR_R4.pdf",
+      "sourceSha256": "6262966de2fb531dd9c14c180f3511aad0646b52cb4c635cf403dc206d6879d5",
+      "sourcePages": 1,
+      "sourceRows": 15,
+      "sourceColumns": 10,
+      "records": [
+        {
+          "page": 1,
+          "row": 1,
+          "institute": "ACHARYA DHRUBASHA AYURVEDA MEDICAL COLLEGE , HOSPITAL AND RESEARCH CENTER, SITAMARHI",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 423877,
+          "closingNeetRank": 1192007
+        },
+        {
+          "page": 1,
+          "row": 2,
+          "institute": "DR. HALIM HOMOEO MEDICAL COLLEGE AND HOSPITAL LAHERIASARAI, DARBHANGA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 194336,
+          "closingNeetRank": 194336
+        },
+        {
+          "page": 1,
+          "row": 3,
+          "institute": "DR. YADUBIR SINHA HOMOEOPATHIC MEDICAL COLLEGE AND HOSPITAL DARBHANGA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 1164098,
+          "closingNeetRank": 1164098
+        },
+        {
+          "page": 1,
+          "row": 4,
+          "institute": "GD MEMORIAL HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL (EAST RAMKRISHNA NAGAR, NEAR NEW BYPASS KANKARBAGH, PATNA-800027)",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 130755,
+          "closingNeetRank": 993517
+        },
+        {
+          "page": 1,
+          "row": 5,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 61164,
+          "closingNeetRank": 61164
+        },
+        {
+          "page": 1,
+          "row": 6,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "DQ",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 1147517,
+          "closingNeetRank": 1147517
+        },
+        {
+          "page": 1,
+          "row": 7,
+          "institute": "GOVT. R.B.T.S HOMOEOPATHIC MEDICAL COLLEGE , MUZAFFARPUR",
+          "course": "B.H.M.S.",
+          "category": "BC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 60821,
+          "closingNeetRank": 65634
+        },
+        {
+          "page": 1,
+          "row": 8,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 742598,
+          "closingNeetRank": 742598
+        },
+        {
+          "page": 1,
+          "row": 9,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 689125,
+          "closingNeetRank": 741550
+        },
+        {
+          "page": 1,
+          "row": 10,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "BC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 72480,
+          "closingNeetRank": 72480
+        },
+        {
+          "page": 1,
+          "row": 11,
+          "institute": "J.P.INSTITUTE OF AYURVEDA MEDICAL SCIENCE, SARAI MANER, PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 510383,
+          "closingNeetRank": 661381
+        },
+        {
+          "page": 1,
+          "row": 12,
+          "institute": "NEZAMIA UNANI MEDICAL COLLEGE & HOSPITAL, GAYA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 712480,
+          "closingNeetRank": 981985
+        },
+        {
+          "page": 1,
+          "row": 13,
+          "institute": "NITISHWAR AYURVED MEDICAL COLLEGE & HOSPITAL, MUZAFFARPUR",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 716642,
+          "closingNeetRank": 987648
+        },
+        {
+          "page": 1,
+          "row": 14,
+          "institute": "SWAMI RAGHWENDRACHARYA TRIDANDI AYURVEDA MHAVIDYALAYA AND CHIKITSALAYA,KARJARA STATION, GAYA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 862942,
+          "closingNeetRank": 990283
+        },
+        {
+          "page": 1,
+          "row": 15,
+          "institute": "ZULFEQUAR HAIDER UNANI MEDICAL COLLEGE AND HOSPITAL, SIWAN",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 643197,
+          "closingNeetRank": 643197
+        }
+      ]
+    },
+    {
+      "key": "stray2",
+      "label": "Stray vacancy round 2",
+      "title": "OPENING AND CLOSING RANK OF UGMAC[AYUSH]-2026 STRAY VACANCY ROUND-2",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/UGAAC26_OCR_R5.pdf",
+      "sourceSha256": "6c8c24f0ae3192f14a37ed5ece8c1f9f9b284b4f9f270d36fe0229a20f216018",
+      "sourcePages": 1,
+      "sourceRows": 12,
+      "sourceColumns": 10,
+      "records": [
+        {
+          "page": 1,
+          "row": 1,
+          "institute": "ACHARYA DHRUBASHA AYURVEDA MEDICAL COLLEGE , HOSPITAL AND RESEARCH CENTER, SITAMARHI",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 120775,
+          "closingNeetRank": 959619
+        },
+        {
+          "page": 1,
+          "row": 2,
+          "institute": "DR. HALIM HOMOEO MEDICAL COLLEGE AND HOSPITAL LAHERIASARAI, DARBHANGA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 792239,
+          "closingNeetRank": 792239
+        },
+        {
+          "page": 1,
+          "row": 3,
+          "institute": "DR. R.B. SINGH GAYA HOMOEOPATHIC MEDICAL COLLEGE AND HOSPITAL AMWAN, GAYA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 907273,
+          "closingNeetRank": 907273
+        },
+        {
+          "page": 1,
+          "row": 4,
+          "institute": "GD MEMORIAL HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL (EAST RAMKRISHNA NAGAR, NEAR NEW BYPASS KANKARBAGH, PATNA-800027)",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 287080,
+          "closingNeetRank": 1136820
+        },
+        {
+          "page": 1,
+          "row": 5,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 755374,
+          "closingNeetRank": 755374
+        },
+        {
+          "page": 1,
+          "row": 6,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 761389,
+          "closingNeetRank": 761389
+        },
+        {
+          "page": 1,
+          "row": 7,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "BC",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 181477,
+          "closingNeetRank": 181477
+        },
+        {
+          "page": 1,
+          "row": 8,
+          "institute": "J.P.INSTITUTE OF AYURVEDA MEDICAL SCIENCE, SARAI MANER, PATNA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 164469,
+          "closingNeetRank": 164469
+        },
+        {
+          "page": 1,
+          "row": 9,
+          "institute": "KENT HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL, HAJIPUR, VAISHALI",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 720722,
+          "closingNeetRank": 720722
+        },
+        {
+          "page": 1,
+          "row": 10,
+          "institute": "NEZAMIA UNANI MEDICAL COLLEGE & HOSPITAL, GAYA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 287724,
+          "closingNeetRank": 287724
+        },
+        {
+          "page": 1,
+          "row": 11,
+          "institute": "NITISHWAR AYURVED MEDICAL COLLEGE & HOSPITAL, MUZAFFARPUR",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 198595,
+          "closingNeetRank": 198595
+        },
+        {
+          "page": 1,
+          "row": 12,
+          "institute": "SWAMI RAGHWENDRACHARYA TRIDANDI AYURVEDA MHAVIDYALAYA AND CHIKITSALAYA,KARJARA STATION, GAYA",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 822911,
+          "closingNeetRank": 822911
+        }
+      ]
+    },
+    {
+      "key": "stray3",
+      "label": "Stray vacancy round 3",
+      "title": "OPENING AND CLOSING RANK OF UGMAC[AYUSH]-2026 STRAY VACANCY ROUND-III",
+      "source": "https://bceceboard.bihar.gov.in/pdf_Web/UGAAC26_OCR_R6.pdf",
+      "sourceSha256": "c8ec5ba32b332bd3a4adcedb9e836744baf1fda8bf070ce0d43b18e53df3bd65",
+      "sourcePages": 1,
+      "sourceRows": 7,
+      "sourceColumns": 10,
+      "records": [
+        {
+          "page": 1,
+          "row": 1,
+          "institute": "DR. HALIM HOMOEO MEDICAL COLLEGE AND HOSPITAL LAHERIASARAI, DARBHANGA",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 947139,
+          "closingNeetRank": 947139
+        },
+        {
+          "page": 1,
+          "row": 2,
+          "institute": "GD MEMORIAL HOMOEOPATHIC MEDICAL COLLEGE & HOSPITAL (EAST RAMKRISHNA NAGAR, NEAR NEW BYPASS KANKARBAGH, PATNA- 800027)",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 255422,
+          "closingNeetRank": 1063934
+        },
+        {
+          "page": 1,
+          "row": 3,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "SC",
+          "seatType": "FEMALE SEAT",
+          "openingNeetRank": 318180,
+          "closingNeetRank": 318180
+        },
+        {
+          "page": 1,
+          "row": 4,
+          "institute": "GOVT.TIBBI COLLEGE, PATNA",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 68375,
+          "closingNeetRank": 68375
+        },
+        {
+          "page": 1,
+          "row": 5,
+          "institute": "MANGLA KAMLA HOMOEOPATHIC MEDICAL COLLEGE AND HOSPITAL SRI NAGAR, SIWAN",
+          "course": "B.H.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 485812,
+          "closingNeetRank": 485812
+        },
+        {
+          "page": 1,
+          "row": 6,
+          "institute": "NITISHWAR AYURVED MEDICAL COLLEGE & HOSPITAL, MUZAFFARPUR",
+          "course": "B.A.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 1167166,
+          "closingNeetRank": 1167166
+        },
+        {
+          "page": 1,
+          "row": 7,
+          "institute": "ZULFEQUAR HAIDER UNANI MEDICAL COLLEGE AND HOSPITAL, SIWAN",
+          "course": "B.U.M.S.",
+          "category": "UR",
+          "seatType": "OPEN SEAT",
+          "openingNeetRank": 835700,
+          "closingNeetRank": 1164287
+        }
+      ]
+    }
+  ]
+}

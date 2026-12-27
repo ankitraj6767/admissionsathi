@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "mode": "REVIEWED_SOURCE_REFERENCE_ONLY_NOT_IMPORTABLE",
+  "notes": [
+    "Three exact published public profiles returned 200 and zero published programme records; overview identity source markers and official websites matched. No DB access or relation claim.",
+    "SRM actual issuer application HTML 200 title now 2027–28, not older search index; exact Kattankulathur main-campus programme. Annual report 2024–25 full downloaded PDF physical p33 reviewed visually.",
+    "Attingal full official HTML course table retrieved through web source; exact literal page_id query only. Undated duration withheld. Kaziranga old issuer explicit move notice and full new issuer HTML 200 both checked; exact literal new-host source only, old identity marker unchanged.",
+    "Other candidate sources inaccessible, app-shell or 404 exact profile; no source-index-only evidence included. No current availability or canonical relationship asserted."
+  ],
+  "institutions": [
+    {
+      "identity": {
+        "sourceId": "IR-E-U-0473",
+        "name": "S.R.M. Institute of Science and Technology",
+        "city": "Chennai",
+        "state": "Tamil Nadu",
+        "website": "https://www.srmist.edu.in/",
+        "ownership": "Deemed",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html"
+      },
+      "profileSlug": "srm-institute-of-science-and-technology-chennai",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/srm-institute-of-science-and-technology-chennai/courses",
+        "sourceNote": "(IR-E-U-0473): https://www.nirfindia.org/Rankings/2025/EngineeringRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Tech. Computer Science and Engineering",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": "2027-28",
+          "scope": "Issuer application page title identifies 2027–28 and main campus Kattankulathur, Chennai separately from other campuses. Exact named programme; no Sonepat or SRM AP equivalence inferred.",
+          "route": "Issuer labels the B.Tech/M.Tech (Integrated) application SRMJEEE 2027; verify programme-specific steps and current dates.",
+          "sources": [
+            {
+              "url": "https://applications.srmist.edu.in/btech",
+              "label": "Issuer 2027 application and campus programme list"
+            }
+          ]
+        },
+        {
+          "title": "BBA",
+          "level": "Undergraduate",
+          "duration": "3 years",
+          "cycle": "2024-25",
+          "scope": "UGC annual report 2024–25 physical page 33 (printed 25) names this degree for Faculty of Management at Kattankulathur campus, Chennai. Historical duration not assumed current.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://webstor.srmist.edu.in/web_assets/downloads/2026/ugc-annual-report-2024-25.pdf#page=33",
+              "label": "Issuer UGC annual report, page 33"
+            }
+          ]
+        },
+        {
+          "title": "MBA",
+          "level": "Postgraduate",
+          "duration": "2 years",
+          "cycle": "2024-25",
+          "scope": "UGC annual report 2024–25 physical page 33 names MBA at Kattankulathur campus, Chennai; historical programme reference separate from other campuses and no current intake claim.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://webstor.srmist.edu.in/web_assets/downloads/2026/ugc-annual-report-2024-25.pdf#page=33",
+              "label": "Issuer UGC annual report, page 33"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "IR-C-C-43646",
+        "name": "Government College, Attingal",
+        "city": "Thiruvananthapuram",
+        "state": "Kerala",
+        "website": "https://gcatl.ac.in/",
+        "ownership": "Government",
+        "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html"
+      },
+      "profileSlug": "government-college-attingal-thiruvananthapuram",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/government-college-attingal-thiruvananthapuram/courses",
+        "sourceNote": "(IR-C-C-43646): https://www.nirfindia.org/Rankings/2025/CollegeRanking.html.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Sc. Polymer Chemistry",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "Government College Attingal department course table explicitly names this undergraduate programme at the college, affiliated to University of Kerala. Undated; duration and current availability withheld.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://gcatl.ac.in/?page_id=204",
+              "label": "Issuer Polymer Chemistry course table"
+            }
+          ]
+        },
+        {
+          "title": "M.Sc. Polymer Chemistry",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "Exact same Attingal department table separately lists the postgraduate degree. Undated academic listing, not proof of current intake.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://gcatl.ac.in/?page_id=204",
+              "label": "Issuer Polymer Chemistry course table"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "identity": {
+        "sourceId": "issuer-private-assam-kaziranga-university",
+        "name": "The Assam Kaziranga University",
+        "city": "Jorhat",
+        "state": "Assam",
+        "website": "https://www.kazirangauniversity.in/",
+        "ownership": "Private",
+        "governmentSource": "https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2",
+        "locationSource": "https://www.kazirangauniversity.in/"
+      },
+      "profileSlug": "the-assam-kaziranga-university-jorhat",
+      "publicEvidence": {
+        "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/the-assam-kaziranga-university-jorhat/courses",
+        "sourceNote": "Official institution identity (issuer-private-assam-kaziranga-university): https://www.ugc.gov.in/oldpdf/Consolidated_List_Private_Universities.pdf#page=2. Campus: https://www.kazirangauniversity.in/. Rank and other metrics not verified.",
+        "publishedProgrammeCount": 0
+      },
+      "programmes": [
+        {
+          "title": "B.Tech. Computer Science and Engineering",
+          "level": "Undergraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "Issuer old domain explicitly announces move to www.kzu.ac.in; the new site identifies Koraikhowa, Jorhat and lists this School of Engineering & Technology programme under regular UG, separately from lateral entry. Undated source.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.kzu.ac.in/school/set",
+              "label": "New issuer engineering programme list"
+            },
+            {
+              "url": "https://kazirangauniversity.in/",
+              "label": "Old issuer domain migration notice"
+            }
+          ]
+        },
+        {
+          "title": "M.Tech. Computer Science & Engineering",
+          "level": "Postgraduate",
+          "duration": null,
+          "cycle": null,
+          "scope": "New issuer School of Engineering & Technology page lists this postgraduate programme separately. Old domain explicitly confirms migration, same Jorhat identity. No availability or duration claim.",
+          "route": null,
+          "sources": [
+            {
+              "url": "https://www.kzu.ac.in/school/set",
+              "label": "New issuer engineering programme list"
+            },
+            {
+              "url": "https://kazirangauniversity.in/",
+              "label": "Old issuer domain migration notice"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

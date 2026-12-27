@@ -54,6 +54,16 @@ describe('homepage artwork and markup efficiency', () => {
         expect(screen.getAllByRole('link', {name:'Match college'})).toHaveLength(1);
         expect(screen.getByRole('link', {name:'Check official admission dates'})).toHaveAttribute('href','/admission-calendar');
         expect(screen.queryByRole('link', {name:'Find my college match'})).toBeNull();
+        const exams=screen.getByRole('link',{name:'Explore entrance exams'});
+        expect(exams).toHaveAttribute('href','/exams');
+        expect(exams).toHaveClass('min-h-11');
+        const withExams=section('quick_actions',quickActionsConfigSchema.parse({cards:[{title:'Exam directory',url:'/exams',icon:'FileText'}]}));
+        rerender(<HeroSection hero={hero} quickActions={withExams} showQuickActions />);
+        expect(screen.getByRole('link',{name:'Exam directory'})).toHaveAttribute('href','/exams');
+        expect(screen.queryByRole('link',{name:'Explore entrance exams'})).toBeNull();
+        const custom=section('hero',heroConfigSchema.parse({heroImage:{url:'/custom.png',alt:'Custom'},headingBeforeHighlight:'Explore',popularSearches:[]}));
+        rerender(<HeroSection hero={custom} quickActions={quickActions} showQuickActions />);
+        expect(screen.queryByRole('link',{name:'Explore entrance exams'})).toBeNull();
         rerender(<HeroSection hero={hero} quickActions={quickActions} showQuickActions={false} />);
         expect(screen.queryByRole('navigation', {name:'Admission decision tools'})).toBeNull();
     });

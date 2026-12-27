@@ -46,6 +46,7 @@ export function HeroSection({
     const existingPaths = new Set([...cards.map((card) => card.url), ...config.popularSearches.map((chip) => chip.url), quickActions.ctaUrl]);
     const guideLinks = showQuickActions && image?.url === BUNDLED_HERO_IMAGE ? [
         { url: '/college-match', title: 'Find my college match' },
+        { url: '/exams', title: 'Explore entrance exams' },
         { url: '/admission-calendar', title: 'Check official admission dates' },
     ].filter((link) => !existingPaths.has(link.url)) : [];
 

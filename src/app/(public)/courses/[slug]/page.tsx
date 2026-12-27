@@ -1,3 +1,4 @@
+import { GujaratMbaCourseSourceEvidence } from '@/components/shared/gujarat-mba-source-linkage';
 import { CutnMcomCourseSourceEvidence } from '@/components/shared/cutn-mcom-source-linkage';
 import { MbaHistoricalCapDiscovery } from '@/components/courses/mba-historical-cap-discovery';
 import { ClatHistoricalCourseCoverage } from '@/components/courses/clat-historical-course-coverage';
@@ -120,6 +121,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                     <div className="min-w-0 space-y-5">
                         <NcahpCourseAdvisory course={course} />
                         <CutnMcomCourseSourceEvidence course={course} />
+                        <GujaratMbaCourseSourceEvidence course={course} />
                         <SectionCard title="Course overview" icon={course.icon ?? 'GraduationCap'}>
                             <GuideFacts
                                 className="mb-4"

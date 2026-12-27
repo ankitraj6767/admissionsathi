@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "mode": "HISTORICAL_SOURCE_LINKAGE_REVIEW_ONLY_NOT_IMPORT",
+  "reviewedOn": "2026-12-28",
+  "identity": {
+    "sourceId": "IR-O-U-0136",
+    "name": "Gujarat University",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "ownership": "Government",
+    "website": "https://www.gujaratuniversity.ac.in/",
+    "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+    "profileSlug": "gujarat-university-ahmedabad",
+    "sourceManifest": "nirf-2025-cohort-5.json"
+  },
+  "canonicalCourseTextReview": {
+    "slug": "mba",
+    "name": "Master of Business Administration (MBA)",
+    "categoryName": "Management",
+    "categorySeedSlug": "management",
+    "level": "Postgraduate",
+    "durationMonths": 24,
+    "durationLabel": "2 Years",
+    "supportedMode": "Full Time",
+    "publicUrl": "https://admissionsathi-sepia.vercel.app/courses/mba",
+    "publicObservedHttpStatus": 200
+  },
+  "collegePublicReview": {
+    "overviewUrl": "https://admissionsathi-sepia.vercel.app/colleges/gujarat-university-ahmedabad",
+    "coursesUrl": "https://admissionsathi-sepia.vercel.app/colleges/gujarat-university-ahmedabad/courses",
+    "observedHttpStatus": 200,
+    "observedPublishedProgrammeCount": 0,
+    "sourceMarkerObserved": "IR-O-U-0136",
+    "scope": "Anonymous public rendered evidence only, not an all-status database snapshot."
+  },
+  "issuerProgrammeReview": {
+    "title": "Master of Business Administration (MBA) Programme",
+    "school": "B. K. School of Professional and Management Studies",
+    "issuer": "Gujarat University, Ahmedabad",
+    "historicalEffectiveAcademicYear": "2021-22",
+    "level": "Postgraduate",
+    "durationMonths": 24,
+    "durationLabel": "Two years",
+    "studyMode": "Full Time",
+    "distinctExcludedScope": "Three-year evening MBA programme",
+    "sourceUrl": "https://beta.gujaratuniversity.ac.in/data/Syllabus/224/Syllabus_224_720473e6-b2a5-4101-a576-2759e1c5f0e8.pdf#page=2",
+    "pdfSha256": "cabe1a7825a931a32cf7bce78898a0ec55e473932434e7b47ffc669a808345ac",
+    "bytes": 2581155,
+    "physicalPdfPage": 2,
+    "scope": "Historical curriculum and rules effective academic year 2021-22, explicitly separating two-year full-time from three-year evening study. Not a current programme or admissions decision.",
+    "issuerAdmissionsArchiveUrl": "https://gujaratuniversity.ac.in/admissions"
+  },
+  "readiness": {
+    "sourceEvidenceCandidates": 1,
+    "completeCanonicalRelations": 0,
+    "missingRequiredReferences": ["college", "course"],
+    "noImportOrPublication": true
+  }
+}

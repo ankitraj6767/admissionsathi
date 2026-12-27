@@ -7,7 +7,7 @@ import { searchReferenceAction } from '@/actions/admin/crud.actions';
 
 type Option = { label: string; value: string };
 
-export function AdminReferencePicker({ id, name, label, refModel, labelField, initialOptions, value, onChange, onBlur, selectRef, invalid, descriptionId }: {
+type ReferencePickerProps = {
     id: string;
     name: string;
     label: string;
@@ -20,7 +20,15 @@ export function AdminReferencePicker({ id, name, label, refModel, labelField, in
     selectRef?: Ref<HTMLSelectElement>;
     invalid?: boolean;
     descriptionId?: string;
-}) {
+};
+
+export function AdminReferencePicker(props: ReferencePickerProps) {
+    // A different reference identity must not inherit the old picker’s
+    // displayed choices or in-flight permission response.
+    return <ReferencePicker key={JSON.stringify([props.id, props.name, props.refModel, props.labelField])} {...props} />;
+}
+
+function ReferencePicker({ id, name, label, refModel, labelField, initialOptions, value, onChange, onBlur, selectRef, invalid, descriptionId }: ReferencePickerProps) {
     const [query, setQuery] = useState('');
     const [searchTerm, setSearchTerm] = useState('');
     const [matches, setMatches] = useState<Option[] | null>(null);
@@ -29,7 +37,11 @@ export function AdminReferencePicker({ id, name, label, refModel, labelField, in
     const [failed, setFailed] = useState(false);
     const [denied, setDenied] = useState(false);
     const revision = useRef(0);
-    useEffect(() => () => { revision.current += 1; }, []);
+    const mounted = useRef(true);
+    useEffect(() => {
+        mounted.current = true;
+        return () => { mounted.current = false; revision.current += 1; };
+    }, []);
 
     const visible = denied ? [] : matches ?? initialOptions;
     const current = value && !visible.some(option => option.value === value)
@@ -47,16 +59,23 @@ export function AdminReferencePicker({ id, name, label, refModel, labelField, in
             // Existing Server Action validates label/model and performs live
             // resource-read authorization before each bounded query.
             const result = await searchReferenceAction(refModel, labelField, term);
+            if (!mounted.current) return;
+            if (!result.ok && (result.code === 'FORBIDDEN' || result.code === 'UNAUTHENTICATED')) {
+                // Reset invalidates stale search results, not an actual server
+                // authorization denial for this mounted reference identity.
+                // Fail closed until refresh, including other pending searches.
+                revision.current += 1;
+                setDenied(true);
+                setMatches([]);
+                setChosen(null);
+                setPending(false);
+                setFailed(false);
+                return;
+            }
             if (revision.current !== token) return;
             if (result.ok && result.data) {
                 setSearchTerm(term);
                 setMatches(result.data.options);
-            } else if (!result.ok && (result.code === 'FORBIDDEN' || result.code === 'UNAUTHENTICATED')) {
-                // Do not keep displaying earlier labels after the server has
-                // told us current read authority is absent.
-                setDenied(true);
-                setMatches([]);
-                setChosen(null);
             } else setFailed(true);
         } catch {
             if (revision.current === token) setFailed(true);
