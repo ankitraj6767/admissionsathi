@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en-IN" className={`${inter.variable} ${manrope.variable}`} suppressHydrationWarning>
+        <html lang="en-IN" data-scroll-behavior="smooth" className={`${inter.variable} ${manrope.variable}`} suppressHydrationWarning>
             <body className="min-h-dvh antialiased">
                 <a
                     href="#main-content"

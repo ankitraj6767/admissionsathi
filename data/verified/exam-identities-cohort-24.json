@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional separately named or administered institutional entrance tests from official admission notices and prospectuses, covering design, engineering, law and management.",
+  "notes": [
+    "Unknown dates and modes are not inferred. Scheduled events do not prove occurrence; issuer provisional dates are marked tentative.",
+    "Count each admission-test family once regardless of programmes, rounds or multiple sittings. No canonical course links or candidate-level data.",
+    "Historical sources are edition-specific, not claims of current availability."
+  ],
+  "exams": [
+    {
+      "slug": "woxsen-wjeet",
+      "name": "Woxsen Joint Engineering Entrance Test",
+      "shortName": "Woxsen W-JEET",
+      "examYear": 2026,
+      "conductingBody": "Woxsen University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://woxsen.edu.in/",
+      "identitySource": "https://woxsen.edu.in/admissions/eligibilty",
+      "purpose": "Named university admission test in its July/August 2026 programme eligibility schedule. Other accepted tests and further selection requirements may apply; this historical notice does not establish current availability.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Woxsen University",
+          "programmes": "B.Tech",
+          "sourceUrl": "https://woxsen.edu.in/admissions/eligibilty"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "woxsen-wat",
+      "name": "Woxsen Aptitude Test",
+      "shortName": "Woxsen WAT",
+      "examYear": 2026,
+      "conductingBody": "Woxsen University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://woxsen.edu.in/",
+      "identitySource": "https://woxsen.edu.in/admissions/eligibilty",
+      "purpose": "Named university admission test in its July/August 2026 programme eligibility schedule. Other accepted tests and further selection requirements may apply; this historical notice does not establish current availability.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Woxsen University",
+          "programmes": "MBA; BBA",
+          "sourceUrl": "https://woxsen.edu.in/admissions/eligibilty"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "woxsen-wdt",
+      "name": "Woxsen Design Test",
+      "shortName": "Woxsen WDT",
+      "examYear": 2026,
+      "conductingBody": "Woxsen University",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://woxsen.edu.in/",
+      "identitySource": "https://woxsen.edu.in/admissions/eligibilty",
+      "purpose": "Named university admission test in its July/August 2026 programme eligibility schedule. Other accepted tests and further selection requirements may apply; this historical notice does not establish current availability.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Woxsen University",
+          "programmes": "B.Des; M.Des",
+          "sourceUrl": "https://woxsen.edu.in/admissions/eligibilty"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "woxsen-wlat",
+      "name": "Woxsen Law Aptitude Test",
+      "shortName": "Woxsen WLAT",
+      "examYear": 2026,
+      "conductingBody": "Woxsen University",
+      "level": "University",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://woxsen.edu.in/",
+      "identitySource": "https://woxsen.edu.in/admissions/eligibilty",
+      "purpose": "Named university admission test in its July/August 2026 programme eligibility schedule. Other accepted tests and further selection requirements may apply; this historical notice does not establish current availability.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Woxsen University",
+          "programmes": "BA LL.B.; BBA LL.B.",
+          "sourceUrl": "https://woxsen.edu.in/admissions/eligibilty"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "isbr-aptitude-test",
+      "name": "ISBR Aptitude Test",
+      "shortName": "ISBR Aptitude Test",
+      "examYear": 2026,
+      "conductingBody": "ISBR Business School",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://isbr.in/",
+      "identitySource": "https://isbr.in/two-year-full-time-pgdm.html",
+      "purpose": "Institutional aptitude test described in the two-year full-time PGDM July 2026 admission process. Historical programme notice, not a current deadline or guarantee.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "ISBR Business School",
+          "programmes": "PGDM",
+          "sourceUrl": "https://isbr.in/two-year-full-time-pgdm.html"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iilm-eee",
+      "name": "IILM Engineering Entrance Exam",
+      "shortName": "IILMEEE",
+      "examYear": 2026,
+      "conductingBody": "IILM University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://iilm.edu/",
+      "identitySource": "https://apply.iilm.edu/engineering-admissions-2026/",
+      "purpose": "University engineering entrance examination in the 2026 B.Tech intake. The announced online remote-proctored test date is historical; occurrence is not inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "IILM University",
+          "programmes": "B.Tech",
+          "sourceUrl": "https://apply.iilm.edu/engineering-admissions-2026/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Announced engineering entrance examination",
+          "date": "2026-08-10",
+          "sourceUrl": "https://apply.iilm.edu/engineering-admissions-2026/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iilm-dat",
+      "name": "IILM Design Aptitude Test",
+      "shortName": "IILM DAT",
+      "examYear": 2027,
+      "conductingBody": "IILM University",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://iilm.edu/",
+      "identitySource": "https://apply.iilm.edu/fyug-programme/",
+      "purpose": "Design aptitude test identified for design applicants in the 2027 undergraduate intake. No specific exam date is stated in this source.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "IILM University",
+          "programmes": "Undergraduate design programmes",
+          "sourceUrl": "https://apply.iilm.edu/fyug-programme/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "jklu-jk-det",
+      "name": "JK Design Entrance Test",
+      "shortName": "JKLU JK-DET",
+      "examYear": 2027,
+      "conductingBody": "JK Lakshmipat University",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://jklu.edu.in/",
+      "identitySource": "https://jklu.edu.in/pdf/common-prospectus-2027-2028.pdf#page=23",
+      "purpose": "Named qualifying design entrance in the 2027–28 admission prospectus. Other selection requirements may apply.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "JK Lakshmipat University",
+          "programmes": "B.Des; M.Des",
+          "sourceUrl": "https://jklu.edu.in/pdf/common-prospectus-2027-2028.pdf#page=23"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "krmangalam-kree",
+      "name": "K.R. Mangalam University Entrance Exam",
+      "shortName": "KREE",
+      "examYear": 2027,
+      "conductingBody": "K.R. Mangalam University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.krmangalam.edu.in/",
+      "identitySource": "https://www.krmangalam.edu.in/course/btech-cse-admission",
+      "purpose": "Institutional entrance examination identified for 2027–28 B.Tech Computer Science and Engineering admission. Separate course pages reference the same family; no separate exam count by programme.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "K.R. Mangalam University",
+          "programmes": "B.Tech Computer Science and Engineering",
+          "sourceUrl": "https://www.krmangalam.edu.in/course/btech-cse-admission"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "amity-amcat",
+      "name": "Amity Common Admission Test",
+      "shortName": "AMCAT",
+      "examYear": 2026,
+      "conductingBody": "Amity University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://amity.edu/",
+      "identitySource": "https://amity.edu/bengaluru/ug-program/engineering",
+      "purpose": "Amity Common Admission Test identified as an alternative admission test in the Bengaluru campus 2026 engineering intake. The Lucknow source establishes the expanded test name only, not the current edition or a campus-wide eligibility inference.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.amity.edu/lucknow/scap"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Amity University Bengaluru",
+          "programmes": "B.Tech engineering programmes",
+          "sourceUrl": "https://amity.edu/bengaluru/ug-program/engineering"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "niit-university-nuat",
+      "name": "NIIT University Aptitude Test",
+      "shortName": "NUAT",
+      "examYear": 2027,
+      "conductingBody": "NIIT University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://niituniversity.in/",
+      "identitySource": "https://niituniversity.in/admissions/undergraduate-integrated-programmes",
+      "purpose": "University aptitude-test route described for the 2027 undergraduate and integrated intake, where applicable. No exact sitting date has been established.",
+      "aliases": [],
+      "additionalSources": [
+        "https://niituniversity.in/admissions/btech-admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "NIIT University",
+          "programmes": "Undergraduate and integrated programmes",
+          "sourceUrl": "https://niituniversity.in/admissions/undergraduate-integrated-programmes"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "smu-smit-online-entrance",
+      "name": "Sikkim Manipal Institute of Technology Online Test",
+      "shortName": "SMIT Online Test",
+      "examYear": 2026,
+      "conductingBody": "Sikkim Manipal University",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.smu.edu.in/",
+      "identitySource": "https://www.smu.edu.in/smit/btech-in-mechanical-engineering.php",
+      "purpose": "Institutional online entrance test option for specified applicants in the 2026 mechanical engineering programme admission notice. Not a general requirement for every candidate.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sikkim Manipal Institute of Technology",
+          "programmes": "B.Tech Mechanical Engineering",
+          "sourceUrl": "https://www.smu.edu.in/smit/btech-in-mechanical-engineering.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iim-udaipur-iimu-test",
+      "name": "IIM Udaipur IIMU Test",
+      "shortName": "IIMU Test",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Udaipur",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://emba.iimu.ac.in/",
+      "identitySource": "https://emba.iimu.ac.in/admissions/",
+      "purpose": "Institute test used for Executive MBA admission. Dates are subject to change by the institute, so schedule entries remain tentative. Multiple application cycles are not separate exam families.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Udaipur",
+          "programmes": "Executive MBA",
+          "sourceUrl": "https://emba.iimu.ac.in/admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "cycle-1-open",
+          "event": "Cycle 1 application opens",
+          "date": "2026-09-30",
+          "sourceUrl": "https://emba.iimu.ac.in/admissions/",
+          "tentative": true
+        },
+        {
+          "key": "cycle-1-deadline",
+          "event": "Cycle 1 application closes",
+          "date": "2026-12-15",
+          "sourceUrl": "https://emba.iimu.ac.in/admissions/",
+          "tentative": true
+        },
+        {
+          "key": "cycle-2-open",
+          "event": "Cycle 2 application opens",
+          "date": "2026-12-16",
+          "sourceUrl": "https://emba.iimu.ac.in/admissions/",
+          "tentative": true
+        },
+        {
+          "key": "cycle-2-deadline",
+          "event": "Cycle 2 application closes",
+          "date": "2027-02-15",
+          "sourceUrl": "https://emba.iimu.ac.in/admissions/",
+          "tentative": true
+        },
+        {
+          "key": "cycle-3-open",
+          "event": "Cycle 3 application opens",
+          "date": "2027-02-16",
+          "sourceUrl": "https://emba.iimu.ac.in/admissions/",
+          "tentative": true
+        },
+        {
+          "key": "cycle-3-deadline",
+          "event": "Cycle 3 application closes",
+          "date": "2027-03-30",
+          "sourceUrl": "https://emba.iimu.ac.in/admissions/",
+          "tentative": true
+        },
+        {
+          "key": "cycle-4-open",
+          "event": "Cycle 4 application opens",
+          "date": "2027-03-31",
+          "sourceUrl": "https://emba.iimu.ac.in/admissions/",
+          "tentative": true
+        },
+        {
+          "key": "cycle-4-deadline",
+          "event": "Cycle 4 application closes",
+          "date": "2027-04-30",
+          "sourceUrl": "https://emba.iimu.ac.in/admissions/",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Announced IIMU test sitting",
+          "date": "2026-12-27",
+          "sourceUrl": "https://emba.iimu.ac.in/admissions/",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "iim-kashipur-emat",
+      "name": "IIM Kashipur Executive Management Aptitude Test",
+      "shortName": "IIM Kashipur EMAT",
+      "examYear": 2027,
+      "conductingBody": "Indian Institute of Management Kashipur",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.iimkashipur.ac.in/",
+      "identitySource": "https://www.iimkashipur.ac.in/academics/executive-mba",
+      "purpose": "Institute-specific admission test for the Executive MBA intake, with the listed examination in January 2027. The issuer labels the communication EMAT-2026; calendar dates are reproduced literally without changing that label.",
+      "aliases": [],
+      "additionalSources": [
+        "https://iimkashipur.ac.in/academics/executive-mba/eligibility"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Kashipur",
+          "programmes": "Executive MBA",
+          "sourceUrl": "https://www.iimkashipur.ac.in/academics/executive-mba"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2027-01-15",
+          "sourceUrl": "https://www.iimkashipur.ac.in/academics/executive-mba",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled EMAT",
+          "date": "2027-01-16",
+          "sourceUrl": "https://www.iimkashipur.ac.in/academics/executive-mba",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled personal interview",
+          "date": "2027-01-17",
+          "sourceUrl": "https://www.iimkashipur.ac.in/academics/executive-mba",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iim-amritsar-iaat",
+      "name": "IIM Amritsar Admission Test",
+      "shortName": "IAAT",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Management Amritsar",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://iimamritsar.ac.in/",
+      "identitySource": "https://iimamritsar.ac.in/academics/executive-mba/admission-criteria",
+      "purpose": "Institute-specific admission test option listed for executive MBA applicants whose 2026 work-experience criterion applies. Alternative valid test scores may also be accepted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Amritsar",
+          "programmes": "Executive MBA",
+          "sourceUrl": "https://iimamritsar.ac.in/academics/executive-mba/admission-criteria"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iim-jammu-iimjat",
+      "name": "IIM Jammu Admission Test",
+      "shortName": "IIMJAT",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Management Jammu",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.iimj.ac.in/",
+      "identitySource": "https://www.iimj.ac.in/programs/emba/admission_process.php",
+      "purpose": "Institution-specific 2026 Executive MBA admission test with possible exemptions for qualifying existing national or international scores. No specific test sitting date is inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Management Jammu",
+          "programmes": "Executive MBA",
+          "sourceUrl": "https://www.iimj.ac.in/programs/emba/admission_process.php"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

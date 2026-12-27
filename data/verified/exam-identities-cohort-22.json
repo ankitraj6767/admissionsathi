@@ -1,0 +1,838 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official state and institutional entrance exam identities, preserving separate admission mechanisms and historical editions.",
+  "notes": [
+    "Distinct official entrances, not separate papers, sittings, candidates, rounds or courses. Dates reproduce issuer notices and may not establish occurrence. Conditional rounds are explicitly tentative.",
+    "Unknown test dates and modes are left absent. No candidate records or unsupported canonical course links."
+  ],
+  "exams": [
+    {
+      "slug": "uttarakhand-state-llb-entrance",
+      "name": "Uttarakhand State Combined LL.B. Entrance Test",
+      "shortName": "Uttarakhand LL.B. Entrance",
+      "examYear": 2026,
+      "conductingBody": "Soban Singh Jeena University",
+      "level": "State",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.ssju.ac.in/",
+      "identitySource": "https://www.ssju.ac.in/uploads/notice/llb-notification-pdf-1790232230.pdf#page=1",
+      "purpose": "Separately notified Uttarakhand state admission test for LL.B. programmes at qualifying institutions affiliated to Soban Singh Jeena University and Kumaun University. The source is an original 2026 schedule, not proof of current availability.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Soban Singh Jeena University",
+          "programmes": "LL.B.",
+          "sourceUrl": "https://www.ssju.ac.in/uploads/notice/llb-notification-pdf-1790232230.pdf#page=1"
+        },
+        {
+          "name": "Kumaun University",
+          "programmes": "LL.B. at affiliated institutions",
+          "sourceUrl": "https://www.ssju.ac.in/uploads/notice/llb-notification-pdf-1790232230.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online registration opens",
+          "date": "2026-09-13",
+          "sourceUrl": "https://www.ssju.ac.in/uploads/notice/llb-notification-pdf-1790232230.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online registration closes",
+          "date": "2026-09-28",
+          "sourceUrl": "https://www.ssju.ac.in/uploads/notice/llb-notification-pdf-1790232230.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination",
+          "date": "2026-10-04",
+          "sourceUrl": "https://www.ssju.ac.in/uploads/notice/llb-notification-pdf-1790232230.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "answer-key",
+          "event": "Scheduled answer key upload",
+          "date": "2026-10-06",
+          "sourceUrl": "https://www.ssju.ac.in/uploads/notice/llb-notification-pdf-1790232230.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "objections",
+          "event": "Answer key objections resolution",
+          "date": "2026-10-07",
+          "sourceUrl": "https://www.ssju.ac.in/uploads/notice/llb-notification-pdf-1790232230.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-10-08"
+        }
+      ]
+    },
+    {
+      "slug": "uttarakhand-state-llm-entrance",
+      "name": "Uttarakhand State Combined LL.M. Entrance Test",
+      "shortName": "Uttarakhand LL.M. Entrance",
+      "examYear": 2026,
+      "conductingBody": "Soban Singh Jeena University",
+      "level": "State",
+      "category": "Law",
+      "mode": [],
+      "officialWebsite": "https://www.ssju.ac.in/",
+      "identitySource": "https://ssju.ac.in/uploads/notice/llm-notification-pdf-1790232182.pdf#page=1",
+      "purpose": "Separately notified Uttarakhand state admission test for LL.M. programmes at qualifying institutions affiliated to Soban Singh Jeena University and Kumaun University. The source is an original 2026 schedule, not proof of current availability.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Soban Singh Jeena University",
+          "programmes": "LL.M.",
+          "sourceUrl": "https://ssju.ac.in/uploads/notice/llm-notification-pdf-1790232182.pdf#page=1"
+        },
+        {
+          "name": "Kumaun University",
+          "programmes": "LL.M. at affiliated institutions",
+          "sourceUrl": "https://ssju.ac.in/uploads/notice/llm-notification-pdf-1790232182.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online registration opens",
+          "date": "2026-09-13",
+          "sourceUrl": "https://ssju.ac.in/uploads/notice/llm-notification-pdf-1790232182.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online registration closes",
+          "date": "2026-09-28",
+          "sourceUrl": "https://ssju.ac.in/uploads/notice/llm-notification-pdf-1790232182.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination",
+          "date": "2026-10-04",
+          "sourceUrl": "https://ssju.ac.in/uploads/notice/llm-notification-pdf-1790232182.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "answer-key",
+          "event": "Scheduled answer key upload",
+          "date": "2026-10-06",
+          "sourceUrl": "https://ssju.ac.in/uploads/notice/llm-notification-pdf-1790232182.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "objections",
+          "event": "Answer key objections resolution",
+          "date": "2026-10-07",
+          "sourceUrl": "https://ssju.ac.in/uploads/notice/llm-notification-pdf-1790232182.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-10-08"
+        }
+      ]
+    },
+    {
+      "slug": "aku-urban-policy-entrance",
+      "name": "Aryabhatta Knowledge University Urban Policy and Governance Entrance Test",
+      "shortName": "AKU Urban Policy Entrance",
+      "examYear": 2026,
+      "conductingBody": "Aryabhatta Knowledge University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://akubihar.ac.in/EN/",
+      "identitySource": "https://akubihar.ac.in/EN/",
+      "purpose": "University written entrance route for postgraduate Urban Policy and Governance applicants without a CUET PG scorecard; the official notice index provides the dates, and the separate admission page describes the selection route.",
+      "aliases": [],
+      "additionalSources": [
+        "https://adms.akubihar.ac.in/UrbanPolicy.aspx"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Aryabhatta Knowledge University",
+          "programmes": "M.A./M.Sc. Urban Policy and Governance",
+          "sourceUrl": "https://akubihar.ac.in/EN/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online applications open",
+          "date": "2026-09-01",
+          "sourceUrl": "https://akubihar.ac.in/EN/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Online applications close",
+          "date": "2026-09-30",
+          "sourceUrl": "https://akubihar.ac.in/EN/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test as announced",
+          "date": "2026-10-10",
+          "sourceUrl": "https://akubihar.ac.in/EN/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mzu-mzuet",
+      "name": "Mizoram University Entrance Test",
+      "shortName": "MZUET",
+      "examYear": 2026,
+      "conductingBody": "Mizoram University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://mzu.edu.in/",
+      "identitySource": "https://mzu.edu.in/admission-notice-for-2026-27-session/",
+      "purpose": "Institutional MZUET admission route separate from CUET and engineering-specific MZUEEE. The notice specifies programme-dependent admission rules, including separate MBA and B.Arch routes; application dates are not a common written test date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://mzu.edu.in/entrance-notice-or-result-2026-27/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mizoram University",
+          "programmes": "UG/PG programmes admitting through MZUET under published programme requirements",
+          "sourceUrl": "https://mzu.edu.in/admission-notice-for-2026-27-session/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online application opens",
+          "date": "2026-06-17T13:00:00+05:30",
+          "sourceUrl": "https://mzu.edu.in/admission-notice-for-2026-27-session/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline-ug-pg",
+          "event": "Original UG/PG online application deadline",
+          "date": "2026-07-10T17:00:00+05:30",
+          "sourceUrl": "https://mzu.edu.in/admission-notice-for-2026-27-session/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "vksu-pg-entrance",
+      "name": "Veer Kunwar Singh University Postgraduate Entrance Test",
+      "shortName": "VKSU PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Veer Kunwar Singh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://vksu.ac.in/",
+      "identitySource": "https://vksu.ac.in/home/notification",
+      "purpose": "Institutional PG admissions test for 2026–28, documented by September examination notice and result publication after August cancellation. Separately notified MBA, MCA and M.Ed tests excluded from this identity.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Veer Kunwar Singh University",
+          "programmes": "PG programmes under the published PG entrance notice",
+          "sourceUrl": "https://vksu.ac.in/home/notification"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "PG entrance examination notification published",
+          "date": "2026-09-03",
+          "sourceUrl": "https://vksu.ac.in/home/notification",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "PG entrance result publication notice",
+          "date": "2026-09-18",
+          "sourceUrl": "https://vksu.ac.in/home/notification",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "vksu-mba-entrance",
+      "name": "Veer Kunwar Singh University MBA Entrance Test",
+      "shortName": "VKSU MBA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Veer Kunwar Singh University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://vksu.ac.in/",
+      "identitySource": "https://vksu.ac.in/home/notification",
+      "purpose": "Separately named MBA entrance test for 2026–28; distinct MBA results and interview notices from the general PG, M.Ed and MCA tests. No written test date inferred from result notices.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Veer Kunwar Singh University",
+          "programmes": "MBA",
+          "sourceUrl": "https://vksu.ac.in/home/notification"
+        }
+      ],
+      "events": [
+        {
+          "key": "result",
+          "event": "MBA entrance result notice published",
+          "date": "2026-09-01",
+          "sourceUrl": "https://vksu.ac.in/home/notification",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "msu-pg-entrance",
+      "name": "Manonmaniam Sundaranar University Postgraduate Entrance Examination",
+      "shortName": "MSU PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Manonmaniam Sundaranar University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.msuniv.ac.in/",
+      "identitySource": "https://www.msuniv.ac.in/images/admission/Admisison_Notification.pdf#page=1",
+      "purpose": "University entrance exam for specified PG and other programmes, grouped as one family. Not all courses use this examination: the notification distinguishes counselling, merit and TANCET routes.",
+      "aliases": [],
+      "additionalSources": [
+        "https://msuniv.ac.in/admissions.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Manonmaniam Sundaranar University",
+          "programmes": "Specified entrance-based postgraduate and other programmes",
+          "sourceUrl": "https://www.msuniv.ac.in/images/admission/Admisison_Notification.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Admission web portal opens",
+          "date": "2026-04-26",
+          "sourceUrl": "https://www.msuniv.ac.in/images/admission/Admisison_Notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "PG and other programme applications close",
+          "date": "2026-06-05",
+          "sourceUrl": "https://www.msuniv.ac.in/images/admission/Admisison_Notification.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "PG and other programme entrance exam",
+          "date": "2026-06-12",
+          "sourceUrl": "https://www.msuniv.ac.in/images/admission/Admisison_Notification.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "cip-entrance",
+      "name": "Central Institute of Psychiatry All India Entrance Examination",
+      "shortName": "CIP Entrance Examination",
+      "examYear": 2025,
+      "conductingBody": "Central Institute of Psychiatry, Ranchi",
+      "level": "National",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.cipranchi.nic.in/",
+      "identitySource": "https://cipranchi.nic.in/sites/default/files/2025-03/Prospectus%20for%20Stream%20A%20%28MPhil%20%26%20PhD%20Clinical%20Psychology%29_0.pdf#page=3",
+      "purpose": "Historical 2025 institutional national-level CBT examination; documented Stream A includes Clinical Psychology Ph.D. and M.Phil. Distinct from NEET PG psychiatry admissions; no current M.Phil availability implied.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.cipranchi.nic.in/en/academics"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Central Institute of Psychiatry, Ranchi",
+          "programmes": "Documented historical Stream A: Ph.D. in Clinical Psychology, M.Phil. in Clinical Psychology",
+          "sourceUrl": "https://cipranchi.nic.in/sites/default/files/2025-03/Prospectus%20for%20Stream%20A%20%28MPhil%20%26%20PhD%20Clinical%20Psychology%29_0.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Applications open",
+          "date": "2025-03-19",
+          "sourceUrl": "https://cipranchi.nic.in/sites/default/files/2025-03/Prospectus%20for%20Stream%20A%20%28MPhil%20%26%20PhD%20Clinical%20Psychology%29_0.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Applications close",
+          "date": "2025-04-15",
+          "sourceUrl": "https://cipranchi.nic.in/sites/default/files/2025-03/Prospectus%20for%20Stream%20A%20%28MPhil%20%26%20PhD%20Clinical%20Psychology%29_0.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card availability",
+          "date": "2025-04-17",
+          "sourceUrl": "https://cipranchi.nic.in/sites/default/files/2025-03/Prospectus%20for%20Stream%20A%20%28MPhil%20%26%20PhD%20Clinical%20Psychology%29_0.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled CBT",
+          "date": "2025-04-27",
+          "sourceUrl": "https://cipranchi.nic.in/sites/default/files/2025-03/Prospectus%20for%20Stream%20A%20%28MPhil%20%26%20PhD%20Clinical%20Psychology%29_0.pdf#page=3",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kau-pg-entrance",
+      "name": "Kerala Agricultural University Entrance Examination for Specified PG and Ph.D. Programmes",
+      "shortName": "KAU PG/PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Kerala Agricultural University",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://www.kau.in/",
+      "identitySource": "https://accer.kau.in/academic-notifications/37034",
+      "purpose": "KAU institutional entrance examination for the specified Community Science and Co-operation & Banking programmes, not ICAR national test. The issuer notification confirms only three programmes for this date.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kerala Agricultural University",
+          "programmes": "M.Sc. Community Science; Ph.D. Community Science; Ph.D. Co-operation & Banking",
+          "sourceUrl": "https://accer.kau.in/academic-notifications/37034"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit-card",
+          "event": "Admit cards available",
+          "date": "2026-09-19",
+          "sourceUrl": "https://accer.kau.in/academic-notifications/37034",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination",
+          "date": "2026-09-24",
+          "sourceUrl": "https://accer.kau.in/academic-notifications/37034",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dau-msc-entrance",
+      "name": "Dhirubhai Ambani University M.Sc. Entrance Tests",
+      "shortName": "DAU MSc Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dhirubhai Ambani University (formerly DA-IICT)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://daiict.ac.in/",
+      "identitySource": "https://daiict.ac.in/admission-msc-it",
+      "purpose": "Institutional masters admission entrance family. The official FAQ explicitly explains the same-date test slots for M.Sc. IT, Data Science and Agriculture Analytics; grouped rather than counted by paper. The schedule here is the specifically documented IT schedule.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.daiict.ac.in/admission-msc-data-science"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dhirubhai Ambani University (formerly DA-IICT)",
+          "programmes": "M.Sc. Information Technology (documented schedule); M.Sc. Data Science and Agriculture Analytics (separate slots)",
+          "sourceUrl": "https://daiict.ac.in/admission-msc-it"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "M.Sc. IT online applications open",
+          "date": "2026-03-24",
+          "sourceUrl": "https://daiict.ac.in/admission-msc-it",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "M.Sc. IT online applications close",
+          "date": "2026-06-05",
+          "sourceUrl": "https://daiict.ac.in/admission-msc-it",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "M.Sc. IT entrance test",
+          "date": "2026-06-26",
+          "sourceUrl": "https://daiict.ac.in/admission-msc-it",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "msub-admission-entrance",
+      "name": "Maharaja Sayajirao University of Baroda Admission Entrance Tests",
+      "shortName": "MSUB Admission Entrance",
+      "examYear": 2026,
+      "conductingBody": "The Maharaja Sayajirao University of Baroda",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://msubaroda.ac.in/",
+      "identitySource": "https://msubaroda.ac.in/academics/FOS/Programs/739",
+      "purpose": "Institutional entrance examination for programmes requiring university-portal testing, separate from GCAS application/merit processes. Source establishes one specific programme and application window, not a common exam date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://admission.msubaroda.ac.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "The Maharaja Sayajirao University of Baroda",
+          "programmes": "M.Sc. Advanced Computing (documented programme)",
+          "sourceUrl": "https://msubaroda.ac.in/academics/FOS/Programs/739"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "M.Sc. Advanced Computing applications open",
+          "date": "2026-06-05",
+          "sourceUrl": "https://msubaroda.ac.in/academics/FOS/Programs/739",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "M.Sc. Advanced Computing closing date (subject to change)",
+          "date": "2026-06-20",
+          "sourceUrl": "https://msubaroda.ac.in/academics/FOS/Programs/739",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "aku-bmfp-entrance",
+      "name": "Aryabhatta Knowledge University Bachelor in Mithila Folk Painting Admission Entrance Test",
+      "shortName": "AKU BMFP Entrance",
+      "examYear": 2026,
+      "conductingBody": "Aryabhatta Knowledge University",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://akubihar.ac.in/EN/",
+      "identitySource": "https://adms.akubihar.ac.in/bmfp.aspx",
+      "purpose": "Separate written and practical admission entrance examination for Bachelor in Mithila Folk Painting, not the postgraduate urban policy or doctoral tests. Written and practical assessment grouped as one identity.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Aryabhatta Knowledge University",
+          "programmes": "Bachelor in Mithila Folk Painting",
+          "sourceUrl": "https://adms.akubihar.ac.in/bmfp.aspx"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application submission deadline",
+          "date": "2026-05-31",
+          "sourceUrl": "https://adms.akubihar.ac.in/bmfp.aspx",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Admit card availability",
+          "date": "2026-06-08",
+          "sourceUrl": "https://adms.akubihar.ac.in/bmfp.aspx",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Written and practical entrance tests",
+          "date": "2026-06-14",
+          "sourceUrl": "https://adms.akubihar.ac.in/bmfp.aspx",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled result publication",
+          "date": "2026-06-20",
+          "sourceUrl": "https://adms.akubihar.ac.in/bmfp.aspx",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "patna-university-ug-entrance",
+      "name": "Patna University Undergraduate Admission Entrance Test",
+      "shortName": "Patna University UG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Patna University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://pup.ac.in/",
+      "identitySource": "https://pup.ac.in/UploadFile/2026/Jun/13-Jun-2026/NoticeBoard/UG%20Entrance%20Programme.pdf#page=1",
+      "purpose": "2026 undergraduate admission entrance programme for six listed programmes over three days. Programme-specific sittings are one family; regular merit-based UG programmes not included.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pup.ac.in/AdmissionPortal2026.aspx"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Patna University",
+          "programmes": "BCA, B.Sc. Biotechnology, B.Sc. Environmental Science, BBA, BBA LL.B., BFA",
+          "sourceUrl": "https://pup.ac.in/UploadFile/2026/Jun/13-Jun-2026/NoticeBoard/UG%20Entrance%20Programme.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Undergraduate admission entrance test window",
+          "date": "2026-06-22",
+          "sourceUrl": "https://pup.ac.in/UploadFile/2026/Jun/13-Jun-2026/NoticeBoard/UG%20Entrance%20Programme.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-24"
+        }
+      ]
+    },
+    {
+      "slug": "mtu-mba-entrance",
+      "name": "Manipur Technical University MBA Entrance Test",
+      "shortName": "MTU MBA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Manipur Technical University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://mtu.ac.in/",
+      "identitySource": "https://mtu.ac.in/mba-programme-2026-27/",
+      "purpose": "Institutional MBA entrance for vacancies arising when CAT/MAT/CMAT candidates are unavailable; subsequent GD and interview separate. The original schedule dates are historical.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Manipur Technical University",
+          "programmes": "MBA",
+          "sourceUrl": "https://mtu.ac.in/mba-programme-2026-27/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Online applications open",
+          "date": "2026-06-29",
+          "sourceUrl": "https://mtu.ac.in/mba-programme-2026-27/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application closing date",
+          "date": "2026-08-16",
+          "sourceUrl": "https://mtu.ac.in/mba-programme-2026-27/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test for non-MAT candidates",
+          "date": "2026-08-18",
+          "sourceUrl": "https://mtu.ac.in/mba-programme-2026-27/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "GD and interview",
+          "date": "2026-08-19",
+          "sourceUrl": "https://mtu.ac.in/mba-programme-2026-27/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "braou-mba-et",
+      "name": "Dr. B. R. Ambedkar Open University MBA and MBA (HHCM) Entrance Test",
+      "shortName": "BRAOU MBA/HHCM ET",
+      "examYear": 2026,
+      "conductingBody": "Dr. B. R. Ambedkar Open University",
+      "level": "University",
+      "category": "Management",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.braou.ac.in/",
+      "identitySource": "https://online.braou.ac.in/preview/Uploads/BRAOU/Yw5Nc8Yycm7K7Roe_16Jun2026125224GMT_1781614344284.pdf#page=1",
+      "purpose": "One named institutional entrance test for MBA and MBA (Hospital and Health Care Management). TG ICET-qualified candidates need not take the test; distinct from BRAOU B.Ed admission test.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. B. R. Ambedkar Open University",
+          "programmes": "MBA; MBA (Hospital and Health Care Management)",
+          "sourceUrl": "https://online.braou.ac.in/preview/Uploads/BRAOU/Yw5Nc8Yycm7K7Roe_16Jun2026125224GMT_1781614344284.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Registration opens",
+          "date": "2026-06-17",
+          "sourceUrl": "https://online.braou.ac.in/preview/Uploads/BRAOU/Yw5Nc8Yycm7K7Roe_16Jun2026125224GMT_1781614344284.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application without late fee closes",
+          "date": "2026-08-05",
+          "sourceUrl": "https://online.braou.ac.in/preview/Uploads/BRAOU/Yw5Nc8Yycm7K7Roe_16Jun2026125224GMT_1781614344284.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "late-application-deadline",
+          "event": "Application with late fee closes",
+          "date": "2026-08-16",
+          "sourceUrl": "https://online.braou.ac.in/preview/Uploads/BRAOU/Yw5Nc8Yycm7K7Roe_16Jun2026125224GMT_1781614344284.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Hall tickets released",
+          "date": "2026-08-20",
+          "sourceUrl": "https://online.braou.ac.in/preview/Uploads/BRAOU/Yw5Nc8Yycm7K7Roe_16Jun2026125224GMT_1781614344284.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance test",
+          "date": "2026-08-23T11:00:00+05:30",
+          "sourceUrl": "https://online.braou.ac.in/preview/Uploads/BRAOU/Yw5Nc8Yycm7K7Roe_16Jun2026125224GMT_1781614344284.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled result declaration",
+          "date": "2026-08-31",
+          "sourceUrl": "https://online.braou.ac.in/preview/Uploads/BRAOU/Yw5Nc8Yycm7K7Roe_16Jun2026125224GMT_1781614344284.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pu-cdoe-mba-entrance",
+      "name": "Panjab University Centre for Distance and Online Education MBA Entrance Test",
+      "shortName": "PU CDOE MBA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Panjab University",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://mbausol.puchd.ac.in/",
+      "identitySource": "https://mbausol.puchd.ac.in/importantdates.php",
+      "purpose": "Separate MBA entrance test for Centre for Distance and Online Education, with different portal, date and programme scope than sectoral MBA UIAMS Management Entrance Test.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Panjab University",
+          "programmes": "MBA at Centre for Distance and Online Education",
+          "sourceUrl": "https://mbausol.puchd.ac.in/importantdates.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit-card",
+          "event": "Admit card availability",
+          "date": "2026-07-13",
+          "sourceUrl": "https://mbausol.puchd.ac.in/importantdates.php",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "MBA entrance test",
+          "date": "2026-07-19T10:00:00+05:30",
+          "sourceUrl": "https://mbausol.puchd.ac.in/importantdates.php",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled result declaration",
+          "date": "2026-07-31",
+          "sourceUrl": "https://mbausol.puchd.ac.in/importantdates.php",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "gkv-mba-entrance",
+      "name": "Gurukula Kangri MBA University Entrance Examination",
+      "shortName": "GKV MBA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Gurukula Kangri (Deemed to be University)",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.gkv.ac.in/",
+      "identitySource": "https://www.gkv.ac.in/admissions/admissions-to-b-b-a-2026-27/",
+      "purpose": "University entrance examination under MBA/MBA Business Economics selection route where vacancies remain. Source labels further rounds conditional; three announced dates are not separate exam identities. BBA and B.Com routes are separately specified as CUET or merit.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Gurukula Kangri (Deemed to be University)",
+          "programmes": "MBA; MBA (Business Economics)",
+          "sourceUrl": "https://www.gkv.ac.in/admissions/admissions-to-b-b-a-2026-27/"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam-round2",
+          "event": "Conditional second-round university entrance test",
+          "date": "2026-05-25",
+          "sourceUrl": "https://www.gkv.ac.in/admissions/admissions-to-b-b-a-2026-27/",
+          "tentative": true
+        },
+        {
+          "key": "exam-round3",
+          "event": "Conditional third-round university entrance test",
+          "date": "2026-06-08",
+          "sourceUrl": "https://www.gkv.ac.in/admissions/admissions-to-b-b-a-2026-27/",
+          "tentative": true
+        },
+        {
+          "key": "exam-round4",
+          "event": "Conditional fourth-round university entrance test",
+          "date": "2026-07-20",
+          "sourceUrl": "https://www.gkv.ac.in/admissions/admissions-to-b-b-a-2026-27/",
+          "tentative": true
+        }
+      ]
+    }
+  ]
+}

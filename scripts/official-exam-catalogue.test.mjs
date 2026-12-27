@@ -4,12 +4,12 @@ import {readFileSync} from 'node:fs';
 import * as lib from '../src/lib/official-exam-catalogue.ts';
 const {readOfficialExamManifests,OFFICIAL_EXAM_COUNTS,OFFICIAL_EXAM_PAGE_SIZE,parseOfficialExamFilters,searchOfficialExamCatalogue,officialExamPageHref,examEditionLabel,formatOfficialExamDate}=lib.default??lib;
 const manifest=n=>JSON.parse(readFileSync(new URL('../data/verified/exam-identities-cohort-'+n+'.json',import.meta.url),'utf8'));
-const all=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].map(manifest);
+const all=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].map(manifest);
 test('counts distinguish distinct exam family, milestone, course associations and contextual institutions',()=>{
- assert.deepEqual(OFFICIAL_EXAM_COUNTS,{identities:665,events:963,courseCandidates:294,institutionReferences:499,reviewedOn:'2026-12-28'});
+ assert.deepEqual(OFFICIAL_EXAM_COUNTS,{identities:720,events:1091,courseCandidates:294,institutionReferences:556,reviewedOn:'2026-12-28'});
  const rows=readOfficialExamManifests(all);
- assert.equal(rows.length,665);
- assert.equal(new Set(rows.map(e=>e.slug)).size,665);
+ assert.equal(rows.length,720);
+ assert.equal(new Set(rows.map(e=>e.slug)).size,720);
  assert.equal(rows.find(e=>e.slug==='bv-jimes').events.length,18);
  assert.equal(rows.find(e=>e.slug==='kerala-bpharm-le').events.length,0);
 });
@@ -29,10 +29,10 @@ test('fail closed on modified/unapproved source host, credential/query URL, dupl
 });
 test('one bounded 24-row server slice and pagination covers every identity without duplicates',()=>{
  const result=searchOfficialExamCatalogue(parseOfficialExamFilters({}));
- assert.equal(result.rows.length,OFFICIAL_EXAM_PAGE_SIZE);assert.equal(result.total,665);assert.equal(result.start,1);assert.equal(result.end,24);
+ assert.equal(result.rows.length,OFFICIAL_EXAM_PAGE_SIZE);assert.equal(result.total,720);assert.equal(result.start,1);assert.equal(result.end,24);
  const pages=Array.from({length:result.pageCount},(_,i)=>searchOfficialExamCatalogue(parseOfficialExamFilters({page:String(i+1)})));
  const allSlugs=pages.flatMap(r=>r.rows.map(e=>e.slug));
- assert.equal(allSlugs.length,665);assert.equal(new Set(allSlugs).size,665);
+ assert.equal(allSlugs.length,720);assert.equal(new Set(allSlugs).size,720);
  assert.equal(searchOfficialExamCatalogue(parseOfficialExamFilters({page:'9999'})).page,result.pageCount);
 });
 test('exact filters, aliases and issuer matching; unsafe URL/search state discarded',()=>{
@@ -40,7 +40,7 @@ test('exact filters, aliases and issuer matching; unsafe URL/search state discar
  const result=searchOfficialExamCatalogue(f);
  assert.equal(result.total,1);assert.equal(result.rows[0].slug,'karnataka-ugcet');
  assert.equal(result.page,1);
- assert.equal(searchOfficialExamCatalogue(parseOfficialExamFilters({q:'Panjab University'})).total,8);
+ assert.equal(searchOfficialExamCatalogue(parseOfficialExamFilters({q:'Panjab University'})).total,9);
  assert.equal(searchOfficialExamCatalogue(parseOfficialExamFilters({q:'Bharati Vidyapeeth'})).total,32);
  assert.equal(searchOfficialExamCatalogue(parseOfficialExamFilters({q:'not-an-exam-record'})).total,0);
  assert.deepEqual(parseOfficialExamFilters({q:'x@example.test',level:['State'],category:'Fake',year:'9999',page:'1e2'}),{q:'',level:'',category:'',year:'',page:1});

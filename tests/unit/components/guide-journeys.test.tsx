@@ -91,6 +91,22 @@ describe('source-first guide journeys', () => {
         expect(screen.getAllByText('Not recorded').length).toBeGreaterThan(1);
     });
 
+    it('course overview shows strictly matched historical DU source evidence separately from missing live programme links', async () => {
+        controls.pathname = '/courses/b-sc-hons-physics';
+        controls.course = {
+            ...controls.course, slug: 'b-sc-hons-physics', name: 'B.Sc. (Hons.) Physics',
+            categoryName: 'Science', level: 'Undergraduate', durationMonths: 48,
+            status: 'published', isDeleted: false,
+        };
+        const { rerender } = render(await CourseDetailPage({ params: Promise.resolve({ slug: 'b-sc-hons-physics' }) }));
+        expect(screen.getByRole('heading', { name: 'Exact DU historical allocation evidence' })).toBeInTheDocument();
+        expect(screen.getByText(/No exact programme examples are linked to this particular course record/)).toBeInTheDocument();
+        expect(screen.getByText(/source-only cross-reference/)).toBeInTheDocument();
+        controls.course = { ...controls.course, durationMonths: 36 };
+        rerender(await CourseDetailPage({ params: Promise.resolve({ slug: 'b-sc-hons-physics' }) }));
+        expect(screen.queryByRole('heading', { name: 'Exact DU historical allocation evidence' })).not.toBeInTheDocument();
+    });
+
     it('an exact college fee link is reachable and an unknown annual fee is not formatted as an amount', async () => {
         controls.collegeRows = [{ _id: 'college', collegeSlug: 'example-college', collegeName: 'Example college', totalSeats: 0 }];
         render(await CourseDetailPage({ params: Promise.resolve({ slug: 'fixture' }) }));

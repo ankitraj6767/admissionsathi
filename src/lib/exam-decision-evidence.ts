@@ -12,6 +12,7 @@ const specs:Readonly<Record<string,Spec>>={
     'jee-main':{shortName:'JEE Main',primary:'jee-main-college-predictor',links:[
         {label:'JoSAA NIT historical opening & closing ranks',href:'/josaa-nit-historical-ranks',source:'JoSAA • 2026 Round 5',detail:'Selected NIT programmes only; exact quota, seat type, gender and rank list matter.'},
         {label:'JoSAA IIIT/GFTI historical opening & closing ranks',href:'/josaa-iiit-gfti-historical-ranks',source:'JoSAA • 2026 Round 5',detail:'Selected IIIT/GFTI programmes and institute types; preserve exact quota, seat and rank list.'},
+        {label:'JoSAA final-stage historical interval audit',href:'/josaa-final-stage-backtest',source:'JoSAA • 2023–2026 final ordinary rounds',detail:'Fixed selected NIT CSE scope, past-only calibration and held-out 2026 observations with disclosed misses and abstentions; not a future probability.'},
     ]},
     'jee-advanced':{shortName:'JEE Advanced',primary:'jee-advanced-college-predictor',links:[
         {label:'JoSAA historical opening & closing ranks',href:'/josaa-cutoffs',source:'JoSAA • 2026 Round 5',detail:'Selected IIT programmes; compare the applicable seat type, gender pool and rank list.'},
@@ -29,6 +30,7 @@ const specs:Readonly<Record<string,Spec>>={
         {label:'NEET PG 2025 historical score qualification thresholds',href:'/neet-pg-historical-qualification',source:'NBEMS • 2025 result and January 2026 revision for 2025–26',detail:'Historical original and revised qualifying score criteria; not 2026 eligibility, rank or admission.'},
     ]},
     'cuet-ug':{shortName:'CUET UG',primary:'cuet-college-predictor',links:[{label:'DU Economics yearly UR score evidence',href:'/du-cuet-economics-yearly-evidence',source:'University of Delhi • 2025 and 2026 Round 1',detail:'Exact programme and college labels; annual score values are not equated across cycles.'}]},
+    'cuet-pg':{shortName:'CUET PG',links:[{label:'DU CUET PG official historical allocation scores',href:'/du-cuet-pg-historical-scores',source:'University of Delhi • 2026–27 Round I',detail:'Five selected two-year PG programmes, exact CUET paper and separately printed C1/C2 category, not a national rank or admission probability.'}]},
     cat:{shortName:'CAT',primary:'cat-college-predictor',policy:mbaPolicy},
     clat:{shortName:'CLAT',primary:'clat-college-predictor',links:[
         {label:'CLAT PG LL.M. historical ranks',href:'/clat-pg-historical-ranks',source:'Consortium of NLUs • 2026 first provisional list',detail:'Separate postgraduate AIR and category-rank summaries. Match the exact reservation type, and for category rank select the exact programme/list and verify the same rank basis.'},

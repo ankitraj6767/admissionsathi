@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "scope": "Three explicitly reviewed source-only programme-to-historical-allocation references. No canonical Course/CollegeCourse/Exam publication or current admission is asserted.",
+  "programmeEvidenceManifest": "programmes-3.json",
+  "reviewedMappingManifest": "programmes-3-mapping.json",
+  "historicalAllocationManifest": "du-cuet-2026-round1-scores.json",
+  "historicalAllocationSource": {
+    "issuer": "University of Delhi Admission Branch",
+    "sourceUrl": "https://admission.uod.ac.in/userfiles/17072026-CutOff_UG_Round_One_compressed.pdf",
+    "sourceSha256": "72cda4997ed60c5ae1cfa58ceefaddd47084db6cf0b147e011994a6f414c8f5f",
+    "cycle": "2026-27",
+    "round": "Round I",
+    "metric": "Minimum allocation score"
+  },
+  "admissionRouteSource": {
+    "issuer": "University of Delhi",
+    "title": "Common Seat Allocation System (Undergraduate), academic session 2026–27",
+    "url": "https://admission.uod.ac.in/userfiles/downloads/UG-CSAS_26062026.pdf#page=7",
+    "pdfPage": 7,
+    "cycle": "2026-27",
+    "examEdition": 2026,
+    "examFamilySlug": "cuet-ug",
+    "examFamilyName": "Common University Entrance Test (UG)",
+    "examFamilyShortName": "CUET UG",
+    "conductingBody": "National Testing Agency",
+    "note": "The reviewed 2026 CSAS policy describes the CUET-UG route for the initial undergraduate allocations. The crosswalk applies only to the listed historical Round I records, not later non-CUET admission notices, a current application, or a future cutoff."
+  },
+  "entries": [
+    {
+      "institution": {
+        "sourceId": "IR-C-C-6377",
+        "name": "Hindu College",
+        "city": "Delhi",
+        "state": "Delhi",
+        "website": "https://hinducollege.ac.in/"
+      },
+      "programme": {
+        "name": "B.Sc.(H) Physics",
+        "level": "Undergraduate",
+        "durationMonths": 48,
+        "sourceUrl": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+        "admissionsUrl": "https://admission.uod.ac.in/",
+        "sourceReviewedOn": "2026-12-25",
+        "supportingSourceUrls": [
+          "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf#page=41"
+        ]
+      },
+      "canonicalCandidate": {
+        "slug": "b-sc-hons-physics",
+        "name": "B.Sc. (Hons.) Physics",
+        "level": "Undergraduate",
+        "durationMonths": 48,
+        "categorySlug": "science"
+      },
+      "historicalAllocation": {
+        "collegeLabel": "Hindu College",
+        "programmeLabel": "B.Sc. (Hons.) Physics",
+        "serial": 407,
+        "sourcePage": 17
+      }
+    },
+    {
+      "institution": {
+        "sourceId": "IR-C-C-6377",
+        "name": "Hindu College",
+        "city": "Delhi",
+        "state": "Delhi",
+        "website": "https://hinducollege.ac.in/"
+      },
+      "programme": {
+        "name": "B.Sc. Physical Science with Electronics",
+        "level": "Undergraduate",
+        "durationMonths": 48,
+        "sourceUrl": "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf",
+        "admissionsUrl": "https://admission.uod.ac.in/",
+        "sourceReviewedOn": "2026-12-25",
+        "supportingSourceUrls": [
+          "https://www.hinducollege.ac.in/download/2025/Admission/HC%20Prospectus%202025-26.pdf#page=41"
+        ]
+      },
+      "canonicalCandidate": {
+        "slug": "b-sc-physical-science-electronics",
+        "name": "B.Sc. Physical Science with Electronics",
+        "level": "Undergraduate",
+        "durationMonths": 48,
+        "categorySlug": "science"
+      },
+      "historicalAllocation": {
+        "collegeLabel": "Hindu College",
+        "programmeLabel": "B.Sc. (Prog.) Physical Science with Electronics",
+        "serial": 411,
+        "sourcePage": 17
+      }
+    },
+    {
+      "institution": {
+        "sourceId": "IR-C-C-6415",
+        "name": "Lady Shri Ram College For Women",
+        "city": "New Delhi",
+        "state": "Delhi",
+        "website": "https://lsr.edu.in/"
+      },
+      "programme": {
+        "name": "Bachelor of Elementary Education (B.El.Ed)",
+        "level": "Integrated",
+        "durationMonths": 48,
+        "sourceUrl": "https://lsr.edu.in/admissions/discipline-profiles/",
+        "admissionsUrl": "https://lsr.edu.in/admissions/admission-procedure/",
+        "sourceReviewedOn": "2026-12-25",
+        "supportingSourceUrls": [
+          "https://lsr.edu.in/admissions/courses-offered/"
+        ]
+      },
+      "canonicalCandidate": {
+        "slug": "b-el-ed",
+        "name": "Bachelor of Elementary Education (B.El.Ed)",
+        "level": "Integrated",
+        "durationMonths": 48,
+        "categorySlug": "education"
+      },
+      "historicalAllocation": {
+        "collegeLabel": "Lady Shri Ram College for Women (W)",
+        "programmeLabel": "Bachelor of Elementary Education (B.El.Ed.)",
+        "serial": 648,
+        "sourcePage": 27
+      }
+    }
+  ],
+  "withheld": [
+    {
+      "institutionSourceId": "IR-C-C-6415",
+      "programmeName": "B.Com. (Hons.)",
+      "canonicalCourseSlug": "b-com-hons",
+      "issuerCollegeLabel": "Lady Shri Ram College for Women (W)",
+      "issuerProgrammeLabel": "B.Com. (Hons.)",
+      "sourceSerial": 645,
+      "sourcePage": 27,
+      "reviewedInstitutionDurationMonths": 48,
+      "legacySeedDurationMonths": 36,
+      "reason": "Institution four-year honours programme conflicts with the existing seed canonical three-year duration. Preserve the existing identity; no source cross-link or automatic reconciliation in this cohort."
+    }
+  ],
+  "limitations": [
+    "Reviewed programme identity and historical allocation are separate dated source records. Do not infer study mode, fees, seats, current admission state or student eligibility.",
+    "Canonical candidates must match exact slug, name, level and duration if used in a published Course context. Approved active category and live institution/CollegeCourse/Exam relationships are not verified by these source documents.",
+    "The exact DU explorer filters select an issuer programme and college label only. Its default UR category is not the student’s category; they must select the applicable category and scoring scope."
+  ]
+}

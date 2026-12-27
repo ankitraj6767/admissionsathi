@@ -2,6 +2,8 @@ import Image from 'next/image';
 import { SectionCard } from '@/components/shared/content-blocks';
 import { SafeLink } from '@/components/shared/safe-link';
 import type { InstitutionMediaReference } from '@/lib/institution-media-references';
+import { LicensedCampusPhotoFigure } from './licensed-campus-photo-preview';
+import type { LicensedCampusPhotoOverlay } from '@/lib/licensed-campus-photo-overlays';
 
 const types: Record<InstitutionMediaReference['media'][number]['kind'], string> = {
     'photo-gallery': 'Institution gallery',
@@ -12,16 +14,18 @@ const types: Record<InstitutionMediaReference['media'][number]['kind'], string> 
     'official-video-link': 'Video linked by institution',
 };
 
-export function CollegeMediaReferences({ reference, reviewedOn }: { reference: InstitutionMediaReference; reviewedOn: string }) {
+export function CollegeMediaReferences({ reference, reviewedOn, supplementalPhoto }: { reference: InstitutionMediaReference; reviewedOn: string; supplementalPhoto?: LicensedCampusPhotoOverlay | null }) {
+    const extra=reference.photos.length===0?supplementalPhoto:null;
+    const photoCount=reference.photos.length+(extra?1:0);
     return (
-        <SectionCard title="Source-reviewed campus media" icon="Palette" description={`${reference.photos.length} licensed photo preview${reference.photos.length === 1 ? '' : 's'} · ${reference.media.length} official media link${reference.media.length === 1 ? '' : 's'}`}>
+        <SectionCard title="Source-reviewed campus media" icon="Palette" description={`${photoCount} licensed photo preview${photoCount === 1 ? '' : 's'} · ${reference.media.length} official media link${reference.media.length === 1 ? '' : 's'}`}>
             <p className="mb-4 rounded-xl border border-line bg-muted/45 p-3 text-sm leading-relaxed text-ink-soft">
                 Photographs are linked to their original Wikimedia Commons file and license. They may be historical, and they do not verify current facilities or availability. Official institution media opens externally; no third-party video plays automatically. Sources reviewed {reviewedOn}.
             </p>
             <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="min-w-0 space-y-3">
                     <h3 className="text-sm font-extrabold text-navy-900">Licensed campus photographs</h3>
-                    {reference.photos.length === 0 ? (
+                    {extra ? <LicensedCampusPhotoFigure overlay={extra} /> : reference.photos.length === 0 ? (
                         <p role="status" className="rounded-xl border border-dashed border-line bg-white p-4 text-sm text-ink-soft">{reference.missingPhotoNote}</p>
                     ) : reference.photos.map(photo => (
                         <figure key={photo.sourceUrl} className="min-w-0 overflow-hidden rounded-xl border border-line bg-white">

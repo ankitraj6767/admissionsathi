@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Distinct official medical, nursing, allied health and health-sciences institutional entrance families, not candidate records or specialisation counts.",
+  "notes": [
+    "Historical and scheduled dates preserve issuer wording. Multiple papers, stages, sessions and joint notifications are not separately counted.",
+    "PGIMER public notice URLs with exact fixed notice IDs and the AIISH archive have per-identity literal source pins. No credential or arbitrary query URL is accepted.",
+    "No candidate identifiers, result rows or unsupported canonical course links. Contextual institution and programme references only."
+  ],
+  "exams": [
+    {
+      "slug": "pgimer-bsc-nursing-entrance",
+      "name": "PGIMER B.Sc. Nursing Entrance Test",
+      "shortName": "PGIMER B.Sc Nursing Entrance",
+      "examYear": 2026,
+      "conductingBody": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://pgimer.edu.in/",
+      "identitySource": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6877&tableid=1",
+      "purpose": "The 2026 issuer admit card notice jointly lists both nursing pathways for the same examination date. Counted as one entrance family, not two.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+          "programmes": "B.Sc. Nursing (4 years) and Post Basic nursing",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6877&tableid=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit-card-notice",
+          "event": "Admit card notice published",
+          "date": "2026-07-15",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6877&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2026-07-24",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6877&tableid=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pgimer-msc-nursing-entrance",
+      "name": "PGIMER M.Sc. Nursing Entrance Test",
+      "shortName": "PGIMER M.Sc Nursing Entrance",
+      "examYear": 2026,
+      "conductingBody": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://pgimer.edu.in/",
+      "identitySource": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6771&tableid=1",
+      "purpose": "Separately notified postgraduate nursing entrance, not the undergraduate or Post Basic nursing entrance.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+          "programmes": "M.Sc. Nursing",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6771&tableid=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit-card-notice",
+          "event": "Admit card notice published",
+          "date": "2026-05-25",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6771&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2026-05-31",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6771&tableid=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pgimer-mph-entrance",
+      "name": "PGIMER Master of Public Health Entrance Test",
+      "shortName": "PGIMER MPH Entrance",
+      "examYear": 2026,
+      "conductingBody": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://pgimer.edu.in/",
+      "identitySource": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6706&tableid=1",
+      "purpose": "Separate application form and admit card notices for the public health entrance. Same scheduled day as other PGIMER tests does not merge their distinct applications.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6769&tableid=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+          "programmes": "Master of Public Health",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6706&tableid=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-notice",
+          "event": "Application form notice published",
+          "date": "2026-04-10",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6706&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card-notice",
+          "event": "Admit card notice published",
+          "date": "2026-05-25",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6769&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2026-05-31",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6706&tableid=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pgimer-msc-mlt-entrance",
+      "name": "PGIMER M.Sc. and M.Sc. MLT Entrance Test",
+      "shortName": "PGIMER M.Sc/MLT Entrance",
+      "examYear": 2026,
+      "conductingBody": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://pgimer.edu.in/",
+      "identitySource": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6715&tableid=1",
+      "purpose": "One separately notified application for M.Sc. and M.Sc. MLT, rather than treating individual specialisations as multiple exams.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6768&tableid=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+          "programmes": "M.Sc. and M.Sc. MLT courses",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6715&tableid=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-notice",
+          "event": "Application form notice published",
+          "date": "2026-04-10",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6715&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card-notice",
+          "event": "Admit card notice published",
+          "date": "2026-05-25",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6768&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2026-05-31",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6715&tableid=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pgimer-phd-entrance",
+      "name": "PGIMER Ph.D. Entrance Test",
+      "shortName": "PGIMER PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://pgimer.edu.in/",
+      "identitySource": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev7125&tableid=1",
+      "purpose": "This study lists the November 2026 entrance for the January 2027 admission session; session is not an additional exam identity.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+          "programmes": "Ph.D. (January 2027 admission session)",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev7125&tableid=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit-card-notice",
+          "event": "Admit card notice published",
+          "date": "2026-11-17",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev7125&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2026-11-21",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev7125&tableid=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pgimer-fellowship-pdf-entrance",
+      "name": "PGIMER Fellowship and PDF Entrance Test",
+      "shortName": "PGIMER Fellowship/PDF Entrance",
+      "examYear": 2026,
+      "conductingBody": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://pgimer.edu.in/",
+      "identitySource": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6705&tableid=1",
+      "purpose": "Separate Fellowship/PDF application pathway, counted jointly rather than per fellowship, department or paper.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6768&tableid=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+          "programmes": "Fellowship and PDF courses",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6705&tableid=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-notice",
+          "event": "Application form notice published",
+          "date": "2026-04-10",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6705&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card-notice",
+          "event": "Admit card notice published",
+          "date": "2026-05-25",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6768&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2026-05-31",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6705&tableid=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pgimer-pgdphm-entrance",
+      "name": "PGIMER PGDPHM Entrance Test",
+      "shortName": "PGIMER PGDPHM Entrance",
+      "examYear": 2026,
+      "conductingBody": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://pgimer.edu.in/",
+      "identitySource": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6709&tableid=1",
+      "purpose": "Separately advertised PGDPHM application and admission seat notice, labelled with the issuer acronym. No inference about availability beyond the historical edition.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6753&tableid=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+          "programmes": "PGDPHM",
+          "sourceUrl": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6709&tableid=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-notice",
+          "event": "Application form notice published",
+          "date": "2026-04-10",
+          "sourceUrl": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6709&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance test",
+          "date": "2026-05-31",
+          "sourceUrl": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6709&tableid=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pgimer-bsc-allied-bph-entrance",
+      "name": "PGIMER B.Sc. Allied and Healthcare and BPH Entrance",
+      "shortName": "PGIMER Allied/BPH Entrance",
+      "examYear": 2026,
+      "conductingBody": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://pgimer.edu.in/",
+      "identitySource": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6845&tableid=1",
+      "purpose": "One combined application announcement for allied health and BPH. The admission notice and counselling milestone are available; an exact entrance date is not asserted here.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6947&tableid=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Postgraduate Institute of Medical Education and Research, Chandigarh",
+          "programmes": "B.Sc. Allied and Healthcare courses and Bachelor of Public Health",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6845&tableid=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-notice",
+          "event": "Application form notice published",
+          "date": "2026-06-04",
+          "sourceUrl": "https://pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6845&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "counselling-notice",
+          "event": "Counselling merit-list notice published",
+          "date": "2026-08-18",
+          "sourceUrl": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6947&tableid=1",
+          "tentative": false
+        },
+        {
+          "key": "counselling",
+          "event": "Scheduled counselling",
+          "date": "2026-08-25",
+          "sourceUrl": "https://www.pgimer.edu.in/PGIMER_PORTAL/PGIMERPORTAL/GlobalPages/JSP/seerecone.jsp?id=ev6947&tableid=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "rims-imphal-msc-nursing-entrance",
+      "name": "RIMS Imphal M.Sc. Nursing Entrance Examination",
+      "shortName": "RIMS Imphal M.Sc Nursing",
+      "examYear": 2026,
+      "conductingBody": "Regional Institute of Medical Sciences, Imphal",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://rims.edu.in/",
+      "identitySource": "https://rims.edu.in/rimsman/wp-content/uploads/Circular-MSc-20-05-2026.pdf#page=1",
+      "purpose": "The signed 2026 circular covers the open entrance for beneficiary states and institute employee categories, separate from Manipur undergraduate CEE.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Regional Institute of Medical Sciences, Imphal",
+          "programmes": "M.Sc. Nursing",
+          "sourceUrl": "https://rims.edu.in/rimsman/wp-content/uploads/Circular-MSc-20-05-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opens",
+          "date": "2026-05-20",
+          "sourceUrl": "https://rims.edu.in/rimsman/wp-content/uploads/Circular-MSc-20-05-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application closes",
+          "date": "2026-06-30",
+          "sourceUrl": "https://rims.edu.in/rimsman/wp-content/uploads/Circular-MSc-20-05-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled admit card",
+          "date": "2026-07-10",
+          "sourceUrl": "https://rims.edu.in/rimsman/wp-content/uploads/Circular-MSc-20-05-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-07-19",
+          "sourceUrl": "https://rims.edu.in/rimsman/wp-content/uploads/Circular-MSc-20-05-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "counselling",
+          "event": "Scheduled counselling",
+          "date": "2026-07-22",
+          "sourceUrl": "https://rims.edu.in/rimsman/wp-content/uploads/Circular-MSc-20-05-2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiish-msc-audiology-entrance",
+      "name": "All India Institute of Speech and Hearing M.Sc. Audiology Entrance Examination",
+      "shortName": "AIISH M.Sc Audiology Entrance",
+      "examYear": 2025,
+      "conductingBody": "All India Institute of Speech and Hearing, Mysuru",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://aiishmysore.in/",
+      "identitySource": "https://aiishmysore.in/storage/files/leaflet-2025-26.pdf#page=7",
+      "purpose": "The 2025 leaflet explicitly requires separate forms and separate examinations for the two M.Sc. programmes; not merely separate test papers. Historical date only.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiishmysore.in/storage/files/leaflet-2025-26.pdf#page=1",
+        "https://aiishmysore.in/search?search=2025"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Speech and Hearing, Mysuru",
+          "programmes": "M.Sc. Audiology",
+          "sourceUrl": "https://aiishmysore.in/storage/files/leaflet-2025-26.pdf#page=7"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application deadline",
+          "date": "2025-05-15",
+          "sourceUrl": "https://aiishmysore.in/storage/files/leaflet-2025-26.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Online entrance examination held",
+          "date": "2025-05-28",
+          "sourceUrl": "https://aiishmysore.in/search?search=2025",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiish-msc-slp-entrance",
+      "name": "All India Institute of Speech and Hearing M.Sc. Speech-Language Pathology Entrance Examination",
+      "shortName": "AIISH M.Sc SLP Entrance",
+      "examYear": 2025,
+      "conductingBody": "All India Institute of Speech and Hearing, Mysuru",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://aiishmysore.in/",
+      "identitySource": "https://aiishmysore.in/storage/files/leaflet-2025-26.pdf#page=7",
+      "purpose": "The 2025 leaflet explicitly requires separate forms and separate examinations for the two M.Sc. programmes; not merely separate test papers. Historical date only.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiishmysore.in/storage/files/leaflet-2025-26.pdf#page=1",
+        "https://aiishmysore.in/search?search=2025"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Speech and Hearing, Mysuru",
+          "programmes": "M.Sc. Speech-Language Pathology",
+          "sourceUrl": "https://aiishmysore.in/storage/files/leaflet-2025-26.pdf#page=7"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application deadline",
+          "date": "2025-05-15",
+          "sourceUrl": "https://aiishmysore.in/storage/files/leaflet-2025-26.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Online entrance examination held",
+          "date": "2025-05-28",
+          "sourceUrl": "https://aiishmysore.in/search?search=2025",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiish-phd-entrance",
+      "name": "All India Institute of Speech and Hearing Ph.D. Entrance Examination",
+      "shortName": "AIISH PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Speech and Hearing, Mysuru",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://aiishmysore.in/",
+      "identitySource": "https://aiishmysore.in/announcements/ph-d-entrance-examination-notice-2025-26",
+      "purpose": "The issuer announcement calls this the 2025-26 admission cycle but the notice and answer keys are dated December 2026. One doctoral family, not separate subjects.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiishmysore.in/announcements",
+        "https://aiishmysore.in/search?search=2025"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Speech and Hearing, Mysuru",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://aiishmysore.in/announcements/ph-d-entrance-examination-notice-2025-26"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Entrance examination notice published",
+          "date": "2026-12-09",
+          "sourceUrl": "https://aiishmysore.in/announcements",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination date in answer-key notice",
+          "date": "2026-12-21",
+          "sourceUrl": "https://aiishmysore.in/search?search=2025",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "goa-iphb-psychiatric-nursing-entrance",
+      "name": "Goa IPHB Post Basic Diploma in Psychiatric Nursing Entrance Test",
+      "shortName": "Goa IPHB Psychiatric Nursing",
+      "examYear": 2025,
+      "conductingBody": "Institute of Psychiatry and Human Behaviour, Goa",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://www.goa.gov.in/",
+      "identitySource": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-Post-Basic-Diploma-in-Psychiatric-Nursing-2025-26.pdf",
+      "purpose": "Historical prospectus with written and skill assessment as one admission pathway; no current intake inference.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Psychiatry and Human Behaviour, Goa",
+          "programmes": "Post Basic Diploma in Psychiatric/Mental Health Nursing",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-Post-Basic-Diploma-in-Psychiatric-Nursing-2025-26.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Scheduled application issue",
+          "date": "2025-05-30",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-Post-Basic-Diploma-in-Psychiatric-Nursing-2025-26.pdf",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application deadline",
+          "date": "2025-06-13",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-Post-Basic-Diploma-in-Psychiatric-Nursing-2025-26.pdf",
+          "tentative": false
+        },
+        {
+          "key": "eligibility-list",
+          "event": "Scheduled eligibility list",
+          "date": "2025-06-27",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-Post-Basic-Diploma-in-Psychiatric-Nursing-2025-26.pdf",
+          "tentative": false
+        },
+        {
+          "key": "hall-ticket",
+          "event": "Scheduled hall ticket",
+          "date": "2025-07-11",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-Post-Basic-Diploma-in-Psychiatric-Nursing-2025-26.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2025-07-13",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-Post-Basic-Diploma-in-Psychiatric-Nursing-2025-26.pdf",
+          "tentative": false
+        },
+        {
+          "key": "selection-list",
+          "event": "Scheduled selected list",
+          "date": "2025-07-22",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-Post-Basic-Diploma-in-Psychiatric-Nursing-2025-26.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "goa-iphb-mphil-psw-entrance",
+      "name": "Goa IPHB M.Phil. Psychiatric Social Work Entrance Test",
+      "shortName": "Goa IPHB M.Phil PSW Entrance",
+      "examYear": 2025,
+      "conductingBody": "Institute of Psychiatry and Human Behaviour, Goa",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.goa.gov.in/",
+      "identitySource": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-M.Phil-in-Psychiatric-Social-Work-2025-26.pdf",
+      "purpose": "Separate historical programme-specific prospectus, distinct from psychiatric nursing. Does not establish present eligibility or intake.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Psychiatry and Human Behaviour, Goa",
+          "programmes": "M.Phil. Psychiatric Social Work",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-M.Phil-in-Psychiatric-Social-Work-2025-26.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Scheduled application issue",
+          "date": "2025-05-30",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-M.Phil-in-Psychiatric-Social-Work-2025-26.pdf",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application deadline",
+          "date": "2025-06-13",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-M.Phil-in-Psychiatric-Social-Work-2025-26.pdf",
+          "tentative": false
+        },
+        {
+          "key": "hall-ticket",
+          "event": "Scheduled hall ticket",
+          "date": "2025-07-11",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-M.Phil-in-Psychiatric-Social-Work-2025-26.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2025-07-13",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-M.Phil-in-Psychiatric-Social-Work-2025-26.pdf",
+          "tentative": false
+        },
+        {
+          "key": "selection-list",
+          "event": "Scheduled selected list",
+          "date": "2025-07-22",
+          "sourceUrl": "https://www.goa.gov.in/wp-content/uploads/2025/05/Prospectus-of-M.Phil-in-Psychiatric-Social-Work-2025-26.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "goa-ine-post-basic-diploma-nursing-entrance",
+      "name": "Goa Institute of Nursing Education Post Basic Diploma Nursing Entrance",
+      "shortName": "Goa INE Post Basic Diploma Nursing",
+      "examYear": 2025,
+      "conductingBody": "Institute of Nursing Education, Bambolim, Goa",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://dhs.goa.gov.in/",
+      "identitySource": "https://dhs.goa.gov.in/cms-gov-be/storage/app/public/uploads/newsNotices/csoY2gRWjlRuUf4mtNSDaUlqt3iZE65X1hOnI1oi.pdf",
+      "purpose": "The joint historical prospectus schedules one written/skill selection mechanism. The inconsistent year in one result-date passage is omitted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Nursing Education, Bambolim, Goa",
+          "programmes": "Post Basic Diploma in Cardiothoracic and Neonatal Nursing",
+          "sourceUrl": "https://dhs.goa.gov.in/cms-gov-be/storage/app/public/uploads/newsNotices/csoY2gRWjlRuUf4mtNSDaUlqt3iZE65X1hOnI1oi.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Scheduled application issue",
+          "date": "2025-06-16",
+          "sourceUrl": "https://dhs.goa.gov.in/cms-gov-be/storage/app/public/uploads/newsNotices/csoY2gRWjlRuUf4mtNSDaUlqt3iZE65X1hOnI1oi.pdf",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application deadline",
+          "date": "2025-07-01",
+          "sourceUrl": "https://dhs.goa.gov.in/cms-gov-be/storage/app/public/uploads/newsNotices/csoY2gRWjlRuUf4mtNSDaUlqt3iZE65X1hOnI1oi.pdf",
+          "tentative": false
+        },
+        {
+          "key": "eligibility-list",
+          "event": "Scheduled eligibility list",
+          "date": "2025-07-03",
+          "sourceUrl": "https://dhs.goa.gov.in/cms-gov-be/storage/app/public/uploads/newsNotices/csoY2gRWjlRuUf4mtNSDaUlqt3iZE65X1hOnI1oi.pdf",
+          "tentative": false
+        },
+        {
+          "key": "hall-ticket",
+          "event": "Scheduled hall ticket",
+          "date": "2025-07-07",
+          "sourceUrl": "https://dhs.goa.gov.in/cms-gov-be/storage/app/public/uploads/newsNotices/csoY2gRWjlRuUf4mtNSDaUlqt3iZE65X1hOnI1oi.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2025-07-07",
+          "sourceUrl": "https://dhs.goa.gov.in/cms-gov-be/storage/app/public/uploads/newsNotices/csoY2gRWjlRuUf4mtNSDaUlqt3iZE65X1hOnI1oi.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-phd-entrance",
+      "name": "AIIMS Ph.D. Entrance Examination",
+      "shortName": "AIIMS PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, New Delhi",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://aiimsexams.ac.in/",
+      "identitySource": "https://aiimsexams.ac.in/result/6adb5c9c568edeec04e0a93e",
+      "purpose": "The official result title refers to stages I and II held on 21 November 2026 for January 2027 admission. No candidate records or separate stage identities are retained.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, New Delhi",
+          "programmes": "Ph.D. (January 2027 session)",
+          "sourceUrl": "https://aiimsexams.ac.in/result/6adb5c9c568edeec04e0a93e"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Stages I and II held",
+          "date": "2026-11-21",
+          "sourceUrl": "https://aiimsexams.ac.in/result/6adb5c9c568edeec04e0a93e",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiims-fellowship-entrance",
+      "name": "AIIMS Fellowship Programme Entrance Examination",
+      "shortName": "AIIMS Fellowship Entrance",
+      "examYear": 2026,
+      "conductingBody": "All India Institute of Medical Sciences, New Delhi",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://aiimsexams.ac.in/",
+      "identitySource": "https://aiimsexams.ac.in/advertisement/69e20541170e8cdb6a73dceb",
+      "purpose": "Independent fellowship programme notification and tentative examination calendar. Multiple stages and sessions are not separate families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiimsexams.ac.in/landingpage/key-dates"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Medical Sciences, New Delhi",
+          "programmes": "Fellowship programme (July 2026 session)",
+          "sourceUrl": "https://aiimsexams.ac.in/advertisement/69e20541170e8cdb6a73dceb"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Tentative stage I examination",
+          "date": "2026-05-26",
+          "sourceUrl": "https://aiimsexams.ac.in/landingpage/key-dates",
+          "tentative": true
+        },
+        {
+          "key": "stage-one-result",
+          "event": "Tentative stage I result",
+          "date": "2026-06-02",
+          "sourceUrl": "https://aiimsexams.ac.in/landingpage/key-dates",
+          "tentative": true
+        },
+        {
+          "key": "final-result",
+          "event": "Tentative final result",
+          "date": "2026-06-16",
+          "sourceUrl": "https://aiimsexams.ac.in/landingpage/key-dates",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "kgmu-mhpe-entrance",
+      "name": "King George’s Medical University MHPE Entrance Examination",
+      "shortName": "KGMU MHPE Entrance",
+      "examYear": 2026,
+      "conductingBody": "King George's Medical University, Lucknow",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://exam2627.kgmu.org/",
+      "identitySource": "https://exam2627.kgmu.org/",
+      "purpose": "The 2026 examination portal lists a separately labelled course entrance and application form. No exact examination day is asserted here.",
+      "aliases": [],
+      "additionalSources": [
+        "https://exam2627.kgmu.org/Masters/getPostDetails/154"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "King George's Medical University, Lucknow",
+          "programmes": "MHPE",
+          "sourceUrl": "https://exam2627.kgmu.org/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opens",
+          "date": "2026-12-03",
+          "sourceUrl": "https://exam2627.kgmu.org/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-12-23",
+          "sourceUrl": "https://exam2627.kgmu.org/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kgmu-mha-entrance",
+      "name": "King George’s Medical University MHA Entrance Examination",
+      "shortName": "KGMU MHA Entrance",
+      "examYear": 2026,
+      "conductingBody": "King George's Medical University, Lucknow",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://exam2627.kgmu.org/",
+      "identitySource": "https://exam2627.kgmu.org/",
+      "purpose": "The 2026 examination portal lists a separately labelled course entrance and application form. No exact examination day is asserted here.",
+      "aliases": [],
+      "additionalSources": [
+        "https://exam2025.kgmu.org/Masters/getPostDetails/151"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "King George's Medical University, Lucknow",
+          "programmes": "MHA",
+          "sourceUrl": "https://exam2627.kgmu.org/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opens",
+          "date": "2026-12-03",
+          "sourceUrl": "https://exam2627.kgmu.org/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-12-23",
+          "sourceUrl": "https://exam2627.kgmu.org/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kgmu-phd-entrance",
+      "name": "King George’s Medical University Ph.D. Entrance Examination",
+      "shortName": "KGMU PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "King George's Medical University, Lucknow",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://exam2627.kgmu.org/",
+      "identitySource": "https://exam2627.kgmu.org/",
+      "purpose": "The 2026 examination portal lists a separately labelled course entrance and application form. No exact examination day is asserted here.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "King George's Medical University, Lucknow",
+          "programmes": "Ph.D.",
+          "sourceUrl": "https://exam2627.kgmu.org/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opens",
+          "date": "2026-12-03",
+          "sourceUrl": "https://exam2627.kgmu.org/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-12-23",
+          "sourceUrl": "https://exam2627.kgmu.org/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sgpgims-cmt-msc-entrance",
+      "name": "SGPGIMS College of Medical Technology M.Sc. Entrance Examination",
+      "shortName": "SGPGIMS CMT M.Sc Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sanjay Gandhi Postgraduate Institute of Medical Sciences, Lucknow",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://sgpgims.org.in/",
+      "identitySource": "https://sgpgims.org.in/Home/Examcell/2026/04_06_2026_CMT_Information_Brochure%202026_080626.pdf#page=3",
+      "purpose": "The 2026 brochure covers the named College of Medical Technology M.Sc. entrance. No additional specialisation families or unlisted courses are inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://sgpgims.org.in/Home/Examcell/2026/04_06_2026_CMT_Information_Brochure%202026_080626.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sanjay Gandhi Postgraduate Institute of Medical Sciences, Lucknow",
+          "programmes": "M.Sc. Nuclear Medicine Technology",
+          "sourceUrl": "https://sgpgims.org.in/Home/Examcell/2026/04_06_2026_CMT_Information_Brochure%202026_080626.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Scheduled application deadline",
+          "date": "2026-06-30",
+          "sourceUrl": "https://sgpgims.org.in/Home/Examcell/2026/04_06_2026_CMT_Information_Brochure%202026_080626.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled admit card",
+          "date": "2026-07-05",
+          "sourceUrl": "https://sgpgims.org.in/Home/Examcell/2026/04_06_2026_CMT_Information_Brochure%202026_080626.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-07-11",
+          "sourceUrl": "https://sgpgims.org.in/Home/Examcell/2026/04_06_2026_CMT_Information_Brochure%202026_080626.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sgpgims-mha-entrance",
+      "name": "SGPGIMS Master of Hospital Administration Entrance Examination",
+      "shortName": "SGPGIMS MHA Entrance",
+      "examYear": 2025,
+      "conductingBody": "Sanjay Gandhi Postgraduate Institute of Medical Sciences, Lucknow",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://sgpgims.org.in/",
+      "identitySource": "https://sgpgims.org.in/Home/er/2025/ER_MHA_280625.pdf#page=1",
+      "purpose": "Separate historical MHA entrance, with dates confirmed in the institute counselling notice. No candidate-specific details reproduced.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sanjay Gandhi Postgraduate Institute of Medical Sciences, Lucknow",
+          "programmes": "Master of Hospital Administration",
+          "sourceUrl": "https://sgpgims.org.in/Home/er/2025/ER_MHA_280625.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Entrance examination held",
+          "date": "2025-06-13",
+          "sourceUrl": "https://sgpgims.org.in/Home/er/2025/ER_MHA_280625.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "counselling",
+          "event": "Scheduled counselling",
+          "date": "2025-07-04",
+          "sourceUrl": "https://sgpgims.org.in/Home/er/2025/ER_MHA_280625.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ describe('official source catalogue page',()=>{
         const props={searchParams:Promise.resolve({})};
         const {container}=render(await Page(props));
         expect(screen.getByRole('heading',{name:'Exam identity catalogue'})).toBeInTheDocument();
-        expect(screen.getByRole('heading',{name:'1–24 of 665 source exam identities'})).toBeInTheDocument();
+        expect(screen.getByRole('heading',{name:'1–24 of 720 source exam identities'})).toBeInTheDocument();
         expect(screen.getAllByRole('heading',{level:3})).toHaveLength(24);
         expect(screen.getByText(/not the live published exam count/)).toBeInTheDocument();
         expect(screen.getByRole('link',{name:'Next'})).toHaveAttribute('href','/official-exam-catalogue?page=2');
@@ -33,6 +33,19 @@ describe('official source catalogue page',()=>{
         const m=await generateMetadata(props);
         expect(m.robots).toMatchObject({index:false,follow:true});
         expect(m.alternates?.canonical).toBe('/official-exam-catalogue');
+    });
+    it('shows four distinct Woxsen identities with issuer links and no invented calendar dates',async()=>{
+        render(await Page({searchParams:Promise.resolve({q:'Woxsen University'})}));
+        expect(screen.getByRole('heading',{name:'1–4 of 4 source exam identities'})).toBeInTheDocument();
+        expect(screen.getByRole('heading',{name:'Woxsen Joint Engineering Entrance Test'})).toBeInTheDocument();
+        expect(screen.getByRole('heading',{name:'Woxsen Aptitude Test'})).toBeInTheDocument();
+        expect(screen.getByRole('heading',{name:'Woxsen Design Test'})).toBeInTheDocument();
+        expect(screen.getByRole('heading',{name:'Woxsen Law Aptitude Test'})).toBeInTheDocument();
+        expect(screen.getAllByText(/No structured calendar dates in this reviewed record/)).toHaveLength(4);
+        for(const link of screen.getAllByRole('link',{name:'Read issuer evidence (opens in new tab)'})){
+            expect(link).toHaveAttribute('href','https://woxsen.edu.in/admissions/eligibilty');
+            expect(link).toHaveAttribute('rel','noopener noreferrer');
+        }
     });
     it('empty exact filter explains missing coverage without generating fabricated exam',async()=>{
         render(await Page({searchParams:Promise.resolve({q:'not-an-exam-record'})}));

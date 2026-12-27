@@ -2,6 +2,7 @@
 
 import {useState} from 'react';
 import {exactEvidenceNumericDraft} from '@/lib/exact-evidence-numeric-draft';
+import {buildJeeHistoricalShortlistCsv,downloadJeeHistoricalShortlistCsv} from '@/lib/jee-main-historical-shortlist-csv';
 import type {JeeMainRankRow,JeeFilters} from '@/lib/jee-main-round5-ranks';
 import {JOSAA_RANK_LISTS,validateJosaaRankScope,josaaRankListForSeatType,positiveRank,compareExactClosingRank} from '@/lib/source-native-rank-scope';
 const fmt=(value:string)=>positiveRank(value)===null?'Not comparable':Number(value).toLocaleString('en-IN');
@@ -18,6 +19,7 @@ function JeeMainScopedRankMatchRows({rows,filters,sourceUrl,sourceTotal}:Props){
     const [rank,setRank]=useState('');
     const [confirmed,setConfirmed]=useState(false);
     const [showMatchesOnly,setShowMatchesOnly]=useState(false);
+    const [exportFeedback,setExportFeedback]=useState('');
     const expectedList=josaaRankListForSeatType(filters.seatType);
     const matchesScope=(row:JeeMainRankRow)=>
         !filters.invalid&&(!filters.scope||row.scope===filters.scope)&&
@@ -52,7 +54,18 @@ function JeeMainScopedRankMatchRows({rows,filters,sourceUrl,sourceTotal}:Props){
     const abstained=compare?comparisons.length-matches-beyond:0;
     const onlyMatches=compare&&fullPool&&showMatchesOnly;
     const visibleComparisons=onlyMatches?comparisons.filter(item=>item.status==='at-or-better'):comparisons;
-    const resetComparison=()=>{setConfirmed(false);setShowMatchesOnly(false);};
+    const exportCsv=compare&&fullPool?buildJeeHistoricalShortlistCsv({
+        items:comparisons,filters,sourceUrl,sourceTotal,confirmed:true,
+    }):null;
+    const resetComparison=()=>{setConfirmed(false);setShowMatchesOnly(false);setExportFeedback('');};
+    const download=()=>{
+        if(!exportCsv)return;
+        try{
+            if(downloadJeeHistoricalShortlistCsv(exportCsv))setExportFeedback('Historical source CSV download started.');
+        }catch{
+            setExportFeedback('The browser could not start the download. Please try again.');
+        }
+    };
     return <div>
         {complete?<div className="mb-4 rounded-xl border border-line bg-blue-50 p-4">
             <p className="text-sm font-extrabold text-ink">Compare a compatible rank for this exact source pool</p>
@@ -69,7 +82,7 @@ function JeeMainScopedRankMatchRows({rows,filters,sourceUrl,sourceTotal}:Props){
             <input id="jee-main-rank" value={rank} onChange={e=>{setRank(exactEvidenceNumericDraft(e.target.value));resetComparison();}} inputMode="numeric" autoComplete="off"
                 aria-invalid={rank!==''&&!validRank} aria-describedby="jee-main-rank-help" className="mt-1 min-h-11 w-full max-w-sm rounded-xl border border-line bg-white px-3 text-ink focus-visible:ring-2 focus-visible:ring-navy-500"/>
             <label className="mt-3 flex min-h-11 items-center gap-2 text-sm text-ink">
-                <input type="checkbox" checked={confirmed&&canConfirm} disabled={!canConfirm} onChange={e=>{setConfirmed(e.target.checked);setShowMatchesOnly(false);}} className="h-5 w-5 shrink-0 accent-navy-700"/>
+                <input type="checkbox" checked={confirmed&&canConfirm} disabled={!canConfirm} onChange={e=>{setConfirmed(e.target.checked);setShowMatchesOnly(false);setExportFeedback('');}} className="h-5 w-5 shrink-0 accent-navy-700"/>
                 I checked the official eligibility and my exact rank list for this programme, quota and seat pool.
             </label>
             <p id="jee-main-rank-help" className="mt-2 text-xs text-ink-soft">Only the compatible scorecard rank is compared with the observed 2026 Round 5 closing rank in the reviewed source pool (or the displayed page if coverage is incomplete). Marks, percentiles and unrelated rank lists are not converted. It stays in this browser and is never sent to a server. It is not a prediction or admission guarantee.</p>
@@ -89,6 +102,13 @@ function JeeMainScopedRankMatchRows({rows,filters,sourceUrl,sourceTotal}:Props){
                     <div key={label} className="rounded-xl bg-muted p-3"><dt className="text-xs font-semibold text-ink-soft">{label}</dt><dd className="mt-1 text-xl font-extrabold text-ink">{count}</dd></div>)}
             </dl>
             <p className="mt-3 text-sm text-ink-soft">The shortlist is a comparison against recorded 2026 Round 5 closing ranks only. A matching rank does not establish current eligibility, a seat offer, or admission odds. A row outside the reviewed source is not assessed.</p>
+            {exportCsv&&<div className="mt-3 rounded-xl border border-line bg-muted p-3">
+                <button type="button" onClick={download} aria-describedby="jee-historical-csv-help" className="min-h-11 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white focus-visible:ring-2 focus-visible:ring-navy-500">
+                    Download full reviewed pool CSV ({sourceTotal})
+                </button>
+                <p id="jee-historical-csv-help" className="mt-2 text-xs leading-relaxed text-ink-soft">Includes all reviewed source rows, even when showing matches only, plus the confirmed historical comparison labels. Your entered rank is not included; the labels can still reveal a relative range. Save or share the file only if you choose.</p>
+                {exportFeedback&&<p role="status" className="mt-2 text-xs font-semibold text-ink">{exportFeedback}</p>}
+            </div>}
             {fullPool&&<div role="group" aria-label="Historical shortlist rows" className="mt-3 flex flex-wrap gap-2">
                 <button type="button" aria-pressed={!onlyMatches} onClick={()=>setShowMatchesOnly(false)} className={`min-h-11 rounded-xl border border-line px-3 text-sm font-bold ${!onlyMatches?'bg-navy-700 text-white':'bg-white text-navy-700'}`}>All reviewed rows ({sourceTotal})</button>
                 <button type="button" aria-pressed={onlyMatches} onClick={()=>setShowMatchesOnly(true)} className={`min-h-11 rounded-xl border border-line px-3 text-sm font-bold ${onlyMatches?'bg-navy-700 text-white':'bg-white text-navy-700'}`}>At or better ({matches})</button>

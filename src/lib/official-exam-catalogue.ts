@@ -8,6 +8,9 @@ import cohort5 from '../../data/verified/exam-identities-cohort-5.json';
 import cohort6 from '../../data/verified/exam-identities-cohort-6.json';
 import cohort7 from '../../data/verified/exam-identities-cohort-7.json';
 import cohort8 from '../../data/verified/exam-identities-cohort-8.json';
+import cohort24 from "../../data/verified/exam-identities-cohort-24.json";
+import cohort23 from "../../data/verified/exam-identities-cohort-23.json";
+import cohort22 from "../../data/verified/exam-identities-cohort-22.json";
 import cohort21 from "../../data/verified/exam-identities-cohort-21.json";
 import cohort20 from "../../data/verified/exam-identities-cohort-20.json";
 import cohort19 from "../../data/verified/exam-identities-cohort-19.json";
@@ -21,7 +24,7 @@ import cohort12 from "../../data/verified/exam-identities-cohort-12.json";
 import cohort11 from "../../data/verified/exam-identities-cohort-11.json";
 import cohort10 from "../../data/verified/exam-identities-cohort-10.json";
 import cohort9 from '../../data/verified/exam-identities-cohort-9.json';
-import { expandedExamIssuerHosts, expandedExamIssuerBySlug } from './exam-identity-issuer-hosts';
+import { expandedExamIssuerHosts, expandedExamIssuerBySlug, exactExamIssuerQueryUrls } from './exam-identity-issuer-hosts';
 
 export const OFFICIAL_EXAM_ROUTE = '/official-exam-catalogue';
 export const OFFICIAL_EXAM_PAGE_SIZE = 24;
@@ -50,10 +53,10 @@ const manifest = z.object({
 export type OfficialExamEvent = z.infer<typeof event>;
 export type OfficialExamRecord = z.infer<typeof record> & { reviewedOn: string; cohort: number };
 const identityKey = (v: string) => v.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'');
-function validIssuerUrl(raw: string, hosts: readonly string[]): boolean {
+function validIssuerUrl(raw: string, hosts: readonly string[], exactQueryUrls: readonly string[]): boolean {
     try {
         const u = new URL(raw);
-        return u.protocol === 'https:' && !u.username && !u.password && !u.port && !u.search && hosts.includes(u.hostname);
+        return u.protocol === 'https:' && !u.username && !u.password && !u.port && (!u.search || exactQueryUrls.includes(raw)) && hosts.includes(u.hostname);
     } catch { return false; }
 }
 function exactDate(raw: string): Date {
@@ -75,10 +78,11 @@ export function readOfficialExamManifests(inputs: readonly unknown[]): OfficialE
             const coreCuetPg=row.slug==='cuet-pg'&&row.shortName==='CUET PG';
             if(!coreCuetPg&&(expandedExamIssuerBySlug[row.slug]!==row.shortName||!Object.hasOwn(expandedExamIssuerHosts,row.shortName))) throw new Error('Unknown reviewed issuer mapping');
             const hosts=coreCuetPg?['nta.gov.in','www.nta.gov.in','examination.nta.gov.in']:expandedExamIssuerHosts[row.shortName];
+            const exactQueryUrls=Object.hasOwn(exactExamIssuerQueryUrls,row.slug)?exactExamIssuerQueryUrls[row.slug]:[];
             const urls=[row.officialWebsite,row.identitySource,...row.additionalSources,...row.events.map(e=>e.sourceUrl)];
-            if(urls.some(u=>!validIssuerUrl(u,hosts))) throw new Error('Unapproved exam evidence destination');
+            if(urls.some(u=>!validIssuerUrl(u,hosts,exactQueryUrls))) throw new Error('Unapproved exam evidence destination');
             const pins=new Set([row.officialWebsite,row.identitySource,...row.additionalSources]);
-            if([...row.courseLinks,...row.institutionReferences].some(x=>!pins.has(x.sourceUrl)||!validIssuerUrl(x.sourceUrl,hosts))) throw new Error('Unpinned exam relationship');
+            if([...row.courseLinks,...row.institutionReferences].some(x=>!pins.has(x.sourceUrl)||!validIssuerUrl(x.sourceUrl,hosts,exactQueryUrls))) throw new Error('Unpinned exam relationship');
             const keys=new Set([row.slug,row.shortName,row.name,...row.aliases].map(identityKey));
             for(const key of keys){if(!key||seen.has(key))throw new Error('Duplicate exam identity');seen.add(key);}
             const eventKeys=new Set<string>();
@@ -91,7 +95,7 @@ export function readOfficialExamManifests(inputs: readonly unknown[]): OfficialE
         });
     });
 }
-const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6,cohort7,cohort8,cohort9,cohort10,cohort11,cohort12,cohort13,cohort14,cohort15,cohort16,cohort17,cohort18,cohort19,cohort20,cohort21]);
+const catalogue=readOfficialExamManifests([cohort1,cohort2,cohort3,cohort4,cohort5,cohort6,cohort7,cohort8,cohort9,cohort10,cohort11,cohort12,cohort13,cohort14,cohort15,cohort16,cohort17,cohort18,cohort19,cohort20,cohort21,cohort22,cohort23,cohort24]);
 export function getOfficialExamCatalogueRecords(): readonly OfficialExamRecord[] { return catalogue; }
 export const OFFICIAL_EXAM_COUNTS={
     identities:catalogue.length,events:catalogue.reduce((n,e)=>n+e.events.length,0),

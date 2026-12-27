@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "institution-campus-photo-preview-4",
+  "reviewedOn": "2026-12-28",
+  "baseReviewedIdentityCommit": "63d70ff97bb0b2973e60154f946c90c22f03407a",
+  "scope": "Three source-reviewed historical campus photo previews, overlay only for the exact reviewed institutional identity. Do not duplicate or replace existing official source media links; no current facility or service assertion.",
+  "previewPolicy": "Commons-generated 500px JPEG unchanged bytes stored locally; source and pinned revision links, author, license and historical date retained. Runtime image uses local path, not an external hotlink.",
+  "rows": [
+    {
+      "sourceId": "IR-P-U-0391",
+      "institutionName": "Birla Institute of Technology  & Science -Pilani",
+      "city": "Pilani",
+      "state": "Rajasthan",
+      "ownership": "Deemed",
+      "officialWebsite": "https://www.bits-pilani.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Bits Clock tower.jpg",
+          "caption": "BITS Pilani, Pilani campus clock tower (2020)",
+          "author": "JRDkg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bits_Clock_tower.jpg",
+          "filePageId": 133944601,
+          "filePageRevisionId": 1021977415,
+          "filePageRevisionTimestamp": "2025-04-17T15:33:54Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3ABits_Clock_tower.jpg&oldid=1021977415",
+          "imageRevisionTimestamp": "2023-07-04T15:56:07Z",
+          "originalSha1": "258b1834da9bd5ff0b9aaa8835e10a8ad57df21c",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 1280,
+            "height": 850
+          },
+          "sourceDateLabel": "2020-10-13",
+          "issuerProofUrl": "https://www.bits-pilani.ac.in/wp-content/uploads/Part-6-PS-I-2024-Chronicles.pdf#page=1",
+          "issuerProofScope": "Issuer publication labels distinct Pilani campus clock tower photograph, separately from Hyderabad campus.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Bits_Clock_tower.jpg/500px-Bits_Clock_tower.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort4/ir-p-u-0391.jpg",
+            "bytes": 47699,
+            "sha256": "79f636ce0fac6eeffc7567bc521ba657af1cf4b6be927bdcb026e7fd4e3879e9",
+            "width": 500,
+            "height": 332
+          },
+          "reviewedVisualNote": "Recognizable Pilani clock tower and garden; clean exterior composition, no prominent identifiable person."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-O-U-0496",
+      "institutionName": "Aligarh Muslim University",
+      "city": "Aligarh",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.amu.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Library amu.jpg",
+          "caption": "Maulana Azad Library at Aligarh Muslim University (2014)",
+          "author": "Tarique012",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Library_amu.jpg",
+          "filePageId": 36715886,
+          "filePageRevisionId": 872366584,
+          "filePageRevisionTimestamp": "2024-04-29T18:41:42Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3ALibrary_amu.jpg&oldid=872366584",
+          "imageRevisionTimestamp": "2014-11-11T00:10:08Z",
+          "originalSha1": "aae3536eef502b0e03ce5d29281ce15a2837a7a2",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 580,
+            "height": 720
+          },
+          "sourceDateLabel": "2014-11-11 11:09:15",
+          "issuerProofUrl": "https://www.amu.ac.in/offices/maulana-azad-library",
+          "issuerProofScope": "AMU official Maulana Azad Library page confirms the named university facility.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Library_amu.jpg/500px-Library_amu.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort4/ir-o-u-0496.jpg",
+            "bytes": 65430,
+            "sha256": "4c5c4893b700fd3c38d89b50b569911189ea03a24882c2caf1499299954f6bb9",
+            "width": 500,
+            "height": 621
+          },
+          "reviewedVisualNote": "Maulana Azad Library arched facade and lawn; no prominent identifiable person."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-P-U-0078",
+      "institutionName": "Panjab University",
+      "city": "Chandigarh",
+      "state": "Chandigarh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.puchd.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Gandhi Bhawan, Chd.jpg",
+          "caption": "Gandhi Bhawan at Panjab University, Chandigarh (2022)",
+          "author": "Pranav1205",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gandhi_Bhawan%2C_Chd.jpg",
+          "filePageId": 129134422,
+          "filePageRevisionId": 1313605839,
+          "filePageRevisionTimestamp": "2026-12-09T22:11:25Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AGandhi_Bhawan%2C_Chd.jpg&oldid=1313605839",
+          "imageRevisionTimestamp": "2026-10-09T11:29:56Z",
+          "originalSha1": "df0dd4868db69664870ff1aefa9770f00149a0f4",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 4000,
+            "height": 2250
+          },
+          "sourceDateLabel": "2022-06-30 14:57:40",
+          "issuerProofUrl": "https://www.puchd.ac.in/pu-profile.php",
+          "issuerProofScope": "Panjab University profile places Gandhi Bhawan among the campus landmarks in Chandigarh.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Gandhi_Bhawan%2C_Chd.jpg/500px-Gandhi_Bhawan%2C_Chd.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort4/ir-p-u-0078.jpg",
+            "bytes": 37692,
+            "sha256": "b1af083d5aa513922afafab2a557b88348f8faa1e276aca3c3959d7c97466091",
+            "width": 500,
+            "height": 281
+          },
+          "reviewedVisualNote": "Gandhi Bhawan and reflection pool; two distant figures without identifiable facial detail. Historical campus landmark; no current facility claim."
+        }
+      ]
+    }
+  ],
+  "withheld": [
+    {
+      "sourceId": "IR-E-U-0467",
+      "fileTitle": "File:NITT-gate.JPG",
+      "decision": "withheld",
+      "reason": "Prominent unrelated white banner with a bicycle-like emblem in front of gate; also distant street activity. Quality and non-endorsement priority. Do not add to local runtime assets."
+    }
+  ]
+}

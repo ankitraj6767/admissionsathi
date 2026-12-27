@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { IntentLink as Link } from '@/components/ui/intent-link';
+import { DuHistoricalProgrammeCoverage } from '@/components/courses/du-historical-programme-coverage';
 import { notFound, redirect } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import {
@@ -144,6 +145,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                             <Link href={`/courses/${course.slug}/admission#course-institution-admission-sources`} className="mt-2 inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Review linked institution admission sources →</Link>
                         </SectionCard>
 
+                        <DuHistoricalProgrammeCoverage course={course} />
                         <SectionCard title="Recorded course fee range" icon="IndianRupee" description="Indicative catalogue amounts, not a current institutional fee quote. Verify the applicable academic cycle, fee basis and category.">
                             <GuideFacts
                                 items={[

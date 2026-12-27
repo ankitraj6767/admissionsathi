@@ -3,11 +3,12 @@ import {getExamDecisionEvidence} from '@/lib/exam-decision-evidence';
 
 describe('exact exam identity to reviewed evidence routes',()=>{
     const cases=[
-        ['jee-main','JEE Main',['/jee-main-historical-rank-match','/josaa-nit-historical-ranks','/josaa-iiit-gfti-historical-ranks']],
+        ['jee-main','JEE Main',['/jee-main-historical-rank-match','/josaa-nit-historical-ranks','/josaa-iiit-gfti-historical-ranks','/josaa-final-stage-backtest']],
         ['jee-advanced','JEE Advanced',['/josaa-cutoffs','/rank-evidence']],
         ['neet-ug','NEET UG',['/neet-ug-mcc-historical-ranks','/neet-ug-score-evidence','/neet-historical-ranks','/neet-ug-mcc-second-special-stray-ranks']],
         ['neet-pg','NEET PG',['/neet-pg-mcc-historical-ranks','/official-medical-pg-programmes','/neet-pg-mcc-round2-historical-ranks','/neet-pg-historical-qualification']],
         ['cuet-ug','CUET UG',['/du-cuet-historical-scores','/du-cuet-economics-yearly-evidence']],
+        ['cuet-pg','CUET PG',['/du-cuet-pg-historical-scores']],
         ['cat','CAT',['/cat-minimum-percentile-criteria']],
         ['clat','CLAT',['/clat-historical-ranks','/clat-pg-historical-ranks']],
         ['wbjee','WBJEE',['/wbjee-historical-ranks']],
@@ -22,7 +23,7 @@ describe('exact exam identity to reviewed evidence routes',()=>{
         expect(links.every(l=>l.href.startsWith('/')&&!l.href.startsWith('//')&&l.detail.length>0)).toBe(true);
     });
     it('does not match case variants, fuzzy names, cross-level exam identities or prototype keys',()=>{
-        for(const [slug,shortName] of [['neet-pg','NEET UG'],['cuet-ug','CUET PG'],['cat','CAT 2026'],['jee-advanced','jee advanced'],['clat','CLAT UG'],['WBJEE','WBJEE'],['constructor','constructor'],['clat-pg','CLAT PG']]){
+        for(const [slug,shortName] of [['neet-pg','NEET UG'],['cuet-ug','CUET PG'],['cuet-pg','CUET UG'],['cat','CAT 2026'],['jee-advanced','jee advanced'],['clat','CLAT UG'],['WBJEE','WBJEE'],['constructor','constructor'],['clat-pg','CLAT PG']]){
             expect(getExamDecisionEvidence(slug,shortName)).toEqual({links:[],policy:null});
         }
         expect(getExamDecisionEvidence('neet-ug',undefined)).toEqual({links:[],policy:null});

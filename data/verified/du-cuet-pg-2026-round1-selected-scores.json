@@ -1,0 +1,5123 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "sourceUrl": "https://admission.uod.ac.in/userfiles/downloads/2026/16062026_PG_Minimum_Allocation_Scores_Round1.pdf",
+  "sourceSha256": "e678fbb08665bfc94e1c59e863b1940cbfa7aabd4f09b1ddbfaef566167ec7d4",
+  "sourcePages": 84,
+  "academicCycle": "2026-27",
+  "round": "Round I",
+  "metric": "Minimum allocation score",
+  "boiUrl": "https://admission.uod.ac.in/2025/userfiles/downloads/2025/23122025_Bulletin-of-Information-Two-Year_PG_compressed.pdf",
+  "rows": [
+    {
+      "serial": 190,
+      "sourcePage": 10,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C2 KM",
+      "score": 52,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 191,
+      "sourcePage": 10,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C2 PWD",
+      "score": 87,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 192,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C2 ST",
+      "score": 145,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 193,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C1 PWD",
+      "score": 153,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 194,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C1 KM",
+      "score": 172,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 195,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C1 ST",
+      "score": 192,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 196,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C2 SC",
+      "score": 200,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 197,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C2 OBC",
+      "score": 217,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 198,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C1 SC",
+      "score": 221,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 199,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C2 EWS",
+      "score": 230,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 200,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C1 OBC",
+      "score": 235,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 201,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C1 EWS",
+      "score": 237,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 202,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C2 UR",
+      "score": 244,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 203,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ECONOMICS)",
+      "department": "Department of Economics",
+      "category": "C1 UR",
+      "score": 253,
+      "paper": "COQP10",
+      "boiPage": 36
+    },
+    {
+      "serial": 204,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C2 OBC",
+      "score": 33,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 205,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C1 KM",
+      "score": 40,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 206,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C2 PWD",
+      "score": 49,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 207,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 PWD",
+      "score": 53,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 208,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 EWS",
+      "score": 60,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 209,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 ST",
+      "score": 61,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 210,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C2 SC",
+      "score": 94,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 211,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C1 PWD",
+      "score": 101,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 212,
+      "sourcePage": 11,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 OBC",
+      "score": 101,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 213,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 SC",
+      "score": 126,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 214,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Rajdhani College",
+      "category": "C2 EWS",
+      "score": 142,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 215,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Deshbandhu College",
+      "category": "C2 SC",
+      "score": 145,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 216,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 SC",
+      "score": 145,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 217,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Dyal Singh College",
+      "category": "C2 EWS",
+      "score": 146,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 218,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Dyal Singh College",
+      "category": "C2 SC",
+      "score": 146,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 219,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 EWS",
+      "score": 146,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 220,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C2 EWS",
+      "score": 147,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 221,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Rajdhani College",
+      "category": "C2 SC",
+      "score": 147,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 222,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 SC",
+      "score": 148,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 223,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 SC",
+      "score": 148,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 224,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Gargi College",
+      "category": "C2 SC",
+      "score": 152,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 225,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Indraprastha College for Women",
+      "category": "C2 SC",
+      "score": 152,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 226,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C2 ST",
+      "score": 154,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 227,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Sri Venkateswara College",
+      "category": "C2 SC",
+      "score": 154,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 228,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Daulat Ram College",
+      "category": "C2 SC",
+      "score": 155,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 229,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Deshbandhu College",
+      "category": "C2 OBC",
+      "score": 155,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 230,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Rajdhani College",
+      "category": "C2 OBC",
+      "score": 155,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 231,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Ramjas College",
+      "category": "C2 ST",
+      "score": 155,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 232,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C2 SC",
+      "score": 156,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 233,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 OBC",
+      "score": 156,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 234,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Dyal Singh College",
+      "category": "C2 OBC",
+      "score": 160,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 235,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Daulat Ram College",
+      "category": "C2 OBC",
+      "score": 161,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 236,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 EWS",
+      "score": 161,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 237,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C2 ST",
+      "score": 162,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 238,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Gargi College",
+      "category": "C2 OBC",
+      "score": 162,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 239,
+      "sourcePage": 12,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hans Raj College",
+      "category": "C2 ST",
+      "score": 162,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 240,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 OBC",
+      "score": 162,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 241,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C2 OBC",
+      "score": 162,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 242,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C2 UR",
+      "score": 162,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 243,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Sri Venkateswara College",
+      "category": "C2 OBC",
+      "score": 163,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 244,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 OBC",
+      "score": 163,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 245,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C2 OBC",
+      "score": 165,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 246,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Gargi College",
+      "category": "C2 ST",
+      "score": 165,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 247,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Indraprastha College for Women",
+      "category": "C2 OBC",
+      "score": 170,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 248,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kirori Mal College",
+      "category": "C2 ST",
+      "score": 170,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 249,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 SC",
+      "score": 171,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 250,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Daulat Ram College",
+      "category": "C2 EWS",
+      "score": 172,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 251,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Indraprastha College for Women",
+      "category": "C1 SC",
+      "score": 172,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 252,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 SC",
+      "score": 172,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 253,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C1 SC",
+      "score": 172,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 254,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Gargi College",
+      "category": "C1 SC",
+      "score": 173,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 255,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Daulat Ram College",
+      "category": "C1 SC",
+      "score": 174,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 256,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Dyal Singh College",
+      "category": "C1 SC",
+      "score": 175,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 257,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Rajdhani College",
+      "category": "C1 EWS",
+      "score": 176,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 258,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Indraprastha College for Women",
+      "category": "C2 EWS",
+      "score": 177,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 259,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 EWS",
+      "score": 178,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 260,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Sri Venkateswara College",
+      "category": "C2 EWS",
+      "score": 178,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 261,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 SC",
+      "score": 179,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 262,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Miranda House",
+      "category": "C2 EWS",
+      "score": 179,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 263,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Ramjas College",
+      "category": "C2 OBC",
+      "score": 179,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 264,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Deshbandhu College",
+      "category": "C1 ST",
+      "score": 180,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 265,
+      "sourcePage": 13,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C1 EWS",
+      "score": 181,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 266,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 UR",
+      "score": 181,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 267,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C1 SC",
+      "score": 182,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 268,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Indraprastha College for Women",
+      "category": "C1 ST",
+      "score": 184,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 269,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 ST",
+      "score": 184,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 270,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Daulat Ram College",
+      "category": "C1 EWS",
+      "score": 185,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 271,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Dyal Singh College",
+      "category": "C1 OBC",
+      "score": 185,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 272,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Gargi College",
+      "category": "C1 EWS",
+      "score": 185,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 273,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Miranda House",
+      "category": "C2 ST",
+      "score": 185,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 274,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Rajdhani College",
+      "category": "C1 OBC",
+      "score": 185,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 275,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 OBC",
+      "score": 185,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 276,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C1 EWS",
+      "score": 186,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 277,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Deshbandhu College",
+      "category": "C1 EWS",
+      "score": 186,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 278,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 OBC",
+      "score": 187,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 279,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Deshbandhu College",
+      "category": "C1 OBC",
+      "score": 188,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 280,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kirori Mal College",
+      "category": "C2 SC",
+      "score": 188,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 281,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C1 OBC",
+      "score": 189,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 282,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Dyal Singh College",
+      "category": "C1 ST",
+      "score": 190,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 283,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Indraprastha College for Women",
+      "category": "C1 OBC",
+      "score": 190,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 284,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kirori Mal College",
+      "category": "C1 SC",
+      "score": 191,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 285,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Ramjas College",
+      "category": "C1 SC",
+      "score": 192,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 286,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 ST",
+      "score": 193,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 287,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 OBC",
+      "score": 193,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 288,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C1 OBC",
+      "score": 195,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 289,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Daulat Ram College",
+      "category": "C1 OBC",
+      "score": 195,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 290,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kirori Mal College",
+      "category": "C2 OBC",
+      "score": 195,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 291,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Sri Venkateswara College",
+      "category": "C1 OBC",
+      "score": 195,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 292,
+      "sourcePage": 14,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C1 ST",
+      "score": 196,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 293,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C2 ST",
+      "score": 196,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 294,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C2 OBC",
+      "score": 198,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 295,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Ramjas College",
+      "category": "C1 OBC",
+      "score": 201,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 296,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Deshbandhu College",
+      "category": "C2 UR",
+      "score": 202,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 297,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Rajdhani College",
+      "category": "C2 UR",
+      "score": 202,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 298,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Sri Venkateswara College",
+      "category": "C1 ST",
+      "score": 202,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 299,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Dyal Singh College",
+      "category": "C2 UR",
+      "score": 203,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 300,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 UR",
+      "score": 203,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 301,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C2 EWS",
+      "score": 203,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 302,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hans Raj College",
+      "category": "C2 SC",
+      "score": 204,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 303,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kirori Mal College",
+      "category": "C1 OBC",
+      "score": 204,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 304,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C2 UR",
+      "score": 205,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 305,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 UR",
+      "score": 205,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 306,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Gargi College",
+      "category": "C2 UR",
+      "score": 206,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 307,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Ramjas College",
+      "category": "C1 EWS",
+      "score": 206,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 308,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 UR",
+      "score": 207,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 309,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hans Raj College",
+      "category": "C2 OBC",
+      "score": 207,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 310,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hans Raj College",
+      "category": "C1 SC",
+      "score": 207,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 311,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Indraprastha College for Women",
+      "category": "C2 UR",
+      "score": 207,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 312,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Jesus and Mary College",
+      "category": "C2 UR",
+      "score": 207,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 313,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Daulat Ram College",
+      "category": "C2 UR",
+      "score": 208,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 314,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Sri Guru Tegh Bahadur Khalsa College",
+      "category": "C2 UR",
+      "score": 209,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 315,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Sri Venkateswara College",
+      "category": "C2 UR",
+      "score": 209,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 316,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C2 UR",
+      "score": 211,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 317,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C2 SC",
+      "score": 214,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 318,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Gargi College",
+      "category": "C1 OBC",
+      "score": 215,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 319,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C1 EWS",
+      "score": 217,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 320,
+      "sourcePage": 15,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Miranda House",
+      "category": "C1 SC",
+      "score": 217,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 321,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hindu College",
+      "category": "C2 SC",
+      "score": 218,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 322,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Rajdhani College",
+      "category": "C1 UR",
+      "score": 218,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 323,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 UR",
+      "score": 219,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 324,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 UR",
+      "score": 219,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 325,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Dyal Singh College",
+      "category": "C1 UR",
+      "score": 220,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 326,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kirori Mal College",
+      "category": "C1 EWS",
+      "score": 220,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 327,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Ramjas College",
+      "category": "C2 UR",
+      "score": 220,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 328,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Sri Guru Tegh Bahadur Khalsa College",
+      "category": "C1 UR",
+      "score": 220,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 329,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Daulat Ram College",
+      "category": "C1 UR",
+      "score": 221,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 330,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Jesus and Mary College",
+      "category": "C1 UR",
+      "score": 221,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 331,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C1 UR",
+      "score": 221,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 332,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Deshbandhu College",
+      "category": "C1 UR",
+      "score": 222,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 333,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Indraprastha College for Women",
+      "category": "C1 UR",
+      "score": 222,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 334,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hindu College",
+      "category": "C1 SC",
+      "score": 223,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 335,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Miranda House",
+      "category": "C2 OBC",
+      "score": 223,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 336,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 UR",
+      "score": 224,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 337,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Gargi College",
+      "category": "C1 UR",
+      "score": 224,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 338,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hans Raj College",
+      "category": "C2 EWS",
+      "score": 224,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 339,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hans Raj College",
+      "category": "C1 OBC",
+      "score": 224,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 340,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Ramjas College",
+      "category": "C1 UR",
+      "score": 224,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 341,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Miranda House",
+      "category": "C1 OBC",
+      "score": 225,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 342,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kirori Mal College",
+      "category": "C2 UR",
+      "score": 226,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 343,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Department of English",
+      "category": "C1 UR",
+      "score": 227,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 344,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hindu College",
+      "category": "C2 OBC",
+      "score": 227,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 345,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Miranda House",
+      "category": "C2 UR",
+      "score": 227,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 346,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hindu College",
+      "category": "C2 EWS",
+      "score": 230,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 347,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hindu College",
+      "category": "C1 OBC",
+      "score": 230,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 348,
+      "sourcePage": 16,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Sri Venkateswara College",
+      "category": "C1 UR",
+      "score": 230,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 349,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hans Raj College",
+      "category": "C2 UR",
+      "score": 231,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 350,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C2 UR",
+      "score": 232,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 351,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C1 OBC",
+      "score": 232,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 352,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Kirori Mal College",
+      "category": "C1 UR",
+      "score": 233,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 353,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C1 UR",
+      "score": 234,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 354,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hans Raj College",
+      "category": "C1 UR",
+      "score": 237,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 355,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hindu College",
+      "category": "C2 UR",
+      "score": 242,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 356,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Miranda House",
+      "category": "C1 UR",
+      "score": 243,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 357,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hindu College",
+      "category": "C1 ST",
+      "score": 247,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 358,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "Hindu College",
+      "category": "C1 UR",
+      "score": 248,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 359,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "St. Stephen's College",
+      "category": "C2 UR",
+      "score": 252,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 360,
+      "sourcePage": 17,
+      "programme": "MASTER OF ARTS (ENGLISH)",
+      "department": "St. Stephen's College",
+      "category": "C1 UR",
+      "score": 266,
+      "paper": "LAQP01",
+      "boiPage": 21
+    },
+    {
+      "serial": 877,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C2 PWD",
+      "score": 15,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 878,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C2 EWS",
+      "score": 41,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 879,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C2 ST",
+      "score": 45,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 880,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 PWD",
+      "score": 59,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 881,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 ST",
+      "score": 64,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 882,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C2 PWD",
+      "score": 77,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 883,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C2 OBC",
+      "score": 91,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 884,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C1 KM",
+      "score": 98,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 885,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C2 SC",
+      "score": 140,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 886,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 OBC",
+      "score": 147,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 887,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 EWS",
+      "score": 152,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 888,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 SC",
+      "score": 162,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 889,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "P.G.D.A.V. College",
+      "category": "C2 ST",
+      "score": 167,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 890,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shivaji College",
+      "category": "C2 ST",
+      "score": 169,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 891,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Moti Lal Nehru College",
+      "category": "C2 ST",
+      "score": 170,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 892,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 ST",
+      "score": 170,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 893,
+      "sourcePage": 38,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science SDC",
+      "category": "C2 ST",
+      "score": 171,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 894,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 ST",
+      "score": 176,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 895,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C1 PWD",
+      "score": 177,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 896,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C2 UR",
+      "score": 186,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 897,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shyama Prasad Mukherji College for Women",
+      "category": "C2 SC",
+      "score": 187,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 898,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Indraprastha College for Women",
+      "category": "C2 ST",
+      "score": 188,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 899,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Maitreyi College for Women",
+      "category": "C2 ST",
+      "score": 188,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 900,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Moti Lal Nehru College",
+      "category": "C2 SC",
+      "score": 189,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 901,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "P.G.D.A.V. College",
+      "category": "C2 SC",
+      "score": 189,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 902,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kalindi College for Women",
+      "category": "C2 SC",
+      "score": 190,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 903,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shivaji College",
+      "category": "C2 SC",
+      "score": 190,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 904,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 SC",
+      "score": 190,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 905,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Daulat Ram College",
+      "category": "C2 ST",
+      "score": 193,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 906,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C2 SC",
+      "score": 193,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 907,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Maitreyi College for Women",
+      "category": "C2 SC",
+      "score": 193,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 908,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science SDC",
+      "category": "C2 SC",
+      "score": 194,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 909,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C2 ST",
+      "score": 195,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 910,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lakshmi Bai College for Women",
+      "category": "C2 SC",
+      "score": 198,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 911,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Deshbandhu College",
+      "category": "C2 SC",
+      "score": 200,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 912,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Satyawati College",
+      "category": "C2 SC",
+      "score": 200,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 913,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 SC",
+      "score": 201,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 914,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lakshmi Bai College for Women",
+      "category": "C1 SC",
+      "score": 201,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 915,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shyama Prasad Mukherji College for Women",
+      "category": "C1 SC",
+      "score": 202,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 916,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C1 ST",
+      "score": 203,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 917,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kirori Mal College",
+      "category": "C2 ST",
+      "score": 203,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 918,
+      "sourcePage": 39,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Gargi College",
+      "category": "C2 SC",
+      "score": 204,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 919,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 SC",
+      "score": 204,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 920,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Maitreyi College for Women",
+      "category": "C1 SC",
+      "score": 204,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 921,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lakshmi Bai College for Women",
+      "category": "C2 EWS",
+      "score": 205,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 922,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shyama Prasad Mukherji College for Women",
+      "category": "C2 EWS",
+      "score": 205,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 923,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Indraprastha College for Women",
+      "category": "C2 SC",
+      "score": 206,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 924,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Non-Collegiate Women's Education Board (NCWEB)",
+      "category": "C1 UR",
+      "score": 206,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 925,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science SDC",
+      "category": "C1 ST",
+      "score": 206,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 926,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Daulat Ram College",
+      "category": "C2 SC",
+      "score": 207,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 927,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "P.G.D.A.V. College",
+      "category": "C1 SC",
+      "score": 207,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 928,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Maitreyi College for Women",
+      "category": "C1 ST",
+      "score": 208,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 929,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Deshbandhu College",
+      "category": "C2 OBC",
+      "score": 209,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 930,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "P.G.D.A.V. College",
+      "category": "C2 OBC",
+      "score": 209,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 931,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 EWS",
+      "score": 210,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 932,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Moti Lal Nehru College",
+      "category": "C1 SC",
+      "score": 210,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 933,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Ramjas College",
+      "category": "C2 ST",
+      "score": 210,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 934,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Satyawati College",
+      "category": "C2 EWS",
+      "score": 210,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 935,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shivaji College",
+      "category": "C1 SC",
+      "score": 210,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 936,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science SDC",
+      "category": "C1 SC",
+      "score": 210,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 937,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C2 SC",
+      "score": 211,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 938,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Indraprastha College for Women",
+      "category": "C1 SC",
+      "score": 211,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 939,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C2 OBC",
+      "score": 211,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 940,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Moti Lal Nehru College",
+      "category": "C2 OBC",
+      "score": 211,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 941,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C2 EWS",
+      "score": 212,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 942,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Maitreyi College for Women",
+      "category": "C2 EWS",
+      "score": 212,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 943,
+      "sourcePage": 40,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shivaji College",
+      "category": "C2 OBC",
+      "score": 212,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 944,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shyama Prasad Mukherji College for Women",
+      "category": "C2 OBC",
+      "score": 212,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 945,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Gargi College",
+      "category": "C2 EWS",
+      "score": 213,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 946,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C1 SC",
+      "score": 214,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 947,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 ST",
+      "score": 215,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 948,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 OBC",
+      "score": 215,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 949,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kalindi College for Women",
+      "category": "C2 EWS",
+      "score": 215,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 950,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Ramjas College",
+      "category": "C2 SC",
+      "score": 215,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 951,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Satyawati College",
+      "category": "C1 ST",
+      "score": 215,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 952,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 SC",
+      "score": 215,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 953,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science SDC",
+      "category": "C2 OBC",
+      "score": 215,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 954,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Daulat Ram College",
+      "category": "C1 ST",
+      "score": 216,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 955,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Deshbandhu College",
+      "category": "C1 ST",
+      "score": 216,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 956,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Maitreyi College for Women",
+      "category": "C2 OBC",
+      "score": 216,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 957,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Deshbandhu College",
+      "category": "C2 EWS",
+      "score": 218,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 958,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Gargi College",
+      "category": "C1 SC",
+      "score": 218,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 959,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 EWS",
+      "score": 220,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 960,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Deshbandhu College",
+      "category": "C1 SC",
+      "score": 220,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 961,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kalindi College for Women",
+      "category": "C2 OBC",
+      "score": 220,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 962,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C2 ST",
+      "score": 220,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 963,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lakshmi Bai College for Women",
+      "category": "C2 OBC",
+      "score": 220,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 964,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Ramjas College",
+      "category": "C1 ST",
+      "score": 220,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 965,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Daulat Ram College",
+      "category": "C2 OBC",
+      "score": 221,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 966,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Indraprastha College for Women",
+      "category": "C2 OBC",
+      "score": 221,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 967,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kirori Mal College",
+      "category": "C2 SC",
+      "score": 221,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 968,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Satyawati College",
+      "category": "C2 OBC",
+      "score": 221,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 969,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science SDC",
+      "category": "C2 EWS",
+      "score": 221,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 970,
+      "sourcePage": 41,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kalindi College for Women",
+      "category": "C1 OBC",
+      "score": 222,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 971,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shyama Prasad Mukherji College for Women",
+      "category": "C1 OBC",
+      "score": 222,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 972,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 SC",
+      "score": 223,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 973,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Daulat Ram College",
+      "category": "C2 EWS",
+      "score": 223,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 974,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Indraprastha College for Women",
+      "category": "C2 EWS",
+      "score": 223,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 975,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lakshmi Bai College for Women",
+      "category": "C1 OBC",
+      "score": 223,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 976,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C2 EWS",
+      "score": 225,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 977,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 OBC",
+      "score": 225,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 978,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Gargi College",
+      "category": "C2 OBC",
+      "score": 225,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 979,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Gargi College",
+      "category": "C1 ST",
+      "score": 225,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 980,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 OBC",
+      "score": 225,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 981,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C1 OBC",
+      "score": 225,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 982,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Maitreyi College for Women",
+      "category": "C1 OBC",
+      "score": 226,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 983,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Mata Sundri College for Women",
+      "category": "C2 UR",
+      "score": 226,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 984,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C2 OBC",
+      "score": 227,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 985,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C1 EWS",
+      "score": 227,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 986,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lakshmi Bai College for Women",
+      "category": "C2 UR",
+      "score": 227,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 987,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "P.G.D.A.V. College",
+      "category": "C2 UR",
+      "score": 227,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 988,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shivaji College",
+      "category": "C2 UR",
+      "score": 227,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 989,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 OBC",
+      "score": 227,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 990,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Moti Lal Nehru College",
+      "category": "C2 UR",
+      "score": 228,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 991,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Ramjas College",
+      "category": "C2 OBC",
+      "score": 228,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 992,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Satyawati College",
+      "category": "C2 UR",
+      "score": 228,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 993,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shyama Prasad Mukherji College for Women",
+      "category": "C2 UR",
+      "score": 228,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 994,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 UR",
+      "score": 228,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 995,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science SDC",
+      "category": "C1 OBC",
+      "score": 228,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 996,
+      "sourcePage": 42,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C1 ST",
+      "score": 229,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 997,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Satyawati College",
+      "category": "C1 SC",
+      "score": 229,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 998,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shivaji College",
+      "category": "C1 OBC",
+      "score": 229,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 999,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Daulat Ram College",
+      "category": "C1 SC",
+      "score": 230,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1000,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Deshbandhu College",
+      "category": "C1 OBC",
+      "score": 230,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1001,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 UR",
+      "score": 230,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1002,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kalindi College for Women",
+      "category": "C2 UR",
+      "score": 230,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1003,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C2 UR",
+      "score": 230,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1004,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Maitreyi College for Women",
+      "category": "C1 EWS",
+      "score": 230,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1005,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "P.G.D.A.V. College",
+      "category": "C1 EWS",
+      "score": 230,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1006,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science SDC",
+      "category": "C1 EWS",
+      "score": 230,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1007,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C1 SC",
+      "score": 231,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1008,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Deshbandhu College",
+      "category": "C2 UR",
+      "score": 231,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1009,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Indraprastha College for Women",
+      "category": "C1 EWS",
+      "score": 231,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1010,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Indraprastha College for Women",
+      "category": "C1 OBC",
+      "score": 231,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1011,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C2 SC",
+      "score": 231,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1012,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Moti Lal Nehru College",
+      "category": "C1 EWS",
+      "score": 231,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1013,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science SDC",
+      "category": "C2 UR",
+      "score": 231,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1014,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Deshbandhu College",
+      "category": "C1 EWS",
+      "score": 232,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1015,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Moti Lal Nehru College",
+      "category": "C1 OBC",
+      "score": 232,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1016,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "P.G.D.A.V. College",
+      "category": "C1 OBC",
+      "score": 232,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1017,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Ramjas College",
+      "category": "C1 SC",
+      "score": 232,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1018,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Maitreyi College for Women",
+      "category": "C2 UR",
+      "score": 233,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1019,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 OBC",
+      "score": 234,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1020,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Daulat Ram College",
+      "category": "C1 EWS",
+      "score": 234,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1021,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kirori Mal College",
+      "category": "C1 SC",
+      "score": 234,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1022,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shivaji College",
+      "category": "C1 EWS",
+      "score": 235,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1023,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 OBC",
+      "score": 235,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1024,
+      "sourcePage": 43,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Mata Sundri College for Women",
+      "category": "C1 UR",
+      "score": 236,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1025,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shyama Prasad Mukherji College for Women",
+      "category": "C1 UR",
+      "score": 236,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1026,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 EWS",
+      "score": 236,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1027,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Gargi College",
+      "category": "C1 OBC",
+      "score": 237,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1028,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 UR",
+      "score": 237,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1029,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kirori Mal College",
+      "category": "C1 ST",
+      "score": 237,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1030,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kamla Nehru College for Women",
+      "category": "C1 UR",
+      "score": 238,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1031,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C2 OBC",
+      "score": 238,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1032,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Maitreyi College for Women",
+      "category": "C1 UR",
+      "score": 238,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1033,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "P.G.D.A.V. College",
+      "category": "C1 UR",
+      "score": 238,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1034,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 UR",
+      "score": 239,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1035,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kalindi College for Women",
+      "category": "C1 UR",
+      "score": 239,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1036,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lakshmi Bai College for Women",
+      "category": "C1 UR",
+      "score": 239,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1037,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Satyawati College",
+      "category": "C1 OBC",
+      "score": 239,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1038,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C1 EWS",
+      "score": 240,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1039,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 EWS",
+      "score": 240,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1040,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Daulat Ram College",
+      "category": "C1 OBC",
+      "score": 240,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1041,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C1 SC",
+      "score": 240,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1042,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Satyawati College",
+      "category": "C1 EWS",
+      "score": 240,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1043,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Shivaji College",
+      "category": "C1 UR",
+      "score": 240,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1044,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science SDC",
+      "category": "C1 UR",
+      "score": 240,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1045,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C1 OBC",
+      "score": 241,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1046,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Daulat Ram College",
+      "category": "C2 UR",
+      "score": 241,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1047,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Gargi College",
+      "category": "C2 UR",
+      "score": 241,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1048,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Indraprastha College for Women",
+      "category": "C2 UR",
+      "score": 241,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1049,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 UR",
+      "score": 241,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1050,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C2 UR",
+      "score": 243,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1051,
+      "sourcePage": 44,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Moti Lal Nehru College",
+      "category": "C1 UR",
+      "score": 243,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1052,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Deshbandhu College",
+      "category": "C1 UR",
+      "score": 244,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1053,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Hindu College",
+      "category": "C2 SC",
+      "score": 244,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1054,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Gargi College",
+      "category": "C1 UR",
+      "score": 245,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1055,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kirori Mal College",
+      "category": "C2 EWS",
+      "score": 245,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1056,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kirori Mal College",
+      "category": "C2 OBC",
+      "score": 245,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1057,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C1 EWS",
+      "score": 245,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1058,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Ramjas College",
+      "category": "C2 EWS",
+      "score": 245,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1059,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Sri Guru Tegh Bahadur Khalsa College",
+      "category": "C2 UR",
+      "score": 245,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1060,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Ramjas College",
+      "category": "C1 OBC",
+      "score": 246,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1061,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Ramjas College",
+      "category": "C2 UR",
+      "score": 247,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1062,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Satyawati College",
+      "category": "C1 UR",
+      "score": 247,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1063,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 UR",
+      "score": 248,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1064,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Hindu College",
+      "category": "C2 EWS",
+      "score": 248,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1065,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Hindu College",
+      "category": "C2 ST",
+      "score": 250,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1066,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Indraprastha College for Women",
+      "category": "C1 UR",
+      "score": 250,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1067,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Sri Guru Tegh Bahadur Khalsa College",
+      "category": "C1 UR",
+      "score": 252,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1068,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Daulat Ram College",
+      "category": "C1 UR",
+      "score": 253,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1069,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kirori Mal College",
+      "category": "C2 UR",
+      "score": 255,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1070,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kirori Mal College",
+      "category": "C1 OBC",
+      "score": 255,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1071,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C1 OBC",
+      "score": 255,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1072,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Ramjas College",
+      "category": "C1 EWS",
+      "score": 255,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1073,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C2 UR",
+      "score": 256,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1074,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Department of Political Science",
+      "category": "C1 UR",
+      "score": 257,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1075,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kirori Mal College",
+      "category": "C1 EWS",
+      "score": 257,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1076,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Hindu College",
+      "category": "C2 OBC",
+      "score": 260,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1077,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Ramjas College",
+      "category": "C1 UR",
+      "score": 263,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1078,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Hindu College",
+      "category": "C1 OBC",
+      "score": 265,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1079,
+      "sourcePage": 45,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Kirori Mal College",
+      "category": "C1 UR",
+      "score": 265,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1080,
+      "sourcePage": 46,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Hindu College",
+      "category": "C1 SC",
+      "score": 266,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1081,
+      "sourcePage": 46,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Hindu College",
+      "category": "C2 UR",
+      "score": 268,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1082,
+      "sourcePage": 46,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Hindu College",
+      "category": "C1 EWS",
+      "score": 268,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1083,
+      "sourcePage": 46,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Lady Shri Ram College for Women",
+      "category": "C1 UR",
+      "score": 271,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1084,
+      "sourcePage": 46,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Hindu College",
+      "category": "C1 ST",
+      "score": 276,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1085,
+      "sourcePage": 46,
+      "programme": "MASTER OF ARTS (POLITICAL SCIENCE)",
+      "department": "Hindu College",
+      "category": "C1 UR",
+      "score": 276,
+      "paper": "HUQP18",
+      "boiPage": 38
+    },
+    {
+      "serial": 1201,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C2 PWD",
+      "score": 29,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1202,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C1 KM",
+      "score": 54,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1203,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C1 PWD",
+      "score": 60,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1204,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 ST",
+      "score": 70,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1205,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Moti Lal Nehru College",
+      "category": "C2 ST",
+      "score": 71,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1206,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Deshbandhu College",
+      "category": "C2 ST",
+      "score": 74,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1207,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 ST",
+      "score": 75,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1208,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shaheed Bhagat Singh College",
+      "category": "C2 ST",
+      "score": 76,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1209,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C2 ST",
+      "score": 79,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1210,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Rajdhani College",
+      "category": "C1 ST",
+      "score": 92,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1211,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Ramjas College",
+      "category": "C2 ST",
+      "score": 94,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1212,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 ST",
+      "score": 95,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1213,
+      "sourcePage": 50,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 SC",
+      "score": 98,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1214,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Moti Lal Nehru College",
+      "category": "C2 SC",
+      "score": 98,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1215,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "P.G.D.A.V. College",
+      "category": "C2 SC",
+      "score": 98,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1216,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shaheed Bhagat Singh College",
+      "category": "C1 ST",
+      "score": 98,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1217,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C2 SC",
+      "score": 99,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1218,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 SC",
+      "score": 99,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1219,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 SC",
+      "score": 99,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1220,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Ramjas College",
+      "category": "C1 ST",
+      "score": 99,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1221,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hans Raj College",
+      "category": "C2 ST",
+      "score": 100,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1222,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Moti Lal Nehru College",
+      "category": "C1 SC",
+      "score": 100,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1223,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 SC",
+      "score": 100,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1224,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Moti Lal Nehru College",
+      "category": "C1 ST",
+      "score": 102,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1225,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Ramjas College",
+      "category": "C2 SC",
+      "score": 102,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1226,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shaheed Bhagat Singh College",
+      "category": "C2 SC",
+      "score": 102,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1227,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hans Raj College",
+      "category": "C2 SC",
+      "score": 103,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1228,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hans Raj College",
+      "category": "C1 ST",
+      "score": 103,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1229,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "P.G.D.A.V. College",
+      "category": "C2 OBC",
+      "score": 104,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1230,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Rajdhani College",
+      "category": "C2 OBC",
+      "score": 104,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1231,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Ramjas College",
+      "category": "C1 SC",
+      "score": 104,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1232,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shaheed Bhagat Singh College",
+      "category": "C1 SC",
+      "score": 104,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1233,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 OBC",
+      "score": 104,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1234,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Deshbandhu College",
+      "category": "C1 SC",
+      "score": 105,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1235,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hans Raj College",
+      "category": "C1 SC",
+      "score": 105,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1236,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Moti Lal Nehru College",
+      "category": "C2 OBC",
+      "score": 105,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1237,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 OBC",
+      "score": 106,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1238,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Deshbandhu College",
+      "category": "C2 OBC",
+      "score": 106,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1239,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hindu College",
+      "category": "C2 SC",
+      "score": 106,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1240,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hindu College",
+      "category": "C1 ST",
+      "score": 106,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1241,
+      "sourcePage": 51,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 OBC",
+      "score": 106,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1242,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C2 OBC",
+      "score": 107,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1243,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 OBC",
+      "score": 107,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1244,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Rajdhani College",
+      "category": "C2 SC",
+      "score": 107,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1245,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shaheed Bhagat Singh College",
+      "category": "C2 OBC",
+      "score": 107,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1246,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C1 ST",
+      "score": 108,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1247,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Rajdhani College",
+      "category": "C1 OBC",
+      "score": 108,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1248,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C1 SC",
+      "score": 110,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1249,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Moti Lal Nehru College",
+      "category": "C1 OBC",
+      "score": 110,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1250,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 EWS",
+      "score": 112,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1251,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 EWS",
+      "score": 112,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1252,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "P.G.D.A.V. College",
+      "category": "C1 SC",
+      "score": 113,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1253,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shri Ram College of Commerce",
+      "category": "C2 ST",
+      "score": 114,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1254,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Deshbandhu College",
+      "category": "C1 OBC",
+      "score": 115,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1255,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Moti Lal Nehru College",
+      "category": "C2 EWS",
+      "score": 115,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1256,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Rajdhani College",
+      "category": "C2 EWS",
+      "score": 117,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1257,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 EWS",
+      "score": 118,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1258,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "P.G.D.A.V. College",
+      "category": "C1 OBC",
+      "score": 118,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1259,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shri Ram College of Commerce",
+      "category": "C2 SC",
+      "score": 118,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1260,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C2 EWS",
+      "score": 119,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1261,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 OBC",
+      "score": 119,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1262,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 EWS",
+      "score": 120,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1263,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shaheed Bhagat Singh College",
+      "category": "C1 OBC",
+      "score": 120,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1264,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Rajdhani College",
+      "category": "C1 EWS",
+      "score": 122,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1265,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shaheed Bhagat Singh College",
+      "category": "C2 EWS",
+      "score": 122,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1266,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 OBC",
+      "score": 123,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1267,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 EWS",
+      "score": 124,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1268,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C1 OBC",
+      "score": 125,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1269,
+      "sourcePage": 52,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Moti Lal Nehru College",
+      "category": "C1 EWS",
+      "score": 125,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1270,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Ramjas College",
+      "category": "C2 OBC",
+      "score": 125,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1271,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "P.G.D.A.V. College",
+      "category": "C1 EWS",
+      "score": 128,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1272,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Ramjas College",
+      "category": "C1 OBC",
+      "score": 128,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1273,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hans Raj College",
+      "category": "C2 OBC",
+      "score": 129,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1274,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Ramjas College",
+      "category": "C2 EWS",
+      "score": 129,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1275,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shaheed Bhagat Singh College",
+      "category": "C1 EWS",
+      "score": 129,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1276,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 EWS",
+      "score": 130,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1277,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "P.G.D.A.V. College",
+      "category": "C2 UR",
+      "score": 132,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1278,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Rajdhani College",
+      "category": "C2 UR",
+      "score": 132,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1279,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Zakir Husain Delhi College",
+      "category": "C2 UR",
+      "score": 132,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1280,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C1 EWS",
+      "score": 133,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1281,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Janki Devi Memorial College",
+      "category": "C2 UR",
+      "score": 133,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1282,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Rajdhani College",
+      "category": "C1 UR",
+      "score": 133,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1283,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Zakir Husain Delhi College",
+      "category": "C1 UR",
+      "score": 133,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1284,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hans Raj College",
+      "category": "C1 OBC",
+      "score": 134,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1285,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Moti Lal Nehru College",
+      "category": "C2 UR",
+      "score": 134,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1286,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "P.G.D.A.V. College",
+      "category": "C1 UR",
+      "score": 134,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1287,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shri Ram College of Commerce",
+      "category": "C1 ST",
+      "score": 134,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1288,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Deshbandhu College",
+      "category": "C2 UR",
+      "score": 135,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1289,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Janki Devi Memorial College",
+      "category": "C1 UR",
+      "score": 135,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1290,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Deshbandhu College",
+      "category": "C1 UR",
+      "score": 136,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1291,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Moti Lal Nehru College",
+      "category": "C1 UR",
+      "score": 136,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1292,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C2 UR",
+      "score": 137,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1293,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shaheed Bhagat Singh College",
+      "category": "C2 UR",
+      "score": 138,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1294,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Sri Guru Nanak Dev Khalsa College",
+      "category": "C2 UR",
+      "score": 138,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1295,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Sri Guru Tegh Bahadur Khalsa College",
+      "category": "C2 UR",
+      "score": 138,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1296,
+      "sourcePage": 53,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Sri Guru Gobind Singh College of Commerce",
+      "category": "C2 UR",
+      "score": 139,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1297,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Ramjas College",
+      "category": "C1 EWS",
+      "score": 140,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1298,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C2 UR",
+      "score": 141,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1299,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Ramjas College",
+      "category": "C2 UR",
+      "score": 141,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1300,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Sri Guru Nanak Dev Khalsa College",
+      "category": "C1 UR",
+      "score": 141,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1301,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Atma Ram Sanatan Dharma College",
+      "category": "C1 UR",
+      "score": 143,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1302,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hans Raj College",
+      "category": "C2 EWS",
+      "score": 143,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1303,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hindu College",
+      "category": "C1 SC",
+      "score": 143,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1304,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shaheed Bhagat Singh College",
+      "category": "C1 UR",
+      "score": 145,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1305,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hans Raj College",
+      "category": "C1 EWS",
+      "score": 146,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1306,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Sri Guru Tegh Bahadur Khalsa College",
+      "category": "C1 UR",
+      "score": 146,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1307,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hindu College",
+      "category": "C2 EWS",
+      "score": 147,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1308,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hindu College",
+      "category": "C2 OBC",
+      "score": 148,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1309,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Ramjas College",
+      "category": "C1 UR",
+      "score": 152,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1310,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hindu College",
+      "category": "C1 EWS",
+      "score": 153,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1311,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hindu College",
+      "category": "C1 OBC",
+      "score": 153,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1312,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shri Ram College of Commerce",
+      "category": "C2 OBC",
+      "score": 153,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1313,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hans Raj College",
+      "category": "C2 UR",
+      "score": 155,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1314,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shri Ram College of Commerce",
+      "category": "C1 SC",
+      "score": 155,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1315,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shri Ram College of Commerce",
+      "category": "C1 OBC",
+      "score": 156,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1316,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Sri Guru Gobind Singh College of Commerce",
+      "category": "C1 UR",
+      "score": 156,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1317,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Department of Commerce",
+      "category": "C1 UR",
+      "score": 157,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1318,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shri Ram College of Commerce",
+      "category": "C2 EWS",
+      "score": 157,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1319,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hans Raj College",
+      "category": "C1 UR",
+      "score": 166,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1320,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shri Ram College of Commerce",
+      "category": "C1 EWS",
+      "score": 166,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1321,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hindu College",
+      "category": "C2 UR",
+      "score": 169,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1322,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Hindu College",
+      "category": "C1 UR",
+      "score": 176,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1323,
+      "sourcePage": 54,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shri Ram College of Commerce",
+      "category": "C2 UR",
+      "score": 185,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1324,
+      "sourcePage": 55,
+      "programme": "MASTER OF COMMERCE",
+      "department": "Shri Ram College of Commerce",
+      "category": "C1 UR",
+      "score": 196,
+      "paper": "COQP08",
+      "boiPage": 67
+    },
+    {
+      "serial": 1325,
+      "sourcePage": 55,
+      "programme": "MASTER OF COMPUTER APPLICATION",
+      "department": "Department of Computer Science",
+      "category": "C1 KM",
+      "score": 104,
+      "paper": "SCQP09",
+      "boiPage": 56
+    },
+    {
+      "serial": 1326,
+      "sourcePage": 55,
+      "programme": "MASTER OF COMPUTER APPLICATION",
+      "department": "Department of Computer Science",
+      "category": "C1 PWD",
+      "score": 135,
+      "paper": "SCQP09",
+      "boiPage": 56
+    },
+    {
+      "serial": 1327,
+      "sourcePage": 55,
+      "programme": "MASTER OF COMPUTER APPLICATION",
+      "department": "Department of Computer Science",
+      "category": "C1 ST",
+      "score": 162,
+      "paper": "SCQP09",
+      "boiPage": 56
+    },
+    {
+      "serial": 1328,
+      "sourcePage": 55,
+      "programme": "MASTER OF COMPUTER APPLICATION",
+      "department": "Department of Computer Science",
+      "category": "C1 SC",
+      "score": 194,
+      "paper": "SCQP09",
+      "boiPage": 56
+    },
+    {
+      "serial": 1329,
+      "sourcePage": 55,
+      "programme": "MASTER OF COMPUTER APPLICATION",
+      "department": "Department of Computer Science",
+      "category": "C1 OBC",
+      "score": 212,
+      "paper": "SCQP09",
+      "boiPage": 56
+    },
+    {
+      "serial": 1330,
+      "sourcePage": 55,
+      "programme": "MASTER OF COMPUTER APPLICATION",
+      "department": "Department of Computer Science",
+      "category": "C1 EWS",
+      "score": 216,
+      "paper": "SCQP09",
+      "boiPage": 56
+    },
+    {
+      "serial": 1331,
+      "sourcePage": 55,
+      "programme": "MASTER OF COMPUTER APPLICATION",
+      "department": "Department of Computer Science",
+      "category": "C1 UR",
+      "score": 228,
+      "paper": "SCQP09",
+      "boiPage": 56
+    }
+  ]
+}
