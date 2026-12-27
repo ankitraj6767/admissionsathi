@@ -6,7 +6,7 @@ import {
     IST_OFFSET_MS, parseAdmissionDate, type AdmissionCalendarEvent, type AdmissionDate,
 } from '@/lib/admission-calendar';
 
-interface Occurrence {
+export interface AdmissionCalendarOccurrence {
     suffix: string;
     title: string;
     start: AdmissionDate;
@@ -16,7 +16,7 @@ interface Occurrence {
 const utc = (time: number) => new Date(time).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 const dateValue = (day: string) => day.replace(/-/g, '');
 
-function occurrenceDates(event: AdmissionCalendarEvent): Occurrence[] {
+function occurrenceDates(event: AdmissionCalendarEvent): AdmissionCalendarOccurrence[] {
     if (!admissionEventBounds(event)) return [];
     const start = parseAdmissionDate(event.start)!;
     const end = event.end ? parseAdmissionDate(event.end)! : undefined;
@@ -40,7 +40,7 @@ function occurrenceDates(event: AdmissionCalendarEvent): Occurrence[] {
     return [{ suffix: 'event', title: event.title, start, ...(end ? { end } : {}) }];
 }
 
-function occurrenceLines(event: AdmissionCalendarEvent, occurrence: Occurrence, stamp: string): string[] {
+function occurrenceLines(event: AdmissionCalendarEvent, occurrence: AdmissionCalendarOccurrence, stamp: string): string[] {
     const { start, end } = occurrence;
     const summary = `${event.tentative ? '[Tentative] ' : ''}${event.subject} — ${occurrence.title}`;
     const description = [
@@ -75,6 +75,19 @@ function occurrenceLines(event: AdmissionCalendarEvent, occurrence: Occurrence, 
     return lines;
 }
 
+/** The exact export plan used by both preview and serializer. Duplicate or
+ * unexportable source records cannot appear as extra calendar entries. */
+export function planAdmissionCalendarExport(selected: readonly AdmissionCalendarEvent[]): {event: AdmissionCalendarEvent; occurrence: AdmissionCalendarOccurrence}[] {
+    const entries: {event: AdmissionCalendarEvent; occurrence: AdmissionCalendarOccurrence}[] = [];
+    const seen = new Set<string>();
+    for (const event of selected) {
+        if (!/^[a-z0-9-]{1,180}$/.test(event.id) || seen.has(event.id)) continue;
+        seen.add(event.id);
+        for (const occurrence of occurrenceDates(event)) entries.push({event,occurrence});
+    }
+    return entries;
+}
+
 /** Serialize only the events the user explicitly selected. No attendees,
  * alarms, account synchronization, background sends, or personal planner data. */
 export function buildAdmissionCalendarIcs(selected: readonly AdmissionCalendarEvent[], now = new Date()): string {
@@ -87,18 +100,13 @@ export function buildAdmissionCalendarIcs(selected: readonly AdmissionCalendarEv
         'X-WR-CALNAME:Admission Sathi reviewed dates',
         'X-WR-TIMEZONE:Asia/Kolkata',
     ];
-    const seen = new Set<string>();
-    for (const event of selected) {
-        if (!/^[a-z0-9-]{1,180}$/.test(event.id) || seen.has(event.id)) continue;
-        seen.add(event.id);
-        for (const occurrence of occurrenceDates(event)) lines.push(...occurrenceLines(event, occurrence, stamp));
-    }
+    for(const {event,occurrence} of planAdmissionCalendarExport(selected)) lines.push(...occurrenceLines(event, occurrence, stamp));
     lines.push('END:VCALENDAR');
     return lines.map(foldCalendarLine).join('\r\n') + '\r\n';
 }
 
 export function downloadAdmissionCalendar(selected: readonly AdmissionCalendarEvent[]): void {
-    if (selected.length === 0) return;
+    if (planAdmissionCalendarExport(selected).length === 0) return;
     const blob = new Blob([buildAdmissionCalendarIcs(selected)], { type: 'text/calendar;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');

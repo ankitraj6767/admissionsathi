@@ -1,0 +1,792 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-27",
+  "purpose": "Additional independently documented higher-education exam families; source-only reviewed catalogue and dry-run import candidates.",
+  "notes": [
+    "Official cycle-specific evidence and historical or announced dates; no current availability guarantee.",
+    "TANUVAS January 2027 exam is for the 2026–27 academic session; IHBAS MCP is not a retired MPhil exam.",
+    "Distinct AGRICET issuers and AGRIENGGCET scope retained; no campus, round, or subject-paper inflation. No individual candidate information."
+  ],
+  "exams": [
+    {
+      "slug": "ihbas-mcp-entrance",
+      "name": "Institute of Human Behaviour and Allied Sciences Master in Clinical Psychology Entrance Examination",
+      "shortName": "IHBAS MCP Entrance",
+      "examYear": 2026,
+      "conductingBody": "Institute of Human Behaviour and Allied Sciences (with University of Delhi)",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://ihbas.delhi.gov.in/",
+      "identitySource": "https://ihbas.delhi.gov.in/sites/default/files/ihbas/circulars-orders/mphil2026.pdf#page=1",
+      "purpose": "Entrance examination for 2026–28 Master in Clinical Psychology course at IHBAS in academic affiliation with the University of Delhi.",
+      "aliases": [],
+      "additionalSources": [
+        "https://ihbas.delhi.gov.in/ihbas/master-clinical-psychology-entrance-exam-notice-master-clinical-psychology-entrance"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Human Behaviour and Allied Sciences (with University of Delhi)",
+          "programmes": "Master in Clinical Psychology",
+          "sourceUrl": "https://ihbas.delhi.gov.in/sites/default/files/ihbas/circulars-orders/mphil2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "Entrance examination",
+          "date": "2026-11-29",
+          "sourceUrl": "https://ihbas.delhi.gov.in/sites/default/files/ihbas/circulars-orders/mphil2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "aiish-baslp-entrance",
+      "name": "All India Institute of Speech and Hearing BASLP Entrance Examination",
+      "shortName": "AIISH BASLP Entrance",
+      "examYear": 2025,
+      "conductingBody": "All India Institute of Speech and Hearing",
+      "level": "National",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://aiishmysore.in/",
+      "identitySource": "https://aiishmysore.in/storage/files/leaflet-2025-26.pdf#page=6",
+      "purpose": "2025–26 Bachelor of Audiology and Speech Language Pathology national-level admission exam; check the latest prospectus for any newer cycle.",
+      "aliases": [],
+      "additionalSources": [
+        "https://aiishmysore.in/academics/admission"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Speech and Hearing",
+          "programmes": "B.ASLP",
+          "sourceUrl": "https://aiishmysore.in/storage/files/leaflet-2025-26.pdf#page=6"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "neigrihms-msc-nursing",
+      "name": "NEIGRIHMS MSc Nursing Entrance Examination",
+      "shortName": "NEIGRIHMS MSc Nursing Test",
+      "examYear": 2026,
+      "conductingBody": "North Eastern Indira Gandhi Regional Institute of Health and Medical Sciences",
+      "level": "National",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://neigrihms.gov.in/",
+      "identitySource": "https://neigrihms.gov.in/Latest%20News/academics/2026/Msc%20Nursing/M.%20Sc.%20%28Nursing%29%20Prospectus%2C%20Session%202026%20-%202027.pdf#page=11",
+      "purpose": "All-India institutional exam for MSc Nursing in the 2026–27 academic session.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [
+        {
+          "slug": "m-sc-nursing",
+          "name": "M.Sc Nursing",
+          "level": "Postgraduate",
+          "sourceUrl": "https://neigrihms.gov.in/Latest%20News/academics/2026/Msc%20Nursing/M.%20Sc.%20%28Nursing%29%20Prospectus%2C%20Session%202026%20-%202027.pdf#page=11"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "North Eastern Indira Gandhi Regional Institute of Health and Medical Sciences",
+          "programmes": "MSc Nursing",
+          "sourceUrl": "https://neigrihms.gov.in/Latest%20News/academics/2026/Msc%20Nursing/M.%20Sc.%20%28Nursing%29%20Prospectus%2C%20Session%202026%20-%202027.pdf#page=11"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "Written entrance examination",
+          "date": "2026-08-02",
+          "sourceUrl": "https://neigrihms.gov.in/Latest%20News/academics/2026/Msc%20Nursing/M.%20Sc.%20%28Nursing%29%20Prospectus%2C%20Session%202026%20-%202027.pdf#page=11",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dmiher-cet",
+      "name": "Datta Meghe Institute of Higher Education and Research Common Entrance Test",
+      "shortName": "DMIHER CET",
+      "examYear": 2026,
+      "conductingBody": "Datta Meghe Institute of Higher Education and Research",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.dmiher.edu.in/",
+      "identitySource": "https://www.dmiher.edu.in/dmiher-uat/assets/ADMISSION%20NOTIFICATION%20FOR%20B.SC.%20%28NURSING%29%20SMCON%20Wardha-DMIHER-CET-2026-27-CPDeQHiD.pdf#page=1",
+      "purpose": "Institutional CET for specified undergraduate pathways, including the cited nursing admission and separately sourced allied health admissions. Dates below are nursing-specific.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.dmiher.edu.in/assets/ADMISSION%20NOTIFICATION%20FOR%20UG-WARDHA%20-DMIHER-CET-2026-27-CxsYrj2w.pdf#page=1"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-sc-nursing",
+          "name": "B.Sc Nursing",
+          "level": "Undergraduate",
+          "sourceUrl": "https://www.dmiher.edu.in/dmiher-uat/assets/ADMISSION%20NOTIFICATION%20FOR%20B.SC.%20%28NURSING%29%20SMCON%20Wardha-DMIHER-CET-2026-27-CPDeQHiD.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Datta Meghe Institute of Higher Education and Research",
+          "programmes": "BSc Nursing and specified allied health undergraduate programmes",
+          "sourceUrl": "https://www.dmiher.edu.in/dmiher-uat/assets/ADMISSION%20NOTIFICATION%20FOR%20B.SC.%20%28NURSING%29%20SMCON%20Wardha-DMIHER-CET-2026-27-CPDeQHiD.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "nursing-start",
+          "event": "Nursing pathway applications start",
+          "date": "2026-04-01",
+          "sourceUrl": "https://www.dmiher.edu.in/dmiher-uat/assets/ADMISSION%20NOTIFICATION%20FOR%20B.SC.%20%28NURSING%29%20SMCON%20Wardha-DMIHER-CET-2026-27-CPDeQHiD.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "nursing-test",
+          "event": "Nursing pathway CET date",
+          "date": "2026-05-24",
+          "sourceUrl": "https://www.dmiher.edu.in/dmiher-uat/assets/ADMISSION%20NOTIFICATION%20FOR%20B.SC.%20%28NURSING%29%20SMCON%20Wardha-DMIHER-CET-2026-27-CPDeQHiD.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sriher-ug-entrance",
+      "name": "Sri Ramachandra Institute Undergraduate Paramedical Entrance Examination",
+      "shortName": "SRIHER UG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Sri Ramachandra Institute of Higher Education and Research",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://apply.sriramachandra.edu.in/",
+      "identitySource": "https://apply.sriramachandra.edu.in/group-b-sriher-entrance-courses-offered-by-council-for-allied-and-health-care-professional",
+      "purpose": "University undergraduate paramedical entrance/interview admission route stated in the Group B official admissions page; not the direct-merit engineering or NEET medical pathway.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sri Ramachandra Institute of Higher Education and Research",
+          "programmes": "Specified undergraduate paramedical programmes",
+          "sourceUrl": "https://apply.sriramachandra.edu.in/group-b-sriher-entrance-courses-offered-by-council-for-allied-and-health-care-professional"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "kufos-pg-entrance",
+      "name": "Kerala University of Fisheries and Ocean Studies PG Entrance Examination",
+      "shortName": "KUFOS PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Kerala University of Fisheries and Ocean Studies",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://kufos.ac.in/",
+      "identitySource": "https://kufos.ac.in/wp-content/uploads/2026/05/PG-ENTRANCE-EXAMINATION-2026-%E2%80%93-INSTRUCTIONS.pdf#page=1",
+      "purpose": "Postgraduate entrance examination with programme-specific test codes in the official notice.",
+      "aliases": [],
+      "additionalSources": [
+        "https://kufos.ac.in/pg-entrance-exam/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kerala University of Fisheries and Ocean Studies",
+          "programmes": "Specified postgraduate programmes",
+          "sourceUrl": "https://kufos.ac.in/wp-content/uploads/2026/05/PG-ENTRANCE-EXAMINATION-2026-%E2%80%93-INSTRUCTIONS.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "PG entrance examination",
+          "date": "2026-05-30",
+          "sourceUrl": "https://kufos.ac.in/wp-content/uploads/2026/05/PG-ENTRANCE-EXAMINATION-2026-%E2%80%93-INSTRUCTIONS.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tanuvas-pg-entrance",
+      "name": "Tamil Nadu Veterinary and Animal Sciences University PG Entrance Examination",
+      "shortName": "TANUVAS PG Entrance",
+      "examYear": 2027,
+      "conductingBody": "Tamil Nadu Veterinary and Animal Sciences University",
+      "level": "University",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://adm.tanuvas.ac.in/",
+      "identitySource": "https://adm.tanuvas.ac.in/pg/docs/important-dates-pg-2026-27.pdf#page=1",
+      "purpose": "Tentative January 2027 examination for 2026–27 PG admissions; some routes instead use ICAR or other published criteria.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.tanuvas.ac.in/ce_pgad.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Tamil Nadu Veterinary and Animal Sciences University",
+          "programmes": "Specified PG programmes",
+          "sourceUrl": "https://adm.tanuvas.ac.in/pg/docs/important-dates-pg-2026-27.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-start",
+          "event": "Tentative applications open",
+          "date": "2026-11-25",
+          "sourceUrl": "https://adm.tanuvas.ac.in/pg/docs/important-dates-pg-2026-27.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "application-deadline",
+          "event": "Tentative application closes",
+          "date": "2026-12-16",
+          "sourceUrl": "https://adm.tanuvas.ac.in/pg/docs/important-dates-pg-2026-27.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "hall-ticket",
+          "event": "Tentative hall ticket availability",
+          "date": "2026-12-29",
+          "sourceUrl": "https://adm.tanuvas.ac.in/pg/docs/important-dates-pg-2026-27.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "test",
+          "event": "Tentative entrance exam",
+          "date": "2027-01-06",
+          "sourceUrl": "https://adm.tanuvas.ac.in/pg/docs/important-dates-pg-2026-27.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Tentative publication of results",
+          "date": "2027-01-08",
+          "sourceUrl": "https://adm.tanuvas.ac.in/pg/docs/important-dates-pg-2026-27.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "ap-agricet",
+      "name": "Andhra Pradesh Agriculture Common Entrance Test",
+      "shortName": "AP AGRICET",
+      "examYear": 2026,
+      "conductingBody": "Acharya N.G. Ranga Agricultural University",
+      "level": "State",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://angrau.ac.in/",
+      "identitySource": "https://angrau.ac.in/UPLOADS/AdmissionsPDFs/UGManualcounselingsch26_27.pdf#page=1",
+      "purpose": "Separate ranked agriculture admission route for diploma holders; not AP EAPCET. The reviewed counselling source verifies the exam identity, not an exam date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://angrau.ac.in/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Acharya N.G. Ranga Agricultural University",
+          "programmes": "BSc (Hons) Agriculture",
+          "sourceUrl": "https://angrau.ac.in/UPLOADS/AdmissionsPDFs/UGManualcounselingsch26_27.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "tg-agricet",
+      "name": "Professor Jayashankar Telangana Agricultural University Agriculture Common Entrance Test",
+      "shortName": "PJTAU AGRICET",
+      "examYear": 2026,
+      "conductingBody": "Professor Jayashankar Telangana Agricultural University",
+      "level": "State",
+      "category": "Agriculture",
+      "mode": [],
+      "officialWebsite": "https://pjtau.edu.in/",
+      "identitySource": "https://pjtau.edu.in/eligibility/",
+      "purpose": "Agricultural diploma-holder entrance pathway to BSc (Hons) Agriculture, distinct from Telangana POLYCET and AGRIENGGCET.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pjtau.edu.in/diplomac/",
+        "https://pjtau.edu.in/unified-home/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Professor Jayashankar Telangana Agricultural University",
+          "programmes": "BSc (Hons) Agriculture",
+          "sourceUrl": "https://pjtau.edu.in/eligibility/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "tg-agrienggcet",
+      "name": "Professor Jayashankar Telangana Agricultural University Agricultural Engineering Common Entrance Test",
+      "shortName": "PJTAU AGRIENGGCET",
+      "examYear": 2026,
+      "conductingBody": "Professor Jayashankar Telangana Agricultural University",
+      "level": "State",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://pjtau.edu.in/",
+      "identitySource": "https://pjtau.edu.in/wp-content/uploads/2026/11/2nd-phase-counselling-AGRIENGGCET-2026-RQ-5.11.2026.pdf#page=1",
+      "purpose": "Separately named ranked diploma-holder pathway to BTech Agricultural Engineering; the source is a counselling notice, not the entrance exam date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://pjtau.edu.in/diplomac/"
+      ],
+      "courseLinks": [
+        {
+          "slug": "b-tech",
+          "name": "Bachelor of Technology (B.Tech)",
+          "level": "Undergraduate",
+          "sourceUrl": "https://pjtau.edu.in/wp-content/uploads/2026/11/2nd-phase-counselling-AGRIENGGCET-2026-RQ-5.11.2026.pdf#page=1"
+        }
+      ],
+      "institutionReferences": [
+        {
+          "name": "Professor Jayashankar Telangana Agricultural University",
+          "programmes": "BTech Agricultural Engineering",
+          "sourceUrl": "https://pjtau.edu.in/wp-content/uploads/2026/11/2nd-phase-counselling-AGRIENGGCET-2026-RQ-5.11.2026.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "rkmveri-pg-admission-test",
+      "name": "Ramakrishna Mission Vivekananda Educational and Research Institute PG Admission Test",
+      "shortName": "RKMVERI PG Admission Test",
+      "examYear": 2026,
+      "conductingBody": "Ramakrishna Mission Vivekananda Educational and Research Institute",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cs.rkmvu.ac.in/",
+      "identitySource": "https://cs.rkmvu.ac.in/adm-msc-cs/",
+      "purpose": "University postgraduate entrance assessments where applicable, with discipline-specific questions and stages. Subject test papers are grouped as one family rather than separate identities.",
+      "aliases": [],
+      "additionalSources": [
+        "https://maths.rkmvu.ac.in/adm-msc-maths/",
+        "https://physics.rkmvu.ac.in/wp-content/uploads/2026/04/Prospectus-2026_Final.pdf#page=17",
+        "https://rkmvu.ac.in/rkmveri-academic-policies-new/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Ramakrishna Mission Vivekananda Educational and Research Institute",
+          "programmes": "MSc Computer Science and other applicable PG programmes",
+          "sourceUrl": "https://cs.rkmvu.ac.in/adm-msc-cs/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "amity-phd-pet",
+      "name": "Amity University PhD Entrance Test",
+      "shortName": "Amity PET",
+      "examYear": 2027,
+      "conductingBody": "Amity University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.amity.edu/",
+      "identitySource": "https://www.amity.edu/Phd/registration.aspx",
+      "purpose": "January 2027 research entrance pathway; dates below specifically for Noida and check programme-specific schedule. Campuses are not counted as separate examinations.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.amity.edu/phd/procedure.aspx",
+        "https://amity.edu/phd/eligibility.aspx"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Amity University",
+          "programmes": "PhD",
+          "sourceUrl": "https://www.amity.edu/Phd/registration.aspx"
+        }
+      ],
+      "events": [
+        {
+          "key": "noida-deadline",
+          "event": "Noida application deadline",
+          "date": "2027-01-07",
+          "sourceUrl": "https://www.amity.edu/Phd/registration.aspx",
+          "tentative": false
+        },
+        {
+          "key": "noida-test",
+          "event": "Noida PET dates",
+          "date": "2027-01-11",
+          "sourceUrl": "https://www.amity.edu/Phd/registration.aspx",
+          "tentative": false,
+          "endDate": "2027-01-12"
+        }
+      ]
+    },
+    {
+      "slug": "symbiosis-phd-pet",
+      "name": "Symbiosis International PhD Entrance Test",
+      "shortName": "SIU PhD Entrance Test",
+      "examYear": 2027,
+      "conductingBody": "Symbiosis International (Deemed University)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://scri.siu.edu.in/",
+      "identitySource": "https://scri.siu.edu.in/important-dates",
+      "purpose": "Tentative second-round doctoral admissions 2026–27 (January 2027 examination); distinct from undergraduate SET and postgraduate SNAP.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis International (Deemed University)",
+          "programmes": "PhD",
+          "sourceUrl": "https://scri.siu.edu.in/important-dates"
+        }
+      ],
+      "events": [
+        {
+          "key": "registration-start",
+          "event": "Tentative registration start",
+          "date": "2026-12-05",
+          "sourceUrl": "https://scri.siu.edu.in/important-dates",
+          "tentative": true
+        },
+        {
+          "key": "registration-deadline",
+          "event": "Tentative registration deadline",
+          "date": "2026-12-31",
+          "sourceUrl": "https://scri.siu.edu.in/important-dates",
+          "tentative": true
+        },
+        {
+          "key": "admit-card",
+          "event": "Tentative admit card window",
+          "date": "2027-01-07",
+          "sourceUrl": "https://scri.siu.edu.in/important-dates",
+          "tentative": true,
+          "endDate": "2027-01-09"
+        },
+        {
+          "key": "test",
+          "event": "Tentative PhD entrance test",
+          "date": "2027-01-09",
+          "sourceUrl": "https://scri.siu.edu.in/important-dates",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Tentative test result",
+          "date": "2027-01-14",
+          "sourceUrl": "https://scri.siu.edu.in/important-dates",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "umu-phd-entrance",
+      "name": "Usha Martin University PhD Entrance Test",
+      "shortName": "UMU PhD Entrance Test",
+      "examYear": 2027,
+      "conductingBody": "Usha Martin University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.umu.ac.in/",
+      "identitySource": "https://www.umu.ac.in/research/",
+      "purpose": "Research programme entrance test for the 2026–27 academic intake; publication specifies January 2027 exam, with exemptions for specified credentials.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Usha Martin University",
+          "programmes": "PhD",
+          "sourceUrl": "https://www.umu.ac.in/research/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application deadline",
+          "date": "2027-01-15",
+          "sourceUrl": "https://www.umu.ac.in/research/",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Entrance test",
+          "date": "2027-01-31",
+          "sourceUrl": "https://www.umu.ac.in/research/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sbu-phd-entrance",
+      "name": "Sarala Birla University PhD Entrance Test",
+      "shortName": "SBU PhD Entrance Test",
+      "examYear": 2027,
+      "conductingBody": "Sarala Birla University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://sbu.ac.in/",
+      "identitySource": "https://sbu.ac.in/phd",
+      "purpose": "Offline doctoral entrance assessment for eligible non-exempt candidates under the stated 2026–27 schedule. Exact examination day omitted because source excerpts do not isolate it.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Sarala Birla University",
+          "programmes": "PhD",
+          "sourceUrl": "https://sbu.ac.in/phd"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "bennett-brat",
+      "name": "Bennett University Written Research Entrance Test (BRAT)",
+      "shortName": "Bennett BRAT",
+      "examYear": 2027,
+      "conductingBody": "Bennett University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bennett.edu.in/",
+      "identitySource": "https://www.bennett.edu.in/programs/ph-d/",
+      "purpose": "Doctoral written entrance test for eligible candidates under the even-semester 2026–27 admission schedule, with interview/proposal stages as applicable.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bennett University",
+          "programmes": "PhD",
+          "sourceUrl": "https://www.bennett.edu.in/programs/ph-d/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-start",
+          "event": "Applications open",
+          "date": "2026-11-16",
+          "sourceUrl": "https://www.bennett.edu.in/programs/ph-d/",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application closing date",
+          "date": "2026-12-15",
+          "sourceUrl": "https://www.bennett.edu.in/programs/ph-d/",
+          "tentative": false
+        },
+        {
+          "key": "test",
+          "event": "Written entrance test BRAT",
+          "date": "2027-01-07",
+          "sourceUrl": "https://www.bennett.edu.in/programs/ph-d/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled interview/proposal",
+          "date": "2027-01-14",
+          "sourceUrl": "https://www.bennett.edu.in/programs/ph-d/",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled results",
+          "date": "2027-01-20",
+          "sourceUrl": "https://www.bennett.edu.in/programs/ph-d/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "tmu-trat",
+      "name": "Teerthanker Mahaveer University Research Aptitude Test",
+      "shortName": "TMU TRAT",
+      "examYear": 2027,
+      "conductingBody": "Teerthanker Mahaveer University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.tmu.ac.in/",
+      "identitySource": "https://www.tmu.ac.in/assets/pdf/research/admission_notice/PhD_ADVT_2027.pdf#page=1",
+      "purpose": "Written research aptitude test and interview for doctoral admission, subject to published exemption conditions.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Teerthanker Mahaveer University",
+          "programmes": "PhD",
+          "sourceUrl": "https://www.tmu.ac.in/assets/pdf/research/admission_notice/PhD_ADVT_2027.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "Research aptitude test",
+          "date": "2027-01-09",
+          "sourceUrl": "https://www.tmu.ac.in/assets/pdf/research/admission_notice/PhD_ADVT_2027.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "geeta-phd-entrance",
+      "name": "Geeta University PhD Entrance Test",
+      "shortName": "Geeta PhD Entrance Test",
+      "examYear": 2027,
+      "conductingBody": "Geeta University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://geetauniversity.edu.in/",
+      "identitySource": "https://geetauniversity.edu.in/phd",
+      "purpose": "Doctoral entrance assessment for applicable non-exempt applicants; confirm detailed paper schedule with university.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Geeta University",
+          "programmes": "PhD",
+          "sourceUrl": "https://geetauniversity.edu.in/phd"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "Entrance exam as listed",
+          "date": "2027-01-24",
+          "sourceUrl": "https://geetauniversity.edu.in/phd",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "pec-phd-entrance",
+      "name": "Punjab Engineering College PhD Entrance Test",
+      "shortName": "PEC PhD Entrance Test",
+      "examYear": 2026,
+      "conductingBody": "Punjab Engineering College",
+      "level": "University",
+      "category": "Engineering",
+      "mode": [],
+      "officialWebsite": "https://pec.ac.in/",
+      "identitySource": "https://pec.ac.in/pecadmissions_phd/node/8",
+      "purpose": "Non-GATE/non-UGC-NET doctoral entrance test scheduled in December 2026 for January 2027 intake.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Punjab Engineering College",
+          "programmes": "PhD",
+          "sourceUrl": "https://pec.ac.in/pecadmissions_phd/node/8"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "Entrance test for non-GATE/non-UGC-NET candidates",
+          "date": "2026-12-06",
+          "sourceUrl": "https://pec.ac.in/pecadmissions_phd/node/8",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "juet-phd-entrance",
+      "name": "Jaypee University of Engineering and Technology PhD Entrance Test",
+      "shortName": "JUET PhD Entrance Test",
+      "examYear": 2027,
+      "conductingBody": "Jaypee University of Engineering and Technology",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.juet.ac.in/",
+      "identitySource": "https://www.juet.ac.in/uploads/2026/PhDESEntranceTestInstructions.pdf#page=1",
+      "purpose": "Doctoral entrance test and interview with valid GATE score exemptions under the January 2027 examination instruction. Not Jammu University JUET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Jaypee University of Engineering and Technology",
+          "programmes": "PhD",
+          "sourceUrl": "https://www.juet.ac.in/uploads/2026/PhDESEntranceTestInstructions.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "PhD entrance test",
+          "date": "2027-01-04",
+          "sourceUrl": "https://www.juet.ac.in/uploads/2026/PhDESEntranceTestInstructions.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "kvgu-phd-entrance",
+      "name": "Krishna Vikas Global University PhD Entrance Test",
+      "shortName": "KVGU PhD Entrance Test",
+      "examYear": 2027,
+      "conductingBody": "Krishna Vikas Global University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.kvgu.ac.in/",
+      "identitySource": "https://www.kvgu.ac.in/admissions/phd-notification",
+      "purpose": "University online doctoral entrance examination under the 2026–27 session for candidates not exempt from written assessment.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Krishna Vikas Global University",
+          "programmes": "PhD",
+          "sourceUrl": "https://www.kvgu.ac.in/admissions/phd-notification"
+        }
+      ],
+      "events": [
+        {
+          "key": "test",
+          "event": "Online entrance examination",
+          "date": "2027-01-23",
+          "sourceUrl": "https://www.kvgu.ac.in/admissions/phd-notification",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

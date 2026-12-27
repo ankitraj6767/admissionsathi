@@ -1,3 +1,4 @@
+import { FisheriesPgProgrammeEvidence } from '@/components/colleges/fisheries-pg-programme-evidence';
 import { EngineeringSpecializedProgrammeEvidence } from '@/components/colleges/engineering-specialized-programme-evidence';
 import { NitTrichyUgProgrammeEvidence } from '@/components/colleges/nit-trichy-ug-programme-evidence';
 import { SpecializedManagementProgrammeEvidence } from '@/components/colleges/specialized-management-programme-evidence';
@@ -95,6 +96,7 @@ export default async function CollegeCoursesPage({
             <SpecializedManagementProgrammeEvidence college={college} view="courses" />
             <NitTrichyUgProgrammeEvidence college={college} view="courses" />
             <EngineeringSpecializedProgrammeEvidence college={college} view="courses" />
+            <FisheriesPgProgrammeEvidence college={college} view="courses" />
             <JoSaaBTechProgrammeEvidence college={college} view="courses" />
             <div className="rounded-2xl border border-navy-100 bg-white p-4">
                 <h2 className="text-base font-extrabold text-navy-900">Research your programme</h2>

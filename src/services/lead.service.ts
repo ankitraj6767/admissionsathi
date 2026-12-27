@@ -16,7 +16,7 @@ import {
     incrementCounsellorLoad,
     pickCounsellorForAssignment,
 } from '@/db/repositories/counsellor.repository';
-import { getSettings, readBool, readString } from '@/services/settings.service';
+import { getSettings, readLeadAutoAssignmentEnabled, readString } from '@/services/settings.service';
 import { queueNotification } from '@/services/notification.service';
 import { recordAudit } from '@/services/audit.service';
 import { clientFingerprint } from '@/lib/rate-limit';
@@ -117,10 +117,13 @@ export async function createLeadFromForm(
     ]);
 
     // 3. Duplicate detection (same phone in the last 24h).
-    const duplicate = await findRecentDuplicate(phoneNormalized, 24);
+    const [duplicate, autoAssign] = await Promise.all([
+        findRecentDuplicate(phoneNormalized, 24),
+        readLeadAutoAssignmentEnabled(),
+    ]);
 
-    // 4. Counsellor assignment.
-    const autoAssign = readBool(settings, 'features.leadAutoAssign', true);
+    // 4. Counsellor assignment. The private operational toggle is read live
+    // (never inferred from the public settings cache).
     const counsellor = autoAssign
         ? await pickCounsellorForAssignment({ stateId: state?._id ? String(state._id) : undefined })
         : null;

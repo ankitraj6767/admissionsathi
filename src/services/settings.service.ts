@@ -3,6 +3,7 @@ import { cache } from 'react';
 import {
     getPublicSettings,
     listEditableSettings,
+    listLeadAutoAssignmentSettingRows,
     upsertSetting,
 } from '@/db/repositories/settings.repository';
 import { SETTING_DEFAULTS } from '@/config/settings-schema';
@@ -66,6 +67,27 @@ export function readNumber(settings: PublicSettings, key: string, fallback = 0):
 export function readString(settings: PublicSettings, key: string, fallback = ''): string {
     const value = settings[key];
     return typeof value === 'string' && value.length > 0 ? value : fallback;
+}
+
+/** Operational assignment policy is private, not a public/cacheable
+ * display setting. Preserve the configured default only after a successful
+ * read confirms genuine absence. A malformed/ambiguous row or failed read
+ * must not assign new leads automatically. */
+export async function readLeadAutoAssignmentEnabled(): Promise<boolean> {
+    try {
+        const rows = await withHealthyReads(listLeadAutoAssignmentSettingRows);
+        if (!rows.length) return SETTING_DEFAULTS['features.leadAutoAssign'] === true;
+        if (rows.length !== 1) return false;
+        const row = rows[0];
+        return row.key === 'features.leadAutoAssign'
+            && row.isPublic === false
+            && row.isSecret === false
+            && row.valueType === 'boolean'
+            && row.value === true;
+    } catch {
+        logger.warn('lead.auto_assignment_setting_unavailable');
+        return false;
+    }
 }
 
 /* -------------------------------- admin write ----------------------------- */

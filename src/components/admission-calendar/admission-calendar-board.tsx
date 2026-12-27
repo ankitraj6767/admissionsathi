@@ -8,7 +8,7 @@ import {
     admissionCalendarMonths, filterAdmissionCalendar, formatAdmissionDate, formatAdmissionMonth, formatAdmissionRange, indianCalendarDay,
     type AdmissionCalendarData, type AdmissionCalendarEvent, type AdmissionCalendarFilters,
 } from '@/lib/admission-calendar';
-import { downloadAdmissionCalendar } from '@/lib/admission-calendar-ics';
+import { downloadAdmissionCalendar, planAdmissionCalendarExport, type AdmissionCalendarOccurrence } from '@/lib/admission-calendar-ics';
 
 const subscribeHydration = () => () => undefined;
 const clientReady = () => true;
@@ -16,6 +16,17 @@ const serverReady = () => false;
 
 const fieldClass = 'min-h-11 w-full min-w-0 rounded-xl border border-line bg-white px-3 py-2 text-sm text-ink focus:border-navy-500';
 const defaultFilters: AdmissionCalendarFilters = { view: 'upcoming', category: 'all', confidence: 'all', query: '', month: 'all' };
+
+function ExportOccurrencePreview({occurrence}: {occurrence:AdmissionCalendarOccurrence}) {
+    const {start,end,title}=occurrence;
+    const range=end&&end.precision===start.precision&&end.time>start.time ? end : undefined;
+    const format=start.precision==='date'?(range?'All-day range (inclusive source dates)':'All-day marker · date-only source'):(range?'Clock-time range (IST)':'Clock time as listed (IST)');
+    return <li className="min-w-0 rounded-lg border border-line bg-page p-2 text-xs leading-relaxed">
+        <p className="break-words font-bold text-ink">{title}</p>
+        <p className="break-words font-semibold text-navy-800">{formatAdmissionDate(start.raw)}{range?' to '+formatAdmissionDate(range.raw):''}</p>
+        <p className="text-ink-soft">{format}</p>
+    </li>;
+}
 
 function CalendarEventCard({
     event,
@@ -103,6 +114,10 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
     const months = admissionCalendarMonths(data.events);
     const visibleIds = new Set(visible.map(event => event.id));
     const selected = data.events.filter((event) => selectedIds.includes(event.id));
+    const exportPlan=planAdmissionCalendarExport(selected);
+    const occurrencesById=new Map<string, AdmissionCalendarOccurrence[]>();
+    for(const {event,occurrence} of exportPlan) { const entries=occurrencesById.get(event.id)??[]; entries.push(occurrence); occurrencesById.set(event.id,entries); }
+    const unexportable=selected.length-occurrencesById.size;
     const selectedHidden = selected.filter((event) => !visibleIds.has(event.id)).length;
     const selectedTentative = selected.filter((event) => event.tentative).length;
     const selectedPast = selected.filter((event) => admissionEventStatus(event, now) === 'past').length;
@@ -120,10 +135,10 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
     }
 
     function exportSelection() {
-        if (!selected.length) return;
+        if (!exportPlan.length) return;
         try {
             downloadAdmissionCalendar(selected);
-            setNotice('Calendar file generated on this device. Import it manually if you choose. No calendar was connected or reminder scheduled.');
+            setNotice(`Calendar file generated on this device: ${exportPlan.length} calendar ${exportPlan.length===1?'entry':'entries'}. Import it manually if you choose. No calendar was connected or reminder scheduled.`);
         } catch {
             setNotice('Could not download the calendar file in this browser. Your selections have not changed.');
         }
@@ -221,11 +236,13 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
                             {selectedPast > 0 && <span className="font-bold">{selectedPast} past recorded date{selectedPast === 1 ? '' : 's'} selected. </span>}
                             No account, calendar synchronization or automatic reminders.
                         </p>
+                        <p role="status" className="mt-2 text-sm font-bold text-navy-900">File preview: {exportPlan.length} calendar {exportPlan.length===1?'entry':'entries'} from {occurrencesById.size} selected source {occurrencesById.size===1?'record':'records'}.</p>
+                        {unexportable>0?<p className="mt-1 text-xs font-semibold text-orange-800">{unexportable} selected source {unexportable===1?'record has':'records have'} no distinct exportable calendar entry.</p>:null}
                     </div>
                     <div className="flex flex-wrap gap-2">
-                        <Button type="button" variant="navy" size="md" disabled={!hydrated || selected.length === 0} onClick={exportSelection}>Download selected (.ics)</Button>
+                        <Button type="button" variant="navy" size="md" disabled={!hydrated || exportPlan.length === 0} onClick={exportSelection}>Download selected (.ics)</Button>
                         <Button type="button" variant="outlineNavy" size="md" disabled={!hydrated || selected.length === 0}
-                            onClick={() => { setSelectedIds([]); setNotice('Selection cleared.'); }}>Clear selection</Button>
+                            onClick={() => { focusAfterRemove.current=0;setSelectedIds([]); setNotice('Selection cleared. No calendar entries remain selected.'); }}>Clear selection</Button>
                     </div>
                 </div>
                 {selected.length > 0 && <details open className="mt-3 min-w-0 rounded-xl border border-navy-100 bg-white p-3">
@@ -236,7 +253,10 @@ export function AdmissionCalendarBoard({ data, initialNow }: { data: AdmissionCa
                                 <p className="break-words text-sm font-bold text-ink">{event.subject}: {event.title}</p>
                                 <p className="mt-1 break-words text-sm text-ink-soft">{formatAdmissionRange(event)}</p>
                                 <p className="mt-1 text-xs font-semibold text-navy-700">{admissionStatusLabel(event, now)} · {event.tentative ? 'Tentative in source' : 'Issuer-listed date'}{!visibleIds.has(event.id) ? ' · Outside current filters' : ''}</p>
-                                {event.kind === 'scholarship' && event.end && <p className="mt-1 text-xs text-ink-soft">Exports the listed student deadline: {formatAdmissionDate(event.end)}.</p>}
+                                <a href={event.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={`Official date source for ${event.subject}: ${event.title} (opens in a new tab)`} className="inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2">Official date source ↗</a>
+                                {occurrencesById.get(event.id)?.length?<ul aria-label={`Calendar file entries for ${event.subject}: ${event.title}`} className="mt-1 grid gap-1">
+                                    {occurrencesById.get(event.id)!.map(occurrence=><ExportOccurrencePreview key={occurrence.suffix} occurrence={occurrence}/>)}
+                                </ul>:<p className="mt-1 text-xs font-semibold text-orange-800">No exportable entry for this source record.</p>}
                             </div>
                             <Button type="button" variant="outlineNavy" size="md" disabled={!hydrated} onClick={() => { focusAfterRemove.current = index; toggleEvent(event.id); }} aria-label={`Remove ${event.subject}: ${event.title} from export`}>Remove</Button>
                         </li>)}

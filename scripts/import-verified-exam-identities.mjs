@@ -10,7 +10,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { MongoClient, BSON, ObjectId } from 'mongodb';
 import { z } from 'zod';
 
-const manifests = new Map([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(cohort=>[cohort,JSON.parse(readFileSync(new URL('../data/verified/exam-identities-cohort-'+cohort+'.json', import.meta.url),'utf8'))]));
+const manifests = new Map([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16].map(cohort=>[cohort,JSON.parse(readFileSync(new URL('../data/verified/exam-identities-cohort-'+cohort+'.json', import.meta.url),'utf8'))]));
 function reviewedManifest(cohort=1){const manifest=manifests.get(cohort);if(!manifest)throw new Error('Unknown reviewed exam cohort');return manifest;}
 const approved = reviewedManifest();
 const sha = (value) => createHash('sha256').update(value).digest('hex');
@@ -19,6 +19,7 @@ const same = (a,b) => isDeepStrictEqual(a,b);
 const id = (value) => value instanceof ObjectId;
 const normalize = value => typeof value === 'string' ? value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]/g,'') : '';
 const officialHosts = new Set([
+ 'adm.tanuvas.ac.in','aiishmysore.in','amity.edu','angrau.ac.in','apply.sriramachandra.edu.in','cs.rkmvu.ac.in','geetauniversity.edu.in','ihbas.delhi.gov.in','kufos.ac.in','maths.rkmvu.ac.in','neigrihms.gov.in','pec.ac.in','physics.rkmvu.ac.in','pjtau.edu.in','rkmvu.ac.in','sbu.ac.in','scri.siu.edu.in','www.amity.edu','www.bennett.edu.in','www.dmiher.edu.in','www.juet.ac.in','www.kvgu.ac.in','www.tanuvas.ac.in','www.tmu.ac.in','www.umu.ac.in',
  'admissions.gauhati.ac.in','gauhati.ac.in','iima.ac.in','iimidr.ac.in','iimv.ac.in','inat.iucaa.in','indusuni.ac.in','jgu.edu.in','lawadmissions.jgu.edu.in','lnat.ac.uk','nluo.ac.in','pg.ssus.ac.in','ssus.ac.in','www.act.org','www.hptechboard.com','www.iima.ac.in','www.iimcal.ac.in','www.iimnagpur.ac.in','www.iimshillong.ac.in','www.iimv.ac.in','www.isical.ac.in','www.lnipe.edu.in','www.newtonschool.co','www.phdadmissions.puchd.ac.in','www.spjain.org',
  'acad.uohyd.ac.in','admissions.gauhati.ac.in','admissions.karunya.edu','andhrapolytechnickakinada.com','apdeecet.apcfss.in','apply.hindustanuniv.ac.in','biharcetbed-brabu.in','buniv.edu.in','crescent.education','formapi.bsebdeled.com','govtpolyvijayawada.ac.in','hindustanuniv.ac.in','kare.kalasalingam.ac.in','kbvsasun.ac.in','pbbed2026.learnpunjabi.org','pbbed2026.punjabiuniversity.ac.in','quantumuniversity.edu.in','saeee2027.sathyabama.ac.in','scert.assam.gov.in','scert.samsodisha.gov.in','sibsagaruniversity.ac.in','te.samsodisha.gov.in','www.ametuniv.ac.in','www.aus.ac.in','www.bhatkhandeuniversity.ac.in','www.braou.ac.in','www.bsebdeled.com','www.buniv.edu.in','www.kluniversity.in','www.kmclu.ac.in','www.sathyabama.ac.in','www.srmap.edu.in','www.sxcepatna.edu.in','www.veltech.edu.in',
  'admissions.kalingauniversity.ac.in','admissions.mgmu.ac.in','admissions.sharda.ac.in','application.iimsambalpur.ac.in','apply.alliance.edu.in','apply.iimk.ac.in','apply.rishihood.edu.in','bitmesra.ac.in','dsu.edu.in','iimamritsar.ac.in','iimrohtak.ac.in','iimsambalpur.ac.in','international.collegeboard.org','meghalaya.gov.in','mrsptu.ac.in','nagalanduniversity.ac.in','rishihood.edu.in','satsuite.collegeboard.org','shooliniuniversity.com','test.icsi.edu','www.alliance.edu.in','www.anu.edu.in','www.dbuu.ac.in','www.icsi.edu','www.iimb.ac.in','www.iimj.ac.in','www.iiml.ac.in','www.iimtrichy.ac.in','www.matsuniversity.ac.in','www.meghealth.gov.in','www.mrsptu.ac.in','www.vignan.ac.in',
@@ -169,7 +170,7 @@ async function main(){
   if(['--offline','--apply'].includes(key)){opts.set(key,true);continue;}
   const value=args[++i];if(!value||value.startsWith('--'))throw new Error('Missing option value: '+key);opts.set(key,value);
  }
- if(opts.has('--cohort')&&!['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15'].includes(opts.get('--cohort')))throw new Error('Unknown reviewed exam cohort');
+ if(opts.has('--cohort')&&!['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16'].includes(opts.get('--cohort')))throw new Error('Unknown reviewed exam cohort');
  const cohort=opts.has('--cohort')?Number(opts.get('--cohort')):1;
  const manifest=reviewedManifest(cohort);
  if(opts.has('--offline')){

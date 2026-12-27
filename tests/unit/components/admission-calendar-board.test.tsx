@@ -2,10 +2,10 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AdmissionCalendarBoard } from '@/components/admission-calendar/admission-calendar-board';
-import type { AdmissionCalendarData, AdmissionCalendarEvent } from '@/lib/admission-calendar';
+import {formatAdmissionDate,type AdmissionCalendarData,type AdmissionCalendarEvent} from '@/lib/admission-calendar';
 
 const mocks = vi.hoisted(() => ({ download: vi.fn() }));
-vi.mock('@/lib/admission-calendar-ics', () => ({ downloadAdmissionCalendar: mocks.download }));
+vi.mock('@/lib/admission-calendar-ics', async (importOriginal) => ({ ...await importOriginal<typeof import('@/lib/admission-calendar-ics')>(), downloadAdmissionCalendar: mocks.download }));
 vi.mock('@/components/ui/intent-link', () => ({
     IntentLink: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>,
 }));
@@ -62,6 +62,8 @@ describe('AdmissionCalendarBoard', () => {
         expect(screen.getByText(/No calendar was connected or reminder scheduled/)).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'Clear selection' }));
         expect(download).toBeDisabled();
+        expect(screen.getByRole('heading',{name:'Export selected dates · 0'})).toHaveFocus();
+        expect(screen.getByText('Selection cleared. No calendar entries remain selected.')).toBeInTheDocument();
     });
 
     it('filters by recorded month overlap and keeps hidden choices reviewable/removable, with no automatic export', () => {
@@ -77,7 +79,9 @@ describe('AdmissionCalendarBoard', () => {
         expect(within(selected).getByText('BITSAT: Tentative application form available by')).toBeInTheDocument();
         expect(within(selected).getByText(/Tentative in source · Outside current filters/)).toBeInTheDocument();
         fireEvent.click(screen.getByRole('checkbox',{name:'Select Pragati: Student application window for calendar export'}));
-        expect(within(selected).getByText('Exports the listed student deadline: 31 Dec 2026.')).toBeInTheDocument();
+        const scholarshipEntries=within(selected).getByRole('list',{name:/Calendar file entries for Pragati/});
+        expect(within(scholarshipEntries).getByText('Student application deadline')).toBeInTheDocument();
+        expect(within(scholarshipEntries).getByText('31 Dec 2026')).toBeInTheDocument();
         expect(mocks.download).not.toHaveBeenCalled();
         fireEvent.click(within(selected).getByRole('button',{name:/Remove BITSAT/}));
         expect(within(selected).queryByText(/BITSAT/)).not.toBeInTheDocument();
@@ -88,6 +92,29 @@ describe('AdmissionCalendarBoard', () => {
         fireEvent.click(within(selected).getByRole('button',{name:/Remove Pragati/}));
         expect(screen.getByRole('heading',{name:'Export selected dates · 0'})).toHaveFocus();
         expect(screen.getByRole('button',{name:'Download selected (.ics)'})).toBeDisabled();
+    });
+    it('previews the exact file entry count, mixed precision markers and hidden issuer source before download',()=>{
+        const registration:AdmissionCalendarEvent={...common,id:'exam-jee-window',subject:'JEE Main',title:'Registration',start:'2027-01-05',end:'2027-02-03T23:50:00+05:30',isApplicationWindow:true,sourceUrl:'https://jeemain.nta.nic.in/',portalUrl:'https://jeemain.nta.nic.in/'};
+        render(<AdmissionCalendarBoard data={{...data,events:[...data.events,registration]}} initialNow={now}/>);
+        fireEvent.click(screen.getByRole('checkbox',{name:'Select JEE Main: Registration for calendar export'}));
+        fireEvent.click(screen.getByRole('checkbox',{name:'Select Pragati: Student application window for calendar export'}));
+        expect(screen.getByText('File preview: 3 calendar entries from 2 selected source records.')).toBeInTheDocument();
+        fireEvent.change(screen.getByLabelText('Category'),{target:{value:'Scholarships'}});
+        const review=screen.getByRole('list',{name:'Selected events for calendar export'});
+        const entries=within(review).getByRole('list',{name:'Calendar file entries for JEE Main: Registration'});
+        expect(within(entries).getByText('Registration: opening / start')).toBeInTheDocument();
+        expect(within(entries).getByText(formatAdmissionDate(registration.start))).toBeInTheDocument();
+        expect(within(entries).getByText('All-day marker · date-only source')).toBeInTheDocument();
+        expect(within(entries).getByText('Registration: closing / end')).toBeInTheDocument();
+        expect(within(entries).getByText(formatAdmissionDate(registration.end!))).toBeInTheDocument();
+        expect(within(entries).getByText('Clock time as listed (IST)')).toBeInTheDocument();
+        const source=within(review).getByRole('link',{name:/Official date source for JEE Main: Registration/});
+        expect(source).toHaveAttribute('href',registration.sourceUrl);
+        expect(source).toHaveAttribute('rel','noopener noreferrer');
+        expect(mocks.download).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByRole('button',{name:'Download selected (.ics)'}));
+        expect(mocks.download).toHaveBeenCalledExactlyOnceWith([scholarship,registration]);
+        expect(screen.getByText(/Calendar file generated on this device: 3 calendar entries\./)).toBeInTheDocument();
     });
     it('preserves a deliberately selected past date and makes the timing context explicit before download', () => {
         render(<AdmissionCalendarBoard data={data} initialNow={now} />);

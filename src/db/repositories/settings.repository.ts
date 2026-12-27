@@ -46,6 +46,17 @@ export async function findSettingValue(key: string): Promise<unknown> {
     return row?.value;
 }
 
+/** Exact private operational setting. Search by key alone so a present
+ * but malformed row is never mistaken for a truly absent setting. */
+export type LeadAutoAssignmentSetting = Pick<SiteSettingDoc, 'key' | 'value' | 'valueType' | 'isPublic' | 'isSecret'>;
+export function listLeadAutoAssignmentSettingRows(): Promise<LeadAutoAssignmentSetting[]> {
+    return findLean<SiteSettingDoc>(SiteSetting, { key: 'features.leadAutoAssign' }, {
+        limit: 2,
+        sort: { _id: 1 },
+        projection: { _id: 0, key: 1, value: 1, valueType: 1, isPublic: 1, isSecret: 1 },
+    });
+}
+
 export async function upsertSetting(
     key: string,
     value: unknown,

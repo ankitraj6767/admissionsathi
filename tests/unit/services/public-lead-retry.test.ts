@@ -3,7 +3,7 @@ import type { LeadFormInput } from '@/schemas/lead.schema';
 
 const mocks = vi.hoisted(() => ({
     find: vi.fn(), create: vi.fn(), reference: vi.fn(), recent: vi.fn(), activity: vi.fn(),
-    settings: vi.fn(), fingerprint: vi.fn(), assign: vi.fn(), load: vi.fn(), notify: vi.fn(), audit: vi.fn(), info: vi.fn(), warn: vi.fn(),
+    settings: vi.fn(), autoAssign: vi.fn(), fingerprint: vi.fn(), assign: vi.fn(), load: vi.fn(), notify: vi.fn(), audit: vi.fn(), info: vi.fn(), warn: vi.fn(),
 }));
 vi.mock('@/db/repositories/lead.repository', () => ({ findLeadByIdempotencyKey: mocks.find, createLead: mocks.create, generateLeadReference: mocks.reference,
     findRecentDuplicate: mocks.recent, addLeadActivity: mocks.activity, normalizePhone: (phone: string) => phone.replace(/\D/g, '').slice(-10) }));
@@ -12,7 +12,7 @@ vi.mock('@/db/repositories/course.repository', () => ({ findCourseBySlugOrId: vi
 vi.mock('@/db/repositories/exam.repository', () => ({ findExamNameBySlug: vi.fn().mockResolvedValue(null) }));
 vi.mock('@/db/repositories/geo.repository', () => ({ findCityNameById: vi.fn().mockResolvedValue(null), findStateNameById: vi.fn().mockResolvedValue(null) }));
 vi.mock('@/db/repositories/counsellor.repository', () => ({ pickCounsellorForAssignment: mocks.assign, incrementCounsellorLoad: mocks.load }));
-vi.mock('@/services/settings.service', () => ({ getSettings: mocks.settings, readBool: () => true, readString: (_s: unknown, _k: string, fallback: string) => fallback }));
+vi.mock('@/services/settings.service', () => ({ getSettings: mocks.settings, readLeadAutoAssignmentEnabled: mocks.autoAssign, readString: (_s: unknown, _k: string, fallback: string) => fallback }));
 vi.mock('@/services/notification.service', () => ({ queueNotification: mocks.notify }));
 vi.mock('@/services/audit.service', () => ({ recordAudit: mocks.audit }));
 vi.mock('@/lib/rate-limit', () => ({ clientFingerprint: mocks.fingerprint }));
@@ -30,6 +30,7 @@ beforeEach(() => {
     vi.resetAllMocks();
     mocks.find.mockResolvedValue(null);
     mocks.settings.mockResolvedValue({});
+    mocks.autoAssign.mockResolvedValue(true);
     mocks.fingerprint.mockResolvedValue({ ipHash: 'iphash', userAgent: 'fixture' });
     mocks.assign.mockResolvedValue(null);
     mocks.recent.mockResolvedValue(null);
@@ -89,6 +90,32 @@ describe('lead intake retries', () => {
         expect(mocks.create.mock.lastCall?.[0].idempotencyKey).toBe(captureKey);
         expect(String(mocks.create.mock.lastCall?.[0].predictionSession)).toBe(predictionSessionId);
         await expect(createLeadFromForm(form({ predictionSessionId, idempotencyKey: captureKey }))).rejects.toThrow('Unable to reuse');
+    });
+    it('honors private false even when public cached settings say true; preserves unassigned receipt and side effects', async () => {
+        mocks.settings.mockResolvedValue({ 'features.leadAutoAssign': true });
+        mocks.autoAssign.mockResolvedValue(false);
+        const result = await createLeadFromForm(form());
+        expect(result.assignedCounsellorName).toBeUndefined();
+        expect(mocks.assign).not.toHaveBeenCalled();
+        expect(mocks.load).not.toHaveBeenCalled();
+        expect(mocks.create).toHaveBeenCalledWith(expect.objectContaining({ assignedTo: undefined, assignedToName: undefined }));
+        expect(mocks.activity).toHaveBeenCalledTimes(1);
+        expect(mocks.notify).toHaveBeenCalledTimes(3);
+    });
+    it('honors private true even when the public setting says false, then performs existing assignment effects', async () => {
+        mocks.settings.mockResolvedValue({ 'features.leadAutoAssign': false });
+        mocks.assign.mockResolvedValue({ _id: '507f1f77bcf86cd799439015', name: 'Synthetic counsellor' });
+        const result = await createLeadFromForm(form());
+        expect(result.assignedCounsellorName).toBe('Synthetic counsellor');
+        expect(mocks.assign).toHaveBeenCalledTimes(1);
+        expect(mocks.load).toHaveBeenCalledExactlyOnceWith('507f1f77bcf86cd799439015', 1);
+        expect(mocks.activity).toHaveBeenCalledTimes(2);
+    });
+    it('does not query operational policy or assignment options on an existing replay', async () => {
+        mocks.find.mockResolvedValueOnce(row());
+        await createLeadFromForm(form());
+        expect(mocks.autoAssign).not.toHaveBeenCalled();
+        expect(mocks.assign).not.toHaveBeenCalled();
     });
     it('returns durable receipt even when an ancillary timeline write fails, with sanitized warning', async () => {
         mocks.activity.mockRejectedValue(new Error('PRIVATE_NAME_9876543210'));

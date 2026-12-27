@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "retrievedOn": "2026-12-27",
+  "institutions": [
+    {
+      "programmes": [
+        {
+          "catalogueProgrammeName": "MFSc in Aquaculture (AQC)",
+          "title": "MFSc in Aquaculture (AQC)",
+          "unit": "ICAR-CIFE PG School, Mumbai",
+          "duration": "2 years",
+          "admissionCycle": "2026–27",
+          "route": "AIEEA (PG) 2026 conducted by NTA and ICAR online counselling, major subject Fisheries Science, sub-subject 15.2. 100% of regular CIFE seats filled by this ICAR route under the 2026 bulletin; reserved in-service route separate.",
+          "eligibility": "CIFE listed eligible for four-year B.F.Sc. graduates only. 2026 ICAR bulletin general degree threshold: ≥6.60/10 OGPA for General/OBC/UPS/EWS and ≥5.60/10 SC/ST/PwBD/Third Gender; where only marks awarded, ≥60% and ≥50% respectively, no OGPA-percentage conversion or rounding. Other test/degree completion conditions apply.",
+          "admissionSources": [
+            {
+              "url": "https://icarcounseling.com/Images/Notifications/22.PDF",
+              "sha256": "248c31a693d6d370c8f1adab6451e09f1ab27fb23c38e4a6d4e04dcd4546b4e9",
+              "method": "pdf",
+              "pages": [
+                15,
+                22,
+                23,
+                118
+              ]
+            },
+            {
+              "url": "https://icarcounseling.com/Images/Notifications/33.PDF?a=20261101084004",
+              "sha256": "fbcca134a1d7a3a6f5e8e6a2d12c279d4ab08a3e741e9739d67f45480c6009a7",
+              "method": "pdf",
+              "pages": [
+                8,
+                74
+              ]
+            },
+            {
+              "url": "https://www.cife.edu.in/academic-programs-disciplines",
+              "sha256": "c1dd80a2c7649e9a032db41feba79aeb31e69922d5dab42a181f2fc17e3f0df1",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "March 2014 archived institution syllabus: 60 credits (37 coursework, 3 seminar/field training, 20 master research split between semesters III–IV). Selected areas include freshwater and coastal aquaculture, seed production, aquaculture environment, engineering, physiology, research methods and statistics.",
+          "curriculumSources": [
+            {
+              "url": "https://www.cife.edu.in//sites/default/files/2025-04/AQC-MFSc-2014.pdf",
+              "sha256": "9dfaeeadb0aaa1fcb8506fa56776c8dd8b430af6caf084481e82660845ceb074",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "reportedIntake": 12,
+          "note": "ICAR 2026 initial counselling Annexure II CIFE exact reported ICAR seats 12, not additional categories or current vacancy. Historical curriculum from official programme catalogue; not a confirmed 2026/27 or 2027 syllabus."
+        },
+        {
+          "catalogueProgrammeName": "MFSc in Fisheries Resources Management (FRM)",
+          "title": "MFSc in Fisheries Resources Management (FRM)",
+          "unit": "ICAR-CIFE PG School, Mumbai",
+          "duration": "2 years",
+          "admissionCycle": "2026–27",
+          "route": "AIEEA (PG) 2026 conducted by NTA and ICAR online counselling, major subject Fisheries Science, sub-subject 15.1. 100% of regular CIFE seats filled by this ICAR route under the 2026 bulletin; reserved in-service route separate.",
+          "eligibility": "CIFE listed eligible for four-year B.F.Sc. graduates only. 2026 ICAR bulletin general degree threshold: ≥6.60/10 OGPA for General/OBC/UPS/EWS and ≥5.60/10 SC/ST/PwBD/Third Gender; where only marks awarded, ≥60% and ≥50% respectively, no OGPA-percentage conversion or rounding. Other test/degree completion conditions apply.",
+          "admissionSources": [
+            {
+              "url": "https://icarcounseling.com/Images/Notifications/22.PDF",
+              "sha256": "248c31a693d6d370c8f1adab6451e09f1ab27fb23c38e4a6d4e04dcd4546b4e9",
+              "method": "pdf",
+              "pages": [
+                15,
+                22,
+                23,
+                118
+              ]
+            },
+            {
+              "url": "https://icarcounseling.com/Images/Notifications/33.PDF?a=20261101084004",
+              "sha256": "fbcca134a1d7a3a6f5e8e6a2d12c279d4ab08a3e741e9739d67f45480c6009a7",
+              "method": "pdf",
+              "pages": [
+                8,
+                73
+              ]
+            },
+            {
+              "url": "https://www.cife.edu.in/academic-programs-disciplines",
+              "sha256": "c1dd80a2c7649e9a032db41feba79aeb31e69922d5dab42a181f2fc17e3f0df1",
+              "method": "html",
+              "pages": []
+            }
+          ],
+          "curriculum": "Institution catalogue links archived FRM 2014 syllabus. Selected major courses include fisheries management, resources, stock assessment, conservation, taxonomy, coastal management, GIS and research methods; 20 research credits are separately printed for semesters III and IV.",
+          "curriculumSources": [
+            {
+              "url": "https://www.cife.edu.in//sites/default/files/2025-04/FRM-MFSc-2014.pdf",
+              "sha256": "df98413104efe7f9110fc34278eeba390648bed07111572f08d2a98849d475f0",
+              "method": "pdf",
+              "pages": [
+                1
+              ]
+            }
+          ],
+          "reportedIntake": 10,
+          "note": "ICAR 2026 initial counselling Annexure II CIFE exact reported ICAR seats 10, not additional categories or current vacancy. Historical syllabus prints 57 total credits, but the coursework components and stated subtotal do not reconcile; no graduation-credit total inferred. No current syllabus assertion."
+        }
+      ],
+      "schedules": [
+        {
+          "name": "ICAR PG online counselling payments, 2026",
+          "catalogueProgrammeNames": [
+            "MFSc in Aquaculture (AQC)",
+            "MFSc in Fisheries Resources Management (FRM)"
+          ],
+          "scope": "2026–27 ICAR AIEEA PG non-veterinary counselling, regular eligible candidate route; relevant for CIFE but charges levied by ICAR not institute tuition",
+          "cycle": "2026–27",
+          "source": {
+            "url": "https://icarcounseling.com/Images/Notifications/33.PDF?a=20261101084004",
+            "sha256": "fbcca134a1d7a3a6f5e8e6a2d12c279d4ab08a3e741e9739d67f45480c6009a7",
+            "method": "pdf",
+            "pages": [
+              13,
+              15,
+              16
+            ]
+          },
+          "fees": [
+            {
+              "label": "Counselling registration fee",
+              "amount": 500,
+              "currency": "INR",
+              "basis": "Nonrefundable; not adjusted toward any other fee"
+            },
+            {
+              "label": "Mandatory seat acceptance fee",
+              "amount": 10000,
+              "currency": "INR",
+              "basis": "After document verification and seat allotment; credited against university balance, not additional tuition"
+            }
+          ],
+          "note": "Brochure registration/payment stages apply to eligible regular candidates; seat acceptance fee already forms part of admission fee, subject to separate refund/forfeiture rules. No actual institution annual course fee or hostel estimate verified. No 2027 status."
+        }
+      ],
+      "feeReferences": [],
+      "identity": {
+        "sourceId": "IR-G-U-0293",
+        "name": "Central Institute of Fisheries Education, Fisheries University",
+        "city": "Mumbai",
+        "state": "Maharashtra",
+        "ownership": "Government",
+        "website": "https://www.cife.edu.in/",
+        "exactSourceMarker": "(IR-G-U-0293): https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html."
+      }
+    }
+  ]
+}

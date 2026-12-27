@@ -1,5 +1,73 @@
 /** Exact reviewed issuer associations for both cohorts; no full manifest in renderer. */
 export const expandedExamIssuerHosts: Record<string,string[]> = {
+    "IHBAS MCP Entrance": [
+        "ihbas.delhi.gov.in"
+    ],
+    "AIISH BASLP Entrance": [
+        "aiishmysore.in"
+    ],
+    "NEIGRIHMS MSc Nursing Test": [
+        "neigrihms.gov.in"
+    ],
+    "DMIHER CET": [
+        "www.dmiher.edu.in"
+    ],
+    "SRIHER UG Entrance": [
+        "apply.sriramachandra.edu.in"
+    ],
+    "KUFOS PG Entrance": [
+        "kufos.ac.in"
+    ],
+    "TANUVAS PG Entrance": [
+        "adm.tanuvas.ac.in",
+        "www.tanuvas.ac.in"
+    ],
+    "AP AGRICET": [
+        "angrau.ac.in"
+    ],
+    "PJTAU AGRICET": [
+        "pjtau.edu.in"
+    ],
+    "PJTAU AGRIENGGCET": [
+        "pjtau.edu.in"
+    ],
+    "RKMVERI PG Admission Test": [
+        "cs.rkmvu.ac.in",
+        "maths.rkmvu.ac.in",
+        "physics.rkmvu.ac.in",
+        "rkmvu.ac.in"
+    ],
+    "Amity PET": [
+        "amity.edu",
+        "www.amity.edu"
+    ],
+    "SIU PhD Entrance Test": [
+        "scri.siu.edu.in"
+    ],
+    "UMU PhD Entrance Test": [
+        "www.umu.ac.in"
+    ],
+    "SBU PhD Entrance Test": [
+        "sbu.ac.in"
+    ],
+    "Bennett BRAT": [
+        "www.bennett.edu.in"
+    ],
+    "TMU TRAT": [
+        "www.tmu.ac.in"
+    ],
+    "Geeta PhD Entrance Test": [
+        "geetauniversity.edu.in"
+    ],
+    "PEC PhD Entrance Test": [
+        "pec.ac.in"
+    ],
+    "JUET PhD Entrance Test": [
+        "www.juet.ac.in"
+    ],
+    "KVGU PhD Entrance Test": [
+        "www.kvgu.ac.in"
+    ],
     "IUCAA INAT": [
         "inat.iucaa.in"
     ],
@@ -1465,6 +1533,27 @@ export const expandedExamIssuerHosts: Record<string,string[]> = {
 };
 
 export const expandedExamIssuerBySlug: Record<string,string> = {
+    "ihbas-mcp-entrance": "IHBAS MCP Entrance",
+    "aiish-baslp-entrance": "AIISH BASLP Entrance",
+    "neigrihms-msc-nursing": "NEIGRIHMS MSc Nursing Test",
+    "dmiher-cet": "DMIHER CET",
+    "sriher-ug-entrance": "SRIHER UG Entrance",
+    "kufos-pg-entrance": "KUFOS PG Entrance",
+    "tanuvas-pg-entrance": "TANUVAS PG Entrance",
+    "ap-agricet": "AP AGRICET",
+    "tg-agricet": "PJTAU AGRICET",
+    "tg-agrienggcet": "PJTAU AGRIENGGCET",
+    "rkmveri-pg-admission-test": "RKMVERI PG Admission Test",
+    "amity-phd-pet": "Amity PET",
+    "symbiosis-phd-pet": "SIU PhD Entrance Test",
+    "umu-phd-entrance": "UMU PhD Entrance Test",
+    "sbu-phd-entrance": "SBU PhD Entrance Test",
+    "bennett-brat": "Bennett BRAT",
+    "tmu-trat": "TMU TRAT",
+    "geeta-phd-entrance": "Geeta PhD Entrance Test",
+    "pec-phd-entrance": "PEC PhD Entrance Test",
+    "juet-phd-entrance": "JUET PhD Entrance Test",
+    "kvgu-phd-entrance": "KVGU PhD Entrance Test",
     "iucaa-inat": "IUCAA INAT",
     "hp-polytechnic-pat": "HP PAT",
     "hp-polytechnic-leet": "HP LEET",
