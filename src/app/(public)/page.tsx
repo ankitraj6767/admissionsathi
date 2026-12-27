@@ -262,7 +262,7 @@ async function HomeSections({ config, settings, data }: {
     const showAi = aiSection.isEnabled && readBool(settings, 'ai.enabled', true);
     const whatsappGroupUrl = publicDestination(readString(settings, 'whatsapp.groupUrl', ''));
     const showWhatsapp = whatsappSection.isEnabled && readBool(settings, 'whatsapp.enabled', true) && Boolean(whatsappGroupUrl);
-    const hasLeftTools = topCourses.isEnabled || (predictorSection.isEnabled && predictors.length > 0) || showGuidance;
+    const hasLeftTools = topCourses.isEnabled || predictorSection.isEnabled || showGuidance;
     const hasRightTools = compare.isEnabled || trending.isEnabled || showAi || showWhatsapp || loanPromo.isEnabled;
     const reviewedFaqRows = faqRows.map(faq => ({ ...faq, answerHtml: replaceLegacyHomepageFaq(faq.answerHtml) }));
     const faqJsonLd =
@@ -288,7 +288,7 @@ async function HomeSections({ config, settings, data }: {
                                 }))}
                             />
                         ) : null}
-                        {predictorSection.isEnabled && predictors.length > 0 ? (
+                        {predictorSection.isEnabled ? (
                             <PredictorStrip
                                 section={predictorSection}
                                 predictors={predictors.map(({ slug, name, examShortName, icon, themeColor, ctaLabel }) => ({

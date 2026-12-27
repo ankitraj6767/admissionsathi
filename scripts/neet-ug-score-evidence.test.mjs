@@ -19,3 +19,22 @@ test('reject out of support, fractions, NaN, infinity and invalid input',()=>{
 test('all supported whole marks have monotonic nonempty envelopes',()=>{
   for(let x=500;x<=715;x++){const b=bound(x);assert.ok(b.lower<=b.upper);assert.ok(b.lower>=1);if(x<715){const next=bound(x+1);assert.ok(next.lower<=b.lower&&next.upper<=b.upper)}}
 });
+const {historicalNeetAirBand:band,parseNeetUgMarks:parseMarks}=sourceModule.default??sourceModule;
+test('all 216 supported whole marks partition into five identical published bands',()=>{
+  const expected=[[500,599],[600,649],[650,690],[691,700],[701,715]];
+  let count=0;
+  for(const [minScore,maxScore] of expected){
+    for(let score=minScore;score<=maxScore;score++){
+      assert.deepEqual(band(score),{minScore,maxScore});
+      assert.deepEqual(bound(score),bound(minScore));
+      count++;
+    }
+  }
+  assert.equal(count,216);
+  for(const score of [499,716,500.5,NaN,Infinity])assert.equal(band(score),null);
+});
+test('whole marks parsing rejects invalid and oversized strings rather than numeric prefixes',()=>{
+  for(const raw of ['7150','600.5','721','1e2','-500','', '715'+' '.repeat(70)])assert.equal(parseMarks(raw),null);
+  assert.equal(parseMarks(' 715 '),715);
+  assert.equal(parseMarks('0'),0);
+});

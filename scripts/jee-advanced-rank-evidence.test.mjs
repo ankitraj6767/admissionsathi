@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as engineModule from '../src/lib/jee-advanced-rank-evidence.ts';
-const {JEE_ADVANCED_CRL_COHORTS, SCORE_SUPPORT, CALIBRATION_FACTOR, historicalRankRange, calibratedPlanningRange, evaluateHeldOut} = engineModule.default ?? engineModule;
+const {JEE_ADVANCED_CRL_COHORTS, SCORE_SUPPORT, CALIBRATION_FACTOR, historicalRankRange, calibratedPlanningRange, evaluateHeldOut, heldOutSupportForScore} = engineModule.default ?? engineModule;
 test('six official reported 360-mark editions with monotonically ranked anchors; no source PII',()=>{
  assert.deepEqual(JEE_ADVANCED_CRL_COHORTS.map(y=>y.year),[2021,2022,2023,2024,2025,2026]);
  assert.deepEqual(JEE_ADVANCED_CRL_COHORTS.map(y=>y.rankScorePairs.length),[300,284,261,261,337,302]);
@@ -43,4 +43,27 @@ test('planning intervals monotonically improve with higher integer marks, fail c
  for(let s=SCORE_SUPPORT.min+1;s<=SCORE_SUPPORT.max;s++){
   const now=calibratedPlanningRange(s);assert(now.lower<=prev.lower);assert(now.upper<=prev.upper);assert(now.lower<=now.upper);prev=now;
  }
+});
+
+test('validation coverage includes all reported anchors and exact-score support reconciles to the frozen evaluation',()=>{
+ const result=evaluateHeldOut();
+ assert.equal(result.calibrationTotalAnchors,598);
+ assert.equal(result.calibrationExcludedAnchors,216);
+ assert.equal(result.heldOutTotalAnchors,302);
+ assert.equal(result.heldOutExcludedAnchors,119);
+ const supports=[];
+ for(let score=SCORE_SUPPORT.min;score<=SCORE_SUPPORT.max;score++){
+  const exact=heldOutSupportForScore(score);
+  const cohort=JEE_ADVANCED_CRL_COHORTS.find(c=>c.year===2026);
+  const records=cohort.rankScorePairs.filter(([,mark])=>mark===score);
+  const range=calibratedPlanningRange(score);
+  assert.deepEqual(exact,{year:2026,testedAnchors:records.length,coveredAnchors:records.filter(([rank])=>rank>=range.lower&&rank<=range.upper).length});
+  supports.push(exact);
+ }
+ assert.equal(supports.reduce((sum,s)=>sum+s.testedAnchors,0),result.testedAnchors);
+ assert.equal(supports.reduce((sum,s)=>sum+s.coveredAnchors,0),result.coveredAnchors);
+ assert.equal(supports.filter(s=>s.testedAnchors>0).length,result.testedDistinctScores);
+ assert.deepEqual(heldOutSupportForScore(110),{year:2026,testedAnchors:5,coveredAnchors:5});
+ assert.deepEqual(heldOutSupportForScore(176),{year:2026,testedAnchors:0,coveredAnchors:0});
+ for(const score of [0,109,315,360,-1,NaN,110.5,Infinity])assert.equal(heldOutSupportForScore(score),null);
 });

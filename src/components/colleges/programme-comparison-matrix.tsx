@@ -3,11 +3,12 @@ import { SafeLink } from '@/components/shared/safe-link';
 import { FEE_BASIS_LABELS, feeEvidenceNotice, formatFeeEvidenceAmount } from '@/lib/programme-fee-evidence';
 import type { ProgrammeComparisonRecord } from '@/services/programme-comparison.service';
 import { RemoveComparedProgramme } from './programme-comparison-selection';
+import { ProgrammeComparisonSummary, programmeComparisonDetailsId } from './programme-comparison-summary';
 
 export function ProgrammeComparisonMatrix({ records }: {records:ProgrammeComparisonRecord[]}) {
  const ids=records.map(row=>row.id);
- return <section aria-label="Programme comparison" className="grid min-w-0 gap-4 xl:grid-cols-2">
- {records.map(row=><article key={row.id} className="min-w-0 space-y-3 rounded-2xl border border-line bg-card p-4 shadow-card sm:p-5">
+ return <><ProgrammeComparisonSummary records={records}/><section aria-label="Programme comparison" className="grid min-w-0 gap-4 xl:grid-cols-2">
+ {records.map(row=><article key={row.id} id={programmeComparisonDetailsId(row)} tabIndex={-1} className="min-w-0 scroll-mt-28 focus-visible:outline-2 focus-visible:outline-navy-600 space-y-3 rounded-2xl border border-line bg-card p-4 shadow-card sm:p-5">
    <header><p className="text-xs font-bold text-navy-700">{row.institution}</p><h2 className="mt-1 break-words text-lg font-extrabold">{row.programme}</h2><RemoveComparedProgramme ids={ids} id={row.id} programmeName={row.programme} institutionName={row.institution}/></header>
    <dl className="grid gap-2 rounded-xl bg-muted/40 p-3 sm:grid-cols-3">{([['Recorded level',row.level],['Recorded duration',row.duration],['Recorded mode',row.mode]] as const).map(([label,value])=><div key={label}><dt className="text-xs font-semibold text-ink-soft">{label}</dt><dd className="font-bold break-words">{value??'Not recorded'}</dd></div>)}</dl>
    <div className="flex flex-wrap gap-3 text-xs font-bold">
@@ -40,5 +41,5 @@ export function ProgrammeComparisonMatrix({ records }: {records:ProgrammeCompari
    </section>
    <p className="text-xs leading-relaxed text-ink-soft">No programme-level placement, eligibility or admission outcome is inferred; check the linked institution and programme sources.</p>
  </article>)}
- </section>;
+ </section></>;
 }

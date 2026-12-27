@@ -88,6 +88,30 @@ describe('homepage stream boundaries', () => {
         expect(html).toContain('Published student reviews');
     });
 
+    it.each([true, false])('shows independent official predictor shortcuts exactly when the section is enabled (%s)', async (isEnabled) => {
+        mocks.sections.mockResolvedValue({
+            hero: { isEnabled: true, config: {} },
+            college_predictor: { isEnabled, config: { limit: 4, predictorSlugs: [], moreCardLabel: 'More', moreCardCtaLabel: 'View all' } },
+        });
+        const page = await HomePage();
+        const output = new PassThrough();
+        let html = '';
+        output.on('data', chunk => { html += chunk.toString(); });
+        await new Promise<void>((resolve, reject) => {
+            output.on('end', resolve);
+            output.on('error', reject);
+            const renderer = renderToPipeableStream(<html><body>{page}</body></html>, {
+                onAllReady() { renderer.pipe(output); },
+                onShellError(error) { reject(error); },
+                onError(error) { reject(error); },
+            });
+        });
+        expect(html.includes('href="/rank-evidence"')).toBe(isEnabled);
+        expect(html.includes('href="/neet-ug-score-evidence"')).toBe(isEnabled);
+        expect(html.includes('href="/historical-admission-ranks"')).toBe(isEnabled);
+        expect(mocks.catalog).toHaveBeenCalledWith(expect.objectContaining({predictors:isEnabled ? {homepageOnly:true,limit:4,slugs:undefined} : null}));
+    });
+
     it('does not request hidden form, mini comparison, or directory geography data', async () => {
         mocks.sections.mockResolvedValue({ hero: { isEnabled: true, config: {} } });
         await HomePage();

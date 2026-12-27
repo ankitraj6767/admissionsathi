@@ -44,3 +44,40 @@ it('labels historical and provisional schedule conditions even outside the bound
  expect(within(article).queryByText(/Provisional fee beyond excerpt/)).not.toBeInTheDocument();
  expect(within(article).getByText(/First 8 published components/)).toBeInTheDocument();
 });
+
+it('compares multiple exact programme fields side by side in one semantic table, with direct detail links',()=>{
+ const second:ProgrammeComparisonRecord={...row,id:'d'.repeat(24),institution:'Second institution',programme:'Second programme',duration:'2 years',mode:'Full-time',level:'Postgraduate'};
+ render(<ProgrammeComparisonMatrix records={[row,second]}/>);
+ const table=screen.getByRole('table');
+ expect(within(table).getAllByRole('columnheader')).toHaveLength(3);
+ expect(within(table).getAllByRole('rowheader')).toHaveLength(5);
+ expect(within(table).getAllByText('Not recorded')).toHaveLength(2);
+ expect(within(table).getByText('2 years')).toBeInTheDocument();
+ expect(within(table).getByText('Full-time')).toBeInTheDocument();
+ expect(within(table).getAllByText('No matching schedule')).toHaveLength(2);
+ for(const item of [row,second]){
+   const link=within(table).getByRole('link',{name:'View programme details for '+item.programme+' at '+item.institution});
+   const href='#comparison-programme-'+item.id;
+   expect(link).toHaveAttribute('href',href);
+   expect(document.getElementById(href.slice(1))).toHaveAttribute('tabindex','-1');
+ }
+ expect(screen.getByText(/missing fee schedule is not a zero fee/)).toBeInTheDocument();
+});
+
+it('distinguishes historical cycle, snapshot and independently-unmatched fee evidence in overview',()=>{
+ const schedule:StoredProgrammeFeeSchedule={evidenceId:'b'.repeat(64),evidenceHash:'c'.repeat(64),sourceId:'IR-E-U-0456',institutionName:row.institution,city:'Chennai',state:'Tamil Nadu',programmeName:row.programme,programmeSourceUrl:row.programmeSource,academicCycle:'2025-26',historical:true,sourceUrl:'https://www.iitm.ac.in/fee-notice',sourceSection:'Published schedule',retrievedOn:'2026-12-25',sourceNotes:[],fees:[{feeType:'Tuition component',amount:12345,currency:'INR',basis:'per_semester',applicableCategory:'Specified category only'}]};
+ const second:ProgrammeComparisonRecord={...row,id:'d'.repeat(24),institution:'Second institution',programme:'Second programme'};
+ render(<ProgrammeComparisonMatrix records={[{...row,feeSnapshot:true,schedules:[{schedule,reviewed:true}]},{...second,schedules:[{schedule:{...schedule,academicCycle:'2026-27',historical:false},reviewed:false}]}]}/>);
+ const table=screen.getByRole('table');
+ expect(within(table).getByText('2025-26 (historical)')).toBeInTheDocument();
+ expect(within(table).getByText('2026-27')).toBeInTheDocument();
+ expect(within(table).getAllByText('1 matching schedule')).toHaveLength(2);
+ expect(within(table).getByText('Reviewed source snapshot')).toBeInTheDocument();
+ expect(within(table).getByText(/not independently matched/)).toBeInTheDocument();
+ expect(within(table).queryByText(/12,345/)).not.toBeInTheDocument();
+});
+
+it('does not add a comparison summary to a one-programme view',()=>{
+ render(<ProgrammeComparisonMatrix records={[row]}/>);
+ expect(screen.queryByRole('table')).not.toBeInTheDocument();
+});

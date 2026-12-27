@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ArrowRight, ClipboardCheck, ShieldCheck } from 'lucide-react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
@@ -51,27 +52,44 @@ function VerifiedSourcePage({ entry }: { entry: VerifiedPredictorEntrypoint }) {
                     { label: entry.exam },
                 ]}
             />
-            <div className="shell py-6">
-                <section className="mx-auto max-w-3xl space-y-4 rounded-2xl border border-navy-100 bg-white p-5 shadow-sm sm:p-8" aria-labelledby="source-tool-title">
-                    <p className="text-xs font-bold uppercase tracking-wide text-navy-600">{entry.source}</p>
-                    <h2 id="source-tool-title" className="text-xl font-extrabold text-navy-900">{entry.action}</h2>
-                    <p className="text-sm leading-relaxed text-ink-soft">{entry.scope}</p>
-                    <p className="rounded-xl bg-navy-50 p-3 text-sm leading-relaxed text-navy-900">
-                        Source-specific comparison, not an admission probability or a guarantee. No marks-to-rank conversion is implied.
-                    </p>
-                    {entry.exam === "JEE Advanced" ? <p className="text-sm leading-relaxed text-ink-soft">The separate score–CRL planning range uses reviewed 2021–2026 aggregate score and rank evidence, conditional on CRL eligibility. It is not a conversion to a current rank, a category rank, or an IIT seat prediction.</p> : null}
-                    <div className="flex flex-wrap items-center gap-3">
-                        <Link href={entry.href} className="inline-flex min-h-11 items-center justify-center rounded-xl bg-navy-700 px-4 py-2 text-sm font-semibold text-white hover:bg-navy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700">
-                            Open official evidence tool
+            <div className="shell space-y-4 py-6">
+                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.55fr)]">
+                    <section className="min-w-0 space-y-4 rounded-2xl border border-navy-100 bg-card p-5 shadow-sm sm:p-7" aria-labelledby="source-tool-title">
+                        <div className="flex flex-wrap items-center gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1.5 text-xs font-bold text-navy-700"><ShieldCheck aria-hidden="true" className="h-4 w-4"/> Official source</span>
+                            <p className="text-xs font-bold text-navy-600">{entry.source}</p>
+                        </div>
+                        <h2 id="source-tool-title" className="text-2xl font-extrabold text-navy-900">{entry.action}</h2>
+                        <p className="text-sm leading-relaxed text-ink-soft">{entry.scope}</p>
+                        <div className="rounded-xl border border-line bg-surface p-4">
+                            <h3 className="flex items-center gap-2 text-sm font-bold text-navy-900"><ClipboardCheck aria-hidden="true" className="h-5 w-5"/> Before you compare</h3>
+                            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Use the exact metric and scope named by the source. Match the applicable programme, counselling year, category, rank list, quota and round where the tool requires them. Never enter a different rank or score scale.</p>
+                        </div>
+                        <Link href={entry.href} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-navy-700 px-4 py-2 text-sm font-bold text-white hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-700">
+                            Open official evidence tool <ArrowRight aria-hidden="true" className="h-4 w-4"/>
                         </Link>
-                        {entry.exam === "JEE Advanced" ? <Link href="/rank-evidence" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Separate JEE Advanced CRL planning range</Link> : null}
-                        {entry.exam === "NEET UG" ? <Link href="/neet-ug-score-evidence" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">NTA historical score and rank bounds</Link> : null}
-                        {entry.exam === "CLAT UG" ? <Link href="/clat-pg-historical-ranks" className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">CLAT PG LL.M. historical ranks</Link> : null}
-                        <Link href="/predictors" className="inline-flex min-h-11 items-center px-3 text-sm font-semibold text-navy-700 hover:underline">
-                            All predictors
-                        </Link>
-                    </div>
-                </section>
+                        <p className="rounded-xl bg-navy-50 p-3 text-sm leading-relaxed text-navy-900">
+                            Source-specific comparison, not an admission probability or a guarantee. No marks-to-rank conversion is implied.
+                        </p>
+                    </section>
+                    <aside aria-labelledby="other-evidence-title" className="min-w-0 space-y-3 rounded-2xl border border-line bg-card p-5 sm:p-6">
+                        <h2 id="other-evidence-title" className="text-lg font-extrabold text-navy-900">Other ways to plan</h2>
+                        {entry.exam === "JEE Advanced" ? <>
+                            <p className="text-sm leading-relaxed text-ink-soft">The separate score–CRL planning range uses reviewed 2021–2026 aggregate score and rank evidence, conditional on CRL eligibility. It is not a conversion to a current rank, a category rank, or an IIT seat prediction.</p>
+                            <Link href="/rank-evidence" className="flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Separate JEE Advanced CRL planning range</Link>
+                        </> : null}
+                        {entry.exam === "NEET UG" ? <>
+                            <p className="text-sm leading-relaxed text-ink-soft">Have marks instead of AIR? Review published aggregate score-count thresholds, which support historical bounds, not a precise marks-to-rank conversion.</p>
+                            <Link href="/neet-ug-score-evidence" className="flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">NTA historical score and rank bounds</Link>
+                        </> : null}
+                        {entry.exam !== "JEE Advanced" && entry.exam !== "NEET UG" ? <p className="text-sm leading-relaxed text-ink-soft">This tool compares published admission records or criteria. It does not generate an exam rank from raw marks or estimate a future seat.</p> : null}
+                        {entry.exam === "CLAT UG" ? <Link href="/clat-pg-historical-ranks" className="flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">CLAT PG LL.M. historical ranks</Link> : null}
+                        <p className="border-t border-line pt-3 text-sm leading-relaxed text-ink-soft">If your programme or counselling route is not covered here, look for a separate official guide. Missing evidence is not proof that seats are unavailable.</p>
+                        <Link href="/historical-admission-ranks" className="flex min-h-11 items-center py-2 text-sm font-bold text-navy-700 underline underline-offset-2">Find a guide for another counselling route</Link>
+                        <Link href="/counselling-authorities" className="flex min-h-11 items-center py-2 text-sm font-bold text-navy-700 underline underline-offset-2">Check the current official authority</Link>
+                        <Link href="/predictors" className="flex min-h-11 items-center py-2 text-sm font-bold text-navy-700 underline underline-offset-2">All predictors</Link>
+                    </aside>
+                </div>
             </div>
         </>
     );

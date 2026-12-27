@@ -1,0 +1,92 @@
+// @vitest-environment jsdom
+import {afterEach,describe,expect,it} from 'vitest';
+import {cleanup,fireEvent,render,screen,within} from '@testing-library/react';
+import {CatMinimumCriteriaChecker} from '@/components/predictors/cat-minimum-criteria-checker';
+import {CAT_POLICIES} from '@/lib/cat-minimum-criteria';
+import {ClatRankSummaryRows} from '@/components/predictors/clat-rank-summary-rows';
+import {ClatPgRankSummaryRows} from '@/components/predictors/clat-pg-rank-summary-rows';
+import {DuCuetScoreRows} from '@/components/predictors/du-cuet-score-rows';
+import {queryDuScores,parseDuFilters,DU_ROUND_ONE_SOURCE} from '@/lib/du-cuet-historical-scores';
+import type {ClatRankRow} from '@/lib/clat-historical-ranks';
+
+afterEach(cleanup);
+describe('Exact numeric inputs for historical and policy comparisons',()=>{
+    it('never converts a CAT overprecision paste into a valid percentile',()=>{
+        render(<CatMinimumCriteriaChecker policies={CAT_POLICIES}/>);
+        fireEvent.change(screen.getByLabelText('Filter reviewed IIM programmes'),{target:{value:'PGP-Finance'}});
+        const card=screen.getByRole('heading',{name:'IIM Kozhikode'}).closest('li')!;
+        fireEvent.change(within(card).getByLabelText('Exact printed category / column'),{target:{value:'0'}});
+        const varc=screen.getByLabelText('VARC percentile');
+        fireEvent.change(screen.getByLabelText('DILR percentile'),{target:{value:'90'}});
+        fireEvent.change(screen.getByLabelText('QA percentile'),{target:{value:'90'}});
+        fireEvent.change(varc,{target:{value:'100.00'}});
+        expect(within(card).getByText(/Listed sectional numerical minimums reached/)).toBeInTheDocument();
+        for(const invalid of ['100.001','100.00abc','100.00'+'0'.repeat(100)]){
+            fireEvent.change(varc,{target:{value:invalid}});
+            expect(varc).toHaveAttribute('aria-invalid','true');
+            expect(within(card).queryByText(/Listed sectional numerical minimums reached/)).not.toBeInTheDocument();
+        }
+        expect(varc).not.toHaveAttribute('maxlength');
+        fireEvent.change(varc,{target:{value:'100.00'}});
+        expect(varc).toHaveAttribute('aria-invalid','false');
+        expect(within(card).getByText(/Listed sectional numerical minimums reached/)).toBeInTheDocument();
+    });
+    it.each([ClatRankSummaryRows,ClatPgRankSummaryRows])('rejects entire malformed ranks and clears stale category-list confirmation',Component=>{
+        const row:ClatRankRow={entryId:1,programme:'Exact programme',reservation:'General',type:'vertical',seats:12,air:'1234567',categoryRank:'1234567',sourceUrl:'https://example.edu/official.pdf',sourcePage:3};
+        render(<Component rows={[row]} entryId={1} reservation="vertical|General"/>);
+        const rank=screen.getByLabelText(/Your compatible AIR/);
+        fireEvent.change(rank,{target:{value:'12345678'}});
+        expect(rank).toHaveValue('12345678');
+        expect(rank).toHaveAttribute('aria-invalid','true');
+        expect(screen.queryByText(/At or better than historical cutoff/)).not.toBeInTheDocument();
+        fireEvent.change(screen.getByLabelText('Choose exact rank type'),{target:{value:'categoryRank'}});
+        const categoryRank=screen.getByLabelText(/Your compatible exact category rank/);
+        fireEvent.change(categoryRank,{target:{value:'1234567'}});
+        const confirm=screen.getByRole('checkbox');
+        fireEvent.click(confirm);
+        expect(screen.getByText(/At or better than historical cutoff/)).toBeInTheDocument();
+        fireEvent.change(categoryRank,{target:{value:'1234567x'}});
+        expect(confirm).not.toBeChecked();
+        expect(categoryRank).toHaveAttribute('aria-invalid','true');
+        expect(screen.queryByText(/At or better than historical cutoff/)).not.toBeInTheDocument();
+        fireEvent.change(categoryRank,{target:{value:'1'}});
+        expect(screen.queryByText(/At or better than historical cutoff/)).not.toBeInTheDocument();
+        fireEvent.click(confirm);
+        expect(screen.getByText(/At or better than historical cutoff/)).toBeInTheDocument();
+    });
+    it('compares the exact DU programme/category/score basis only after explicit confirmation and clears on edits/scope changes',()=>{
+        const programme='B.Com. (Hons.)';
+        const category='UR';
+        const first=queryDuScores(parseDuFilters({college:'Acharya Narendra Dev College',programme,category})).rows[0];
+        const mismatchedProgramme={...first,serial:2000,programme:'Unmatched programme',college:'Other programme'};
+        const mismatchedCategory={...first,serial:2001,category:'SC' as const,college:'Other category'};
+        const blank={...first,serial:2002,score:null,college:'Blank evidence'};
+        const props={rows:[first,mismatchedProgramme,mismatchedCategory,blank],programme,category:category as 'UR',sourceUrl:DU_ROUND_ONE_SOURCE};
+        const {container,rerender}=render(<DuCuetScoreRows {...props}/>);
+        const input=screen.getByLabelText(/Your exact programme-specific CUET score/);
+        const confirm=screen.getByRole('checkbox');
+        const atOrAbove=/At or above the historical score/;
+        expect(confirm).toBeDisabled();
+        fireEvent.change(input,{target:{value:'718.5747'}});
+        expect(screen.queryByText(atOrAbove)).not.toBeInTheDocument();
+        fireEvent.click(confirm);
+        expect(screen.getAllByText(atOrAbove)).toHaveLength(1);
+        expect(screen.getByText(/No comparison: source cell is blank/)).toBeInTheDocument();
+        expect(container.querySelector('form')).toBeNull();
+        expect(input).not.toHaveAttribute('name');
+        fireEvent.change(input,{target:{value:'-1234.1234garbage'}});
+        expect(input).toHaveValue('-1234.1234garbage');
+        expect(input).toHaveAttribute('aria-invalid','true');
+        expect(confirm).not.toBeChecked();
+        expect(confirm).toBeDisabled();
+        expect(screen.queryByText(atOrAbove)).not.toBeInTheDocument();
+        fireEvent.change(input,{target:{value:'718.5746'}});
+        expect(screen.queryByText(/Below the historical score/)).not.toBeInTheDocument();
+        fireEvent.click(confirm);
+        expect(screen.getAllByText(/Below the historical score/)).toHaveLength(1);
+        rerender(<DuCuetScoreRows {...props} category="SC"/>);
+        expect(screen.getByLabelText(/Your exact programme-specific CUET score/)).toHaveValue('');
+        expect(screen.getByRole('checkbox')).not.toBeChecked();
+        expect(screen.queryByText(/Below the historical score/)).not.toBeInTheDocument();
+    });
+});

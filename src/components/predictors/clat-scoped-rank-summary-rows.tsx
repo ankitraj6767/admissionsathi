@@ -1,6 +1,7 @@
 'use client';
 
 import {useState} from 'react';
+import {exactEvidenceNumericDraft} from '@/lib/exact-evidence-numeric-draft';
 import type {ClatRankRow} from '@/lib/clat-historical-ranks';
 import {compareClatScopedRank,validClatRank,clatCategoryScopeSelected,clatComparisonScopeKey,type ClatComparisonMetric,type ClatComparisonScope} from '@/lib/clat-rank-comparison';
 
@@ -34,10 +35,10 @@ function ClatScopedRankSummary({rows,reservation,entryId,edition}:Props){
                 {!confirmedBasis?<p role="status" className="mt-1 text-xs text-ink-soft">Confirm the same rank basis before comparing category ranks.</p>:null}
             </div>:null}
             <label htmlFor="clat-local-rank" className="mt-3 block text-sm font-bold text-ink">Your compatible {metric==='air'?'AIR':'exact category rank'} (optional)</label>
-            <input id="clat-local-rank" value={rank} onChange={e=>setRank(e.target.value.slice(0,7))} inputMode="numeric" autoComplete="off"
-                aria-describedby="clat-rank-help" className="mt-1 min-h-11 w-full max-w-sm rounded-xl border border-line bg-white px-3 text-ink focus-visible:ring-2 focus-visible:ring-navy-500"/>
+            <input id="clat-local-rank" value={rank} onChange={e=>{setRank(exactEvidenceNumericDraft(e.target.value));setConfirmedBasis(false);}} inputMode="numeric" autoComplete="off"
+                aria-invalid={rank!==''&&!validRank} aria-describedby="clat-rank-help" className="mt-1 min-h-11 w-full max-w-sm rounded-xl border border-line bg-white px-3 text-ink focus-visible:ring-2 focus-visible:ring-navy-500"/>
             <p id="clat-rank-help" className="mt-2 text-sm text-ink-soft">Use the corresponding rank from the same category and counselling scope. AIR and category rank are not interchangeable. This comparison runs locally; the tool does not save or submit your rank. Comparisons cover displayed rows only.</p>
-            {rank&&!validRank&&<p role="status" className="mt-2 text-xs font-semibold text-amber-800">Enter a positive whole-number rank.</p>}
+            {rank&&!validRank&&<p role="status" className="mt-2 text-xs font-semibold text-amber-800">Enter a positive whole-number rank of up to seven digits.</p>}
         </div>:<p className="mb-4 rounded-xl bg-blue-50 p-3 text-sm text-navy-900">Select one exact vertical or horizontal reservation to compare rank with matching historic rows. Different state, domicile and horizontal reservation categories are not combined.</p>}
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={`Official CLAT ${edition} historical cutoff rows`}>
             {rows.map(row=>{

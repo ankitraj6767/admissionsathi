@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { ArrowRight, BarChart3, Compass, GraduationCap, ShieldCheck } from 'lucide-react';
+import { HISTORICAL_RANK_GUIDES } from '@/config/historical-rank-guides';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
@@ -9,7 +11,7 @@ import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
 
 export const metadata: Metadata = buildMetadata({
-    title: 'College Predictors and Official Historical Rank Guides',
+    title: 'Rank Predictors, College Predictors and Official Cutoff Guides',
     description:
         'Browse published admissions prediction tools where available and separate official historical rank, merit and mark guides. Historical data is not a guarantee of admission.',
     path: '/predictors',
@@ -37,21 +39,53 @@ export default async function PredictorsPage() {
 
             <PageHeader
                 eyebrow="Admission tools"
-                title="College predictors"
-                description="Explore published rule-based predictors where a matching dataset is available, or review official historical rank and merit records directly. Neither is a guarantee of admission."
+                title="Rank & college predictors"
+                description="Start with your marks, scorecard or rank. Find the right official evidence for your exam and plan your next admission step with the correct historical comparison."
+                variant="directory"
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Predictors' }]}
             />
 
             <div className="shell space-y-4 py-6">
-                <SectionCard title="Official rank evidence and marks-to-rank planning" icon="BarChart3">
-                    <p className="text-sm leading-relaxed text-ink-soft">Explore a JEE Advanced CRL planning interval calibrated against official historical score–rank tables, with held-out 2026 evaluation. Compare official rank and score cutoff pathways for JEE Main, NEET UG, NEET PG, CUET, CAT and CLAT where comparable evidence is available.</p>
-                    <Link href="/rank-evidence" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white">Explore rank evidence and planning range →</Link>
-                </SectionCard>
-
-                <SectionCard title="Official historical rank and cutoff guides" icon="BookOpenCheck">
-                    <p className="text-sm leading-relaxed text-ink-soft">Browse source-linked national and state counselling records, clearly separated by exam, category, year, round and metric. These are independent evidence guides, not prediction results.</p>
-                    <Link href="/historical-admission-ranks" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl bg-navy-700 px-4 text-sm font-bold text-white">Explore historical admission ranks →</Link>
-                </SectionCard>
+                <section aria-labelledby="predictor-start" className="space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h2 id="predictor-start" className="text-xl font-extrabold text-navy-900">What would you like to do?</h2>
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1.5 text-xs font-bold text-navy-700"><ShieldCheck aria-hidden="true" className="h-4 w-4"/> Source-aware guidance</span>
+                    </div>
+                    <div className="grid gap-3 md:grid-cols-2">
+                        <article className="flex min-w-0 flex-col rounded-2xl border border-navy-100 bg-card p-5 shadow-card sm:p-6">
+                            <div className="flex items-center gap-3">
+                                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy-700"><BarChart3 aria-hidden="true" className="h-6 w-6"/></span>
+                                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-navy-600">I have marks</p><h3 className="text-lg font-extrabold text-navy-900">Explore rank evidence</h3></div>
+                            </div>
+                            <p className="mt-3 text-sm leading-relaxed text-ink-soft">Use reviewed score-to-rank evidence only where comparable historical data exists.</p>
+                            <ul className="mt-4 space-y-2">
+                                <li><Link href="/rank-evidence" className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line p-3 text-sm font-bold text-navy-800 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"><span>JEE Advanced <span className="block text-xs font-normal text-ink-soft">Historical CRL planning range · held-out 2026 evaluation</span></span><ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0"/></Link></li>
+                                <li><Link href="/neet-ug-score-evidence" className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line p-3 text-sm font-bold text-navy-800 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"><span>NEET UG <span className="block text-xs font-normal text-ink-soft">NTA historical score and AIR bounds</span></span><ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0"/></Link></li>
+                            </ul>
+                            <p className="mt-auto pt-4 text-xs leading-relaxed text-ink-soft">No current-rank conversion is implied. Other exams need comparable source data before a marks-to-rank estimate can be offered.</p>
+                        </article>
+                        <article className="flex min-w-0 flex-col rounded-2xl border border-navy-100 bg-card p-5 shadow-card sm:p-6">
+                            <div className="flex items-center gap-3">
+                                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-700"><GraduationCap aria-hidden="true" className="h-6 w-6"/></span>
+                                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-navy-600">I have a scorecard or rank</p><h3 className="text-lg font-extrabold text-navy-900">Compare college cutoffs</h3></div>
+                            </div>
+                            <p className="mt-3 text-sm leading-relaxed text-ink-soft">Find the matching counselling route, programme, rank list, category, quota and round. Compare scores or ranks with official records, or check published admission criteria.</p>
+                            <div className="mt-4 rounded-xl bg-surface p-3">
+                                <p className="text-sm font-bold text-navy-900">{HISTORICAL_RANK_GUIDES.length} historical source guides</p>
+                                <p className="mt-1 text-xs leading-relaxed text-ink-soft">National and state counselling for engineering, medicine, management, design, science and more. Guide count, not a count of predicted seats.</p>
+                            </div>
+                            <Link href="/historical-admission-ranks" className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-navy-700 px-4 py-2 text-sm font-bold text-white hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Find cutoff guides by exam or state <ArrowRight aria-hidden="true" className="h-4 w-4"/></Link>
+                            <p className="mt-auto pt-4 text-xs leading-relaxed text-ink-soft">Historical comparison is not an admission probability or offer.</p>
+                        </article>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-navy-50 p-3 sm:p-4">
+                        <p className="flex min-w-0 items-start gap-2 text-sm text-navy-800"><Compass aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0"/><span><strong>Not sure which test or counselling process?</strong> Look up the official exam information and authority before comparing a result.</span></p>
+                        <div className="flex flex-wrap gap-x-4 text-sm font-bold text-navy-700">
+                            <Link href="/exams" className="inline-flex min-h-11 items-center underline underline-offset-2">Browse exams</Link>
+                            <Link href="/counselling-authorities" className="inline-flex min-h-11 items-center underline underline-offset-2">Official authorities</Link>
+                        </div>
+                    </div>
+                </section>
 
                 <SectionCard title={`${evidenceGuides.length} official evidence guides`} icon="BookOpenCheck" description="These source-native tools are available independently of published predictor datasets. Each uses its own historical source or documented selection criteria; none is a prediction of admission probability.">
                     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -81,7 +115,7 @@ export default async function PredictorsPage() {
                                 <li key={String(predictor._id)}>
                                     <Link
                                         href={`/predictors/${predictor.slug}`}
-                                        className="flex h-full flex-col rounded-panel border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-raised"
+                                        className="flex h-full min-h-11 flex-col rounded-panel border border-line bg-white p-4 hover:border-navy-200 hover:shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600"
                                     >
                                         <div className="flex items-start gap-3">
                                             <IconTile icon={predictor.icon} tone={predictor.themeColor} />
@@ -93,7 +127,7 @@ export default async function PredictorsPage() {
                                         <p className="mt-2.5 line-clamp-3 text-[12px] leading-relaxed text-ink-soft">
                                             {predictor.description}
                                         </p>
-                                        <span className="mt-3 inline-flex h-8 items-center self-start rounded-[8px] bg-orange-50 px-3 text-[11.5px] font-bold text-orange-700">
+                                        <span className="mt-3 inline-flex min-h-11 items-center self-start rounded-[8px] bg-orange-50 px-3 text-[11.5px] font-bold text-orange-700">
                                             {predictor.ctaLabel ?? 'Check Now'} →
                                         </span>
                                     </Link>

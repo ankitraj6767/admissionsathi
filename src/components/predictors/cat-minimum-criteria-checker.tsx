@@ -1,6 +1,7 @@
 'use client';
 
 import {useState} from 'react';
+import {exactEvidenceNumericDraft} from '@/lib/exact-evidence-numeric-draft';
 import type {CatPolicy} from '@/lib/cat-minimum-criteria';
 import {CAT_PERCENTILE_FIELDS,compareCatPercentiles,percentileHundredths,type CatPercentiles,type CatField} from '@/lib/cat-percentile-comparison';
 
@@ -29,8 +30,9 @@ export function CatMinimumCriteriaChecker({policies,historicalPolicies=[]}:{poli
             </div>}
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 {CAT_PERCENTILE_FIELDS.map(field=><label key={field} htmlFor={'cat-percentile-'+field} className="text-sm font-bold text-ink">{labels[field]}
-                    <input id={'cat-percentile-'+field} value={scores[field]} inputMode="decimal" autoComplete="off" maxLength={6}
-                        onChange={e=>setScores(previous=>({...previous,[field]:e.target.value.slice(0,6)}))} placeholder="0–100" className={inputStyle}/>
+                    <input id={'cat-percentile-'+field} value={scores[field]} inputMode="decimal" autoComplete="off"
+                        aria-invalid={scores[field]!==''&&percentileHundredths(scores[field].trim())===null}
+                        onChange={e=>setScores(previous=>({...previous,[field]:exactEvidenceNumericDraft(e.target.value)}))} placeholder="0–100" className={inputStyle}/>
                 </label>)}
             </div>
             {invalidEntered&&<p role="status" className="mt-3 rounded-lg bg-amber-50 p-2 text-sm text-amber-900">Enter valid percentiles from 0 to 100 with up to two decimal places. Only the fields listed in the selected source row are required. A blank is not zero.</p>}

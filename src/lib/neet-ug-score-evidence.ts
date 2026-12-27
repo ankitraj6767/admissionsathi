@@ -33,3 +33,21 @@ export function historicalNeetAirEnvelope(score: number): HistoricalAirEnvelope 
     return { lower: higher ? higher.count + 1 : 1, upper: atLeast.count,
         strictlyHigherThreshold: higher?.score ?? null, atLeastThreshold: atLeast.score };
 }
+
+/** Inclusive marks sharing exactly the same published aggregate envelope. */
+export function historicalNeetAirBand(score: number): { minScore: number; maxScore: number } | null {
+    const envelope = historicalNeetAirEnvelope(score);
+    if (!envelope) return null;
+    return {
+        minScore: envelope.atLeastThreshold,
+        maxScore: envelope.strictlyHigherThreshold === null ? NEET_UG_SCORE_EVIDENCE.maxScore : envelope.strictlyHigherThreshold - 1,
+    };
+}
+
+/** Reject the whole entry rather than silently interpreting a numeric prefix. */
+export function parseNeetUgMarks(raw: string): number | null {
+    const input = raw.trim();
+    if (raw.length > 64 || !/^\d{1,3}$/.test(input)) return null;
+    const score = Number(input);
+    return score <= 720 ? score : null;
+}

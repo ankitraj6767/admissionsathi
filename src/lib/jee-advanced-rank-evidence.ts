@@ -68,6 +68,19 @@ function median(values: number[]): number {
     const m = Math.floor(sorted.length / 2);
     return sorted.length % 2 ? sorted[m] : (sorted[m - 1] + sorted[m]) / 2;
 }
+// An anchor at a nearby score is not independent validation of this exact
+// score. Never imply precision from the aggregate coverage of sampled ranks.
+export function heldOutSupportForScore(score: number) {
+    const range = calibratedPlanningRange(score);
+    if (!range) return null;
+    const exactAnchors = heldOut.rankScorePairs.filter(([, mark]) => mark === score);
+    return {
+        year: heldOut.year,
+        testedAnchors: exactAnchors.length,
+        coveredAnchors: exactAnchors.filter(([rank]) => rank >= range.lower && rank <= range.upper).length,
+    };
+}
+
 export function evaluateHeldOut() {
     const anchors = anchorEvidence([heldOut]);
     let covered = 0, baselineCovered = 0;
@@ -78,12 +91,18 @@ export function evaluateHeldOut() {
         if (a.rank >= a.base.lower && a.rank <= a.base.upper) baselineCovered++;
         widths.push(range.upper - range.lower);
     }
+    const calibrationTotalAnchors = calibration.reduce((sum, cohort) => sum + cohort.rankScorePairs.length, 0);
     return {
         trainYears: train.map(c => c.year),
         calibrationYears: calibration.map(c => c.year),
         calibrationAnchors: calibrationAnchors.length,
+        calibrationTotalAnchors,
+        calibrationExcludedAnchors: calibrationTotalAnchors - calibrationAnchors.length,
         heldOutYear: heldOut.year,
         testedAnchors: anchors.length,
+        heldOutTotalAnchors: heldOut.rankScorePairs.length,
+        heldOutExcludedAnchors: heldOut.rankScorePairs.length - anchors.length,
+        testedDistinctScores: new Set(anchors.map(a => a.marks)).size,
         coveredAnchors: covered,
         baselineCoveredAnchors: baselineCovered,
         medianIntervalWidth: median(widths),

@@ -1,48 +1,69 @@
 'use client';
 
 import {useState} from 'react';
+import {exactEvidenceNumericDraft} from '@/lib/exact-evidence-numeric-draft';
 import type {JeeMainRankRow,JeeFilters} from '@/lib/jee-main-round5-ranks';
 import {JOSAA_RANK_LISTS,validateJosaaRankScope,josaaRankListForSeatType,positiveRank,compareExactClosingRank} from '@/lib/source-native-rank-scope';
-const fmt=(value:string)=>Number(value).toLocaleString('en-IN');
+const fmt=(value:string)=>positiveRank(value)===null?'Not comparable':Number(value).toLocaleString('en-IN');
 
-export function JeeMainRankMatchRows({rows,filters,sourceUrl}:{rows:JeeMainRankRow[];filters:JeeFilters;sourceUrl:string}){
+type Props={rows:JeeMainRankRow[];filters:JeeFilters;sourceUrl:string};
+
+export function JeeMainRankMatchRows(props:Props){
+    const {filters,sourceUrl}=props;
+    return <JeeMainScopedRankMatchRows key={JSON.stringify([sourceUrl,filters.scope,filters.programme,filters.institute,filters.quota,filters.seatType,filters.genderPool,filters.invalid])} {...props}/>;
+}
+
+function JeeMainScopedRankMatchRows({rows,filters,sourceUrl}:Props){
     const [rankList,setRankList]=useState('');
     const [rank,setRank]=useState('');
     const [confirmed,setConfirmed]=useState(false);
+    const expectedList=josaaRankListForSeatType(filters.seatType);
+    const matchesScope=(row:JeeMainRankRow)=>
+        !filters.invalid&&(!filters.scope||row.scope===filters.scope)&&
+        (!filters.institute||row.institute===filters.institute)&&row.programme===filters.programme&&
+        row.quota===filters.quota&&row.seatType===filters.seatType&&row.genderPool===filters.genderPool&&
+        expectedList!==null&&row.openingRankList===expectedList&&row.closingRankList===expectedList;
+    const exactRows=rows.filter(matchesScope);
     const scopeDecision=validateJosaaRankScope({
         year:2026,round:5,programme:filters.programme,quota:filters.quota,seatType:filters.seatType,genderPool:filters.genderPool,
-        institute:filters.institute,rankList,confirmedPool:confirmed,
+        institute:filters.institute,rankList,confirmedPool:true,
     },{
-        programmes:[...new Set(rows.map(r=>r.programme))],institutes:[...new Set(rows.map(r=>r.institute))],
-        quotas:[...new Set(rows.map(r=>r.quota))],seatTypes:[...new Set(rows.map(r=>r.seatType))],
-        genderPools:[...new Set(rows.map(r=>r.genderPool))],
+        programmes:[...new Set(exactRows.map(r=>r.programme))],institutes:[...new Set(exactRows.map(r=>r.institute))],
+        quotas:[...new Set(exactRows.map(r=>r.quota))],seatTypes:[...new Set(exactRows.map(r=>r.seatType))],
+        genderPools:[...new Set(exactRows.map(r=>r.genderPool))],
     });
-    const complete=!!filters.programme&&!!filters.quota&&!!filters.seatType&&!!filters.genderPool;
-    const compare=scopeDecision.valid&&positiveRank(rank.trim())!==null;
+    const complete=!filters.invalid&&!!filters.programme&&!!filters.quota&&!!filters.seatType&&!!filters.genderPool;
+    const validRank=positiveRank(rank.trim())!==null;
+    const canConfirm=complete&&scopeDecision.valid&&validRank;
+    const compare=canConfirm&&confirmed;
     return <div>
         {complete?<div className="mb-4 rounded-xl border border-line bg-blue-50 p-4">
             <p className="text-sm font-extrabold text-ink">Compare a compatible rank for this exact source pool</p>
+            <p className="mt-1 break-words text-sm font-semibold text-ink">2026 Round 5 · {filters.programme} · {filters.quota} · {filters.seatType} · {filters.genderPool}{filters.institute?' · '+filters.institute:filters.scope?' · '+filters.scope:''}</p>
             <p className="mt-1 text-sm text-ink-soft">Required rank list: <strong>{josaaRankListForSeatType(filters.seatType)}</strong> for {filters.seatType}. The published seat pool is not a gender identity. Confirm the official JoSAA programme, seat-type and quota eligibility before comparing.</p>
             {filters.quota!=='AI'&&!filters.institute&&<p role="status" className="mt-2 rounded-lg bg-amber-50 p-2 text-xs font-bold text-amber-900">Choose one exact institution for Home State (HS), Other State (OS), or special quota eligibility. This site does not infer your domicile or entitlement.</p>}
             <label htmlFor="jee-main-rank-list" className="mt-3 block text-sm font-bold text-ink">Your scorecard rank list</label>
-            <select id="jee-main-rank-list" value={rankList} onChange={e=>{setRankList(e.target.value);setRank('');}}
+            <select id="jee-main-rank-list" value={rankList} onChange={e=>{setRankList(e.target.value);setRank('');setConfirmed(false);}}
                 className="mt-1 min-h-11 w-full max-w-sm rounded-xl border border-line bg-white px-3 text-sm text-ink focus-visible:ring-2 focus-visible:ring-navy-500">
                 <option value="">Choose the exact rank list</option>
-                {JOSAA_RANK_LISTS.map(list=><option key={list} value={list}>{list}{list==='Common Rank List'?' (CRL / overall rank)':` for selected ${filters.seatType} only`}</option>)}
+                {JOSAA_RANK_LISTS.map(list=><option key={list} value={list}>{list}{list==='Common Rank List'?' (CRL / overall rank)':` (must match selected ${filters.seatType})`}</option>)}
             </select>
             <label htmlFor="jee-main-rank" className="mt-3 block text-sm font-bold text-ink">Your compatible rank (optional)</label>
-            <input id="jee-main-rank" value={rank} onChange={e=>setRank(e.target.value.slice(0,7))} inputMode="numeric" autoComplete="off"
-                aria-describedby="jee-main-rank-help" className="mt-1 min-h-11 w-full max-w-sm rounded-xl border border-line bg-white px-3 text-ink focus-visible:ring-2 focus-visible:ring-navy-500"/>
+            <input id="jee-main-rank" value={rank} onChange={e=>{setRank(exactEvidenceNumericDraft(e.target.value));setConfirmed(false);}} inputMode="numeric" autoComplete="off"
+                aria-invalid={rank!==''&&!validRank} aria-describedby="jee-main-rank-help" className="mt-1 min-h-11 w-full max-w-sm rounded-xl border border-line bg-white px-3 text-ink focus-visible:ring-2 focus-visible:ring-navy-500"/>
             <label className="mt-3 flex min-h-11 items-center gap-2 text-sm text-ink">
-                <input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)} className="h-5 w-5 shrink-0 accent-navy-700"/>
+                <input type="checkbox" checked={confirmed&&canConfirm} disabled={!canConfirm} onChange={e=>setConfirmed(e.target.checked)} className="h-5 w-5 shrink-0 accent-navy-700"/>
                 I checked the official eligibility and my exact rank list for this programme, quota and seat pool.
             </label>
-            <p id="jee-main-rank-help" className="mt-2 text-xs text-ink-soft">Rank is compared with the observed 2026 Round 5 closing rank on the displayed page. It stays in this browser and is never sent to a server. It is not a prediction or admission guarantee.</p>
-            {rank&&!compare&&<p role="status" className="mt-2 text-xs font-semibold text-amber-900">{scopeDecision.valid?'Enter a positive whole-number rank.':scopeDecision.reason}</p>}
+            <p id="jee-main-rank-help" className="mt-2 text-xs text-ink-soft">Only the compatible scorecard rank is compared with the observed 2026 Round 5 closing rank on the displayed page. Marks, percentiles and unrelated rank lists are not converted. It stays in this browser and is never sent to a server. It is not a prediction or admission guarantee.</p>
+            {rank&&!validRank&&<p role="status" className="mt-2 text-xs font-semibold text-amber-900">Enter a positive whole-number rank of up to seven digits. Malformed or oversized input is not compared.</p>}
+            {rank&&validRank&&!scopeDecision.valid&&<p role="status" className="mt-2 text-xs font-semibold text-amber-900">{scopeDecision.reason}</p>}
+            {canConfirm&&!confirmed&&<p role="status" className="mt-2 text-xs text-ink-soft">Confirm the exact rank list and official allocation scope before comparing.</p>}
+            <button type="button" onClick={()=>{setRankList('');setRank('');setConfirmed(false);}} className="mt-2 min-h-11 rounded-xl border border-line bg-white px-3 text-sm font-semibold text-navy-700">Clear personal inputs</button>
         </div>:<p className="mb-4 rounded-xl bg-blue-50 p-3 text-sm text-navy-900">Select one exact programme, quota code, seat type and official gender pool before comparing your compatible rank. You may browse source rows without personal comparison.</p>}
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label="JoSAA JEE Main historical rank pairs">
             {rows.map(row=>{
-                const status=compare?compareExactClosingRank(rank.trim(),row.closingRankRaw):null;
+                const status=compare&&matchesScope(row)?compareExactClosingRank(rank.trim(),row.closingRankRaw):null;
                 return <li key={row.scope+':'+row.sourceTableRow} className="flex min-w-0 flex-col rounded-xl border border-line bg-white p-3">
                     <h3 className="break-words text-sm font-extrabold text-ink">{row.institute}</h3>
                     <p className="mt-1 text-sm text-ink-soft">{row.programme}</p>
@@ -53,6 +74,7 @@ export function JeeMainRankMatchRows({rows,filters,sourceUrl}:{rows:JeeMainRankR
                     </dl>
                     <p className="mt-1 text-xs text-ink-soft">{row.closingRankList} · Round 5 (2026)</p>
                     {status==='at-or-better'&&<p className="mt-2 rounded-lg bg-green-50 px-2 py-1 text-xs font-bold text-green-800">At or better than historical closing rank</p>}
+                    {compare&&(status===null||status==='not-comparable')&&<p className="mt-2 text-xs text-ink-soft">No comparison: row is outside the selected rank-list scope or has no valid closing rank.</p>}
                     {status==='beyond'&&<p className="mt-2 rounded-lg bg-amber-50 px-2 py-1 text-xs font-bold text-amber-900">Beyond historical closing rank</p>}
                     <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex min-h-11 items-center text-xs font-bold text-navy-700 underline">Official {row.scope} table · row {row.sourceTableRow} of {row.sourceTableRowCount} ↗</a>
                 </li>;

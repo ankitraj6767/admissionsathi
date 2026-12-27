@@ -26,7 +26,7 @@ test('issuer table covers all 58 source pages, unique consecutive serials, exact
 test('server returns at most 24 rows and one selected score per record, preserving filter and page total',()=>{
  const start=queryDuScores(parseDuFilters({}));
  assert.equal(start.total,data.rows.length);assert.equal(start.rows.length,PAGE_SIZE);
- assert.deepEqual(Object.keys(start.rows[0]).sort(),['college','programme','score','serial','sourceEndPage','sourcePage']);
+ assert.deepEqual(Object.keys(start.rows[0]).sort(),['category','college','programme','score','serial','sourceEndPage','sourcePage']);
  const next=queryDuScores(parseDuFilters({page:'2'}));assert.equal(next.rows[0].serial,25);
  const last=queryDuScores(parseDuFilters({page:'999'}));assert.equal(last.page,last.pageCount);
  const filtered=parseDuFilters({programme:'B.Com. (Hons.)',category:'OBC-NCL',sort:'score-desc'});
@@ -34,6 +34,7 @@ test('server returns at most 24 rows and one selected score per record, preservi
  assert(result.total>1);
  for(const r of result.rows){
   assert.equal(r.programme,'B.Com. (Hons.)');
+  assert.equal(r.category,'OBC-NCL');
   assert.equal(r.score,data.rows[r.serial-1][5]);
  }
  const listed=result.rows.filter(x=>x.score!==null);

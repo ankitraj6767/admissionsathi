@@ -14,6 +14,7 @@ import { SafeLink } from '@/components/shared/safe-link';
 import { getCollegeDetail, getCollegeDetailCourses, getCollegeExamLinks, getCollegeOverviewLists } from '@/services/college.service';
 import { safeCollegePhone, safeCollegeMailbox, safeCollegeWebsite } from '@/lib/college-contact-safety';
 import { safeRecordedProgrammeSource, safeProgrammeReviewedDay } from '@/lib/programme-source-policy';
+import { CollegeDecisionPanel } from '@/components/colleges/college-decision-panel';
 import { PublicRankingTable } from '@/components/colleges/public-ranking-table';
 import { ProgrammeFeeScheduleLink } from '@/components/colleges/programme-fee-schedules';
 import { formatCompactINR, formatDate } from '@/lib/utils';
@@ -52,7 +53,8 @@ export default async function CollegeOverviewPage({
     const { college } = detail;
     const recognitionEvidence = getInstitutionRecognitionEvidence(college);
     // The FAQ is rendered only on the overview, never by the shared tab layout.
-    const faqJson = comparisonSourceStatus(college.isVerified, college.dataSourceNote) !== 'demonstration'
+    const isDemonstration = comparisonSourceStatus(college.isVerified, college.dataSourceNote) === 'demonstration';
+    const faqJson = !isDemonstration
         ? buildFaqJsonLd(college.faqs ?? []) : null;
     const [courses, exams, { reviews, similar, rankings }] = await Promise.all([
         getCollegeDetailCourses(String(college._id)),
@@ -87,6 +89,13 @@ export default async function CollegeOverviewPage({
         <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
             {faqJson ? <JsonLd data={faqJson} /> : null}
             <div className="min-w-0 space-y-5">
+                {!isDemonstration ? <CollegeDecisionPanel
+                    slug={college.slug}
+                    programmeCount={courses.length}
+                    programmeSourceCount={courseSourceCount}
+                    examLinkCount={exams.length}
+                    placementEvidence={historicalPlacement || historicalPlacementGap ? 'historical' : hasPlacementContent ? 'recorded' : 'not-recorded'}
+                /> : null}
                 <nav aria-label="Jump within college overview" className="rounded-panel border border-line bg-white p-3 shadow-card">
                     <p className="text-sm font-extrabold text-navy-900">On this overview</p>
                     <ul className="mt-2 flex min-w-0 flex-wrap gap-1.5">

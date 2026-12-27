@@ -30,7 +30,7 @@ export const DU_ROUND_ONE_COUNTS = {
     scores: rows.reduce((n,r) => n+r.scores.filter(value => value!==null).length,0),
     blanks: rows.reduce((n,r) => n+r.scores.filter(value => value===null).length,0),
 };
-export type DuPublicRow = { serial: number; sourcePage: number; sourceEndPage: number; college: string; programme: string; score: string | null };
+export type DuPublicRow = { serial: number; sourcePage: number; sourceEndPage: number; college: string; programme: string; category: DuCategory; score: string | null };
 type Query = Record<string,string|string[]|undefined>;
 const sortOptions=['issuer','score-desc','score-asc'] as const;
 type Sort = typeof sortOptions[number];
@@ -64,7 +64,7 @@ export function queryDuScores(filters: DuFilters) {
     if (index < 0) throw new Error('Unknown issuer category');
     const filtered: DuPublicRow[] = rows
         .filter(row => (!filters.college || row.college===filters.college) && (!filters.programme || row.programme===filters.programme))
-        .map(row => ({serial:row.serial,sourcePage:row.sourcePage,sourceEndPage:data.continuations.find(x=>x.serial===row.serial)?.toPage??row.sourcePage,college:row.college,programme:row.programme,score:row.scores[index] ?? null}));
+        .map(row => ({serial:row.serial,sourcePage:row.sourcePage,sourceEndPage:data.continuations.find(x=>x.serial===row.serial)?.toPage??row.sourcePage,college:row.college,programme:row.programme,category:filters.category,score:row.scores[index] ?? null}));
     if (filters.programme && filters.sort !== 'issuer') filtered.sort((a,b) => {
         if (a.score===null) return b.score===null?a.serial-b.serial:1;
         if (b.score===null) return -1;

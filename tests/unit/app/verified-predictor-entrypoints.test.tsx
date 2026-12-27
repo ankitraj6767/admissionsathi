@@ -54,6 +54,10 @@ describe('source-native predictor entrypoints', () => {
         else expect(clat).not.toBeInTheDocument();
 
         expect(screen.getByText(/not an admission probability or a guarantee/i)).toBeInTheDocument();
+        expect(screen.getByRole('heading', {name:'Before you compare'})).toBeInTheDocument();
+        expect(screen.getByRole('link', {name:'Find a guide for another counselling route'})).toHaveAttribute('href','/historical-admission-ranks');
+        expect(screen.getByRole('link', {name:'Check the current official authority'})).toHaveAttribute('href','/counselling-authorities');
+        expect(screen.getByText(/Missing evidence is not proof that seats are unavailable/)).toBeInTheDocument();
         expect(screen.queryByText('Legacy runner')).not.toBeInTheDocument();
         expect(screen.getByText(getVerifiedPredictorEntrypoint(slug)!.scope)).toBeInTheDocument();
         expect((await generateMetadata(props)).alternates?.canonical).toBe(`/predictors/${slug}`);

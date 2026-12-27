@@ -160,6 +160,45 @@ describe('college profile', () => {
         expect(screen.queryByRole('link', { name: 'Explore campus facility evidence →' })).not.toBeInTheDocument();
     });
 
+    it('renders decision steps at the actual overview with scoped missing states and exact tab links', async () => {
+        render(await CollegeOverviewPage({ params: Promise.resolve({ slug: 'example' }) }));
+        const panel = screen.getByRole('region', { name: 'Before you apply' });
+        const decision = within(panel);
+        expect(decision.getByRole('list')).toBeInTheDocument();
+        expect(decision.getAllByRole('listitem')).toHaveLength(4);
+        expect(decision.getByText('No linked programme records in this overview')).toBeInTheDocument();
+        expect(decision.getByText('No published exam links in this overview')).toBeInTheDocument();
+        expect(decision.getByText('Placement figures not recorded in this overview')).toBeInTheDocument();
+        for (const [label, section] of [
+            ['Explore programmes', 'courses'], ['Review admissions', 'admissions'],
+            ['Explore historical cutoffs', 'cutoff'], ['Review fees', 'fees'],
+            ['Explore scholarships', 'scholarships'], ['Review placements', 'placements'],
+        ]) {
+            expect(decision.getByRole('link', { name: label })).toHaveAttribute('href', `/colleges/example/${section}#college-section-content`);
+        }
+        expect(decision.getByRole('link', { name: /Compare your options in the decision worksheet/ })).toHaveAttribute('href', '/college-decision');
+    });
+
+    it('distinguishes recorded programme source links and historical placement in the decision panel', async () => {
+        selections.profileOverride = exactEvidenceIdentity();
+        selections.courses = rows;
+        const { rerender } = render(await CollegeOverviewPage({ params: Promise.resolve({ slug: 'example' }) }));
+        let decision = within(screen.getByRole('region', { name: 'Before you apply' }));
+        expect(decision.getByText('1 of 2 records with a source link')).toBeInTheDocument();
+        expect(decision.getByText('Historical NIRF cohort evidence')).toBeInTheDocument();
+        selections.profileOverride = { ...exactEvidenceIdentity(), placement: { averagePackage: 0 } as CollegeDoc['placement'] };
+        rerender(await CollegeOverviewPage({ params: Promise.resolve({ slug: 'example' }) }));
+        decision = within(screen.getByRole('region', { name: 'Before you apply' }));
+        expect(decision.getByText('Recorded placement information')).toBeInTheDocument();
+        expect(decision.queryByText('Historical NIRF cohort evidence')).not.toBeInTheDocument();
+    });
+
+    it('does not present the decision panel for a demonstration listing', async () => {
+        selections.profileOverride = { dataSourceNote: 'Demonstration data' };
+        render(await CollegeOverviewPage({ params: Promise.resolve({ slug: 'example' }) }));
+        expect(screen.queryByRole('region', { name: 'Before you apply' })).not.toBeInTheDocument();
+    });
+
     it('shows source coverage and preserves zero seats and fees in the responsive overview cards', async () => {
         selections.courses = rows;
         const { container } = render(await CollegeOverviewPage({ params: Promise.resolve({ slug: 'example' }) }));
