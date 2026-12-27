@@ -72,7 +72,7 @@ export default async function NeetPgMccHistoricalRanksPage({searchParams}:{searc
                 {!result?<p role="alert" className="mt-3 rounded-xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">An unrecognised or repeated filter was supplied. Reset or choose a listed value.</p>:
                     result.total===0?<p role="status" className="mt-3 rounded-xl bg-muted p-3 text-sm text-ink-soft">No source group matches those filters. Try different exact programme, quota or category selections, or a shorter institution search.</p>:<>
                         <p role="status" className="mb-4 mt-2 text-sm text-ink-soft">{fmt(result.total)} matching groups · page {result.page} of {result.pageCount}</p>
-                        <MccNeetUgRankRows key={JSON.stringify([filters.quota,filters.programme,filters.category])} rows={result.rows} scope={comparable?{quota:filters.quota,programme:filters.programme,category:filters.category}:null} sourceUrl={MCC_UG_SOURCE}/>
+                        <MccNeetUgRankRows key={JSON.stringify([filters.quota,filters.programme,filters.category])} rows={result.rows} scope={comparable?{quota:filters.quota,programme:filters.programme,category:filters.category}:null} sourceUrl={MCC_UG_SOURCE} pageInfo={{total:result.total,page:result.page,pageCount:result.pageCount,search:filters.q}}/>
                         {result.pageCount>1&&<nav aria-label="Historical rank group pages" className="mt-4 flex items-center justify-between gap-3">
                             {result.page>1?<Link href={mccUgHref(filters,result.page-1)} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-bold text-navy-700">← Previous</Link>:<span/>}
                             <span className="text-xs text-ink-soft">Page {result.page} of {result.pageCount}</span>
@@ -80,6 +80,7 @@ export default async function NeetPgMccHistoricalRanksPage({searchParams}:{searc
                         </nav>}
                     </>}
             </section>
+            <Link href="/neet-ug-mcc-historical-drift" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Compare 2025–2026 verified MBBS rank reliability →</Link>
             <Link href="/rank-evidence" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Back to official rank and score evidence →</Link>
         </div>
     </>;

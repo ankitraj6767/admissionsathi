@@ -14,6 +14,7 @@ import { lockedReferenceFields } from '@/lib/admin/reference-access';
 import { can } from '@/lib/auth/rbac';
 import { importedCollegeAttribution, canonicalHistoricalRanking } from '@/lib/admin/historical-nirf-integrity';
 import { IntentLink as Link } from '@/components/ui/intent-link';
+import { PredictorReadinessSection } from '@/components/admin/predictor-readiness-panel';
 import { PublicationPreflightPanel } from '@/components/admin/publication-preflight-panel';
 import { supportsPublicationReview } from '@/lib/admin/publication-preflight';
 import { publicationPublicRoute, reviewPublication } from '@/services/admin/publication-preflight.service';
@@ -82,6 +83,9 @@ export default async function AdminResourceEditPage({
                     {can(actor,'college.read')&&can(actor,'college.update')&&can(actor,'ranking.manage')?<Link href="/admin/catalogue-quality/coverage" className="underline">Review exact manifest coverage</Link>:null}
                 </div>
             </section> : null}
+            {resource.key === 'predictors' && can(actor, 'cutoff.import') ? <Suspense fallback={<AdminContentLoading label="Checking predictor data readiness" height="h-20" />}>
+                <PredictorReadinessSection actor={actor} id={id} />
+            </Suspense> : null}
             {supportsPublicationReview(resource.key) ? <PublicationPreflightPanel report={reviewPublication(resource, actor, doc)} editable={editable} /> : null}
             {dedicatedReview ? <>
                 <AdminResourceReadonly resource={{ ...resource, fields: resource.fields.filter(field => field.group !== 'Moderation') }} doc={doc} notice="Submitted review content, author choices and ratings are read-only. Use the moderation decision below." hideFooter />

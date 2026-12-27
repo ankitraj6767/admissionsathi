@@ -94,9 +94,9 @@ export default async function CoursesPage({
                     <Link href="/official-online-distance-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">UGC-DEB programme listings</Link>
                     <Link href="/official-distance-programme-prospectus" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">Official prospectus evidence</Link>
                 </nav>
+                <DirectoryQueryScope basePath="/courses">
                 <Suspense><CourseStreamShortcuts categories={categories.map(category=>({label:category.name,value:category.slug}))} initialParams={params}/></Suspense>
                 {(filtersRead.unavailable||categoriesRead.unavailable)&&<p role="status" className="mb-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">Some filter options could not be loaded. Existing selections can still be removed.</p>}
-                <DirectoryQueryScope basePath="/courses">
                 <div className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
                     <Suspense><FilterPanel groups={filterGroups} basePath="/courses" contextFilters={Object.entries(COURSE_FILTER_LABELS).filter(([key])=>!!params[key as keyof CourseSearchParams]&&!filterGroups.some(group=>group.key===key)).map(([key,label])=>({key,label}))} className="sticky top-24 self-start" /></Suspense>
 

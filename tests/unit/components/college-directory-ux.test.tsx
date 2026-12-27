@@ -5,7 +5,7 @@ import { CollegeFacetShortcuts } from '@/components/colleges/college-facet-short
 import { CollegeCard } from '@/components/colleges/college-card-view';
 import { Pagination } from '@/components/shared/pagination';
 const location=vi.hoisted(()=>({query:'q=engineering&exam=jee-main&state=delhi&category=law&sort=fee-low&page=2'}));
-vi.mock('next/navigation',()=>({useSearchParams:()=>new URLSearchParams(location.query)}));
+vi.mock('next/navigation',()=>({useSearchParams:()=>new URLSearchParams(location.query),useRouter:()=>({push:vi.fn()})}));
 vi.mock('@/components/colleges/college-card-actions',()=>({CollegeCardActions:()=> <button type="button">Compare</button>}));
 
 describe('college directory UX',()=>{

@@ -55,3 +55,27 @@ test('MCC dataset-specific adapter uses allocated category and exact overall ran
  for(const change of [{exam:'NEET UG'},{round:2},{round:0},{year:2025},{programme:'MBBS'},{quota:'NRI'},{allottedCategory:'General'},{rankList:'Category rank'},{confirmedScope:false}])
   assert(!validateMccRankScope({...valid,...change},evidence).valid);
 });
+
+test('every current eligible exact rank pool fits the 24-row page; complete AI CSE pool is 19 genuine institution labels',()=>{
+ const first=queryJeeMainRows(parseJeeFilters({}));
+ const groups=new Map();
+ for(let page=1;page<=first.pageCount;page++){
+  for(const row of queryJeeMainRows(parseJeeFilters({page:String(page)})).rows){
+   const key=JSON.stringify([row.programme,row.quota,row.seatType,row.genderPool,row.quota==='AI'?'':row.institute]);
+   const group=groups.get(key)??[];
+   group.push(row);
+   groups.set(key,group);
+  }
+ }
+ assert.equal(groups.size,736);
+ assert.equal(Math.max(...[...groups.values()].map(r=>r.length)),19);
+ for(const group of groups.values()){
+  assert(group.length<=24);
+  assert.equal(new Set(group.map(row=>row.scope+'|'+row.institute)).size,group.length);
+ }
+ const all=queryJeeMainRows(parseJeeFilters({programme,quota:'AI',seatType:'OPEN',genderPool:g}));
+ assert.equal(all.total,19);assert.equal(all.rows.length,19);assert.equal(all.pageCount,1);
+ for(const [rank,matches] of [['8888',19],['8889',18],['30000',11],['50000',5],['9999999',0]]){
+  assert.equal(all.rows.filter(row=>compareExactClosingRank(rank,row.closingRankRaw)==='at-or-better').length,matches);
+ }
+});

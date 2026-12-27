@@ -136,9 +136,8 @@ export default async function CollegesPage({
                 {lawColleges ? <div className="mb-4"><Law2027CollegeLinks exam={lawColleges} /></div> : null}
                 {managementExam ? <div className="mb-4"><ManagementCollegeSource exam={managementExam} /></div> : null}
                 {facetsRead.unavailable && <p role="status" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Filter options are temporarily unavailable. Your existing selections can still be changed or removed.</p>}
-                <Suspense><CollegeFacetShortcuts categories={facets.categories.slice(0, 8)} initialParams={params} showCounts={!directoryOnly && !facetsRead.unavailable} /></Suspense>
-
                 <DirectoryQueryScope basePath="/colleges">
+                <Suspense><CollegeFacetShortcuts categories={facets.categories.slice(0, 8)} initialParams={params} showCounts={!directoryOnly && !params.course && !facetsRead.unavailable} /></Suspense>
                 <div className="grid gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
                     <Suspense><FilterPanel groups={shownFilterGroups} basePath="/colleges" contextFilters={[{ key: 'course', label: 'Course' }, ...Object.entries(COLLEGE_FILTER_LABELS).filter(([key]) => key !== 'course' && !!params[key as keyof CollegeSearchParams] && !shownFilterGroups.some((group) => group.key === key)).map(([key,label]) => ({key,label}))]} className="sticky top-24 self-start" /></Suspense>
 
