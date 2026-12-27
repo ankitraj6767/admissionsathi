@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Further independently evidenced health, allied health, nursing and academic admission entrance families.",
+  "notes": [
+    "Jointly administered undergraduate/PG, institutional, state and doctoral admission families remain one identity per separately evidenced mechanism; no course, subject, quota, sitting, alias, qualifying-only, recruitment or merit-only inflation.",
+    "Exact published schedule dates remain scheduled or tentative as indicated. Only admission-specific documents and dates retained, no candidate identities, scores, answer content, broad URL exceptions, canonical course links or current admission claims."
+  ],
+  "exams": [
+    {
+      "slug": "rims-imphal-mphil-clinical-psychology-entrance",
+      "name": "RIMS Imphal M.Phil. Clinical Psychology Entrance Examination",
+      "shortName": "RIMS Clinical Psychology Entrance",
+      "examYear": 2025,
+      "conductingBody": "Regional Institute of Medical Sciences, Imphal",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.rims.edu.in/",
+      "identitySource": "https://www.rims.edu.in/secure/wp-content/uploads/Bulletin-MPhil-13-05-2025.pdf#page=3",
+      "purpose": "Separate institution-administered clinical psychology M.Phil. entrance for eligible applicants from listed beneficiary states, distinct from M.Sc. Nursing and not a statewide general test. Historical 2025 schedule only.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.rims.edu.in/secure/invitation-of-applications-for-admission-into-mphil-clinical-psychology-2025-at-rims-imphal/",
+        "https://www.rims.edu.in/secure/wp-content/uploads/Bulletin-MPhil-13-05-2025.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Regional Institute of Medical Sciences, Imphal",
+          "programmes": "M.Phil. Clinical Psychology",
+          "sourceUrl": "https://www.rims.edu.in/secure/wp-content/uploads/Bulletin-MPhil-13-05-2025.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit-card",
+          "event": "Listed start of admit-card issue",
+          "date": "2025-06-16",
+          "sourceUrl": "https://www.rims.edu.in/secure/wp-content/uploads/Bulletin-MPhil-13-05-2025.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "admit-card-deadline",
+          "event": "Listed collection deadline",
+          "date": "2025-06-20",
+          "sourceUrl": "https://www.rims.edu.in/secure/wp-content/uploads/Bulletin-MPhil-13-05-2025.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance examination",
+          "date": "2025-06-22",
+          "sourceUrl": "https://www.rims.edu.in/secure/wp-content/uploads/Bulletin-MPhil-13-05-2025.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "course-start",
+          "event": "Listed course commencement",
+          "date": "2025-07-01",
+          "sourceUrl": "https://www.rims.edu.in/secure/wp-content/uploads/Bulletin-MPhil-13-05-2025.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "lgbrimh-dpn-entrance",
+      "name": "LGBRIMH Diploma in Psychiatric Nursing Written Entrance Examination",
+      "shortName": "LGBRIMH DPN Entrance",
+      "examYear": 2024,
+      "conductingBody": "Lokopriya Gopinath Bordoloi Regional Institute of Mental Health, Tezpur",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://lgbrimh.gov.in/",
+      "identitySource": "https://lgbrimh.gov.in/resources/2024/admission/DPN_ADMISSION_2024.pdf",
+      "purpose": "Institution-specific DPN admission test, distinct from the Gauhati University entrance routes used for other programmes. Historical official notice and archive confirm the 2024 written examination; candidate result rows are not retained or linked.",
+      "aliases": [],
+      "additionalSources": [
+        "https://lgbrimh.gov.in/admission.html"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Lokopriya Gopinath Bordoloi Regional Institute of Mental Health, Tezpur",
+          "programmes": "Diploma in Psychiatric Nursing",
+          "sourceUrl": "https://lgbrimh.gov.in/resources/2024/admission/DPN_ADMISSION_2024.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2024-08-05",
+          "sourceUrl": "https://lgbrimh.gov.in/resources/2024/admission/DPN_ADMISSION_2024.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance examination",
+          "date": "2024-08-09",
+          "sourceUrl": "https://lgbrimh.gov.in/resources/2024/admission/DPN_ADMISSION_2024.pdf",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "knruhs-mph-entrance",
+      "name": "KNRUHS Master of Public Health Entrance Test",
+      "shortName": "KNRUHS MPH Entrance",
+      "examYear": 2026,
+      "conductingBody": "Kaloji Narayana Rao University of Health Sciences, Warangal",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.knruhs.telangana.gov.in/",
+      "identitySource": "https://www.knruhs.telangana.gov.in/wp-content/uploads/notifications/20260318071126KNRUHS%20-%20MPH%20ADMISSIONS%20FOR%20THE%20AY%202025-26%20-%20NOTIFICATION%20FOR%20REGISTRATION%20OF%20CANDIDATES%20FOR%20ENTRANCE%20TEST.pdf#page=1",
+      "purpose": "University MPH CBT for the academic session 2025–26 held in the 2026 calendar year. Revised schedule supersedes the initial deadlines and examination date. Separate Andhra Pradesh and other institutional MPH tests are not aliases; no result or current availability claimed.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.knruhs.telangana.gov.in/uploads/20260402134915Emailing%20KNRUHS%20-%20MPH%20ADMISSIONS%20FOR%20THE%20AY%202025-26%20-%20NOTIFICATION%20FOR%20EXTENSION%20OF%20REGISTRATION.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kaloji Narayana Rao University of Health Sciences, Warangal",
+          "programmes": "Master of Public Health",
+          "sourceUrl": "https://www.knruhs.telangana.gov.in/wp-content/uploads/notifications/20260318071126KNRUHS%20-%20MPH%20ADMISSIONS%20FOR%20THE%20AY%202025-26%20-%20NOTIFICATION%20FOR%20REGISTRATION%20OF%20CANDIDATES%20FOR%20ENTRANCE%20TEST.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Revised listed application opening",
+          "date": "2026-03-24",
+          "sourceUrl": "https://www.knruhs.telangana.gov.in/uploads/20260402134915Emailing%20KNRUHS%20-%20MPH%20ADMISSIONS%20FOR%20THE%20AY%202025-26%20-%20NOTIFICATION%20FOR%20EXTENSION%20OF%20REGISTRATION.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-04-12",
+          "sourceUrl": "https://www.knruhs.telangana.gov.in/uploads/20260402134915Emailing%20KNRUHS%20-%20MPH%20ADMISSIONS%20FOR%20THE%20AY%202025-26%20-%20NOTIFICATION%20FOR%20EXTENSION%20OF%20REGISTRATION.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "hardcopy-deadline",
+          "event": "Revised hardcopy receipt deadline",
+          "date": "2026-04-13",
+          "sourceUrl": "https://www.knruhs.telangana.gov.in/uploads/20260402134915Emailing%20KNRUHS%20-%20MPH%20ADMISSIONS%20FOR%20THE%20AY%202025-26%20-%20NOTIFICATION%20FOR%20EXTENSION%20OF%20REGISTRATION.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Revised hall-ticket availability",
+          "date": "2026-04-16",
+          "sourceUrl": "https://www.knruhs.telangana.gov.in/uploads/20260402134915Emailing%20KNRUHS%20-%20MPH%20ADMISSIONS%20FOR%20THE%20AY%202025-26%20-%20NOTIFICATION%20FOR%20EXTENSION%20OF%20REGISTRATION.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Revised scheduled computer-based entrance test",
+          "date": "2026-04-19",
+          "sourceUrl": "https://www.knruhs.telangana.gov.in/uploads/20260402134915Emailing%20KNRUHS%20-%20MPH%20ADMISSIONS%20FOR%20THE%20AY%202025-26%20-%20NOTIFICATION%20FOR%20EXTENSION%20OF%20REGISTRATION.pdf#page=2",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "nia-jaipur-phd-entrance",
+      "name": "National Institute of Ayurveda Ph.D. Admission Entrance Examination",
+      "shortName": "NIA Jaipur PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "National Institute of Ayurveda, Jaipur",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.nia.nic.in/",
+      "identitySource": "https://www.nia.nic.in/pdf/Entrance_Exam_Notice_for_PhD_Application_Form_2026_27_13_Mar_2026.pdf#page=4",
+      "purpose": "Single institute common entrance for 2026–27 single and joint degree Ph.D. admission across listed subjects. Subjects and joint-degree choices are not separate families. The brochure calendar is explicitly tentative; no examination occurrence or admission outcome inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.nia.nic.in/pdf/Notification_for_PhD_Admission_2026_27_13_Mar_2026.pdf#page=1",
+        "https://www.nia.nic.in/pdf/Entrance_Exam_Notice_for_PhD_Application_Form_2026_27_13_Mar_2026.pdf#page=3"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Ayurveda, Jaipur",
+          "programmes": "Ph.D. (single/joint degree) in the listed subjects",
+          "sourceUrl": "https://www.nia.nic.in/pdf/Entrance_Exam_Notice_for_PhD_Application_Form_2026_27_13_Mar_2026.pdf#page=4"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-04-13",
+          "sourceUrl": "https://www.nia.nic.in/pdf/Notification_for_PhD_Admission_2026_27_13_Mar_2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2026-04-26",
+          "sourceUrl": "https://www.nia.nic.in/pdf/Entrance_Exam_Notice_for_PhD_Application_Form_2026_27_13_Mar_2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "key-objections",
+          "event": "Tentative answer-key objections",
+          "date": "2026-04-27",
+          "sourceUrl": "https://www.nia.nic.in/pdf/Entrance_Exam_Notice_for_PhD_Application_Form_2026_27_13_Mar_2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "revised-key",
+          "event": "Tentative revised answer key",
+          "date": "2026-04-28",
+          "sourceUrl": "https://www.nia.nic.in/pdf/Entrance_Exam_Notice_for_PhD_Application_Form_2026_27_13_Mar_2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Tentative result date",
+          "date": "2026-04-29",
+          "sourceUrl": "https://www.nia.nic.in/pdf/Entrance_Exam_Notice_for_PhD_Application_Form_2026_27_13_Mar_2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "interview",
+          "event": "Tentative interview date",
+          "date": "2026-05-01",
+          "sourceUrl": "https://www.nia.nic.in/pdf/Entrance_Exam_Notice_for_PhD_Application_Form_2026_27_13_Mar_2026.pdf#page=3",
+          "tentative": true
+        },
+        {
+          "key": "final-result",
+          "event": "Tentative final result date",
+          "date": "2026-05-03",
+          "sourceUrl": "https://www.nia.nic.in/pdf/Entrance_Exam_Notice_for_PhD_Application_Form_2026_27_13_Mar_2026.pdf#page=3",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "nis-chennai-phd-entrance",
+      "name": "National Institute of Siddha Ph.D. Admission Entrance Examination",
+      "shortName": "NIS Chennai PhD Entrance",
+      "examYear": 2025,
+      "conductingBody": "National Institute of Siddha, Chennai",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://nischennai.org/main/",
+      "identitySource": "https://nischennai.org/main/wp-content/uploads/2025/09/nis-phd-prospectus-2025-26-2nd-notification-sep-2025-v1.pdf",
+      "purpose": "Full-time Siddha Ph.D. institute admission entrance. October revised notice replaced November 20 with November 26; the archive later indicates interview occurred December 3 instead of the earlier proposed schedule. No candidate lists retained.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nischennai.org/main/wp-content/uploads/2025/09/nis-phd-exam-schedule-oct-2025.pdf#page=1",
+        "https://nischennai.org/main/applications-are-invited-from-eligible-candidates-for-the-admission-to-full-time-ph-d-programme-in-siddha-2025-26/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Siddha, Chennai",
+          "programmes": "Full-time Ph.D. in Siddha",
+          "sourceUrl": "https://nischennai.org/main/wp-content/uploads/2025/09/nis-phd-prospectus-2025-26-2nd-notification-sep-2025-v1.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "revised-notice",
+          "event": "Revised exam schedule notification",
+          "date": "2025-10-28",
+          "sourceUrl": "https://nischennai.org/main/wp-content/uploads/2025/09/nis-phd-exam-schedule-oct-2025.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Rescheduled written entrance examination",
+          "date": "2025-11-26",
+          "sourceUrl": "https://nischennai.org/main/wp-content/uploads/2025/09/nis-phd-exam-schedule-oct-2025.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Interview held (archive notice)",
+          "date": "2025-12-03",
+          "sourceUrl": "https://nischennai.org/main/applications-are-invited-from-eligible-candidates-for-the-admission-to-full-time-ph-d-programme-in-siddha-2025-26/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "itra-jamnagar-phd-entrance",
+      "name": "ITRA Jamnagar Ph.D. Admission Entrance Examination",
+      "shortName": "ITRA Jamnagar PhD Entrance",
+      "examYear": 2024,
+      "conductingBody": "Institute of Teaching and Research in Ayurveda, Jamnagar",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://itra.ac.in/",
+      "identitySource": "https://itra.ac.in/wp-content/uploads/2024/05/Final_Ph.D.-Brochure_2024.pdf#page=3",
+      "purpose": "One institute doctoral admission entrance across listed Ayurveda specializations, not qualification-only NET or separate subject examinations. Former IPGT&RA route not counted again. Historical brochure dates only.",
+      "aliases": [],
+      "additionalSources": [
+        "https://itra.ac.in/wp-content/uploads/2024/05/Final_Ph.D.-Brochure_2024.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Teaching and Research in Ayurveda, Jamnagar",
+          "programmes": "Ph.D. programmes in listed disciplines",
+          "sourceUrl": "https://itra.ac.in/wp-content/uploads/2024/05/Final_Ph.D.-Brochure_2024.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Listed notification date",
+          "date": "2024-05-09",
+          "sourceUrl": "https://itra.ac.in/wp-content/uploads/2024/05/Final_Ph.D.-Brochure_2024.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2024-05-31",
+          "sourceUrl": "https://itra.ac.in/wp-content/uploads/2024/05/Final_Ph.D.-Brochure_2024.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2024-06-08",
+          "sourceUrl": "https://itra.ac.in/wp-content/uploads/2024/05/Final_Ph.D.-Brochure_2024.pdf#page=2",
+          "tentative": true
+        },
+        {
+          "key": "grievances",
+          "event": "Tentative grievance submission deadline",
+          "date": "2024-06-08",
+          "sourceUrl": "https://itra.ac.in/wp-content/uploads/2024/05/Final_Ph.D.-Brochure_2024.pdf#page=2",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Tentative result date",
+          "date": "2024-06-09",
+          "sourceUrl": "https://itra.ac.in/wp-content/uploads/2024/05/Final_Ph.D.-Brochure_2024.pdf#page=2",
+          "tentative": true
+        },
+        {
+          "key": "counselling",
+          "event": "Tentative counselling date",
+          "date": "2024-06-10",
+          "sourceUrl": "https://itra.ac.in/wp-content/uploads/2024/05/Final_Ph.D.-Brochure_2024.pdf#page=2",
+          "tentative": true
+        },
+        {
+          "key": "joining",
+          "event": "Tentative joining date",
+          "date": "2024-06-13",
+          "sourceUrl": "https://itra.ac.in/wp-content/uploads/2024/05/Final_Ph.D.-Brochure_2024.pdf#page=2",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "dypes-kolhapur-aicet",
+      "name": "D. Y. Patil Education Society Kolhapur All India Common Entrance Test",
+      "shortName": "DYPES Kolhapur AICET",
+      "examYear": 2025,
+      "conductingBody": "D. Y. Patil Education Society (Deemed to be University), Kolhapur",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://dypatilunikop.org/",
+      "identitySource": "https://dypatilunikop.org/wp-content/uploads/2020/09/DYPESDU-KOPCET-2025-Instruction.pdf#page=1",
+      "purpose": "One named university common admission entrance for B.Sc. Nursing and B.P.Th. explicitly covered by the dated instructions. The Kolhapur deemed university is a distinct issuer from DPU Pimpri or other similarly named universities. No additional course or postgraduate counting.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dypatilunikop.org/aicet-2025-26/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "D. Y. Patil Education Society (Deemed to be University), Kolhapur",
+          "programmes": "B.Sc. Nursing and B.P.Th. (Physiotherapy)",
+          "sourceUrl": "https://dypatilunikop.org/wp-content/uploads/2020/09/DYPESDU-KOPCET-2025-Instruction.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled proctored online entrance examination",
+          "date": "2025-06-13",
+          "sourceUrl": "https://dypatilunikop.org/wp-content/uploads/2020/09/DYPESDU-KOPCET-2025-Instruction.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mgumst-jaipur-admission-entrance",
+      "name": "MGUMST Jaipur Written Admission Entrance Test",
+      "shortName": "MGUMST Jaipur Admission Entrance",
+      "examYear": 2026,
+      "conductingBody": "Mahatma Gandhi University of Medical Sciences and Technology, Jaipur",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.mgumst.org/",
+      "identitySource": "https://www.mgumst.org/uploads/Files/NursingAdmissionnotification26-27%2801.05.2026%29.pdf#page=1",
+      "purpose": "One conservatively grouped institutional written admissions test; nursing programmes explicitly cited, and separate course schedules on the same dates are not counted again. No NEET, qualifying-marks-only or later distinct subject test counted. Historical nursing notification schedule, not current admission status.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.mgumst.org/uploads/Files/Notification-AdmissionsinvariousUG-PGcourses%282026-27%2801.05.2026%29.pdf#page=7",
+        "https://www.mgumst.org/admission/notifications",
+        "https://www.mgumst.org/uploads/Files/NursingAdmissionnotification26-27%2801.05.2026%29.pdf#page=7"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Mahatma Gandhi University of Medical Sciences and Technology, Jaipur",
+          "programmes": "B.Sc. Nursing, Post Basic B.Sc. Nursing, M.Sc. Nursing",
+          "sourceUrl": "https://www.mgumst.org/uploads/Files/NursingAdmissionnotification26-27%2801.05.2026%29.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed nursing application deadline",
+          "date": "2026-06-03",
+          "sourceUrl": "https://www.mgumst.org/uploads/Files/NursingAdmissionnotification26-27%2801.05.2026%29.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled nursing written entrance window",
+          "date": "2026-06-09",
+          "sourceUrl": "https://www.mgumst.org/uploads/Files/NursingAdmissionnotification26-27%2801.05.2026%29.pdf#page=7",
+          "tentative": false,
+          "endDate": "2026-06-10"
+        },
+        {
+          "key": "result",
+          "event": "Listed result date",
+          "date": "2026-06-12",
+          "sourceUrl": "https://www.mgumst.org/uploads/Files/NursingAdmissionnotification26-27%2801.05.2026%29.pdf#page=7",
+          "tentative": false
+        },
+        {
+          "key": "counselling",
+          "event": "Listed counselling window",
+          "date": "2026-06-17",
+          "sourceUrl": "https://www.mgumst.org/uploads/Files/NursingAdmissionnotification26-27%2801.05.2026%29.pdf#page=7",
+          "tentative": false,
+          "endDate": "2026-06-19"
+        }
+      ]
+    }
+  ]
+}

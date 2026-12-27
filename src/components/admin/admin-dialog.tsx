@@ -64,9 +64,9 @@ export function AdminDialog({ title, id, onClose, drawer, children }: {
                     : 'mt-2 max-h-[85dvh] w-full max-w-lg rounded-2xl border border-line bg-white')}
             >
                 <div className={cn('flex items-center justify-between gap-2 border-b p-3', drawer ? 'border-white/15' : 'border-line')}>
-                    <h2 id={id + '-title'} className="text-sm font-extrabold">{title}</h2>
+                    <h2 id={id + '-title'} className={cn('text-sm font-extrabold', drawer ? 'text-white' : 'text-ink')}>{title}</h2>
                     <button type="button" onClick={onClose} data-admin-focus={drawer ? true : undefined}
-                        aria-label={'Close ' + title} className={cn('inline-flex h-10 w-10 items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-orange', drawer ? 'hover:bg-white/10' : 'border border-line hover:bg-page')}>
+                        aria-label={'Close ' + title} className={cn('inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl lg:h-10 lg:w-10 focus-visible:outline-2 focus-visible:outline-orange', drawer ? 'hover:bg-white/10' : 'border border-line hover:bg-page')}>
                         <X className="h-5 w-5" aria-hidden />
                     </button>
                 </div>

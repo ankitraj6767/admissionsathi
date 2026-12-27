@@ -1,27 +1,14 @@
+import {boundedHistoricalCsv,downloadHistoricalCsv,historicalCsvCell,historicalSourceText} from './historical-shortlist-csv';
 import type {JeeFilters,JeeMainRankRow} from './jee-main-round5-ranks';
 import {josaaRankListForSeatType,positiveRank,validateJosaaRankScope} from './source-native-rank-scope';
 
 const SOURCE='https://josaa.admissions.nic.in/Applicant/seatallotmentresult/currentorcr.aspx';
 const FILENAME='admission-sathi-jee-main-2026-round5-historical-shortlist.csv';
-const MAX_ROWS=24,MAX_BYTES=64*1024;
-const unsafeControls=/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/u;
+const MAX_ROWS=24;
 type ComparisonStatus='at-or-better'|'beyond'|'not-comparable'|null;
 export type JeeHistoricalExportRow={row:JeeMainRankRow;status:ComparisonStatus};
 type ExportInput={items:JeeHistoricalExportRow[];filters:JeeFilters;sourceUrl:string;sourceTotal:number;confirmed:boolean};
-
-function sourceText(value:unknown):value is string{
-    return typeof value==='string'&&value.trim().length>0&&value.length<=220&&!unsafeControls.test(value);
-}
-
-/** Neutralize formula-looking text, including Unicode compatibility forms.
- * Keep exact visible text and RFC-style quoting; rejected source controls
- * never reach the CSV builder. */
-export function jeeHistoricalCsvCell(value:string|number):string{
-    const raw=String(value);
-    const prefix=raw.normalize('NFKC').replace(/^[\s\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]+/u,'');
-    const safe=typeof value==='string'&&/^[=+\-@\u2212]/u.test(prefix)?"'"+raw:raw;
-    return '"'+safe.replace(/"/g,'""')+'"';
-}
+export const jeeHistoricalCsvCell=historicalCsvCell;
 
 /** Only a unique, complete confirmed official source pool is exported.
  * The input deliberately has NO personal score/rank field; only two
@@ -46,7 +33,7 @@ export function buildJeeHistoricalShortlistCsv({items,filters,sourceUrl,sourceTo
         'Issuer table row','Issuer table row count','Interpretation',
     ]];
     for(const {row,status} of items){
-        if(!['NIT','IIIT','GFTI'].includes(row.scope)||!sourceText(row.institute)||!sourceText(row.programme)||
+        if(!['NIT','IIIT','GFTI'].includes(row.scope)||!historicalSourceText(row.institute)||!historicalSourceText(row.programme)||
             row.programme!==filters.programme||row.quota!==filters.quota||row.seatType!==filters.seatType||row.genderPool!==filters.genderPool||
             (filters.scope&&row.scope!==filters.scope)||(filters.institute&&row.institute!==filters.institute)||
             row.openingRankList!==expected||row.closingRankList!==expected||
@@ -65,25 +52,9 @@ export function buildJeeHistoricalShortlistCsv({items,filters,sourceUrl,sourceTo
             'Observed 2026 Round 5 threshold only; not an eligibility check, seat offer, probability or forecast.',
         ]);
     }
-    const csv=matrix.map(row=>row.map(jeeHistoricalCsvCell).join(',')).join('\r\n')+'\r\n';
-    return new TextEncoder().encode(csv).length<=MAX_BYTES?csv:null;
+    return boundedHistoricalCsv(matrix);
 }
 
-/** Invoke only from an explicit download button. Browser-local blob; no
- * fetch, URL query, external handoff, persistence or analytics. */
 export function downloadJeeHistoricalShortlistCsv(csv:string):boolean{
-    if(!csv||new TextEncoder().encode(csv).length>MAX_BYTES)return false;
-    const blob=new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
-    const anchor=document.createElement('a');
-    try{
-        anchor.href=url;
-        anchor.download=FILENAME;
-        document.body.append(anchor);
-        anchor.click();
-        return true;
-    }finally{
-        anchor.remove();
-        window.setTimeout(()=>URL.revokeObjectURL(url),1000);
-    }
+    return downloadHistoricalCsv(csv,FILENAME);
 }

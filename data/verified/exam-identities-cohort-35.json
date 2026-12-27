@@ -1,0 +1,581 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Official vocational diploma, teacher-education and doctoral/postgraduate entrance families, source-pinned historical 2026 schedules.",
+  "notes": [
+    "A common test is counted once across programs, subjects, institutes, papers and rounds. Separate CITD Class 10 versus ITI lateral admission instruments are independently scheduled with different prerequisites/syllabi.",
+    "Dates describe published schedules; explicit tentative flags retained. No candidate records, inferred test dates, unsupported canonical course links or active admission claims.",
+    "Four published post-edition 2027 SSPU and UPES milestones are not structured in the 2026 edition; no parser relaxation."
+  ],
+  "exams": [
+    {
+      "slug": "delhi-scert-deled-dpse-cbt",
+      "name": "SCERT Delhi D.El.Ed and DPSE Computer Based Entrance Test",
+      "shortName": "SCERT Delhi D.El.Ed/DPSE CBT",
+      "examYear": 2026,
+      "conductingBody": "State Council of Educational Research and Training, Delhi",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://scertdelhi.admissions.nic.in/information-bulletin/",
+      "identitySource": "https://cdnbbsr.s3waas.gov.in/s32596a54cdbb555cfd09cd5d991da0f55/uploads/2026/04/202605041811041881.pdf#page=1",
+      "purpose": "Official joint counselling schedule for D.El.Ed and DPSE 2026–28 explicitly documents a single CBT route. Retain original tentative examination window instead of guessing exact exam day or counting the diploma choices separately.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cdnbbsr.s3waas.gov.in/s32596a54cdbb555cfd09cd5d991da0f55/uploads/2026/04/20260430132501407.pdf#page=34"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Published application period",
+          "date": "2026-04-23",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s32596a54cdbb555cfd09cd5d991da0f55/uploads/2026/04/202605041811041881.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-08"
+        },
+        {
+          "key": "correction",
+          "event": "Published application editing period",
+          "date": "2026-04-23",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s32596a54cdbb555cfd09cd5d991da0f55/uploads/2026/04/202605041811041881.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-11"
+        },
+        {
+          "key": "admit",
+          "event": "Tentative admit-card availability begins",
+          "date": "2026-05-17",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s32596a54cdbb555cfd09cd5d991da0f55/uploads/2026/04/202605041811041881.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Tentative computer-based test window",
+          "date": "2026-05-24",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s32596a54cdbb555cfd09cd5d991da0f55/uploads/2026/04/202605041811041881.pdf#page=1",
+          "tentative": true,
+          "endDate": "2026-05-28"
+        }
+      ]
+    },
+    {
+      "slug": "cipet-cat",
+      "name": "Central Institute of Petrochemicals Engineering and Technology Admission Test",
+      "shortName": "CIPET CAT",
+      "examYear": 2026,
+      "conductingBody": "Central Institute of Petrochemicals Engineering and Technology (CIPET)",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.cipet.gov.in/",
+      "identitySource": "https://cipet26.onlineregistrationform.org/CIPETDOC/Advertisement_Notification.pdf#page=8",
+      "purpose": "CIPET-issued diploma/admission brochure and official government year-end review confirm 7 June test across centres. All diploma, post diploma and PG diploma options use this common test; not MBA CAT. Application opening date differed between portal and brochure, so withheld.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cipet26.onlineregistrationform.org/CIPETDOC/Advertisement_Notification.pdf#page=7",
+        "https://cipet26.onlineregistrationform.org/CIPETDOC/Advertisement_Notification.pdf#page=9"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Central Institute of Petrochemicals Engineering and Technology (CIPET)",
+          "programmes": "Diploma in Plastics Technology; Diploma in Plastics Mould Technology; Post Diploma in Plastics Mould Design with CAD/CAM; PG Diploma in Plastics Processing and Testing",
+          "sourceUrl": "https://cipet26.onlineregistrationform.org/CIPETDOC/Advertisement_Notification.pdf#page=8"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Published application closing date",
+          "date": "2026-05-28",
+          "sourceUrl": "https://cipet26.onlineregistrationform.org/CIPETDOC/Advertisement_Notification.pdf#page=8",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published nationwide admission test",
+          "date": "2026-06-07",
+          "sourceUrl": "https://cipet26.onlineregistrationform.org/CIPETDOC/Advertisement_Notification.pdf#page=8",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "istc-entrance",
+      "name": "Indo-Swiss Training Centre Entrance Examination",
+      "shortName": "ISTC Entrance Exam",
+      "examYear": 2026,
+      "conductingBody": "CSIR-Central Scientific Instruments Organisation, Indo-Swiss Training Centre",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.istc.ac.in/academics/admissions",
+      "identitySource": "https://csio.res.in/upload/PDF/KeyDatesforISTCAdmission2026.pdf#page=1",
+      "purpose": "CSIR-CSIO published dates and ISTC brochure describe an OMR-based common diploma admission examination, one test across listed options; tentative administrative dates remain marked tentative.",
+      "aliases": [],
+      "additionalSources": [
+        "https://istc.ac.in/pdfs/ISTC_Information_Brochure_-%202026.pdf#page=26"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indo-Swiss Training Centre, Chandigarh",
+          "programmes": "Diploma programmes in official 2026–27 admission brochure",
+          "sourceUrl": "https://istc.ac.in/pdfs/ISTC_Information_Brochure_-%202026.pdf#page=26"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Published application period",
+          "date": "2026-05-01",
+          "sourceUrl": "https://csio.res.in/upload/PDF/KeyDatesforISTCAdmission2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-03"
+        },
+        {
+          "key": "admit",
+          "event": "Tentative e-admit card availability begins",
+          "date": "2026-06-16",
+          "sourceUrl": "https://csio.res.in/upload/PDF/KeyDatesforISTCAdmission2026.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Published ISTC diploma entrance examination",
+          "date": "2026-07-05",
+          "sourceUrl": "https://csio.res.in/upload/PDF/KeyDatesforISTCAdmission2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "answer-key",
+          "event": "Tentative OMR/answer key publication",
+          "date": "2026-07-06",
+          "sourceUrl": "https://csio.res.in/upload/PDF/KeyDatesforISTCAdmission2026.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Tentative result declaration",
+          "date": "2026-07-10",
+          "sourceUrl": "https://csio.res.in/upload/PDF/KeyDatesforISTCAdmission2026.pdf#page=1",
+          "tentative": true
+        },
+        {
+          "key": "counselling",
+          "event": "Tentative counselling window",
+          "date": "2026-07-30",
+          "sourceUrl": "https://csio.res.in/upload/PDF/KeyDatesforISTCAdmission2026.pdf#page=1",
+          "tentative": true,
+          "endDate": "2026-07-31"
+        }
+      ]
+    },
+    {
+      "slug": "iip-cet",
+      "name": "Indian Institute of Packaging Common Entrance Test",
+      "shortName": "IIPCET",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Packaging",
+      "level": "National",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://iiponline.iip-in.com/",
+      "identitySource": "https://iiponline.iip-in.com/UI/Pages/MS-Instructions.aspx",
+      "purpose": "Official 2026–28 PGDP and Hyderabad MS admission routes share IIPCET. PGDP Round 2 is a later sitting of the same family, not a new identity. Delhi centre routes via GGSIPU are excluded. No unsupported paper format inference beyond offline.",
+      "aliases": [],
+      "additionalSources": [
+        "https://iip-in.com/uploads/Events/brochure/prospectus--admissions-open-for-post-graduate-diploma-in-packaging--42nd-batch---3353.pdf#page=16",
+        "https://iiponline.iip-in.com/UI/Pages/PGDP-Instructions.aspx"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Packaging",
+          "programmes": "PG Diploma in Packaging (Mumbai, Kolkata, Ahmedabad); MS Packaging Technology (Hyderabad)",
+          "sourceUrl": "https://iiponline.iip-in.com/UI/Pages/MS-Instructions.aspx"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "First-round application closing date",
+          "date": "2026-06-20",
+          "sourceUrl": "https://iip-in.com/uploads/Events/brochure/prospectus--admissions-open-for-post-graduate-diploma-in-packaging--42nd-batch---3353.pdf#page=16",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published first-round common entrance test",
+          "date": "2026-06-27",
+          "sourceUrl": "https://iiponline.iip-in.com/UI/Pages/MS-Instructions.aspx",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Published first-round personal interview",
+          "date": "2026-06-27",
+          "sourceUrl": "https://iiponline.iip-in.com/UI/Pages/MS-Instructions.aspx",
+          "tentative": false
+        },
+        {
+          "key": "round2-application",
+          "event": "PGDP round 2 application closing date",
+          "date": "2026-09-03",
+          "sourceUrl": "https://iiponline.iip-in.com/UI/Pages/PGDP-Instructions.aspx",
+          "tentative": false
+        },
+        {
+          "key": "round2-exam",
+          "event": "PGDP round 2 common entrance test and interview",
+          "date": "2026-09-07",
+          "sourceUrl": "https://iiponline.iip-in.com/UI/Pages/PGDP-Instructions.aspx",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "citd-diploma-admission-test",
+      "name": "Central Institute of Tool Design Diploma Admission Test",
+      "shortName": "CITD Diploma Admission Test",
+      "examYear": 2026,
+      "conductingBody": "Central Institute of Tool Design, Hyderabad",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.citd.in/diploma-engineering-courses.php",
+      "identitySource": "https://www.citd.in/images/pdf/Diploma-Courses-Brochure-2026.pdf#page=2",
+      "purpose": "One diploma entrance after Class 10 for four listed technical diplomas; not a separate test by diploma specialization. Distinct from ITI-qualified lateral entry with separate application window and trade-subject test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.citd.in/images/pdf/Diploma-Prospectus-2026.pdf#page=3",
+        "https://www.citd.in/images/pdf/Diploma-Courses-Brochure-2026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Central Institute of Tool Design, Hyderabad",
+          "programmes": "Diploma in Tool, Die & Mould Making; Electronics & Communication Engineering; Automation & Robotics Engineering; Production Engineering",
+          "sourceUrl": "https://www.citd.in/images/pdf/Diploma-Courses-Brochure-2026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Published application period",
+          "date": "2026-03-01",
+          "sourceUrl": "https://www.citd.in/images/pdf/Diploma-Courses-Brochure-2026.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-05-22"
+        },
+        {
+          "key": "exam",
+          "event": "Tentative first-year diploma entrance date",
+          "date": "2026-05-24",
+          "sourceUrl": "https://www.citd.in/images/pdf/Diploma-Courses-Brochure-2026.pdf#page=2",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "citd-diploma-lateral-entry-test",
+      "name": "Central Institute of Tool Design Diploma Lateral Entry Entrance Test",
+      "shortName": "CITD Diploma Lateral Entry Test",
+      "examYear": 2026,
+      "conductingBody": "Central Institute of Tool Design, Hyderabad",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.citd.in/diploma-engineering-courses.php",
+      "identitySource": "https://www.citd.in/images/pdf/Diploma-Courses-Lateral-Entry-Brochure-2026.pdf#page=2",
+      "purpose": "Distinct lateral-entry admission for ITI-qualified applicants, separate application calendar and trade subject syllabus from Class 10 diploma admission test. One family across lateral options.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.citd.in/images/pdf/Diploma-Courses-Lateral-Entry-Brochure-2026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Central Institute of Tool Design, Hyderabad",
+          "programmes": "Applicable ITI-to-diploma lateral entry programmes",
+          "sourceUrl": "https://www.citd.in/images/pdf/Diploma-Courses-Lateral-Entry-Brochure-2026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Published lateral application period",
+          "date": "2026-05-01",
+          "sourceUrl": "https://www.citd.in/images/pdf/Diploma-Courses-Lateral-Entry-Brochure-2026.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-05-31"
+        },
+        {
+          "key": "exam",
+          "event": "Tentative lateral-entry entrance date",
+          "date": "2026-06-15",
+          "sourceUrl": "https://www.citd.in/images/pdf/Diploma-Courses-Lateral-Entry-Brochure-2026.pdf#page=2",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "kiss-phd-entrance",
+      "name": "Kalinga Institute of Social Sciences Ph.D. Entrance Examination",
+      "shortName": "KISS PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Kalinga Institute of Social Sciences (KISS)",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://university.kiss.ac.in/",
+      "identitySource": "https://university.kiss.ac.in/wp-content/uploads/2026/08/Notice-for-Ph.D.-Entrance-date.pdf#page=1",
+      "purpose": "Signed registrar notice on 18 August specifies written doctoral entrance across seven schools subject to availability of seats, distinct institutional identity from KIIT. No one-exam-per-subject duplication.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Kalinga Institute of Social Sciences (KISS)",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://university.kiss.ac.in/wp-content/uploads/2026/08/Notice-for-Ph.D.-Entrance-date.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled Ph.D. written entrance test",
+          "date": "2026-08-23",
+          "sourceUrl": "https://university.kiss.ac.in/wp-content/uploads/2026/08/Notice-for-Ph.D.-Entrance-date.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "sspu-phd-entrance",
+      "name": "Symbiosis Skills and Professional University Ph.D. Entrance Test",
+      "shortName": "SSPU PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Symbiosis Skills and Professional University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://sspu.ac.in/",
+      "identitySource": "https://sspu.ac.in/program/doctor-of-philosophy-phd",
+      "purpose": "Official January admission-cycle doctoral entrance common and domain-specific papers as one test, separate from SSPU SEET and Skill-CAT and separate from Symbiosis International University tests.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Symbiosis Skills and Professional University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://sspu.ac.in/program/doctor-of-philosophy-phd"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Published doctoral application period",
+          "date": "2026-10-01",
+          "sourceUrl": "https://sspu.ac.in/program/doctor-of-philosophy-phd",
+          "tentative": false,
+          "endDate": "2026-11-30"
+        },
+        {
+          "key": "admit",
+          "event": "Published admit card allocation window",
+          "date": "2026-12-08",
+          "sourceUrl": "https://sspu.ac.in/program/doctor-of-philosophy-phd",
+          "tentative": false,
+          "endDate": "2026-12-09"
+        },
+        {
+          "key": "exam",
+          "event": "Published doctoral entrance test",
+          "date": "2026-12-13",
+          "sourceUrl": "https://sspu.ac.in/program/doctor-of-philosophy-phd",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Published result date",
+          "date": "2026-12-20",
+          "sourceUrl": "https://sspu.ac.in/program/doctor-of-philosophy-phd",
+          "tentative": false
+        },
+        {
+          "key": "interaction",
+          "event": "Published personal interaction period",
+          "date": "2026-12-24",
+          "sourceUrl": "https://sspu.ac.in/program/doctor-of-philosophy-phd",
+          "tentative": false,
+          "endDate": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "slug": "upes-phd-ret",
+      "name": "UPES Research Entrance Test",
+      "shortName": "UPES PhD RET",
+      "examYear": 2026,
+      "conductingBody": "UPES",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.upes.ac.in/",
+      "identitySource": "https://www.upes.ac.in/research/programs",
+      "purpose": "January 2027 doctoral intake official schedule uses separate research entrance test followed by interview; qualifying NET applicants may be exempted. Distinct from UPES undergraduate, design, law and management entrance routes.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "UPES",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.upes.ac.in/research/programs"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Published application closing date",
+          "date": "2026-12-01",
+          "sourceUrl": "https://www.upes.ac.in/research/programs",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published research entrance test",
+          "date": "2026-12-11",
+          "sourceUrl": "https://www.upes.ac.in/research/programs",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Published RET result date",
+          "date": "2026-12-24",
+          "sourceUrl": "https://www.upes.ac.in/research/programs",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "cvru-bilaspur-phd-entrance",
+      "name": "Dr. C. V. Raman University Bilaspur Ph.D. Entrance Examination",
+      "shortName": "CVRU Bilaspur PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dr. C. V. Raman University, Bilaspur",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://cvru.ac.in/",
+      "identitySource": "https://cvru.ac.in/phd-entrance/applications",
+      "purpose": "Official dated admissions page names Ph.D. entrance and interview/research proposal. Scope Bilaspur university only; no other similarly named university or common test inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. C. V. Raman University, Bilaspur",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://cvru.ac.in/phd-entrance/applications"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Published application period",
+          "date": "2026-05-14",
+          "sourceUrl": "https://cvru.ac.in/phd-entrance/applications",
+          "tentative": false,
+          "endDate": "2026-07-31"
+        },
+        {
+          "key": "exam",
+          "event": "Published Ph.D. entrance examination",
+          "date": "2026-08-23",
+          "sourceUrl": "https://cvru.ac.in/phd-entrance/applications",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "utkal-culture-phd-ret",
+      "name": "Utkal University of Culture Research Eligibility Test",
+      "shortName": "UUC-RET",
+      "examYear": 2026,
+      "conductingBody": "Utkal University of Culture",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://uuc.ac.in/general-notices/",
+      "identitySource": "https://uuc.ac.in/wp-content/uploads/2026/07/519.pdf#page=1",
+      "purpose": "Controller of Examinations signed 10 July notice names 14 July doctoral exam, two papers in one entrance family and OMR response sheet; official Ph.D. regulation names UUC-RET. Distinct from UUC postgraduate admission test and Utkal University.",
+      "aliases": [],
+      "additionalSources": [
+        "https://uuc.ac.in/wp-content/uploads/2026/04/UUC-PhD-Regulation-2026-Mearged.pdf#page=5"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Utkal University of Culture",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://uuc.ac.in/wp-content/uploads/2026/07/519.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled Ph.D. research entrance test",
+          "date": "2026-07-14",
+          "sourceUrl": "https://uuc.ac.in/wp-content/uploads/2026/07/519.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "utkal-culture-pg-entrance",
+      "name": "Utkal University of Culture Postgraduate Entrance Test",
+      "shortName": "UUC PG Entrance",
+      "examYear": 2026,
+      "conductingBody": "Utkal University of Culture",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://uuc.ac.in/general-notices/",
+      "identitySource": "https://uuc.ac.in/wp-content/uploads/2026/08/258.pdf#page=1",
+      "purpose": "Institutional PG Teaching Departments examination notice in continuation of 12 August notice schedules local written or aptitude tests as applicable on 17–18 August; one common institutional PG admission family, not individual department or doctoral RET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Utkal University of Culture",
+          "programmes": "Applicable PG programmes in PG Teaching Departments",
+          "sourceUrl": "https://uuc.ac.in/wp-content/uploads/2026/08/258.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Published PG written/aptitude test dates where applicable",
+          "date": "2026-08-17",
+          "sourceUrl": "https://uuc.ac.in/wp-content/uploads/2026/08/258.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-08-18"
+        }
+      ]
+    }
+  ]
+}

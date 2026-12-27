@@ -1,6 +1,9 @@
 'use client';
 
 import {useState} from 'react';
+import {HistoricalShortlistCsvDownload} from './historical-shortlist-csv-download';
+import {buildClatHistoricalShortlistCsv,CLAT_UG_CSV_FILENAME,CLAT_PG_CSV_FILENAME} from '@/lib/clat-du-historical-shortlist-csv';
+import {MAX_EXACT_COMPARISON_ROWS} from '@/lib/historical-comparison-page-size';
 import {HistoricalThresholdSummary} from './historical-threshold-summary';
 import {exactEvidenceNumericDraft} from '@/lib/exact-evidence-numeric-draft';
 import type {ClatRankRow} from '@/lib/clat-historical-ranks';
@@ -15,6 +18,7 @@ function ClatScopedRankSummary({rows,reservation,entryId,edition,sourceTotal}:Pr
     const [rank,setRank]=useState('');
     const [metric,setMetric]=useState<ClatComparisonMetric>('air');
     const [confirmedBasis,setConfirmedBasis]=useState(false);
+    const [confirmedAirExport,setConfirmedAirExport]=useState(false);
     const [showMatchesOnly,setShowMatchesOnly]=useState(false);
     const scope:ClatComparisonScope={entryId,reservation};
     const categoryAvailable=clatCategoryScopeSelected(scope);
@@ -22,14 +26,16 @@ function ClatScopedRankSummary({rows,reservation,entryId,edition,sourceTotal}:Pr
     const selectedProgramme=rows.find(row=>row.entryId===entryId)?.programme;
     const compare=Boolean(reservation)&&validRank&&(metric==='air'||categoryAvailable&&confirmedBasis);
     const inScope=(row:ClatRankRow)=>row.type+'|'+row.reservation===reservation&&(entryId===null||row.entryId===entryId);
-    const fullPool=Number.isSafeInteger(sourceTotal)&&sourceTotal>0&&sourceTotal===rows.length&&rows.every(inScope)&&
+    const fullPool=Number.isSafeInteger(sourceTotal)&&sourceTotal>0&&sourceTotal<=MAX_EXACT_COMPARISON_ROWS&&sourceTotal===rows.length&&rows.every(inScope)&&
         new Set(rows.map(row=>row.entryId)).size===rows.length;
     const comparisons=rows.map(row=>({row,status:compare?compareClatScopedRank(rank.trim(),row,metric,scope,confirmedBasis):null}));
     const matches=comparisons.filter(item=>item.status==='at-or-better').length;
     const beyond=comparisons.filter(item=>item.status==='beyond').length;
     const onlyMatches=compare&&fullPool&&showMatchesOnly;
     const visible=onlyMatches?comparisons.filter(item=>item.status==='at-or-better'):comparisons;
-    const resetComparison=()=>{setConfirmedBasis(false);setShowMatchesOnly(false);};
+    const exportConfirmed=metric==='air'?confirmedAirExport:confirmedBasis;
+    const exportCsv=compare&&fullPool&&exportConfirmed?buildClatHistoricalShortlistCsv({items:comparisons,scope,edition,metric,sourceTotal,confirmed:true}):null;
+    const resetComparison=()=>{setConfirmedBasis(false);setConfirmedAirExport(false);setShowMatchesOnly(false);};
     return <div>
         {reservation ? <div className="mb-4 rounded-xl border border-line bg-blue-50 p-4">
             <label htmlFor="clat-rank-kind" className="block text-sm font-bold text-ink">Choose exact rank type</label>
@@ -56,6 +62,13 @@ function ClatScopedRankSummary({rows,reservation,entryId,edition,sourceTotal}:Pr
             historicalLabel={`CLAT 2026 ${edition} First Provisional Allotment List ${metric==='air'?'AIR':'category rank'}`}
             matchLabel="At or better" beyondLabel="Beyond cutoff" scopeCaveat="The same printed reservation label does not establish eligibility at different institutions. Issuer markers, blank or dash ranks and incompatible rows are not compared."
             onlyMatches={onlyMatches} onChange={setShowMatchesOnly}/>}
+        {compare&&fullPool&&metric==='air'&&<div className="mb-4 rounded-xl border border-line bg-white p-3">
+            <label className="flex min-h-11 items-center gap-3 text-sm font-semibold text-ink">
+                <input type="checkbox" checked={confirmedAirExport} onChange={e=>setConfirmedAirExport(e.target.checked)} className="h-5 w-5 shrink-0 focus-visible:ring-2 focus-visible:ring-navy-500"/>
+                I checked that my AIR is compatible with this CLAT {edition} source and exact reservation scope before exporting.
+            </label>
+        </div>}
+        {exportCsv&&<HistoricalShortlistCsvDownload csv={exportCsv} filename={edition==='UG'?CLAT_UG_CSV_FILENAME:CLAT_PG_CSV_FILENAME} sourceTotal={sourceTotal}/>}
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={`Official CLAT ${edition} historical cutoff rows`}>
             {visible.map(({row,status})=>{
                 return <li key={row.entryId+'|'+row.type+'|'+row.reservation} className="flex min-w-0 flex-col rounded-xl border border-line bg-white p-3">

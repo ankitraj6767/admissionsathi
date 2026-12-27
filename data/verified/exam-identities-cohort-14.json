@@ -352,8 +352,14 @@
       "officialWebsite": "https://scert.assam.gov.in/",
       "identitySource": "https://scert.assam.gov.in/sites/default/files/swf_utility_folder/departments/scert_medhassu_in_oid_6/latest/admission_notice_for_2_year_d.el_.ed_course_for_the_session_2026-28.pdf#page=1",
       "purpose": "Official 2026–28 D.El.Ed entry test; dates exactly as notified, distinct from university B.Ed entrance.",
-      "aliases": [],
-      "additionalSources": [],
+      "aliases": [
+        "Assam D.El.Ed Pre-Entry Test",
+        "Assam D.El.Ed PET"
+      ],
+      "additionalSources": [
+        "https://scert.assam.gov.in/latest/admission-notice-for-2-year-deled-course-for-the-session-2026-28",
+        "https://scert.assam.gov.in/sites/default/files/swf1/dms50_information-brochure-pet-2026.pdf#page=1"
+      ],
       "courseLinks": [],
       "institutionReferences": [],
       "events": [

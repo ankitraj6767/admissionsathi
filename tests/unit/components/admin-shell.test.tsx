@@ -21,11 +21,26 @@ describe('admin shell mobile and compact navigation', () => {
         trigger.focus();
         fireEvent.click(trigger);
         const drawer = screen.getByRole('dialog', { name: 'Admin menu' });
-        expect(within(drawer).getByRole('link', { name: 'Exam dates' })).toBeInTheDocument();
+        expect(within(drawer).getByRole('heading', { name: 'Admin menu' })).toHaveClass('text-white');
+        expect(within(drawer).getByRole('link', { name: 'Exam dates' })).toHaveClass('min-h-11', 'lg:min-h-10');
+        expect(within(drawer).getByRole('button', { name: 'Close Admin menu' })).toHaveClass('h-11', 'w-11');
+        const groupToggle = within(drawer).getAllByRole('button').find(button => button.hasAttribute('aria-controls'));
+        expect(groupToggle).toHaveClass('min-h-11', 'lg:min-h-8');
         expect(within(drawer).getByRole('button', { name: 'Close Admin menu' })).toHaveFocus();
         fireEvent.keyDown(document, { key: 'Escape' });
         expect(screen.queryByRole('dialog', { name: 'Admin menu' })).not.toBeInTheDocument();
         expect(trigger).toHaveFocus();
+    });
+    it('uses larger mobile header controls without changing permission-gated routes or desktop density', () => {
+        const { rerender } = render(<AdminShell {...props} actor={{ ...props.actor, permissions: ['exam.read', 'notification.manage'] }}><p>Admin content</p></AdminShell>);
+        const header = screen.getByRole('banner');
+        expect(within(header).getByRole('button', { name: 'Open admin menu' })).toHaveClass('h-11', 'w-11');
+        expect(within(header).getByRole('button', { name: 'Find an admin page' })).toHaveClass('h-11', 'min-w-11', 'lg:h-10');
+        expect(within(header).getByRole('link', { name: 'View public website' })).toHaveClass('h-11', 'min-w-11', 'lg:h-10');
+        expect(within(header).getByRole('link', { name: 'Notifications' })).toHaveClass('h-11', 'w-11', 'lg:h-10', 'lg:w-10');
+        expect(within(header).getByRole('button', { name: 'Sign out' })).toHaveClass('h-11', 'w-11', 'lg:h-8', 'lg:w-8');
+        rerender(<AdminShell {...props}><p>Admin content</p></AdminShell>);
+        expect(within(header).queryByRole('link', { name: 'Notifications' })).not.toBeInTheDocument();
     });
     it('keeps navigation and selected link focus available while branding and badge promises stream', async () => {
         let finishBadges!: (value: { newLeads: number; pendingReviews: number; draftContent: number }) => void;
@@ -50,6 +65,7 @@ describe('admin shell mobile and compact navigation', () => {
         render(<AdminShell {...props}><p>Admin content</p></AdminShell>);
         fireEvent.keyDown(document, { key: 'k', ctrlKey: true });
         const modal = screen.getByRole('dialog', { name: 'Find an admin page' });
+        expect(within(modal).getByRole('heading', { name: 'Find an admin page' })).toHaveClass('text-ink');
         expect(within(modal).getByRole('searchbox')).toHaveFocus();
         expect(within(modal).queryByRole('link', { name: /Users/ })).not.toBeInTheDocument();
     });

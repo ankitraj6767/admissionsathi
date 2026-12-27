@@ -383,6 +383,7 @@ export const RESERVED_PAGE_SLUGS = [
     'official-institution-catalogue',
     'official-medical-pg-programmes',
     'official-technical-course-nomenclature',
+    'official-allied-health-degree-nomenclature',
     'official-online-distance-programmes',
     'institution-verification',
     'neet-historical-ranks',

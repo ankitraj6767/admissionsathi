@@ -55,7 +55,7 @@ const NavigationRow = memo(function NavigationRow({ item, current, compact, badg
     return <li>
         <Link href={item.href} onClick={onNavigate} aria-current={current}
             aria-label={compact ? item.label : undefined} title={compact ? item.label : undefined} aria-describedby={compact && item.badgeKey ? badgeId : undefined}
-            className={cn('flex min-h-10 items-center gap-2.5 rounded-xl px-2.5 text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-orange',
+            className={cn('flex min-h-11 items-center gap-2.5 rounded-xl lg:min-h-10 px-2.5 text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-orange',
                 current ? 'bg-white/15 text-white ring-1 ring-white/15' : 'text-white/75 hover:bg-white/10 hover:text-white', compact && 'justify-center px-0')}>
             <Icon name={item.icon} className="h-4 w-4 shrink-0" />
             {!compact ? <span className="flex-1 truncate">{item.label}</span> : null}
@@ -98,7 +98,7 @@ export function AdminNavigation({ groups, pathname, compact = false, branding, b
                     return <section key={group.label} className="mb-2">
                         {!compact ? <button type="button" aria-expanded={expanded} aria-controls={id}
                             onClick={() => setClosedGroups((previous) => ({ ...previous, [group.label]: expanded ? pathname : undefined }))}
-                            className="flex min-h-8 w-full items-center justify-between rounded-lg px-2 text-left text-[10px] font-bold uppercase tracking-wider text-white/65 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-orange">
+                            className="flex min-h-11 w-full items-center justify-between rounded-lg lg:min-h-8 px-2 text-left text-[10px] font-bold uppercase tracking-wider text-white/65 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-orange">
                             {group.label}<ChevronDown className={cn('h-3.5 w-3.5 transition-transform', !expanded && '-rotate-90')} aria-hidden />
                         </button> : null}
                         <ul id={id} hidden={!expanded} className="space-y-0.5">

@@ -1,0 +1,730 @@
+{
+  "schemaVersion": 1,
+  "state": "source-only-degree-nomenclature-not-institution-offerings",
+  "source": {
+    "publisher": "University Grants Commission",
+    "regulator": "National Commission for Allied and Healthcare Professions",
+    "title": "Specification of Degrees (Fifth Amendment)",
+    "notificationNumber": "F.21-12/2026(CPP-II) - (UIN:3/2026)",
+    "notificationDate": "2026-08-27",
+    "gazettePart": "Part III—Section 4",
+    "gazetteIssue": 524,
+    "coveringCircularDate": "2026-09-16",
+    "ncahpCommunicationDate": "2026-07-03",
+    "url": "https://www.ugc.gov.in/pdfnews/3b94684bb3344fd5aa26ee2035ad23c3.pdf",
+    "indexUrl": "https://www.ugc.gov.in/regulations/UGC_Regulations_university",
+    "sourcePdfSha256": "61168d0761fabf181b8b98108e90e8f88d951d06886702405cee491d1d54cbef",
+    "sourcePdfPages": 12,
+    "reviewedOn": "2026-12-28",
+    "englishTablePdfPages": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "scope": "All English-language degree rows printed in the Fifth Amendment Gazette. Minimum duration and entry qualification are printed taxonomy fields, not an institution-level offer or applicant eligibility decision.",
+  "countsBySection": {
+    "Specified Degrees": 21,
+    "NEW SPECIFIED DEGREES": 33
+  },
+  "countsByLevel": {
+    "BACHELOR’S": 16,
+    "MASTER’S": 38
+  },
+  "records": [
+    {
+      "serial": 100,
+      "abbreviated": "B.Optom.",
+      "expanded": "Bachelor of Optometry",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 5,
+      "entryQualification": "10+2",
+      "pdfPage": 8,
+      "gazettePage": 6,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 101,
+      "abbreviated": "M.Optom.",
+      "expanded": "Master of Optometry",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 102,
+      "abbreviated": "B.OT",
+      "expanded": "Bachelor of Occupational Therapy",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 5,
+      "entryQualification": "10+2",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 103,
+      "abbreviated": "M.OT (MSK)",
+      "expanded": "Master of Occupational Therapy in Musculoskeletal Sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 143,
+      "abbreviated": "M.OT (P&N)",
+      "expanded": "Master of Occupational Therapy in Paediatrics & Neonatology",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 144,
+      "abbreviated": "M.OT (NEURO)",
+      "expanded": "Master of Occupational Therapy in Neurosciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 145,
+      "abbreviated": "M.OT (MH)",
+      "expanded": "Master of Occupational Therapy in Mental Health",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 146,
+      "abbreviated": "M.OT (CVPS)",
+      "expanded": "Master of Occupational Therapy in Cardiovascular & Pulmonary Sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 147,
+      "abbreviated": "M.OT (REHAB)",
+      "expanded": "Master of Occupational Therapy in Rehabilitation",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 148,
+      "abbreviated": "M.OT (GR)",
+      "expanded": "Master of Occupational Therapy in Geriatrics",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 149,
+      "abbreviated": "M.OT (Hand)",
+      "expanded": "Master of Occupational Therapy in Hand",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 150,
+      "abbreviated": "M.OT (ONCO)",
+      "expanded": "Master of Occupational Therapy in Oncological Sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 104,
+      "abbreviated": "B.PT",
+      "expanded": "Bachelor of Physiotherapy",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 5,
+      "entryQualification": "10+2",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 105,
+      "abbreviated": "M.PT (Musculoskeletal Sciences)",
+      "expanded": "Master of Physiotherapy in Musculoskeletal Sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 151,
+      "abbreviated": "M.PT (Neuro Sciences)",
+      "expanded": "Master of Physiotherapy in Neuro Sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 152,
+      "abbreviated": "M.PT (Cardio-Pulmonary Sciences)",
+      "expanded": "Master of Physiotherapy in Cardio-Pulmonary sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 9,
+      "gazettePage": 7,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 153,
+      "abbreviated": "M.PT (Sports Sciences)",
+      "expanded": "Master of Physiotherapy in Sports sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 154,
+      "abbreviated": "M.PT (Pediatrics and Neonatal Sciences)",
+      "expanded": "Master of Physiotherapy in Pediatrics and neonatal sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 155,
+      "abbreviated": "M.PT (Obstetrics and Gynecology Sciences)",
+      "expanded": "Master of Physiotherapy in Obstetrics and Gynecology sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 156,
+      "abbreviated": "M.PT (Oncology Sciences)",
+      "expanded": "Master of Physiotherapy in Oncology sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 157,
+      "abbreviated": "M.PT (Community Rehabilitation Sciences)",
+      "expanded": "Master of Physiotherapy in Community Rehabilitation sciences",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "Specified Degrees"
+    },
+    {
+      "serial": 158,
+      "abbreviated": "B.MLS",
+      "expanded": "Bachelor of Medical Laboratory Science",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 159,
+      "abbreviated": "M.MLS (Medical Biochemistry)",
+      "expanded": "Master of Medical Laboratory Science in Medical Biochemistry",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 160,
+      "abbreviated": "M.MLS (Medical Microbiology)",
+      "expanded": "Master of Medical Laboratory Science in Medical Microbiology",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 161,
+      "abbreviated": "M.MLS (Hematology and Transfusion Medicine)",
+      "expanded": "Master of Medical Laboratory Science in Hematology and Transfusion Medicine",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 162,
+      "abbreviated": "M.MLS (Histology and Cytopathology)",
+      "expanded": "Master of Medical Laboratory Science in Histology and Cytopathology",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 163,
+      "abbreviated": "B.EMT",
+      "expanded": "Bachelor of Emergency Medical Technologist (Paramedics)",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 164,
+      "abbreviated": "M.ACP",
+      "expanded": "Master of Advance Care Paramedics",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 165,
+      "abbreviated": "B.AOTT",
+      "expanded": "Bachelor of Anaesthesia and Operation Theatre Technology",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 166,
+      "abbreviated": "M.AOTT",
+      "expanded": "Master of Anaesthesia and Operation Theatre Technology",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 10,
+      "gazettePage": 8,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 167,
+      "abbreviated": "B.ND",
+      "expanded": "Bachelor of Nutrition and Dietetics (Honours)",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 168,
+      "abbreviated": "M.ND",
+      "expanded": "Master of Nutrition and Dietetics",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 169,
+      "abbreviated": "B.Psy",
+      "expanded": "Bachelor of Psychology",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 170,
+      "abbreviated": "B.MPSW",
+      "expanded": "Bachelor of Medical and Psychiatric Social Work",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 171,
+      "abbreviated": "M.MSW",
+      "expanded": "Master of Medical Social Work",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 172,
+      "abbreviated": "M.PSW",
+      "expanded": "Master of Psychiatric Social Work",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 173,
+      "abbreviated": "B.MRIT",
+      "expanded": "Bachelor of Medical Radiology and Imaging Technology",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 174,
+      "abbreviated": "M.MRIT (C T Imaging Technology)",
+      "expanded": "Master of Medical Radiology and Imaging Technology in C T Imaging Technology",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 175,
+      "abbreviated": "M.MRIT (M R Imaging Technology)",
+      "expanded": "Master of Medical Radiology and Imaging Technology in M R Imaging Technology",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 176,
+      "abbreviated": "M.MRIT (Breast Imaging Technology)",
+      "expanded": "Master of Medical Radiology and Imaging Technology in Breast Imaging Technology",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 177,
+      "abbreviated": "B.RTT",
+      "expanded": "Bachelor of Radiation Therapy Technology",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 178,
+      "abbreviated": "M.RTT",
+      "expanded": "Master of Radiation Therapy Technology",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 179,
+      "abbreviated": "B.Sc. (NMT)",
+      "expanded": "Bachelor of Science in Nuclear Medicine Technology",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 180,
+      "abbreviated": "M.Sc. (NMT)",
+      "expanded": "Master of Science in Nuclear Medicine Technology",
+      "level": "MASTER’S",
+      "minimumDurationYears": 3,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 181,
+      "abbreviated": "M.Sc. (Medical Physics)",
+      "expanded": "Master of Science in Medical Physics",
+      "level": "MASTER’S",
+      "minimumDurationYears": 3,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 182,
+      "abbreviated": "B.PA",
+      "expanded": "Bachelor of Physician Associates",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 183,
+      "abbreviated": "M.PA",
+      "expanded": "Master of Physician Associates",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 184,
+      "abbreviated": "B.DTT",
+      "expanded": "Bachelor of Dialysis Therapy Technology",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 185,
+      "abbreviated": "M.DT",
+      "expanded": "Master of Dialysis Therapy",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 186,
+      "abbreviated": "B.RT",
+      "expanded": "Bachelor of Respiratory Technology",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 187,
+      "abbreviated": "M.RT (ARC)",
+      "expanded": "Master of Respiratory Technology in Adult Respiratory Care",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 11,
+      "gazettePage": 9,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 188,
+      "abbreviated": "M.RT (NP)",
+      "expanded": "Master of Respiratory Technology in Neonatal and Paediatric Respiratory Care",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 12,
+      "gazettePage": 10,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 189,
+      "abbreviated": "B.Sc. (HIM)",
+      "expanded": "Bachelor of Science in Health Information Management",
+      "level": "BACHELOR’S",
+      "minimumDurationYears": 4,
+      "entryQualification": "10+2",
+      "pdfPage": 12,
+      "gazettePage": 10,
+      "section": "NEW SPECIFIED DEGREES"
+    },
+    {
+      "serial": 190,
+      "abbreviated": "M.Sc. (HIM)",
+      "expanded": "Master of Science in Health Information Management",
+      "level": "MASTER’S",
+      "minimumDurationYears": 2,
+      "entryQualification": "BACHELOR’S",
+      "pdfPage": 12,
+      "gazettePage": 10,
+      "section": "NEW SPECIFIED DEGREES"
+    }
+  ],
+  "revisionNotes": [
+    {
+      "serial": 100,
+      "priorMinimumYears": 4,
+      "minimumYears": 5,
+      "sourcePdfPage": 9,
+      "kind": "minimum-duration-increased"
+    },
+    {
+      "serial": 101,
+      "sourcePdfPage": 9,
+      "kind": "abbreviation-modified"
+    },
+    {
+      "serial": 102,
+      "priorMinimumYears": 4.5,
+      "minimumYears": 5,
+      "sourcePdfPage": 9,
+      "kind": "minimum-duration-increased"
+    },
+    {
+      "serial": 104,
+      "priorMinimumYears": 4.5,
+      "minimumYears": 5,
+      "sourcePdfPage": 9,
+      "kind": "minimum-duration-increased"
+    }
+  ],
+  "specializationRule": {
+    "appliesFromAcademicYear": "2026-27",
+    "priorAdmissions": "Before academic year 2026–27, degrees may be awarded under the earlier UGC notification.",
+    "current": "From academic year 2026–27, M.PT and M.OT must be awarded with the respective specialization rather than a generalized degree.",
+    "occupationalTherapySerials": [
+      103,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150
+    ],
+    "physiotherapySerials": [
+      105,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157
+    ],
+    "sourcePdfPages": [
+      1,
+      2,
+      9,
+      10
+    ]
+  },
+  "canonicalIdentityReview": {
+    "state": "no-canonical-course-inference",
+    "reason": "Regulatory minimum duration is not an institution-specific actual programme duration. No exact published Course/category/relation is verified by the Gazette; no canonical candidates admitted.",
+    "withheldKnownConflicts": [
+      {
+        "slug": "b-optometry",
+        "source": "src/db/seeds/data/course.data.ts",
+        "legacyDurationMonths": 48,
+        "gazetteSerial": 100,
+        "reason": "New minimum five years; no change to historical four-year identity."
+      },
+      {
+        "slug": "bpt",
+        "source": "src/db/seeds/data/course.data.ts",
+        "legacyDurationMonths": 54,
+        "gazetteSerial": 104,
+        "reason": "New minimum five years; no automatic reconciliation."
+      },
+      {
+        "slug": "mpt",
+        "source": "src/db/seeds/data/course.data.ts",
+        "legacyDurationMonths": 24,
+        "reason": "Generalized MPT cannot substitute for specialized post-2026 awards."
+      }
+    ],
+    "separateInstitutionEvidence": [
+      {
+        "source": "data/verified/programmes-1.json",
+        "institution": "Christian Medical College",
+        "programmeTitles": [
+          "Bachelor of Occupational Therapy (BOT)",
+          "Bachelor of Physiotherapy (BPT)"
+        ],
+        "institutionDurationMonths": 60,
+        "note": "Reviewed institution programme evidence states five years including one-year internship. It is independent of the Gazette minimum; no abbreviation alias, canonical mapping or current offer inferred."
+      }
+    ]
+  }
+}

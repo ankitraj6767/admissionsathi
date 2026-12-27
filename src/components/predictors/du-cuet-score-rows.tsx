@@ -1,6 +1,9 @@
 'use client';
 
 import {useState} from 'react';
+import {HistoricalShortlistCsvDownload} from './historical-shortlist-csv-download';
+import {buildDuHistoricalShortlistCsv,DU_CSV_FILENAME} from '@/lib/clat-du-historical-shortlist-csv';
+import {MAX_EXACT_COMPARISON_ROWS} from '@/lib/historical-comparison-page-size';
 import {HistoricalThresholdSummary} from './historical-threshold-summary';
 import {exactEvidenceNumericDraft} from '@/lib/exact-evidence-numeric-draft';
 import type { DuPublicRow, DuCategory } from '@/lib/du-cuet-historical-scores';
@@ -17,13 +20,14 @@ function DuCuetScopedScoreRows({rows,category,programme,sourceUrl,sourceTotal,co
     const validScore = decimalScore(score.trim())!==null;
     const compare = Boolean(programme) && validScore && confirmedBasis;
     const inScope=(row:DuPublicRow)=>row.programme===programme&&row.category===category&&(!collegeFilter||row.college===collegeFilter);
-    const fullPool=Number.isSafeInteger(sourceTotal)&&sourceTotal>0&&sourceTotal===rows.length&&rows.every(inScope)&&
+    const fullPool=Number.isSafeInteger(sourceTotal)&&sourceTotal>0&&sourceTotal<=MAX_EXACT_COMPARISON_ROWS&&sourceTotal===rows.length&&rows.every(inScope)&&
         new Set(rows.map(row=>row.serial)).size===rows.length&&new Set(rows.map(row=>row.college)).size===rows.length;
     const comparisons=rows.map(row=>({row,status:compare&&inScope(row)?compareHistoricalScore(score.trim(),row.score):null}));
     const matches=comparisons.filter(item=>item.status==='at-or-above').length;
     const beyond=comparisons.filter(item=>item.status==='below').length;
     const onlyMatches=compare&&fullPool&&showMatchesOnly;
     const visible=onlyMatches?comparisons.filter(item=>item.status==='at-or-above'):comparisons;
+    const exportCsv=compare&&fullPool?buildDuHistoricalShortlistCsv({items:comparisons,programme,category,collegeFilter,sourceUrl,sourceTotal,confirmed:confirmedBasis}):null;
     const resetComparison=()=>{setConfirmedBasis(false);setShowMatchesOnly(false);};
     return <div>
         {programme ? <div className="mb-4 rounded-xl border border-line bg-blue-50 p-4">
@@ -44,6 +48,7 @@ function DuCuetScopedScoreRows({rows,category,programme,sourceUrl,sourceTotal,co
             historicalLabel="DU 2026–27 Round I minimum allocation scores" matchLabel="At or above" beyondLabel="Below score"
             scopeCaveat="Only scores using the confirmed programme, subjects, category and scoring basis are compared. Blank source cells and incompatible rows are not compared."
             onlyMatches={onlyMatches} onChange={setShowMatchesOnly}/>}
+        {exportCsv&&<HistoricalShortlistCsvDownload csv={exportCsv} filename={DU_CSV_FILENAME} sourceTotal={sourceTotal}/>}
         <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3" aria-label="Historical minimum allocation scores">
             {visible.map(({row,status})=>{
                 return <li key={row.serial} className="flex min-w-0 flex-col rounded-xl border border-line bg-card p-3">

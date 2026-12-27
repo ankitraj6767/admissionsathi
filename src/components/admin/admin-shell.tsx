@@ -98,11 +98,11 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
                 <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
                     <div className="flex min-h-14 min-w-0 items-center gap-2 px-3 md:gap-3 md:px-5">
                         <button type="button" onClick={() => setMobilePath(pathname)} aria-label="Open admin menu" aria-expanded={mobileOpen} aria-haspopup="dialog"
-                            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line focus-visible:outline-2 focus-visible:outline-navy-500 lg:hidden">
+                            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line focus-visible:outline-2 focus-visible:outline-navy-500 lg:hidden">
                             <Menu className="h-5 w-5" aria-hidden />
                         </button>
                         <button type="button" onClick={openLauncher} aria-label="Find an admin page" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K"
-                            className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-line bg-page px-2.5 text-xs font-semibold text-ink-soft hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-500 sm:min-w-[150px] sm:justify-start">
+                            className="inline-flex h-11 min-w-11 shrink-0 lg:h-10 items-center justify-center gap-2 rounded-xl border border-line bg-page px-2.5 text-xs font-semibold text-ink-soft hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-500 sm:min-w-[150px] sm:justify-start">
                             <Icon name="Search" className="h-4 w-4" />
                             <span className="hidden sm:inline">Find an admin page</span>
                             <kbd className="hidden rounded border border-line bg-white px-1 py-0.5 text-[10px] xl:inline">Ctrl K</kbd>
@@ -118,11 +118,11 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
 
                         <div className="ml-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
                             <Link href="/" target="_blank" rel="noopener noreferrer" aria-label="View public website" title="View public website"
-                                className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-line px-2.5 text-xs font-semibold text-ink hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-500">
+                                className="inline-flex h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 lg:h-10 lg:min-w-0 rounded-xl border border-line px-2.5 text-xs font-semibold text-ink hover:border-navy-300 focus-visible:outline-2 focus-visible:outline-navy-500">
                                 <Icon name="ExternalLink" className="h-4 w-4" /><span className="hidden md:inline">View site</span>
                             </Link>
                             {actor.permissions.includes('notification.manage') ? <AdminRouteLink href="/admin/notifications" aria-label="Notifications"
-                                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line text-ink-soft hover:text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-500">
+                                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink-soft lg:h-10 lg:w-10 hover:text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-500">
                                 <Icon name="BellRing" className="h-4 w-4" />
                             </AdminRouteLink> : null}
                             <div className="flex min-w-0 items-center gap-1 rounded-xl border border-line p-1 sm:gap-2 sm:px-2">
@@ -132,7 +132,7 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
                                     <span className="block max-w-[120px] truncate text-[10px] capitalize text-ink-soft">{actor.roles.join(', ').replace(/_/g, ' ')}</span>
                                 </span>
                                 <form action={signOutAction}>
-                                    <button type="submit" aria-label="Sign out" title="Sign out" className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-ink-soft hover:bg-red-50 hover:text-red-alert focus-visible:outline-2 focus-visible:outline-navy-500">
+                                    <button type="submit" aria-label="Sign out" title="Sign out" className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-ink-soft lg:h-8 lg:w-8 hover:bg-red-50 hover:text-red-alert focus-visible:outline-2 focus-visible:outline-navy-500">
                                         <LogOut className="h-4 w-4" aria-hidden />
                                     </button>
                                 </form>

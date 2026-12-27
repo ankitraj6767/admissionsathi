@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official state and institutional admission-test families, covering nonmedical institution-administered management, social work, design, computing and postgraduate routes.",
+  "notes": [
+    "Unknown exact dates and modes are left absent. Original historical schedule notices do not prove occurrence. Tentative dates remain tentative.",
+    "Separate distinct entrance mechanisms only; papers, campuses, sittings and selection stages do not increase family counts. No canonical course associations or candidate identifiers.",
+    "No new query-string exceptions."
+  ],
+  "exams": [
+    {
+      "slug": "mvp-nashik-msw-entrance",
+      "name": "MVP Samaj College of Social Work Nashik MSW Entrance Test",
+      "shortName": "MVP Nashik MSW Entrance",
+      "examYear": 2026,
+      "conductingBody": "Maratha Vidya Prasarak Samaj College of Social Work, Nashik",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://imrtcosw.ac.in/",
+      "identitySource": "https://imrtcosw.ac.in/admissions/",
+      "purpose": "College-published MSW entrance and separate college admission calendar; not another university common test.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Maratha Vidya Prasarak Samaj College of Social Work, Nashik",
+          "programmes": "MSW",
+          "sourceUrl": "https://imrtcosw.ac.in/admissions/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Published MSW application deadline",
+          "date": "2026-06-30",
+          "sourceUrl": "https://imrtcosw.ac.in/admissions/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Published MSW entrance test date",
+          "date": "2026-07-02",
+          "sourceUrl": "https://imrtcosw.ac.in/admissions/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "malnad-mca-entrance",
+      "name": "Malnad College of Engineering MCA Entrance Test",
+      "shortName": "Malnad MCA Entrance",
+      "examYear": 2026,
+      "conductingBody": "Malnad College of Engineering, Hassan",
+      "level": "University",
+      "category": "Computer Applications",
+      "mode": [],
+      "officialWebsite": "https://www.mcehassan.ac.in/",
+      "identitySource": "https://www.mcehassan.ac.in/home/news/notification-of-entrance-test-2026-for-mca-admissions",
+      "purpose": "College-specific MCA vacant-seat entrance under KEA rules. The official notification landing links the signed 17 November advertisement containing the dated deadline and actual test timetable; the attachment URL requires a query so the stable publisher notice is pinned instead. Not Karnataka PGCET.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Malnad College of Engineering, Hassan",
+          "programmes": "MCA",
+          "sourceUrl": "https://www.mcehassan.ac.in/home/news/notification-of-entrance-test-2026-for-mca-admissions"
+        }
+      ],
+      "events": [
+        {
+          "key": "notice",
+          "event": "Entrance advertisement published",
+          "date": "2026-11-17",
+          "sourceUrl": "https://www.mcehassan.ac.in/home/news/notification-of-entrance-test-2026-for-mca-admissions",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Application deadline per linked advertisement",
+          "date": "2026-11-18",
+          "sourceUrl": "https://www.mcehassan.ac.in/home/news/notification-of-entrance-test-2026-for-mca-admissions",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled MCA entrance per linked advertisement",
+          "date": "2026-11-19T10:00:00+05:30",
+          "sourceUrl": "https://www.mcehassan.ac.in/home/news/notification-of-entrance-test-2026-for-mca-admissions",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dibrugarh-msw-entrance",
+      "name": "Dibrugarh University MSW Written Entrance Test",
+      "shortName": "Dibrugarh MSW Entrance",
+      "examYear": 2026,
+      "conductingBody": "Dibrugarh University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.dibru.ac.in/",
+      "identitySource": "https://www.dibru.ac.in/posts/notification-for-conducting-the-written-test-for-admission-into-the-msw-programme-2026",
+      "purpose": "Registrar authorizes the Centre for Social Work Studies to administer its MSW written test at multiple centres; independently administered from DUAT.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.dibru.ac.in/admission-2026"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dibrugarh University",
+          "programmes": "MSW",
+          "sourceUrl": "https://www.dibru.ac.in/posts/notification-for-conducting-the-written-test-for-admission-into-the-msw-programme-2026"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled MSW written test",
+          "date": "2026-06-28T13:30:00+05:30",
+          "sourceUrl": "https://www.dibru.ac.in/posts/notification-for-conducting-the-written-test-for-admission-into-the-msw-programme-2026",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "lucknow-christian-bped-entrance",
+      "name": "Lucknow Christian Degree College B.P.Ed. Entrance Test",
+      "shortName": "LCDC B.P.Ed. Entrance",
+      "examYear": 2026,
+      "conductingBody": "Lucknow Christian Degree College",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://lcdc.ac.in/",
+      "identitySource": "https://lcdc.ac.in/admissions/bped-admission/index.php",
+      "purpose": "College-specific B.P.Ed. first-year entrance announced for 2026–27; no test day inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Lucknow Christian Degree College",
+          "programmes": "B.P.Ed.",
+          "sourceUrl": "https://lcdc.ac.in/admissions/bped-admission/index.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "vishwakarma-vunet",
+      "name": "Vishwakarma University National Entrance Test",
+      "shortName": "VUNET",
+      "examYear": 2026,
+      "conductingBody": "Vishwakarma University, Pune",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://vunet.vupune.ac.in/",
+      "identitySource": "https://vunet.vupune.ac.in/overview",
+      "purpose": "Named university-level entrance family for identified programmes; different streams and design stages are not distinct exam identities. Proctored online mode directly documented; no dated slot inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://vunet.vupune.ac.in/test-structure",
+        "https://vunet.vupune.ac.in/general-Instructions"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Vishwakarma University, Pune",
+          "programmes": "B.Des.; M.Des.; B.Tech.; LL.B.; LL.M.; MBA",
+          "sourceUrl": "https://vunet.vupune.ac.in/overview"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "mit-vishwaprayaag-design-entrance",
+      "name": "MIT Vishwaprayaag University Design Entrance Test",
+      "shortName": "MIT VPU Design Entrance",
+      "examYear": 2027,
+      "conductingBody": "MIT Vishwaprayaag University, Solapur",
+      "level": "University",
+      "category": "Design",
+      "mode": [],
+      "officialWebsite": "https://www.mitvpu.ac.in/",
+      "identitySource": "https://www.mitvpu.ac.in/school-of-design/bachelor-of-design/",
+      "purpose": "University-administered design entrance option identified for 2027 B.Des. admissions; M.Des. also lists university test/interview but not counted separately. No exact date or mode inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.mitvpu.ac.in/school-of-design/masters-of-design/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "MIT Vishwaprayaag University, Solapur",
+          "programmes": "B.Des.",
+          "sourceUrl": "https://www.mitvpu.ac.in/school-of-design/bachelor-of-design/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "jis-university-jet",
+      "name": "JIS University Entrance Test",
+      "shortName": "JIS University JET",
+      "examYear": 2026,
+      "conductingBody": "JIS University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.jisuniversity.ac.in/",
+      "identitySource": "https://www.jisuniversity.ac.in/jet.php",
+      "purpose": "One online university entrance for identified UG/PG admissions, including an announced campus sitting; subjects and subsequent attempts are not separate families.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "JIS University",
+          "programmes": "Specified undergraduate and postgraduate programmes",
+          "sourceUrl": "https://www.jisuniversity.ac.in/jet.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Announced campus JET sitting",
+          "date": "2026-11-07",
+          "sourceUrl": "https://www.jisuniversity.ac.in/jet.php",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "iihm-echat",
+      "name": "International Institute of Hotel Management Common Hospitality Admission Test",
+      "shortName": "IIHM eCHAT",
+      "examYear": 2027,
+      "conductingBody": "International Institute of Hotel Management",
+      "level": "National",
+      "category": "Management",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.iihm.ac.in/",
+      "identitySource": "https://www.iihm.ac.in/admission-procedure",
+      "purpose": "Institute-administered online eCHAT for the 2027 admission cycle, multiple campuses and selectable dates count once. Exact sitting dates not established.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iihm.ac.in/my-iihm/faqs"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "International Institute of Hotel Management",
+          "programmes": "Hotel and hospitality management programmes",
+          "sourceUrl": "https://www.iihm.ac.in/admission-procedure"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "ihms-kotdwar-entrance",
+      "name": "Institute of Hospitality Management and Sciences Kotdwar Entrance Test",
+      "shortName": "IHMS Entrance Test",
+      "examYear": 2027,
+      "conductingBody": "Institute of Hospitality Management and Sciences, Kotdwar",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.ihms.ac.in/",
+      "identitySource": "https://www.ihms.ac.in/admission-process-ihms/",
+      "purpose": "One institution-administered entrance option alongside merit/CUET, across applicable degree routes for 2027. Interview-only certificate course excluded.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.ihms.ac.in/admissions/",
+        "https://www.ihms.ac.in/admission-timeline-2027/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Institute of Hospitality Management and Sciences, Kotdwar",
+          "programmes": "Applicable MBA, MCA, BBA, BCA, B.Sc. IT and BHM programmes",
+          "sourceUrl": "https://www.ihms.ac.in/admission-process-ihms/"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "indus-iumat",
+      "name": "Indus University Indus-MAT Entrance Test",
+      "shortName": "Indus-MAT (IUMAT)",
+      "examYear": 2026,
+      "conductingBody": "Indus University, Ahmedabad",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://indusuni.ac.in/",
+      "identitySource": "https://indusuni.ac.in/courses/mba.php",
+      "purpose": "University MBA programme lists its own Indus-MAT alongside external tests; institutional 2026 admission guidance explicitly identifies it as own entrance test. Distinct from research IURAT.",
+      "aliases": [],
+      "additionalSources": [
+        "https://indusuni.ac.in/mba-admission-2026-cat-mat-cmat-eligibility-process.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indus University, Ahmedabad",
+          "programmes": "MBA",
+          "sourceUrl": "https://indusuni.ac.in/courses/mba.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "sahe-spcat",
+      "name": "Siddhartha Post-Graduation Common Admission Test",
+      "shortName": "SPCAT",
+      "examYear": 2025,
+      "conductingBody": "Siddhartha Academy of Higher Education",
+      "level": "University",
+      "category": "Management",
+      "mode": [],
+      "officialWebsite": "https://www.vrsiddhartha.ac.in/",
+      "identitySource": "https://www.vrsiddhartha.ac.in/wp-content/uploads/2019/09/MCA-MBA-SAHE1.pdf#page=1",
+      "purpose": "Named institute test for MBA and MCA in official academic-year 2025–26 eligibility document. Historical only; no later edition or exact dates asserted.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Siddhartha Academy of Higher Education",
+          "programmes": "MBA; MCA",
+          "sourceUrl": "https://www.vrsiddhartha.ac.in/wp-content/uploads/2019/09/MCA-MBA-SAHE1.pdf#page=1"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "iitism-ma-entrance",
+      "name": "IIT (ISM) Dhanbad M.A. Digital Humanities Entrance Test",
+      "shortName": "IIT ISM M.A. Entrance",
+      "examYear": 2026,
+      "conductingBody": "Indian Institute of Technology (Indian School of Mines), Dhanbad",
+      "level": "University",
+      "category": "Arts & Humanities",
+      "mode": [],
+      "officialWebsite": "https://www.iitism.ac.in/",
+      "identitySource": "https://www.iitism.ac.in/home-ma",
+      "purpose": "Separate written selection instrument for M.A. Digital Humanities, not the Executive MBA entrance. Updated deadline and dated 2026 schedule are from the admissions portal.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.iitism.ac.in/selection-procedure-ma"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Indian Institute of Technology (Indian School of Mines), Dhanbad",
+          "programmes": "M.A. Digital Humanities",
+          "sourceUrl": "https://www.iitism.ac.in/home-ma"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Application opening",
+          "date": "2026-04-10",
+          "sourceUrl": "https://www.iitism.ac.in/home-ma",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-05-26",
+          "sourceUrl": "https://www.iitism.ac.in/home-ma",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled admit card issue",
+          "date": "2026-06-02",
+          "sourceUrl": "https://www.iitism.ac.in/home-ma",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written test on campus",
+          "date": "2026-06-07",
+          "sourceUrl": "https://www.iitism.ac.in/home-ma",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Tentative merit list",
+          "date": "2026-06-15",
+          "sourceUrl": "https://www.iitism.ac.in/home-ma",
+          "tentative": true
+        },
+        {
+          "key": "fee-payment",
+          "event": "Scheduled fee payment window",
+          "date": "2026-06-15",
+          "sourceUrl": "https://www.iitism.ac.in/home-ma",
+          "tentative": false,
+          "endDate": "2026-06-19"
+        }
+      ]
+    },
+    {
+      "slug": "teri-sas-entrance",
+      "name": "TERI School of Advanced Studies Entrance Test",
+      "shortName": "TERI SAS Entrance",
+      "examYear": 2027,
+      "conductingBody": "TERI School of Advanced Studies",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.terisas.ac.in/",
+      "identitySource": "https://www.terisas.ac.in/about-test.php",
+      "purpose": "Current 2027–28 admissions site identifies a university online entrance test followed by interview and identifies own score as an MBA option. Conservatively one family, no date inferred.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "TERI School of Advanced Studies",
+          "programmes": "Applicable master programmes including MBA",
+          "sourceUrl": "https://www.terisas.ac.in/about-test.php"
+        }
+      ],
+      "events": []
+    },
+    {
+      "slug": "presidency-pg-open-quota-entrance",
+      "name": "Presidency University Kolkata Open Quota Postgraduate Admission Test",
+      "shortName": "Presidency PG Open Quota Test",
+      "examYear": 2026,
+      "conductingBody": "Presidency University, Kolkata",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://presiuniv.ac.in/",
+      "identitySource": "https://presiuniv.ac.in/web/Notification%20PG%20Openquota%202026.pdf#page=1",
+      "purpose": "University issuer administers the named 2026 open quota MSc admission test, distinct from historical West Bengal board PUMDET. Counted once across papers; astrophysics is the nonmedical scope referenced here.",
+      "aliases": [],
+      "additionalSources": [
+        "https://presiuniv.ac.in/web/Notification%20PG%20Openquota%202026.pdf#page=3",
+        "https://presiuniv.ac.in/web/Notification%20PG%20Openquota%202026.pdf#page=4"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Presidency University, Kolkata",
+          "programmes": "M.Sc. Astrophysics",
+          "sourceUrl": "https://presiuniv.ac.in/web/Notification%20PG%20Openquota%202026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original application opening",
+          "date": "2026-06-23",
+          "sourceUrl": "https://presiuniv.ac.in/web/Notification%20PG%20Openquota%202026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Original application deadline",
+          "date": "2026-07-05",
+          "sourceUrl": "https://presiuniv.ac.in/web/Notification%20PG%20Openquota%202026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Original tentative admission-test schedule",
+          "date": "2026-07-18T12:00:00+05:30",
+          "sourceUrl": "https://presiuniv.ac.in/web/Notification%20PG%20Openquota%202026.pdf#page=4",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "cnlu-msc-csdf-et",
+      "name": "Chanakya National Law University M.Sc. CSDF Entrance Test",
+      "shortName": "CNLU-M.Sc-ET",
+      "examYear": 2026,
+      "conductingBody": "Chanakya National Law University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.cnlu.ac.in/",
+      "identitySource": "https://www.cnlu.ac.in/wp-content/uploads/2026/04/4.-Instructions-for-M.Sc_.-CSDF-ET-2026.pdf#page=1",
+      "purpose": "Separately named 2026 entrance for Cyber Security and Digital Forensics, distinct from CNLU law entrance. Original scheduled written exam subject to revision. Other selection stages not counted independently.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Chanakya National Law University",
+          "programmes": "M.Sc. Cyber Security & Digital Forensics",
+          "sourceUrl": "https://www.cnlu.ac.in/wp-content/uploads/2026/04/4.-Instructions-for-M.Sc_.-CSDF-ET-2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Original online enrolment opens",
+          "date": "2026-04-14",
+          "sourceUrl": "https://www.cnlu.ac.in/wp-content/uploads/2026/04/4.-Instructions-for-M.Sc_.-CSDF-ET-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Original application deadline",
+          "date": "2026-06-07T23:59:00+05:30",
+          "sourceUrl": "https://www.cnlu.ac.in/wp-content/uploads/2026/04/4.-Instructions-for-M.Sc_.-CSDF-ET-2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Original scheduled written entrance",
+          "date": "2026-06-13",
+          "sourceUrl": "https://www.cnlu.ac.in/wp-content/uploads/2026/04/4.-Instructions-for-M.Sc_.-CSDF-ET-2026.pdf#page=1",
+          "tentative": true
+        }
+      ]
+    }
+  ]
+}

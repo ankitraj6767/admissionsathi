@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Further independently evidenced health, allied health, nursing and academic admission entrance families.",
+  "notes": [
+    "Jointly administered undergraduate/PG, institutional, state and doctoral admission families remain one identity per separately evidenced mechanism; no course, subject, quota, sitting, alias, qualifying-only, recruitment or merit-only inflation.",
+    "Exact published schedule dates remain scheduled or tentative as indicated. Only admission-specific documents and dates retained, no candidate identities, scores, answer content, broad URL exceptions, canonical course links or current admission claims."
+  ],
+  "exams": [
+    {
+      "slug": "aiipmr-pg-rehabilitation-entrance",
+      "name": "AIIPMR Postgraduate Rehabilitation Entrance Examination",
+      "shortName": "AIIPMR PG Rehabilitation Entrance",
+      "examYear": 2025,
+      "conductingBody": "All India Institute of Physical Medicine and Rehabilitation, Mumbai",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.aiipmr.gov.in/",
+      "identitySource": "https://www.aiipmr.gov.in/ReadWriteData/News/news_1482025153335583.pdf#page=8",
+      "purpose": "One institutional all-India admission test for listed physiotherapy and occupational therapy masters and rehabilitation fellowships, with shared medical and stream-specific components. State quota routes and separate course papers are not counted. No current admission or seat information asserted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.aiipmr.gov.in/Pages/Academic",
+        "https://www.aiipmr.gov.in/ReadWriteData/News/news_1482025153335583.pdf#page=19"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "All India Institute of Physical Medicine and Rehabilitation, Mumbai",
+          "programmes": "Master of Physiotherapy, Master of Occupational Therapy, listed rehabilitation fellowships",
+          "sourceUrl": "https://www.aiipmr.gov.in/ReadWriteData/News/news_1482025153335583.pdf#page=8"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application receipt deadline",
+          "date": "2025-09-04",
+          "sourceUrl": "https://www.aiipmr.gov.in/ReadWriteData/News/news_1482025153335583.pdf#page=19",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled institutional entrance test",
+          "date": "2025-09-21",
+          "sourceUrl": "https://www.aiipmr.gov.in/ReadWriteData/News/news_1482025153335583.pdf#page=19",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "niphtr-mph-entrance",
+      "name": "NIPHTR Master of Public Health Entrance Examination",
+      "shortName": "NIPHTR MPH Entrance",
+      "examYear": 2026,
+      "conductingBody": "National Institute of Public Health Training and Research, Mumbai",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.niphtr.mohfw.gov.in/",
+      "identitySource": "https://www.niphtr.mohfw.gov.in/sites/default/files/Announcements/MPH-admission-2026-27.pdf#page=3",
+      "purpose": "A distinct institute-run admission merit examination for the 2026–28 MPH programme affiliated to MUHS. The brochure explicitly marks the exam date tentative and says final confirmation will be sent by email; no claim that it was held on this date.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.niphtr.mohfw.gov.in/sites/default/files/Announcements/MPH-admission-2026-27.pdf#page=2"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute of Public Health Training and Research, Mumbai",
+          "programmes": "Master of Public Health (MPH)",
+          "sourceUrl": "https://www.niphtr.mohfw.gov.in/sites/default/files/Announcements/MPH-admission-2026-27.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed online application opens",
+          "date": "2026-04-13",
+          "sourceUrl": "https://www.niphtr.mohfw.gov.in/sites/default/files/Announcements/MPH-admission-2026-27.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-05-24",
+          "sourceUrl": "https://www.niphtr.mohfw.gov.in/sites/default/files/Announcements/MPH-admission-2026-27.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2026-06-25",
+          "sourceUrl": "https://www.niphtr.mohfw.gov.in/sites/default/files/Announcements/MPH-admission-2026-27.pdf#page=3",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "icmr-nihr-bhubaneswar-mph-entrance",
+      "name": "ICMR NIHR Bhubaneswar Master of Public Health Entrance Test",
+      "shortName": "ICMR NIHR MPH Entrance",
+      "examYear": 2026,
+      "conductingBody": "ICMR National Institute of Health Research, Bhubaneswar (formerly Regional Medical Research Centre)",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.rmrcbbsr.gov.in/",
+      "identitySource": "https://www.rmrcbbsr.gov.in/wp-content/uploads/2026/06/Instructions-for-MPH-Application-NIHRBBSR-2026.pdf#page=2",
+      "purpose": "Independent written admissions examination for the two-year Utkal University affiliated MPH, followed by interview. Former RMRC name is the same issuer, not another family. The extension notice supersedes original application deadline; no candidate-specific lists retained.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.rmrcbbsr.gov.in/careers/mph-admission-announcement-2026/",
+        "https://www.rmrcbbsr.gov.in/wp-content/uploads/2026/06/Instructions-for-MPH-Application-NIHRBBSR-2026.pdf#page=3",
+        "https://www.rmrcbbsr.gov.in/wp-content/uploads/2026/08/DATE-EXTENSION-NOTICE.pdf",
+        "https://www.rmrcbbsr.gov.in/wp-content/uploads/2026/08/MPH_Entrance_Examination_Dates_2026_ICMR_NIHR_BBSR.pdf"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "ICMR National Institute of Health Research, Bhubaneswar (formerly Regional Medical Research Centre)",
+          "programmes": "Master of Public Health (MPH)",
+          "sourceUrl": "https://www.rmrcbbsr.gov.in/wp-content/uploads/2026/06/Instructions-for-MPH-Application-NIHRBBSR-2026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application availability",
+          "date": "2026-07-01",
+          "sourceUrl": "https://www.rmrcbbsr.gov.in/wp-content/uploads/2026/06/Instructions-for-MPH-Application-NIHRBBSR-2026.pdf#page=3",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Extended application deadline",
+          "date": "2026-08-20",
+          "sourceUrl": "https://www.rmrcbbsr.gov.in/wp-content/uploads/2026/08/DATE-EXTENSION-NOTICE.pdf",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled written entrance examination",
+          "date": "2026-09-12",
+          "sourceUrl": "https://www.rmrcbbsr.gov.in/wp-content/uploads/2026/08/MPH_Entrance_Examination_Dates_2026_ICMR_NIHR_BBSR.pdf",
+          "tentative": false
+        },
+        {
+          "key": "interview-out-state",
+          "event": "Scheduled out-of-state viva",
+          "date": "2026-09-13",
+          "sourceUrl": "https://www.rmrcbbsr.gov.in/wp-content/uploads/2026/08/MPH_Entrance_Examination_Dates_2026_ICMR_NIHR_BBSR.pdf",
+          "tentative": false
+        },
+        {
+          "key": "interview-in-state",
+          "event": "Scheduled Odisha in-state viva window",
+          "date": "2026-09-17",
+          "sourceUrl": "https://www.rmrcbbsr.gov.in/wp-content/uploads/2026/08/MPH_Entrance_Examination_Dates_2026_ICMR_NIHR_BBSR.pdf",
+          "tentative": false,
+          "endDate": "2026-09-18"
+        }
+      ]
+    },
+    {
+      "slug": "wbuhs-pdf-pdcc-entrance",
+      "name": "WBUHS Postdoctoral Fellowship and Postdoctoral Certificate Course Entrance Examination",
+      "shortName": "WBUHS PDF/PDCC Entrance",
+      "examYear": 2026,
+      "conductingBody": "The West Bengal University of Health Sciences",
+      "level": "University",
+      "category": "Medical",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://wbuhs.ac.in/",
+      "identitySource": "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=3",
+      "purpose": "Academic full-time PDF/PDCC admission under one information booklet, not recruitment or course-completion assessment. Course-specific tests and common radiology rank list remain one conservative family. Tentative entrance dates retained as tentative; the later counselling notice is not linked because it contains candidate rows.",
+      "aliases": [],
+      "additionalSources": [
+        "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=1",
+        "https://wbuhs.ac.in/notice-and-circular/",
+        "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=5"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "The West Bengal University of Health Sciences",
+          "programmes": "Listed postdoctoral fellowship and certificate courses",
+          "sourceUrl": "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=3"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed application opening",
+          "date": "2026-11-18",
+          "sourceUrl": "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "application-hand-deadline",
+          "event": "Listed hand-delivery application deadline",
+          "date": "2026-12-11",
+          "sourceUrl": "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "application-post-deadline",
+          "event": "Listed postal application receipt deadline",
+          "date": "2026-12-14",
+          "sourceUrl": "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Tentative admit-card date",
+          "date": "2026-12-18",
+          "sourceUrl": "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=5",
+          "tentative": true
+        },
+        {
+          "key": "admit-objections",
+          "event": "Listed claim/objections deadline",
+          "date": "2026-12-21",
+          "sourceUrl": "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=5",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Tentative entrance examination",
+          "date": "2026-12-22",
+          "sourceUrl": "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=5",
+          "tentative": true
+        },
+        {
+          "key": "counselling",
+          "event": "Listed document verification and counselling",
+          "date": "2026-12-29",
+          "sourceUrl": "https://wbuhs.ac.in/wp-content/uploads/2026/11/Inf_Bklt_PDF_PDCC_Courses_2026-1.pdf#page=5",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "niepmd-mclinpsy-entrance",
+      "name": "NIEPMD Master in Clinical Psychology Entrance Examination",
+      "shortName": "NIEPMD M.Clin.Psy Entrance",
+      "examYear": 2026,
+      "conductingBody": "National Institute for Empowerment of Persons with Multiple Disabilities (Divyangjan)",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://niepmd.nic.in/",
+      "identitySource": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2026/07/20260727209343896.pdf",
+      "purpose": "Distinct institute-run written examination and interview for M.Clin.Psy, not the national rehabilitation undergraduate CET or NBER-RCI diploma route. Current instructions explicitly mark all listed dates tentative; no candidate results retained.",
+      "aliases": [],
+      "additionalSources": [
+        "https://niepmd.nic.in/admission-2026-27/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "National Institute for Empowerment of Persons with Multiple Disabilities (Divyangjan)",
+          "programmes": "Master in Clinical Psychology (M.Clin.Psy)",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2026/07/20260727209343896.pdf"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit-card",
+          "event": "Tentative admit-card upload",
+          "date": "2026-07-31",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2026/07/20260727209343896.pdf",
+          "tentative": true
+        },
+        {
+          "key": "exam",
+          "event": "Tentative written entrance examination",
+          "date": "2026-08-08",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2026/07/20260727209343896.pdf",
+          "tentative": true
+        },
+        {
+          "key": "result",
+          "event": "Tentative written examination results",
+          "date": "2026-08-21",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2026/07/20260727209343896.pdf",
+          "tentative": true
+        },
+        {
+          "key": "interview",
+          "event": "Tentative shortlisted interview window",
+          "date": "2026-09-02",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2026/07/20260727209343896.pdf",
+          "tentative": true,
+          "endDate": "2026-09-03"
+        },
+        {
+          "key": "final-result",
+          "event": "Tentative final result",
+          "date": "2026-09-10",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2026/07/20260727209343896.pdf",
+          "tentative": true
+        },
+        {
+          "key": "admission",
+          "event": "Tentative admission procedures begin",
+          "date": "2026-09-21",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2026/07/20260727209343896.pdf",
+          "tentative": true
+        },
+        {
+          "key": "class-start",
+          "event": "Tentative commencement of classes",
+          "date": "2026-09-28",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s33837a451cd0abc5ce4069304c5442c87/uploads/2026/07/20260727209343896.pdf",
+          "tentative": true
+        }
+      ]
+    },
+    {
+      "slug": "srhu-nee",
+      "name": "Swami Rama Himalayan University Nursing Entrance Examination",
+      "shortName": "SRHU NEE",
+      "examYear": 2026,
+      "conductingBody": "Swami Rama Himalayan University",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [],
+      "officialWebsite": "https://srhu.edu.in/",
+      "identitySource": "https://srhu.edu.in/wp-content/uploads/2026/04/Information-Brochure-NEE-2026.pdf#page=2",
+      "purpose": "Separate university undergraduate nursing admission exam for the Himalayan College of Nursing, not the Uttarakhand state entrance or SRHU doctoral entrance. Original brochure dates labelled scheduled; public university notice archive verifies answer-key notice.",
+      "aliases": [],
+      "additionalSources": [
+        "https://srhu.edu.in/admission-notices/page/5/",
+        "https://srhu.edu.in/admission/page/6/",
+        "https://srhu.edu.in/wp-content/uploads/2026/11/3rd-Counseling-Notification-for-50-seats-of-B.Sc_.-Nursing-2026-2-1.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Himalayan College of Nursing, Swami Rama Himalayan University",
+          "programmes": "B.Sc. Nursing",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/04/Information-Brochure-NEE-2026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-05-15",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/04/Information-Brochure-NEE-2026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "admit-card",
+          "event": "Scheduled admit-card upload",
+          "date": "2026-05-28",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/04/Information-Brochure-NEE-2026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled nursing entrance examination",
+          "date": "2026-06-07",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/04/Information-Brochure-NEE-2026.pdf#page=2",
+          "tentative": false
+        },
+        {
+          "key": "key-notice",
+          "event": "Answer-key notice published",
+          "date": "2026-06-09",
+          "sourceUrl": "https://srhu.edu.in/admission-notices/page/5/",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Result notice published",
+          "date": "2026-06-17",
+          "sourceUrl": "https://srhu.edu.in/admission/page/6/",
+          "tentative": false
+        },
+        {
+          "key": "counselling-third",
+          "event": "Scheduled third counselling",
+          "date": "2026-11-14",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/11/3rd-Counseling-Notification-for-50-seats-of-B.Sc_.-Nursing-2026-2-1.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "srhu-pdcpee",
+      "name": "Swami Rama Himalayan University Professional Diploma in Clinical Psychology Entrance Examination",
+      "shortName": "SRHU PDCPEE",
+      "examYear": 2026,
+      "conductingBody": "Swami Rama Himalayan University",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://srhu.edu.in/",
+      "identitySource": "https://srhu.edu.in/wp-content/uploads/2026/05/Notice-_Admit_Cards_PDCPEE_May2026.pdf#page=1",
+      "purpose": "Separate Professional Diploma in Clinical Psychology admission exam; signed scanned controller notices on 18 and 29 May establish admit cards and exam held 28 May. Only notice header dates retained, no examination content or individual scores.",
+      "aliases": [],
+      "additionalSources": [
+        "https://srhu.edu.in/wp-content/uploads/2026/05/AnswerKeys_PDCPEE_May2026.pdf#page=1",
+        "https://srhu.edu.in/admission-notices/page/5/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Swami Rama Himalayan University",
+          "programmes": "Professional Diploma in Clinical Psychology",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/05/Notice-_Admit_Cards_PDCPEE_May2026.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit-card",
+          "event": "Admit cards sent from",
+          "date": "2026-05-18",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/05/Notice-_Admit_Cards_PDCPEE_May2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit-query",
+          "event": "Deadline to report missing admit card",
+          "date": "2026-05-21",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/05/Notice-_Admit_Cards_PDCPEE_May2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Entrance examination held",
+          "date": "2026-05-28",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/05/AnswerKeys_PDCPEE_May2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "answer-key-notice",
+          "event": "Answer-key notice date",
+          "date": "2026-05-29",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/05/AnswerKeys_PDCPEE_May2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "objection-deadline",
+          "event": "Answer-key objection deadline",
+          "date": "2026-05-31",
+          "sourceUrl": "https://srhu.edu.in/wp-content/uploads/2026/05/AnswerKeys_PDCPEE_May2026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Result notice published",
+          "date": "2026-06-10",
+          "sourceUrl": "https://srhu.edu.in/admission-notices/page/5/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dpu-ainet",
+      "name": "DPU All India Nursing Entrance Test",
+      "shortName": "DPU AINET",
+      "examYear": 2026,
+      "conductingBody": "Dr. D. Y. Patil Vidyapeeth, Pimpri, Pune",
+      "level": "University",
+      "category": "Nursing",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://dpu.edu.in/",
+      "identitySource": "https://dpu.edu.in/documents/2026/information-brochure/b-sc-nursing-2026-27-ver1.pdf#page=1",
+      "purpose": "Named 2026 proctored online admission examination for B.Sc. Nursing, distinct from DPU management and design tests. Older generic allied-health descriptions do not establish other 2026 course coverage.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nursing.dpu.edu.in/",
+        "https://dpu.edu.in/documents/2026/information-brochure/b-sc-nursing-2026-27-ver1.pdf#page=36"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dr. D. Y. Patil College of Nursing, Pimpri, Pune",
+          "programmes": "B.Sc. Nursing",
+          "sourceUrl": "https://dpu.edu.in/documents/2026/information-brochure/b-sc-nursing-2026-27-ver1.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Listed regular application deadline",
+          "date": "2026-06-15",
+          "sourceUrl": "https://dpu.edu.in/documents/2026/information-brochure/b-sc-nursing-2026-27-ver1.pdf#page=36",
+          "tentative": false
+        },
+        {
+          "key": "late-deadline",
+          "event": "Listed late-fee application deadline",
+          "date": "2026-06-22",
+          "sourceUrl": "https://dpu.edu.in/documents/2026/information-brochure/b-sc-nursing-2026-27-ver1.pdf#page=36",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled online proctored entrance examination",
+          "date": "2026-06-28",
+          "sourceUrl": "https://dpu.edu.in/documents/2026/information-brochure/b-sc-nursing-2026-27-ver1.pdf#page=36",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "yenepoya-phd-entrance",
+      "name": "Yenepoya Ph.D. Entrance Examination",
+      "shortName": "Yenepoya PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Yenepoya (Deemed to be University), Mangalore",
+      "level": "University",
+      "category": "Medical",
+      "mode": [],
+      "officialWebsite": "https://www.yenepoya.edu.in/",
+      "identitySource": "https://www.yenepoya.edu.in/img/pdf/Notification%20and%20application%20for%20the%20July%202026%20batch%20-%20Ph.D.%20program.pdf#page=20",
+      "purpose": "One university doctoral entrance and interview mechanism for July 2026 batch. Multiple subject fields and admission sessions do not multiply the family. Non-NEET UG/PG merit-only routes not counted.",
+      "aliases": [],
+      "additionalSources": [
+        "https://yenepoya.edu.in/admissions.php",
+        "https://www.yenepoya.edu.in/img/pdf/Notification%20and%20application%20for%20the%20July%202026%20batch%20-%20Ph.D.%20program.pdf#page=10"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Yenepoya (Deemed to be University), Mangalore",
+          "programmes": "Ph.D. programmes",
+          "sourceUrl": "https://www.yenepoya.edu.in/img/pdf/Notification%20and%20application%20for%20the%20July%202026%20batch%20-%20Ph.D.%20program.pdf#page=20"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-open",
+          "event": "Listed call for applications",
+          "date": "2026-01-31",
+          "sourceUrl": "https://www.yenepoya.edu.in/img/pdf/Notification%20and%20application%20for%20the%20July%202026%20batch%20-%20Ph.D.%20program.pdf#page=10",
+          "tentative": false
+        },
+        {
+          "key": "application-deadline",
+          "event": "Listed application deadline",
+          "date": "2026-03-31",
+          "sourceUrl": "https://www.yenepoya.edu.in/img/pdf/Notification%20and%20application%20for%20the%20July%202026%20batch%20-%20Ph.D.%20program.pdf#page=10",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled entrance examination",
+          "date": "2026-05-11",
+          "sourceUrl": "https://www.yenepoya.edu.in/img/pdf/Notification%20and%20application%20for%20the%20July%202026%20batch%20-%20Ph.D.%20program.pdf#page=10",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled entrance result",
+          "date": "2026-05-20",
+          "sourceUrl": "https://www.yenepoya.edu.in/img/pdf/Notification%20and%20application%20for%20the%20July%202026%20batch%20-%20Ph.D.%20program.pdf#page=10",
+          "tentative": false
+        },
+        {
+          "key": "orientation",
+          "event": "Scheduled orientation",
+          "date": "2026-07-21",
+          "sourceUrl": "https://www.yenepoya.edu.in/img/pdf/Notification%20and%20application%20for%20the%20July%202026%20batch%20-%20Ph.D.%20program.pdf#page=10",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mh-pg-allied-health-cet",
+      "name": "Maharashtra Postgraduate Physiotherapy, Occupational Therapy, Speech, Audiology and Prosthetics Common Entrance Test",
+      "shortName": "MH PG Allied Health CET",
+      "examYear": 2026,
+      "conductingBody": "State Common Entrance Test Cell, Maharashtra",
+      "level": "State",
+      "category": "Medical",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://cetcell.mahacet.org/",
+      "identitySource": "https://cetcell.mahacet.org/wp-content/uploads/2026/11/Notice-No.04_Objection-Redressal.pdf#page=1",
+      "purpose": "One joint state entrance family PGP/PGO/M.Sc.(SLP)/M.Sc.(Audio)/M.Sc.(P&O) CET, not five course-specific families. Signed objection-redressal notice confirms the 30 October examination held, distinct from the AIIPMR institutional all-India admission test.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cetcell.mahacet.org/cet-3/",
+        "https://cetcell.mahacet.org/notices/"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Common entrance test held",
+          "date": "2026-10-30",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2026/11/Notice-No.04_Objection-Redressal.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "key-objection-window",
+          "event": "Answer-key and objection access window",
+          "date": "2026-11-05",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2026/11/Notice-No.04_Objection-Redressal.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-11-06"
+        },
+        {
+          "key": "objection-notice",
+          "event": "Objection-redressal notice date",
+          "date": "2026-11-12",
+          "sourceUrl": "https://cetcell.mahacet.org/wp-content/uploads/2026/11/Notice-No.04_Objection-Redressal.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}

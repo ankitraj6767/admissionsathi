@@ -1,0 +1,672 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "purpose": "Additional official doctoral and teacher-education entrance families, including historical 2026 and a published January 2027 doctoral test.",
+  "notes": [
+    "Each common test is counted once across subjects, papers, shifts, pedagogy groups, institutes, rounds and intakes. Historical dates are published schedules, not implied active admissions or occurrence.",
+    "No candidate records, canonical course links, inferred exam dates or unsupported modes.",
+    "MITSDAT examination is December 2026; two issuer-listed January 2027 post-exam milestones are preserved in evidence documentation only, outside existing strict edition-window validation.",
+    "Assam D.El.Ed PET is the already-reviewed cohort14 Assam SCERT PET: same issuer, source and four milestones. Do not add another identity or duplicate milestone; extra official source pins and descriptive alias retained in cohort14."
+  ],
+  "exams": [
+    {
+      "slug": "lucknow-phd-ret",
+      "name": "University of Lucknow Research Entrance Test",
+      "shortName": "Lucknow PhD RET",
+      "examYear": 2026,
+      "conductingBody": "University of Lucknow",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.lkouniv.ac.in/en/article/phd-notices-2026-27",
+      "identitySource": "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202610211746079858Final-Schedule-Research_211026.pdf#page=2",
+      "purpose": "Separate regular Ph.D. Research Entrance Test (RET), not UGET or PGET. Final revised schedule dated 21 October lists applicable disciplines and category-specific subjects; no separate identity for each subject or shift.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202610211746079858Final-Schedule-Research_211026.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "University of Lucknow",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202610211746079858Final-Schedule-Research_211026.pdf#page=2"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit",
+          "event": "Admit card availability begins",
+          "date": "2026-10-22",
+          "sourceUrl": "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202610211746079858Final-Schedule-Research_211026.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Final regular doctoral entrance test window",
+          "date": "2026-10-24",
+          "sourceUrl": "https://www.lkouniv.ac.in/site/writereaddata/siteContent/202610211746079858Final-Schedule-Research_211026.pdf#page=2",
+          "tentative": false,
+          "endDate": "2026-10-25"
+        }
+      ]
+    },
+    {
+      "slug": "shobhit-meerut-phd-entrance",
+      "name": "Shobhit Institute of Engineering and Technology Meerut Ph.D. Entrance Test",
+      "shortName": "Shobhit Meerut PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Shobhit Institute of Engineering and Technology, Meerut",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Online (CBT)"
+      ],
+      "officialWebsite": "https://www.shobhituniversity.ac.in/",
+      "identitySource": "https://www.shobhituniversity.ac.in/programmes/research/phd.php",
+      "purpose": "Separate doctoral entrance schedule, computer-based research aptitude and subject assessment with interview, not the 2027 SUNET admission/scholarship test. Campus scope Meerut only.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Shobhit Institute of Engineering and Technology, Meerut",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://www.shobhituniversity.ac.in/programmes/research/phd.php"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Published application period",
+          "date": "2026-07-24",
+          "sourceUrl": "https://www.shobhituniversity.ac.in/programmes/research/phd.php",
+          "tentative": false,
+          "endDate": "2026-09-05"
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled computer-based doctoral entrance test",
+          "date": "2026-09-12",
+          "sourceUrl": "https://www.shobhituniversity.ac.in/programmes/research/phd.php",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled personal interview",
+          "date": "2026-09-14",
+          "sourceUrl": "https://www.shobhituniversity.ac.in/programmes/research/phd.php",
+          "tentative": false
+        },
+        {
+          "key": "result",
+          "event": "Scheduled results declaration",
+          "date": "2026-09-16",
+          "sourceUrl": "https://www.shobhituniversity.ac.in/programmes/research/phd.php",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "agrawan-heritage-phd-pee",
+      "name": "Agrawan Heritage University Ph.D. Entrance Examination",
+      "shortName": "AHU PhD PEE",
+      "examYear": 2026,
+      "conductingBody": "Agrawan Heritage University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://ahu.ac.in/",
+      "identitySource": "https://ahu.ac.in/All-PDF/PhD%20Seat%20list%2026-27.pdf#page=1",
+      "purpose": "Registrar signed 2026 doctoral seat and examination notice: single PEE family across listed disciplines. Historical application and exam dates, no inferred modality.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Agrawan Heritage University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://ahu.ac.in/All-PDF/PhD%20Seat%20list%2026-27.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Application closing date",
+          "date": "2026-10-23",
+          "sourceUrl": "https://ahu.ac.in/All-PDF/PhD%20Seat%20list%2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "hardcopy",
+          "event": "Supporting hard-copy receipt deadline",
+          "date": "2026-10-24",
+          "sourceUrl": "https://ahu.ac.in/All-PDF/PhD%20Seat%20list%2026-27.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled Ph.D. entrance test",
+          "date": "2026-10-25",
+          "sourceUrl": "https://ahu.ac.in/All-PDF/PhD%20Seat%20list%2026-27.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "karnatak-university-phd-entrance",
+      "name": "Karnatak University Dharwad Ph.D. Entrance Examination",
+      "shortName": "KUD PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Karnatak University, Dharwad",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.kud.ac.in/",
+      "identitySource": "https://notifications.kud.ac.in/uninot/dashview/fileupload/noti/Circular_Regarding_PhD_Entrance_Exam.pdf#page=1",
+      "purpose": "Official dated venue circular specifies Ph.D. entrance for multiple faculties and OMR answer sheet. Separate programme/coursework exams are not included.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.kud.ac.in/notifications.php"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Karnatak University, Dharwad",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://notifications.kud.ac.in/uninot/dashview/fileupload/noti/Circular_Regarding_PhD_Entrance_Exam.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled Ph.D. entrance examination",
+          "date": "2026-12-24",
+          "sourceUrl": "https://notifications.kud.ac.in/uninot/dashview/fileupload/noti/Circular_Regarding_PhD_Entrance_Exam.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "shri-davara-phd-entrance",
+      "name": "Shri Davara University Ph.D. Entrance Examination",
+      "shortName": "Shri Davara PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Shri Davara University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://sdu.ac.in/phd/",
+      "identitySource": "https://sdu.ac.in/wp-content/uploads/2026/09/phd-entrance-exam.jpeg",
+      "purpose": "Signed 1 September registrar examination notice for July 2026 regular/part-time doctoral batch at university campus. One family across research subjects; no exact paper/CBT mode inferred.",
+      "aliases": [],
+      "additionalSources": [
+        "https://sdu.ac.in/phd/",
+        "https://sdu.ac.in/wp-content/uploads/2026/06/phdnotice.pdf"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Shri Davara University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://sdu.ac.in/wp-content/uploads/2026/09/phd-entrance-exam.jpeg"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Registration and submission closing date",
+          "date": "2026-09-15",
+          "sourceUrl": "https://sdu.ac.in/wp-content/uploads/2026/09/phd-entrance-exam.jpeg",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled doctoral entrance examination",
+          "date": "2026-09-20",
+          "sourceUrl": "https://sdu.ac.in/wp-content/uploads/2026/09/phd-entrance-exam.jpeg",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "dbuu-phd-ret",
+      "name": "Dev Bhoomi Uttarakhand University Research Entrance Test",
+      "shortName": "DBUU PhD RET",
+      "examYear": 2027,
+      "conductingBody": "Dev Bhoomi Uttarakhand University",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.dbuu.ac.in/",
+      "identitySource": "https://apply.dbuu.ac.in/phd/",
+      "purpose": "Winter 2026 doctoral intake schedule at official application subdomain now gives January 2027 test. Distinct RET and personal interview, not general DBUU CET; prior July 2026 cached schedule not mixed.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Dev Bhoomi Uttarakhand University",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://apply.dbuu.ac.in/phd/"
+        }
+      ],
+      "events": [
+        {
+          "key": "application-deadline",
+          "event": "Published application closing date",
+          "date": "2027-01-10",
+          "sourceUrl": "https://apply.dbuu.ac.in/phd/",
+          "tentative": false
+        },
+        {
+          "key": "admit",
+          "event": "Published admit card notification",
+          "date": "2027-01-12",
+          "sourceUrl": "https://apply.dbuu.ac.in/phd/",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled research entrance test",
+          "date": "2027-01-15",
+          "sourceUrl": "https://apply.dbuu.ac.in/phd/",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled personal interview",
+          "date": "2027-01-15",
+          "sourceUrl": "https://apply.dbuu.ac.in/phd/",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "mits-doctoral-admission-test",
+      "name": "Madanapalle Institute of Technology and Science Ph.D. Admission Test",
+      "shortName": "MITSDAT",
+      "examYear": 2026,
+      "conductingBody": "Madanapalle Institute of Technology and Science",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://mits.ac.in/",
+      "identitySource": "https://mits.ac.in/assets/pdf/syllabus/MITSDAT-2026-27-January%20Session.pdf#page=1",
+      "purpose": "Institutional doctoral test for January intake 2026–27 notification, offline test and interview with listed national qualification exemptions. One identity for all disciplines. The issuer lists January 2027 selection and registration after this December 2026 exam; those two dates are documented in the evidence review, not within this edition’s structured calendar.",
+      "aliases": [],
+      "additionalSources": [],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Madanapalle Institute of Technology and Science",
+          "programmes": "Doctor of Philosophy (Ph.D.)",
+          "sourceUrl": "https://mits.ac.in/assets/pdf/syllabus/MITSDAT-2026-27-January%20Session.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Published application period",
+          "date": "2026-10-15",
+          "sourceUrl": "https://mits.ac.in/assets/pdf/syllabus/MITSDAT-2026-27-January%20Session.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-11-25"
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled offline doctoral test",
+          "date": "2026-12-06",
+          "sourceUrl": "https://mits.ac.in/assets/pdf/syllabus/MITSDAT-2026-27-January%20Session.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "interview",
+          "event": "Scheduled interview period",
+          "date": "2026-12-21",
+          "sourceUrl": "https://mits.ac.in/assets/pdf/syllabus/MITSDAT-2026-27-January%20Session.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "slug": "bu-jhansi-phd-entrance",
+      "name": "Bundelkhand University Jhansi Ph.D. Entrance Examination",
+      "shortName": "BU Jhansi PhD Entrance",
+      "examYear": 2026,
+      "conductingBody": "Bundelkhand University Jhansi",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://www.bujhansi.ac.in/",
+      "identitySource": "https://bujhansi.ac.in/media/g54bh5ir/bu-jhansi-phd-entrance-exam-dated-16_10_26-letter.pdf#page=1",
+      "purpose": "Separate August doctoral admission notice and October two-paper examination for Banking Economics and Finance and Mathematical Sciences and Computer Applications, distinct from June common UG/PG entrance guidelines; no dates inferred for other departments.",
+      "aliases": [],
+      "additionalSources": [
+        "https://bujhansi.ac.in/media/pi2jxxza/bu-jhansi-phd-admission-notice-2026-27.pdf#page=1",
+        "https://bujhansi.ac.in/media/lfbbmdsw/bu-jhansi-phd-guidelines-2026-27.pdf"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "Bundelkhand University Jhansi",
+          "programmes": "Ph.D. (Banking Economics and Finance; Mathematical Sciences and Computer Applications in exam notice)",
+          "sourceUrl": "https://bujhansi.ac.in/media/g54bh5ir/bu-jhansi-phd-entrance-exam-dated-16_10_26-letter.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Original doctoral application period",
+          "date": "2026-08-08",
+          "sourceUrl": "https://bujhansi.ac.in/media/pi2jxxza/bu-jhansi-phd-admission-notice-2026-27.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-08-31"
+        },
+        {
+          "key": "admit",
+          "event": "Notice instructs admit card availability from",
+          "date": "2026-10-17",
+          "sourceUrl": "https://bujhansi.ac.in/media/g54bh5ir/bu-jhansi-phd-entrance-exam-dated-16_10_26-letter.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled doctoral entrance for two notified departments",
+          "date": "2026-10-25",
+          "sourceUrl": "https://bujhansi.ac.in/media/g54bh5ir/bu-jhansi-phd-entrance-exam-dated-16_10_26-letter.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "diet-aizawl-deled-entrance",
+      "name": "DIET Aizawl Diploma in Elementary Education Entrance Test",
+      "shortName": "DIET Aizawl D.El.Ed Entrance",
+      "examYear": 2026,
+      "conductingBody": "District Institute of Education and Training, Aizawl",
+      "level": "University",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://dietaizawl.mizoram.gov.in/",
+      "identitySource": "https://dietaizawl.mizoram.gov.in/page/entrance-examination-notice",
+      "purpose": "Government DIET Aizawl test notice specifies 5 June entrance with changed start time, separate from Mizoram technical diploma entrance. Scope DIET Aizawl only; no statewide admission inference.",
+      "aliases": [],
+      "additionalSources": [
+        "https://dietaizawl.mizoram.gov.in/page/entrance-final-result"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "District Institute of Education and Training, Aizawl",
+          "programmes": "Two-year Diploma in Elementary Education",
+          "sourceUrl": "https://dietaizawl.mizoram.gov.in/page/entrance-examination-notice"
+        }
+      ],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Published D.El.Ed entrance examination date",
+          "date": "2026-06-05",
+          "sourceUrl": "https://dietaizawl.mizoram.gov.in/page/entrance-examination-notice",
+          "tentative": false
+        },
+        {
+          "key": "admission",
+          "event": "Published selected-candidate admission window",
+          "date": "2026-06-16",
+          "sourceUrl": "https://dietaizawl.mizoram.gov.in/page/entrance-final-result",
+          "tentative": false,
+          "endDate": "2026-06-23"
+        }
+      ]
+    },
+    {
+      "slug": "nagaland-bed-cet",
+      "name": "Nagaland Bachelor of Education Common Entrance Test",
+      "shortName": "CET B.Ed. Nagaland",
+      "examYear": 2026,
+      "conductingBody": "Nagaland University",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://nagalanduniversity.ac.in/archive/news/3390",
+      "identitySource": "https://nagalanduniversity.ac.in/file/documents/information-booklet-bed26.pdf#page=1",
+      "purpose": "State B.Ed. common entrance for 2026–28. 25 May extension and 9 June corrigendum supersede original closing and exam dates; final published exam 14 July, not 11 July. Pedagogy merit pools not separate entrance families.",
+      "aliases": [],
+      "additionalSources": [
+        "https://nagalanduniversity.ac.in/file/documents/bed-ext26.pdf#page=1",
+        "https://nagalanduniversity.ac.in/file/documents/bed26-corrigendum.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "State College of Teacher Education, Kohima",
+          "programmes": "B.Ed. (listed participating college in 2026–28 booklet)",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/information-booklet-bed26.pdf#page=1"
+        },
+        {
+          "name": "Mokokchung College of Teacher Education",
+          "programmes": "B.Ed. (listed participating college in 2026–28 booklet)",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/information-booklet-bed26.pdf#page=1"
+        },
+        {
+          "name": "Unity College of Teacher Education, Dimapur",
+          "programmes": "B.Ed. (listed participating college in 2026–28 booklet)",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/information-booklet-bed26.pdf#page=1"
+        },
+        {
+          "name": "Modern Institute of Teacher Education, Kohima",
+          "programmes": "B.Ed. (listed participating college in 2026–28 booklet)",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/information-booklet-bed26.pdf#page=1"
+        },
+        {
+          "name": "Sazolie College of Teacher Education, Kohima",
+          "programmes": "B.Ed. (listed participating college in 2026–28 booklet)",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/information-booklet-bed26.pdf#page=1"
+        },
+        {
+          "name": "Mount Mary College, Chumukedima",
+          "programmes": "B.Ed. (listed participating college in 2026–28 booklet)",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/information-booklet-bed26.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "apply-open",
+          "event": "Online applications open",
+          "date": "2026-04-27",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/information-booklet-bed26.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "apply-close",
+          "event": "Extended application deadline",
+          "date": "2026-05-29",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/bed-ext26.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "admit",
+          "event": "Corrected admit card issuance window",
+          "date": "2026-06-10",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/bed26-corrigendum.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-06-20"
+        },
+        {
+          "key": "exam",
+          "event": "Rescheduled common entrance examination",
+          "date": "2026-07-14",
+          "sourceUrl": "https://nagalanduniversity.ac.in/file/documents/bed26-corrigendum.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "uttarakhand-deled-entrance",
+      "name": "Uttarakhand Diploma in Elementary Education Entrance Examination",
+      "shortName": "Uttarakhand D.El.Ed Entrance",
+      "examYear": 2026,
+      "conductingBody": "Uttarakhand Board of School Education",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://ubse.uk.gov.in/document-category/deled/",
+      "identitySource": "https://cdnbbsr.s3waas.gov.in/s32dbf21633f03afcf882eaf10e4b5caca/uploads/2026/11/20261113360653588.pdf#page=1",
+      "purpose": "Secretary board press note dated 13 November, published on official D.El.Ed notice page, confirms 18 November 2026 test across state centres. No invented result or current admission.",
+      "aliases": [],
+      "additionalSources": [
+        "https://cdnbbsr.s3waas.gov.in/s32dbf21633f03afcf882eaf10e4b5caca/uploads/2026/11/20261106358268156.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "exam",
+          "event": "Scheduled D.El.Ed entrance examination",
+          "date": "2026-11-18",
+          "sourceUrl": "https://cdnbbsr.s3waas.gov.in/s32dbf21633f03afcf882eaf10e4b5caca/uploads/2026/11/20261113360653588.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    },
+    {
+      "slug": "meghalaya-deled-entrance",
+      "name": "Meghalaya D.El.Ed Entrance Test",
+      "shortName": "Meghalaya D.El.Ed Entrance",
+      "examYear": 2026,
+      "conductingBody": "Directorate of Educational Research and Training, Meghalaya",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [],
+      "officialWebsite": "https://megeducation.gov.in/dert/pages/dert_notice_board.html",
+      "identitySource": "https://megeducation.gov.in/dert/notices_and_circulars/2026/Entrance%20Test%20D.El.Ed.pdf#page=1",
+      "purpose": "State DERT common test for 2026–28 participating DIETs. Exam date confirmed again by later counselling notice. No separate identity per institute or test paper.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.megeducation.gov.in/dert/notices_and_circulars/2026/noitice%20Deled.pdf#page=1"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [
+        {
+          "name": "DIET Sohra",
+          "programmes": "D.El.Ed. (2026–28 in official notice)",
+          "sourceUrl": "https://megeducation.gov.in/dert/notices_and_circulars/2026/Entrance%20Test%20D.El.Ed.pdf#page=1"
+        },
+        {
+          "name": "DIET Thadlaskein",
+          "programmes": "D.El.Ed. (2026–28 in official notice)",
+          "sourceUrl": "https://megeducation.gov.in/dert/notices_and_circulars/2026/Entrance%20Test%20D.El.Ed.pdf#page=1"
+        },
+        {
+          "name": "DIET Nongpoh",
+          "programmes": "D.El.Ed. (2026–28 in official notice)",
+          "sourceUrl": "https://megeducation.gov.in/dert/notices_and_circulars/2026/Entrance%20Test%20D.El.Ed.pdf#page=1"
+        },
+        {
+          "name": "DIET Nongstoin",
+          "programmes": "D.El.Ed. (2026–28 in official notice)",
+          "sourceUrl": "https://megeducation.gov.in/dert/notices_and_circulars/2026/Entrance%20Test%20D.El.Ed.pdf#page=1"
+        },
+        {
+          "name": "DIET Tura",
+          "programmes": "D.El.Ed. (2026–28 in official notice)",
+          "sourceUrl": "https://megeducation.gov.in/dert/notices_and_circulars/2026/Entrance%20Test%20D.El.Ed.pdf#page=1"
+        },
+        {
+          "name": "DIET Resubelpara",
+          "programmes": "D.El.Ed. (2026–28 in official notice)",
+          "sourceUrl": "https://megeducation.gov.in/dert/notices_and_circulars/2026/Entrance%20Test%20D.El.Ed.pdf#page=1"
+        },
+        {
+          "name": "DIET Baghmara",
+          "programmes": "D.El.Ed. (2026–28 in official notice)",
+          "sourceUrl": "https://megeducation.gov.in/dert/notices_and_circulars/2026/Entrance%20Test%20D.El.Ed.pdf#page=1"
+        }
+      ],
+      "events": [
+        {
+          "key": "admit",
+          "event": "Admit-card download window",
+          "date": "2026-06-24",
+          "sourceUrl": "https://megeducation.gov.in/dert/notices_and_circulars/2026/Entrance%20Test%20D.El.Ed.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-07-03"
+        },
+        {
+          "key": "exam",
+          "event": "D.El.Ed entrance test",
+          "date": "2026-07-03",
+          "sourceUrl": "https://megeducation.gov.in/dert/notices_and_circulars/2026/Entrance%20Test%20D.El.Ed.pdf#page=1",
+          "tentative": false
+        },
+        {
+          "key": "counselling",
+          "event": "Published counselling window",
+          "date": "2026-07-27",
+          "sourceUrl": "https://www.megeducation.gov.in/dert/notices_and_circulars/2026/noitice%20Deled.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-08-03"
+        }
+      ]
+    },
+    {
+      "slug": "himachal-deled-cet",
+      "name": "Himachal Pradesh D.El.Ed Common Entrance Test",
+      "shortName": "HPBOSE D.El.Ed CET",
+      "examYear": 2026,
+      "conductingBody": "Himachal Pradesh Board of School Education",
+      "level": "State",
+      "category": "University Entrance",
+      "mode": [
+        "Offline (Pen & Paper)"
+      ],
+      "officialWebsite": "https://www.hpbose.org/",
+      "identitySource": "https://www.hpbose.org/OnlineServices/CET/DELED/Pros_DELED_%20CET_2026.pdf#page=1",
+      "purpose": "Official HPBOSE D.El.Ed CET prospectus for 2026–28 government DIET and private institute admission. OMR paper specified on page 15. Distinct from teacher eligibility or B.Ed entrance tests.",
+      "aliases": [],
+      "additionalSources": [
+        "https://www.hpbose.org/OnlineServices/CET/DELED/Pros_DELED_%20CET_2026.pdf#page=15"
+      ],
+      "courseLinks": [],
+      "institutionReferences": [],
+      "events": [
+        {
+          "key": "apply",
+          "event": "Normal application period",
+          "date": "2026-04-04",
+          "sourceUrl": "https://www.hpbose.org/OnlineServices/CET/DELED/Pros_DELED_%20CET_2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-04-26"
+        },
+        {
+          "key": "late-apply",
+          "event": "Late-fee application period",
+          "date": "2026-04-27",
+          "sourceUrl": "https://www.hpbose.org/OnlineServices/CET/DELED/Pros_DELED_%20CET_2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-04-29"
+        },
+        {
+          "key": "correction",
+          "event": "Application correction window",
+          "date": "2026-04-30",
+          "sourceUrl": "https://www.hpbose.org/OnlineServices/CET/DELED/Pros_DELED_%20CET_2026.pdf#page=1",
+          "tentative": false,
+          "endDate": "2026-05-02"
+        },
+        {
+          "key": "exam",
+          "event": "Scheduled common entrance test",
+          "date": "2026-05-31",
+          "sourceUrl": "https://www.hpbose.org/OnlineServices/CET/DELED/Pros_DELED_%20CET_2026.pdf#page=1",
+          "tentative": false
+        }
+      ]
+    }
+  ]
+}
