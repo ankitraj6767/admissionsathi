@@ -1,0 +1,75 @@
+// @vitest-environment jsdom
+import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+const mock = vi.hoisted(()=>({ save:vi.fn(), remove:vi.fn(), refresh:vi.fn() }));
+vi.mock('@/actions/admin/settings.actions',()=>({upsertNavigationItemAction:mock.save,deleteNavigationItemAction:mock.remove}));
+vi.mock('next/navigation',()=>({useRouter:()=>({refresh:mock.refresh})}));
+import { NavigationManager, type NavItemRow } from '@/components/admin/navigation-manager';
+const item:NavItemRow={id:'fixture-a',parentId:null,label:'Menu A item',url:'/colleges',itemType:'link',hasNewBadge:false,isFeatured:false,openInNewTab:false,visibility:'public',displayOrder:10,status:'active'};
+const menus=[{key:'header',name:'Header',location:'header',items:[item]},{key:'footer',name:'Footer',location:'footer',items:[{...item,id:'fixture-b',label:'Menu B item'}]}];
+describe('navigation editor one-flight safety',()=>{
+    beforeEach(()=>vi.resetAllMocks());
+    it('locks menu/context and local draft while save pending, then permits deliberate editing of next context',async()=>{
+        let resolve!:(value:unknown)=>void;
+        mock.save.mockImplementation(()=>new Promise(done=>{resolve=done;}));
+        const user=userEvent.setup();render(<NavigationManager menus={menus}/>);
+        await user.click(screen.getByRole('button',{name:'Edit'}));
+        const label=screen.getByRole('textbox',{name:/label/i});
+        await user.clear(label);await user.type(label,'Updated A');
+        const save=screen.getByRole('button',{name:'Save item'});
+        const form=save.closest('form')!;
+        act(()=>{fireEvent.submit(form);fireEvent.submit(form);});
+        expect(mock.save).toHaveBeenCalledTimes(1);
+        expect(mock.save).toHaveBeenCalledWith({id:'fixture-a',menuKey:'header',parentId:'',label:'Updated A',url:'/colleges',icon:'',description:'',itemType:'link',columnGroup:'',badge:'',hasNewBadge:false,isFeatured:false,openInNewTab:false,visibility:'public',displayOrder:10,status:'active'});
+        expect(label).toBeDisabled();
+        expect(screen.getByRole('button',{name:/footer/i})).toBeDisabled();
+        expect(screen.getByRole('button',{name:'Add item'})).toBeDisabled();
+        expect(screen.getByRole('button',{name:'Cancel'})).toBeDisabled();
+        expect(screen.getByRole('button',{name:'Delete Menu A item'})).toBeDisabled();
+        await act(async()=>resolve({ok:true,data:{id:'fixture-a'}}));
+        expect(screen.queryByRole('textbox',{name:/label/i})).not.toBeInTheDocument();
+        await user.click(screen.getByRole('button',{name:/footer/i}));
+        await user.click(screen.getByRole('button',{name:'Edit'}));
+        expect(screen.getByRole('textbox',{name:/label/i})).toHaveValue('Menu B item');
+        expect(mock.remove).not.toHaveBeenCalled();
+    });
+    it('retains draft on typed known failure and allows correction',async()=>{
+        mock.save.mockResolvedValueOnce({ok:false,code:'CONFLICT',error:'Invalid parent'}).mockResolvedValueOnce({ok:true,data:{id:'fixture-a'}});
+        const user=userEvent.setup();render(<NavigationManager menus={menus}/>);
+        await user.click(screen.getByRole('button',{name:'Edit'}));const save=screen.getByRole('button',{name:'Save item'});
+        await user.click(save);
+        expect(await screen.findByRole('alert')).toHaveTextContent('Invalid parent');
+        expect(save).toBeEnabled();
+        await user.click(save);expect(mock.save).toHaveBeenCalledTimes(2);
+    });
+    it.each(['transport','internal'])('locks editing on %s ambiguity and canceled reload retains draft',async kind=>{
+        if(kind==='transport')mock.save.mockRejectedValue(new Error('response lost'));
+        else mock.save.mockResolvedValue({ok:false,code:'INTERNAL',error:'Failure'});
+        const user=userEvent.setup();render(<NavigationManager menus={menus}/>);
+        await user.click(screen.getByRole('button',{name:'Edit'}));
+        const label=screen.getByRole('textbox',{name:/label/i});await user.clear(label);await user.type(label,'Pending draft');
+        const save=screen.getByRole('button',{name:'Save item'});await user.click(save);
+        expect(await screen.findByRole('alert')).toHaveTextContent('may already have been saved');
+        expect(label).toHaveValue('Pending draft');expect(save).toBeDisabled();
+        fireEvent.submit(save.closest('form')!);expect(mock.save).toHaveBeenCalledTimes(1);
+        const confirm=vi.spyOn(window,'confirm').mockReturnValue(false);
+        await user.click(screen.getByRole('button',{name:'Reload current navigation'}));
+        expect(label).toHaveValue('Pending draft');expect(save).toBeDisabled();
+        confirm.mockRestore();
+    });
+    it('requires deletion confirmation, and locks other actions during delete',async()=>{
+        let resolve!:(value:unknown)=>void;
+        mock.remove.mockImplementation(()=>new Promise(done=>{resolve=done;}));
+        const user=userEvent.setup();render(<NavigationManager menus={menus}/>);
+        const confirm=vi.spyOn(window,'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true);
+        const remove=screen.getByRole('button',{name:'Delete Menu A item'});
+        await user.click(remove);expect(mock.remove).not.toHaveBeenCalled();
+        await user.click(remove);expect(mock.remove).toHaveBeenCalledWith('fixture-a');
+        expect(screen.getByRole('button',{name:'Edit'})).toBeDisabled();
+        expect(screen.getByRole('button',{name:/footer/i})).toBeDisabled();
+        await act(async()=>resolve({ok:true,data:{id:'fixture-a'}}));
+        expect(remove).toBeEnabled();
+        confirm.mockRestore();
+    });
+});

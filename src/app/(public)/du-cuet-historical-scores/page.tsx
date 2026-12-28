@@ -87,6 +87,7 @@ export default async function DuCuetHistoricalScoresPage({searchParams}:{searchP
             <Link href="/du-cuet-economics-yearly-evidence" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Compare exact DU Economics UR scores published in 2025 and 2026 →</Link>
             <Link href="/bhu-cuet-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Explore official BHU 2026 Regular Round-1 minimum scores →</Link>
             <Link href="/allahabad-cuet-law-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">University of Allahabad CUET BA LL.B. historical cut-off notices →</Link>
+            <Link href="/du-cuet-spot-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Explore separate official DU Spot Round historical scores →</Link>
             <Link href="/rank-evidence" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Back to official rank and score evidence →</Link>
         </div>
     </>;

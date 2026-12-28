@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { ChevronDown, Loader2, Plus, Trash2 } from 'lucide-react';
 import {
@@ -59,8 +59,30 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
     const router = useRouter();
     const [activeMenu, setActiveMenu] = useState(menus[0]?.key ?? 'header');
     const [editing, setEditing] = useState<(Partial<NavItemRow> & { menuKey: string }) | null>(null);
-    const [notice, setNotice] = useState<string | null>(null);
-    const [pending, startTransition] = useTransition();
+    const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
+    const mutation = useRef<'idle' | 'saving' | 'uncertain'>('idle');
+    const [pending, setPending] = useState(false);
+    const [uncertain, setUncertain] = useState(false);
+    const blocked = pending || uncertain;
+
+    const begin = () => {
+        if (mutation.current !== 'idle') return false;
+        mutation.current = 'saving';
+        setPending(true);
+        setNotice(null);
+        return true;
+    };
+    const finish = () => {
+        if (mutation.current === 'saving') mutation.current = 'idle';
+        setPending(false);
+    };
+    const uncertainResult = () => {
+        mutation.current = 'uncertain';
+        setUncertain(true);
+    };
+    const changeEditing = (next: typeof editing) => {
+        if (mutation.current === 'idle') setEditing(next);
+    };
 
     const menu = menus.find((item) => item.key === activeMenu);
     const roots = (menu?.items ?? []).filter((item) => !item.parentId);
@@ -69,39 +91,60 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
     const repairRows = (menu?.items ?? []).filter(item => !visibleIds.has(item.id));
 
     const save = async (values: Partial<NavItemRow> & { menuKey: string }) => {
-        const result = await upsertNavigationItemAction({
-            id: values.id,
-            menuKey: values.menuKey,
-            parentId: values.parentId ?? '',
-            label: values.label ?? '',
-            url: values.url ?? '',
-            icon: values.icon ?? '',
-            description: values.description ?? '',
-            itemType: values.itemType ?? 'link',
-            columnGroup: values.columnGroup ?? '',
-            badge: values.badge ?? '',
-            hasNewBadge: values.hasNewBadge ?? false,
-            isFeatured: values.isFeatured ?? false,
-            openInNewTab: values.openInNewTab ?? false,
-            visibility: values.visibility ?? 'public',
-            displayOrder: values.displayOrder ?? 0,
-            status: values.status ?? 'active',
-        });
-
-        setNotice(result.ok ? (result.message ?? 'Saved.') : result.error);
-        if (result.ok) {
-            setEditing(null);
-            router.refresh();
+        if (!begin()) return;
+        try {
+            const result = await upsertNavigationItemAction({
+                id: values.id,
+                menuKey: values.menuKey,
+                parentId: values.parentId ?? '',
+                label: values.label ?? '',
+                url: values.url ?? '',
+                icon: values.icon ?? '',
+                description: values.description ?? '',
+                itemType: values.itemType ?? 'link',
+                columnGroup: values.columnGroup ?? '',
+                badge: values.badge ?? '',
+                hasNewBadge: values.hasNewBadge ?? false,
+                isFeatured: values.isFeatured ?? false,
+                openInNewTab: values.openInNewTab ?? false,
+                visibility: values.visibility ?? 'public',
+                displayOrder: values.displayOrder ?? 0,
+                status: values.status ?? 'active',
+            });
+            if (!result.ok && (!result.code || result.code === 'INTERNAL')) {
+                uncertainResult();
+                return;
+            }
+            setNotice(result.ok ? { ok: true, text: result.message ?? 'Saved.' } : { ok: false, text: result.error });
+            if (result.ok) {
+                setEditing(null);
+                router.refresh();
+            }
+        } catch {
+            uncertainResult();
+        } finally {
+            finish();
         }
     };
 
-    const remove = (id: string) =>
-        startTransition(async () => {
-            if (!window.confirm('Delete this navigation item? Items with children must be reviewed and unlinked first.')) return;
+    const remove = async (id: string) => {
+        if (mutation.current !== 'idle' || !window.confirm('Delete this navigation item? Items with children must be reviewed and unlinked first.')) return;
+        if (!begin()) return;
+        try {
             const result = await deleteNavigationItemAction(id);
-            setNotice(result.ok ? (result.message ?? 'Deleted.') : result.error);
+            if (!result.ok && (!result.code || result.code === 'INTERNAL')) {
+                uncertainResult();
+                return;
+            }
+            setNotice(result.ok ? { ok: true, text: result.message ?? 'Deleted.' } : { ok: false, text: result.error });
+            if (result.ok && editing?.id === id) setEditing(null);
             router.refresh();
-        });
+        } catch {
+            uncertainResult();
+        } finally {
+            finish();
+        }
+    };
 
     return (
         <div className="space-y-3">
@@ -110,7 +153,8 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
                     <button
                         key={item.key}
                         type="button"
-                        onClick={() => { setActiveMenu(item.key); setEditing(null); }}
+                        disabled={blocked}
+                        onClick={() => { if (mutation.current === 'idle') { setActiveMenu(item.key); setEditing(null); } }}
                         className={cn(
                             'inline-flex h-8 items-center gap-1.5 rounded-[8px] px-3 text-[12px] font-bold transition-colors',
                             activeMenu === item.key ? 'bg-navy text-white' : 'text-ink hover:bg-muted',
@@ -126,7 +170,8 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
                     <Button
                         variant="primary"
                         size="sm"
-                        onClick={() => setEditing({ ...EMPTY, menuKey: activeMenu, displayOrder: (roots.length + 1) * 10 })}
+                        disabled={blocked}
+                        onClick={() => changeEditing({ ...EMPTY, menuKey: activeMenu, displayOrder: (roots.length + 1) * 10 })}
                     >
                         <Plus className="h-3.5 w-3.5" aria-hidden />
                         Add item
@@ -134,9 +179,15 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
                 </span>
             </div>
 
+            {uncertain ? <div role="alert" className="space-y-2 rounded-lg border border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>The navigation change could not be confirmed. It may already have been saved. Review the current menus before trying another change. Any open local draft is still shown.</p>
+                <Button type="button" variant="outline" size="sm" onClick={() => {
+                    if (window.confirm('Reload current navigation? Any unsaved local draft will be discarded.')) window.location.reload();
+                }}>Reload current navigation</Button>
+            </div> : null}
             {notice ? (
-                <p role="status" className="rounded-[10px] border border-green/30 bg-green-50 px-3 py-2 text-[12.5px] font-semibold text-green">
-                    {notice}
+                <p role={notice.ok ? 'status' : 'alert'} className={cn('rounded-[10px] border px-3 py-2 text-[12.5px] font-semibold', notice.ok ? 'border-green/30 bg-green-50 text-green' : 'border-red-100 bg-red-50 text-red-alert')}>
+                    {notice.text}
                 </p>
             ) : null}
 
@@ -144,7 +195,9 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
                 <NavItemForm
                     key={editing.menuKey + ':' + (editing.id ?? 'new') + ':' + (editing.parentId ?? '')}
                     value={editing}
-                    onCancel={() => setEditing(null)}
+                    onCancel={() => changeEditing(null)}
+                    blocked={blocked}
+                    saving={pending}
                     onSubmit={save}
                     parentOptions={roots.filter(item => item.id !== editing.id && (!editing.id || !childrenOf(editing.id).length)).map((item) => ({ label: item.label, value: item.id }))}
                 />
@@ -155,7 +208,8 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
                 <p className="mt-1 text-xs text-ink-soft">These loaded items are not reachable through a top-level item and its direct children. They are not promoted into public navigation. Edit an item and choose Top level or a valid parent; items with children must be top level. Nothing is automatically removed.</p>
                 <ul className="mt-2 space-y-2">{repairRows.map(item => <li key={item.id} className="flex items-center gap-2 rounded-lg bg-white p-2 text-sm">
                     <span className="min-w-0 flex-1 break-words">{item.label}</span>
-                    <Button variant="outline" size="xs" onClick={() => setEditing({ ...item, menuKey: activeMenu, parentId: null })}>Review</Button>
+                    <Button variant="outline" size="xs" disabled={blocked}
+                        onClick={() => changeEditing({ ...item, menuKey: activeMenu, parentId: null })}>Review</Button>
                 </li>)}</ul>
             </section> : null}
 
@@ -182,15 +236,17 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
                                         <Button
                                             variant="outline"
                                             size="xs"
-                                            onClick={() => setEditing({ ...item, menuKey: activeMenu })}
+                                            disabled={blocked}
+                                            onClick={() => changeEditing({ ...item, menuKey: activeMenu })}
                                         >
                                             Edit
                                         </Button>
                                         <Button
                                             variant="outline"
                                             size="xs"
+                                            disabled={blocked}
                                             onClick={() =>
-                                                setEditing({
+                                                changeEditing({
                                                     ...EMPTY,
                                                     menuKey: activeMenu,
                                                     parentId: item.id,
@@ -204,7 +260,8 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
                                         <button
                                             type="button"
                                             aria-label={`Delete ${item.label}`}
-                                            onClick={() => remove(item.id)}
+                                            disabled={blocked}
+                                            onClick={() => { void remove(item.id); }}
                                             className="inline-flex h-7 w-7 items-center justify-center rounded-[7px] border border-line text-ink-soft hover:border-red-alert/40 hover:text-red-alert"
                                         >
                                             <Trash2 className="h-3.5 w-3.5" aria-hidden />
@@ -238,14 +295,16 @@ export function NavigationManager({ menus }: { menus: NavMenu[] }) {
                                                         <Button
                                                             variant="ghost"
                                                             size="xs"
-                                                            onClick={() => setEditing({ ...child, menuKey: activeMenu })}
+                                                            disabled={blocked}
+                                                            onClick={() => changeEditing({ ...child, menuKey: activeMenu })}
                                                         >
                                                             Edit
                                                         </Button>
                                                         <button
                                                             type="button"
                                                             aria-label={`Delete ${child.label}`}
-                                                            onClick={() => remove(child.id)}
+                                                            disabled={blocked}
+                                                            onClick={() => { void remove(child.id); }}
                                                             className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] text-ink-soft hover:text-red-alert"
                                                         >
                                                             <Trash2 className="h-3 w-3" aria-hidden />
@@ -268,25 +327,26 @@ function NavItemForm({
     parentOptions,
     onSubmit,
     onCancel,
+    blocked,
+    saving,
 }: {
     value: Partial<NavItemRow> & { menuKey: string };
     parentOptions: { label: string; value: string }[];
     onSubmit: (values: Partial<NavItemRow> & { menuKey: string }) => Promise<void>;
     onCancel: () => void;
+    blocked: boolean;
+    saving: boolean;
 }) {
     const [form, setForm] = useState(value);
-    const [saving, setSaving] = useState(false);
 
     const set = <K extends keyof NavItemRow>(key: K, next: NavItemRow[K]) =>
-        setForm((prev) => ({ ...prev, [key]: next }));
+        !blocked && setForm((prev) => ({ ...prev, [key]: next }));
 
     return (
         <form
-            onSubmit={async (e) => {
+            onSubmit={(e) => {
                 e.preventDefault();
-                setSaving(true);
-                await onSubmit(form);
-                setSaving(false);
+                if (!blocked) void onSubmit(form);
             }}
             className="rounded-panel border border-orange-200 bg-orange-50/40 p-4"
         >
@@ -295,96 +355,98 @@ function NavItemForm({
                 <ChevronDown className="h-3.5 w-3.5 text-ink-soft" aria-hidden />
             </h2>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-                <Field label="Label" htmlFor="nav-label" required>
-                    <Input id="nav-label" value={form.label ?? ''} onChange={(e) => set('label', e.target.value)} required />
-                </Field>
-                <Field label="URL" htmlFor="nav-url" required>
-                    <Input id="nav-url" value={form.url ?? ''} onChange={(e) => set('url', e.target.value)} required />
-                </Field>
-                <Field label="Parent item" htmlFor="nav-parent">
-                    <Select
-                        id="nav-parent"
-                        placeholder="Top level"
-                        options={parentOptions}
-                        value={form.parentId ?? ''}
-                        onChange={(e) => set('parentId', e.target.value || null)}
-                    />
-                </Field>
-                <Field label="Item type" htmlFor="nav-type">
-                    <Select
-                        id="nav-type"
-                        options={['link', 'dropdown', 'mega', 'heading', 'button'].map((v) => ({ label: v, value: v }))}
-                        value={form.itemType ?? 'link'}
-                        onChange={(e) => set('itemType', e.target.value)}
-                    />
-                </Field>
-                <Field label="Icon (Lucide name)" htmlFor="nav-icon">
-                    <Input id="nav-icon" value={form.icon ?? ''} onChange={(e) => set('icon', e.target.value)} />
-                </Field>
-                <Field label="Mega-menu column" htmlFor="nav-column">
-                    <Input
-                        id="nav-column"
-                        value={form.columnGroup ?? ''}
-                        onChange={(e) => set('columnGroup', e.target.value)}
-                    />
-                </Field>
-                <Field label="Description" htmlFor="nav-desc" className="sm:col-span-2">
-                    <Input
-                        id="nav-desc"
-                        value={form.description ?? ''}
-                        onChange={(e) => set('description', e.target.value)}
-                    />
-                </Field>
-                <Field label="Display order" htmlFor="nav-order">
-                    <Input
-                        id="nav-order"
-                        type="number"
-                        value={form.displayOrder ?? 0}
-                        onChange={(e) => set('displayOrder', Number(e.target.value))}
-                    />
-                </Field>
-                <Field label="Visibility" htmlFor="nav-visibility">
-                    <Select
-                        id="nav-visibility"
-                        options={['public', 'authenticated', 'guest', 'staff'].map((v) => ({ label: v, value: v }))}
-                        value={form.visibility ?? 'public'}
-                        onChange={(e) => set('visibility', e.target.value)}
-                    />
-                </Field>
-                <Field label="Status" htmlFor="nav-status">
-                    <Select
-                        id="nav-status"
-                        options={['active', 'inactive', 'archived'].map((v) => ({ label: v, value: v }))}
-                        value={form.status ?? 'active'}
-                        onChange={(e) => set('status', e.target.value)}
-                    />
-                </Field>
-            </div>
+            <fieldset disabled={blocked}>
+                <div className="grid gap-3 sm:grid-cols-2">
+                    <Field label="Label" htmlFor="nav-label" required>
+                        <Input id="nav-label" value={form.label ?? ''} onChange={(e) => set('label', e.target.value)} required />
+                    </Field>
+                    <Field label="URL" htmlFor="nav-url" required>
+                        <Input id="nav-url" value={form.url ?? ''} onChange={(e) => set('url', e.target.value)} required />
+                    </Field>
+                    <Field label="Parent item" htmlFor="nav-parent">
+                        <Select
+                            id="nav-parent"
+                            placeholder="Top level"
+                            options={parentOptions}
+                            value={form.parentId ?? ''}
+                            onChange={(e) => set('parentId', e.target.value || null)}
+                        />
+                    </Field>
+                    <Field label="Item type" htmlFor="nav-type">
+                        <Select
+                            id="nav-type"
+                            options={['link', 'dropdown', 'mega', 'heading', 'button'].map((v) => ({ label: v, value: v }))}
+                            value={form.itemType ?? 'link'}
+                            onChange={(e) => set('itemType', e.target.value)}
+                        />
+                    </Field>
+                    <Field label="Icon (Lucide name)" htmlFor="nav-icon">
+                        <Input id="nav-icon" value={form.icon ?? ''} onChange={(e) => set('icon', e.target.value)} />
+                    </Field>
+                    <Field label="Mega-menu column" htmlFor="nav-column">
+                        <Input
+                            id="nav-column"
+                            value={form.columnGroup ?? ''}
+                            onChange={(e) => set('columnGroup', e.target.value)}
+                        />
+                    </Field>
+                    <Field label="Description" htmlFor="nav-desc" className="sm:col-span-2">
+                        <Input
+                            id="nav-desc"
+                            value={form.description ?? ''}
+                            onChange={(e) => set('description', e.target.value)}
+                        />
+                    </Field>
+                    <Field label="Display order" htmlFor="nav-order">
+                        <Input
+                            id="nav-order"
+                            type="number"
+                            value={form.displayOrder ?? 0}
+                            onChange={(e) => set('displayOrder', Number(e.target.value))}
+                        />
+                    </Field>
+                    <Field label="Visibility" htmlFor="nav-visibility">
+                        <Select
+                            id="nav-visibility"
+                            options={['public', 'authenticated', 'guest', 'staff'].map((v) => ({ label: v, value: v }))}
+                            value={form.visibility ?? 'public'}
+                            onChange={(e) => set('visibility', e.target.value)}
+                        />
+                    </Field>
+                    <Field label="Status" htmlFor="nav-status">
+                        <Select
+                            id="nav-status"
+                            options={['active', 'inactive', 'archived'].map((v) => ({ label: v, value: v }))}
+                            value={form.status ?? 'active'}
+                            onChange={(e) => set('status', e.target.value)}
+                        />
+                    </Field>
+                </div>
 
-            <div className="mt-3 flex flex-wrap gap-4">
-                <label className="flex items-center gap-2 text-[12px] text-ink">
-                    <Checkbox checked={form.hasNewBadge ?? false} onChange={(e) => set('hasNewBadge', e.target.checked)} />
-                    Show “New” badge
-                </label>
-                <label className="flex items-center gap-2 text-[12px] text-ink">
-                    <Checkbox checked={form.isFeatured ?? false} onChange={(e) => set('isFeatured', e.target.checked)} />
-                    Featured
-                </label>
-                <label className="flex items-center gap-2 text-[12px] text-ink">
-                    <Checkbox checked={form.openInNewTab ?? false} onChange={(e) => set('openInNewTab', e.target.checked)} />
-                    Open in new tab
-                </label>
-            </div>
+                <div className="mt-3 flex flex-wrap gap-4">
+                    <label className="flex items-center gap-2 text-[12px] text-ink">
+                        <Checkbox checked={form.hasNewBadge ?? false} onChange={(e) => set('hasNewBadge', e.target.checked)} />
+                        Show “New” badge
+                    </label>
+                    <label className="flex items-center gap-2 text-[12px] text-ink">
+                        <Checkbox checked={form.isFeatured ?? false} onChange={(e) => set('isFeatured', e.target.checked)} />
+                        Featured
+                    </label>
+                    <label className="flex items-center gap-2 text-[12px] text-ink">
+                        <Checkbox checked={form.openInNewTab ?? false} onChange={(e) => set('openInNewTab', e.target.checked)} />
+                        Open in new tab
+                    </label>
+                </div>
 
-            <div className="mt-4 flex gap-2">
-                <Button type="submit" variant="primary" size="sm" loading={saving}>
-                    Save item
-                </Button>
-                <Button type="button" variant="outline" size="sm" onClick={onCancel}>
-                    Cancel
-                </Button>
-            </div>
+                <div className="mt-4 flex gap-2">
+                    <Button type="submit" variant="primary" size="sm" loading={saving}>
+                        Save item
+                    </Button>
+                    <Button type="button" variant="outline" size="sm" onClick={onCancel}>
+                        Cancel
+                    </Button>
+                </div>
+            </fieldset>
         </form>
     );
 }
