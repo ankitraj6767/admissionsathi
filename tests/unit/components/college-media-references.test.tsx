@@ -9,6 +9,7 @@ import ranked5 from '../../../data/verified/ranked-campus-media-5.json';
 import ranked6 from '../../../data/verified/ranked-campus-media-6.json';
 import ranked7 from '../../../data/verified/ranked-campus-media-7.json';
 import ranked8 from '../../../data/verified/ranked-campus-media-8.json';
+import ranked9 from '../../../data/verified/ranked-campus-media-9.json';
 import CollegeGalleryPage from '@/app/(public)/colleges/[slug]/gallery/page';
 import { CollegeMediaReferences } from '@/components/colleges/college-media-references';
 import { getInstitutionMediaReferences, validateInstitutionMediaReferences } from '@/lib/institution-media-references';
@@ -213,6 +214,30 @@ describe('cohort7 exact institution website media references',()=>{
 
 describe('cohort8 exact historical issuer document media links',()=>{
  it.each(ranked8.rows)('renders only exact issuer photo-document reference for $institutionName',async row=>{
+  const p={_id:'reviewed-profile',slug:'reviewed-college',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,status:'published',isDeleted:false,
+   contact:{website:row.officialWebsite},gallery:[],dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}.`};
+  mock.getCollegeDetail.mockReset().mockResolvedValue({college:p});
+  render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
+  expect(screen.getByRole('heading',{name:row.title})).toBeVisible();
+  expect(screen.getByText(row.sourceScope)).toBeVisible();
+  const link=screen.getByRole('link',{name:'Open institution source (PDF)'});
+  expect(link).toHaveAttribute('href',row.sourceUrl);
+  expect(link).toHaveAttribute('rel','noopener noreferrer');expect(link).toHaveAttribute('target','_blank');
+  expect(screen.getByText('2026-12-28')).toBeVisible();
+  expect(screen.getByText('No editor-uploaded gallery media')).toBeVisible();
+  expect(screen.queryByText('No published campus media available')).toBeNull();
+  expect(screen.queryByRole('img')).toBeNull();
+  expect(document.querySelectorAll('iframe,video,audio')).toHaveLength(0);
+  expect(mock.getCollegeDetail).toHaveBeenCalledExactlyOnceWith(p.slug);
+  cleanup();
+  mock.getCollegeDetail.mockResolvedValue({college:{...p,dataSourceNote:'Unreviewed'}});
+  render(await CollegeGalleryPage({params:Promise.resolve({slug:p.slug})}));
+  expect(screen.queryByRole('heading',{name:row.title})).toBeNull();
+ });
+});
+
+describe('cohort9 exact historic campus photo-document media references',()=>{
+ it.each(ranked9.rows)('renders exact historical issuer link without local photograph for $institutionName',async row=>{
   const p={_id:'reviewed-profile',slug:'reviewed-college',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,status:'published',isDeleted:false,
    contact:{website:row.officialWebsite},gallery:[],dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}.`};
   mock.getCollegeDetail.mockReset().mockResolvedValue({college:p});

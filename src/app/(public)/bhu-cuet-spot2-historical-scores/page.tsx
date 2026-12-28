@@ -44,6 +44,7 @@ export default async function BhuHistoricalScoresPage({searchParams}:{searchPara
             <Link href="/bhu-cuet-round4-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Open separate official BHU Regular Round-4 scope →</Link>
             <Link href="/bhu-cuet-mopup1-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Open separate official BHU UG MOP-UP Round-1 scope →</Link>
             <Link href="/bhu-cuet-mopup2-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Open separate official BHU UG MOP-UP Round-2 scope →</Link>
+            <Link href="/bhu-cuet-spot1-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Open separate official BHU Spot Round 1 scope →</Link>
             <Link href="/rank-evidence" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Back to official rank and score evidence →</Link>
         </div>
     </>;

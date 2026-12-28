@@ -1,0 +1,854 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "institution": "University of Delhi",
+  "academicCycle": "2026-27",
+  "prospectusUrl": "https://admission.uod.ac.in/2025/userfiles/downloads/2025/23122025_Bulletin-of-Information-Two-Year_PG_compressed.pdf",
+  "prospectusSha256": "992f3aed7ad332545c6b91944bc03a9eba91e295a4aeec0f79ee70373dcb5570",
+  "admissionsUrl": "https://admission.uod.ac.in/",
+  "scope": "Historical original 2026–27 DU Two-Year PG Bulletin of Information: 34 additional exact distinct programme references, physical list pages 15–17 and eligibility pages 44–89. Excludes bachelor routes, mixed/non-CUET or ambiguous award titles and Master of Physiotherapy (removed from DU PG CSAS admissions, not discontinued as a programme). No inferred institution code, current offering, seat, fee or canonical record. MFA specialization paper mappings and music/sports/practical additional selection retained; LL.M. entry restricted to two-year route.",
+  "records": [
+    {
+      "id": "m-sc-anthropology",
+      "title": "M.Sc. ANTHROPOLOGY",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP02"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree with Anthropology as a subject, or a degree in Sociology, Psychology, Social Work or Life Sciences.",
+        "C2": "Delhi University honours bachelor’s degree in Anthropology (three or four years), or four-year Delhi University bachelor’s degree with Anthropology as major/minor."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        44
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-forensic-science",
+      "title": "M.Sc. FORENSIC SCIENCE",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP13"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Sciences.",
+        "C2": null
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        45
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-botany",
+      "title": "M.Sc. BOTANY",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP07"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in one of the listed Botany, biological, life, agricultural, environmental or allied science subjects; verify exact list including the stated Biophysics qualification.",
+        "C2": "Delhi University honours bachelor’s degree in Botany (three or four years), or four-year Delhi University bachelor’s degree with Botany as major/minor."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        45
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-chemistry",
+      "title": "M.Sc. CHEMISTRY",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP08"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Chemistry or Physical/Life Sciences, with at least 8 Mathematics credits or Mathematics as a regular Class XII/equivalent subject.",
+        "C2": "Delhi University honours Chemistry bachelor’s degree, or four-year Physical/Life Sciences bachelor’s with Chemistry major/minor; both require at least 8 Mathematics credits or regular Class XII/equivalent Mathematics."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        46
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-environmental-studies",
+      "title": "M.A. ENVIRONMENTAL STUDIES",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP11",
+        "COQP02"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree with at least two courses from the source list: Physics, Chemistry, Botany, Zoology, Biology, Mathematics, Geography or Economics.",
+        "C2": "Delhi University honours Environmental Sciences bachelor’s degree, four-year bachelor’s with Environmental Sciences major/minor, or three-year bachelor’s with at least 24 Environmental Sciences credits."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        47
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-environmental-sciences",
+      "title": "M.Sc. ENVIRONMENTAL SCIENCES",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP11"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree with at least two courses from the source list: Physics, Chemistry, Botany, Zoology, Biology, Mathematics, Geography or Economics.",
+        "C2": "Delhi University honours Environmental Sciences bachelor’s degree, four-year bachelor’s with Environmental Sciences major/minor, or three-year bachelor’s with at least 24 Environmental Sciences credits."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        47
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-geology",
+      "title": "M.Sc. GEOLOGY",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP14"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Geology or in Sciences with at least 24 Geology credits (or equivalent).",
+        "C2": "Delhi University honours bachelor’s degree in Geology (three or four years), or four-year Delhi University bachelor’s degree with Geology as major/minor."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        48
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-food-and-nutrition",
+      "title": "M.Sc. FOOD AND NUTRITION",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP11"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year bachelor’s degree in Home Science, Food and Nutrition, Nutrition and Dietetics, or the source-listed PGDDPHN; Nutritional Biochemistry compulsory plus at least three listed subjects.",
+        "C2": "Delhi University honours Home Science bachelor’s or four-year Home Science major/minor bachelor’s with DSE papers in Food and Nutrition and compulsory Nutritional Biochemistry."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        48,
+        49
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-resource-management-and-design-application",
+      "title": "M.Sc. RESOURCE MANAGEMENT AND DESIGN APPLICATION",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP11"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Home Science, with at least three subjects from the source list for resource management/design application.",
+        "C2": "Delhi University honours bachelor’s degree in Home Science (three or four years), or four-year Delhi University bachelor’s degree with Home Science major/minor; both require the specified DSE papers in Resource Management and Design Application."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        49
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-human-development-childhood-studies",
+      "title": "M.Sc. HUMAN DEVELOPMENT & CHILDHOOD STUDIES",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP11"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Home Science, with at least three subjects from the source list for human development/childhood studies.",
+        "C2": "Delhi University honours bachelor’s degree in Home Science (three or four years), or four-year Delhi University bachelor’s degree with Home Science major/minor; both require the specified DSE papers in Human Development."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        50
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-fabric-and-apparel-science",
+      "title": "M.Sc. FABRIC AND APPAREL SCIENCE",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP11"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Home Science or equivalent with at least three of the listed textile/apparel/fashion subjects.",
+        "C2": "Delhi University honours bachelor’s degree in Home Science (three or four years), or four-year Delhi University bachelor’s degree with Home Science major/minor; both require the specified DSE papers in Fabric & Apparel Science."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        50
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-development-communication-and-extension",
+      "title": "M.Sc. DEVELOPMENT COMMUNICATION AND EXTENSION",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP11"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in the listed Home Science, communication, extension or Social Work subjects with at least three specified communication/extension subjects.",
+        "C2": "Delhi University honours bachelor’s degree in Home Science (three or four years), or four-year Delhi University bachelor’s degree with Home Science major/minor; both require the specified DSE papers in Communication and Extension."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        51
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-physics",
+      "title": "M.Sc. PHYSICS",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP24"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Physics, or in Sciences with at least 24 Physics and 8 Mathematics/Mathematical Physics/Engineering Mathematics credits (or equivalent).",
+        "C2": "Delhi University honours Physics bachelor’s degree, or four-year bachelor’s with Physics major/minor and at least 8 Mathematics credits (or equivalent)."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        51
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-zoology",
+      "title": "M.Sc. ZOOLOGY",
+      "faculty": "Faculty of Science",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP28"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Zoology, Biological or Life Science; or Sciences with at least 4 credits each in Zoology and Chemistry; or four-year bachelor’s with Zoology minor.",
+        "C2": "Delhi University honours Zoology bachelor’s (three or four years), or four-year bachelor’s with Zoology major."
+      },
+      "durationPage": 15,
+      "eligibilityPages": [
+        52
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "master-of-computer-applications-mca",
+      "title": "MASTER OF COMPUTER APPLICATIONS (MCA)",
+      "faculty": "Faculty of Mathematical Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP09"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree with at least 8 credits (or equivalent) in Mathematical Sciences: Mathematics, Computer Science, Statistics or Operational Research.",
+        "C2": null
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        56
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-computer-science",
+      "title": "M.Sc. COMPUTER SCIENCE",
+      "faculty": "Faculty of Mathematical Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP09"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree with at least 24 credits (or equivalent) and at least two Mathematics papers.",
+        "C2": "Delhi University honours bachelor’s degree in Computer Science (three or four years), or four-year Delhi University bachelor’s degree with Computer Science as major/minor."
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        56
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-mathematics",
+      "title": "M.Sc. MATHEMATICS",
+      "faculty": "Faculty of Mathematical Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP19"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree with at least 24 credits (or equivalent) earned from at least six Mathematics papers.",
+        "C2": "Delhi University honours bachelor’s degree in Mathematics (three or four years), or four-year Delhi University bachelor’s degree with Mathematics as major/minor."
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        56,
+        57
+      ],
+      "additionalSelection": null,
+      "scopeNote": "The programme list and table header name M.Sc.; the admission paragraph also refers to M.A./M.Sc. Mathematics. Only the listed M.Sc. title is counted here."
+    },
+    {
+      "id": "m-sc-statistics",
+      "title": "M.Sc. STATISTICS",
+      "faculty": "Faculty of Mathematical Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP27"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree with at least 24 Statistics credits, or three- or four-year Mathematics/Economics honours degree with at least 8 Statistics credits (or equivalent).",
+        "C2": "Delhi University honours bachelor’s degree in Statistics (three or four years), or four-year Delhi University bachelor’s degree with Statistics as major/minor."
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        58
+      ],
+      "additionalSelection": null,
+      "scopeNote": "The programme list and table header name M.Sc.; the admission paragraph also refers to M.A./M.Sc. Statistics. Only the listed M.Sc. title is counted here."
+    },
+    {
+      "id": "m-sc-biochemistry",
+      "title": "M.Sc. BIOCHEMISTRY",
+      "faculty": "Faculty of Interdisciplinary and Applied Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP05"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Biochemistry, Microbiology, Biotechnology or Biomedical Sciences.",
+        "C2": "Delhi University honours bachelor’s degree in Biochemistry (three or four years), or four-year Delhi University bachelor’s degree with a minor in Biochemistry."
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        61
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-biophysics-and-bioinformatics",
+      "title": "M.Sc. BIOPHYSICS AND BIOINFORMATICS",
+      "faculty": "Faculty of Interdisciplinary and Applied Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP17"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized degree in the listed physical, biological, agricultural, veterinary/fishery sciences; or specified four-year B.Sc./B.E./B.Tech. Pharmacy/Engineering/Technology; or MBBS/BDS or equivalent.",
+        "C2": null
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        61
+      ],
+      "additionalSelection": null,
+      "scopeNote": "The programme list and table header use the full Biophysics and Bioinformatics title; the admission paragraph shortens it to Biophysics. No separate programme is inferred."
+    },
+    {
+      "id": "m-sc-electronics",
+      "title": "M.Sc. ELECTRONICS",
+      "faculty": "Faculty of Interdisciplinary and Applied Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "MTQP05"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Electronics, Instrumentation or Physics; or Sciences with at least 4 credits (or equivalent) each in Physics, Mathematics and Electronics.",
+        "C2": "Delhi University honours Electronics or Instrumentation bachelor’s degree, or four-year bachelor’s with Electronics/Instrumentation major/minor."
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        61,
+        62
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-genetics",
+      "title": "M.Sc. GENETICS",
+      "faculty": "Faculty of Interdisciplinary and Applied Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP05",
+        "SCQP17"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in the listed life, biological, physical, chemical, medical sciences or Pharmacology.",
+        "C2": null
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        62,
+        63
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-informatics",
+      "title": "M.Sc. INFORMATICS",
+      "faculty": "Faculty of Interdisciplinary and Applied Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "MTQP05"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in the listed physics/chemical/electronic/mathematical/computer sciences or combinations with at least 8 credits from those disciplines; or B.E./B.Tech in any discipline, or BCA/BIT with PCM at Class XII.",
+        "C2": null
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        63
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-microbiology",
+      "title": "M.Sc. MICROBIOLOGY",
+      "faculty": "Faculty of Interdisciplinary and Applied Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "SCQP03"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree in Life Sciences or Medical Sciences.",
+        "C2": "Delhi University honours bachelor’s degree in Microbiology (three or four years), or four-year Delhi University bachelor’s degree with a minor in Microbiology."
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        63
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "master-of-physical-education-m-p-ed",
+      "title": "MASTER OF PHYSICAL EDUCATION (M.P.Ed.)",
+      "faculty": "Faculty of Interdisciplinary and Applied Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "COQP18"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "The historical table refers to the two-year, four-semester NCTE eligibility regulations and standards downloaded on 3 January 2019; verify the exact qualifying requirements rather than infer a degree.",
+        "C2": null
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        64,
+        65
+      ],
+      "additionalSelection": "The original bulletin states CUET 50% and Sports Proficiency Test 50%, including physical fitness and certificate verification. The shortlist paragraph refers to B.P.Ed.; confirm the M.P.Ed.-specific process with the issuer.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-com",
+      "title": "M.Com.",
+      "faculty": "Faculty of Commerce",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "COQP08"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized B.Com. honours/pass/programme or listed Commerce, business, management, administration, investment or business economics bachelor’s degrees.",
+        "C2": "Corresponding listed Delhi University Commerce/business/management qualifications, or four-year Delhi University bachelor’s with Commerce major/minor."
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        67
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "master-of-education-m-ed",
+      "title": "MASTER OF EDUCATION (M.Ed.)",
+      "faculty": "Faculty of Education",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "COQP15"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "B.Ed., B.A.B.Ed./B.Sc.B.Ed., B.El.Ed., or D.El.Ed./equivalent elementary teacher education with undergraduate degree; the row states 50% for UR/OBC/EWS and 45% for SC/ST/PwBD.",
+        "C2": null
+      },
+      "durationPage": 16,
+      "eligibilityPages": [
+        74
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "ll-m",
+      "title": "LL.M.",
+      "faculty": "Faculty of Law",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "COQP14"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Recognized three-year or five-year integrated LL.B.; the row states 50% for UR/EWS/OBC-NCL and 45% for SC/ST/PwBD/CW.",
+        "C2": null
+      },
+      "durationPage": 17,
+      "eligibilityPages": [
+        76
+      ],
+      "additionalSelection": null,
+      "scopeNote": "The table also identifies a three-year LL.M. route. This reference is only the explicitly listed two-year LL.M. route; the three-year route is not counted separately."
+    },
+    {
+      "id": "m-a-hindustani-music-vocal-instrumental-sitar-sarod-guitar-violin-santoor",
+      "title": "M.A. (HINDUSTANI MUSIC) VOCAL/INSTRUMENTAL (SITAR / SAROD / GUITAR / VIOLIN / SANTOOR)",
+      "faculty": "Faculty of Music",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP14"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree with at least 8 credits (or equivalent) in Hindustani Music, or bachelor’s degree plus a source-listed music diploma with at least 55% aggregate.",
+        "C2": "Delhi University honours bachelor’s degree in Hindustani Music, four-year bachelor’s major/minor, or Delhi University bachelor’s with at least 8 credits (or equivalent) in the subject; alternatively a Delhi University bachelor’s with a listed music diploma and 55% aggregate."
+      },
+      "durationPage": 17,
+      "eligibilityPages": [
+        78,
+        79
+      ],
+      "additionalSelection": "The original bulletin states CUET 50% and department audition 50%; appearing in the paper alone does not complete selection.",
+      "scopeNote": "Vocal and listed instrumental options are grouped in one published programme title."
+    },
+    {
+      "id": "m-a-karnataka-music-vocal-instrumental",
+      "title": "M.A. (KARNATAKA MUSIC) VOCAL/INSTRUMENTAL",
+      "faculty": "Faculty of Music",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP12"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree with at least 8 credits (or equivalent) in Karnataka Music, or bachelor’s degree plus a source-listed music diploma with at least 55% aggregate.",
+        "C2": "Delhi University honours bachelor’s degree in Karnataka Music, four-year bachelor’s major/minor, or Delhi University bachelor’s with at least 8 credits (or equivalent) in the subject; alternatively a Delhi University bachelor’s with a listed music diploma and 55% aggregate."
+      },
+      "durationPage": 17,
+      "eligibilityPages": [
+        79,
+        80
+      ],
+      "additionalSelection": "The original bulletin states CUET 50% and department audition 50%; appearing in the paper alone does not complete selection.",
+      "scopeNote": "Vocal and instrumental options are grouped in one published programme title."
+    },
+    {
+      "id": "m-a-percussion-tabla-pakhawaj",
+      "title": "M.A. PERCUSSION (TABLA/PAKHAWAJ)",
+      "faculty": "Faculty of Music",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP25"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree with at least 8 credits (or equivalent) in Hindustani Music – Percussion (Tabla/Pakhawaj), or bachelor’s degree plus a source-listed music diploma with at least 55% aggregate.",
+        "C2": "Delhi University honours bachelor’s degree in Hindustani Music – Percussion (Tabla/Pakhawaj), four-year bachelor’s major/minor, or Delhi University bachelor’s with at least 8 credits (or equivalent) in the subject; alternatively a Delhi University bachelor’s with a listed music diploma and 55% aggregate."
+      },
+      "durationPage": 17,
+      "eligibilityPages": [
+        80,
+        81
+      ],
+      "additionalSelection": "The original bulletin states CUET 50% and department audition 50%; appearing in the paper alone does not complete selection.",
+      "scopeNote": null
+    },
+    {
+      "id": "master-of-fine-art-mfa",
+      "title": "MASTER OF FINE ART (MFA)",
+      "faculty": "College of Fine Art",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "HUQP03",
+        "HUQP07",
+        "HUQP15",
+        "HUQP17"
+      ],
+      "paperSpecializations": {
+        "HUQP03": "Applied Art",
+        "HUQP07": "Print Making and Visual Communication",
+        "HUQP15": "Painting",
+        "HUQP17": "Sculpture (Plastic Art)"
+      },
+      "programmeSpecificEligibility": {
+        "C1": "Recognized three- or four-year bachelor’s degree and BFA in the relevant same specialization; exact paper tied to specialization.",
+        "C2": null
+      },
+      "durationPage": 17,
+      "eligibilityPages": [
+        83
+      ],
+      "additionalSelection": "Original bulletin requires the College of Art Practical Based Test via CSAS; combined merit is CUET 50% plus practical test 50%.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-mathematics-education",
+      "title": "M.Sc. MATHEMATICS EDUCATION",
+      "faculty": "Cluster Innovation Centre",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "COQP03",
+        "COQP06",
+        "COQP07"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "Three- or four-year recognized bachelor’s degree with at least two Mathematics papers totalling at least 8 credits (equivalent to at least 200 marks).",
+        "C2": null
+      },
+      "durationPage": 17,
+      "eligibilityPages": [
+        85
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    },
+    {
+      "id": "master-in-public-health",
+      "title": "MASTER IN PUBLIC HEALTH",
+      "faculty": "Faculty of Medical Sciences",
+      "level": "Postgraduate",
+      "programmeCode": null,
+      "durationYears": 2,
+      "durationSemesters": null,
+      "studyMode": null,
+      "cuetPgPaperCodes": [
+        "COQP19"
+      ],
+      "paperSpecializations": null,
+      "programmeSpecificEligibility": {
+        "C1": "The historical C1 row specifies Indian nationals with listed recognized health-professional graduate qualifications or listed life-science, statistics, management, population, social-science/economics or equivalent qualifications; the latter clause states minimum 50% marks/equivalent grade. Review exact conditions.",
+        "C2": null
+      },
+      "durationPage": 17,
+      "eligibilityPages": [
+        89
+      ],
+      "additionalSelection": null,
+      "scopeNote": null
+    }
+  ],
+  "mptAdmissionNotice": {
+    "url": "https://admission.uod.ac.in/userfiles/downloads/2026/14052026_MasterPhysiotherapy.pdf",
+    "issuedOn": "2026-05-14",
+    "sha256": "ebca9187cfacf61ac3ea39053f119fca560e71e5915e387ee109b5086bbff3c9",
+    "scope": "The notice moved 2026–27 MPT admissions to the two participating institutes jointly, outside DU PG CSAS; not evidence that the programme itself ended."
+  }
+}

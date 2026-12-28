@@ -4,7 +4,8 @@ import data5 from '../../../data/verified/ranked-campus-media-5.json';
 import data6 from '../../../data/verified/ranked-campus-media-6.json';
 import data7 from '../../../data/verified/ranked-campus-media-7.json';
 import data8 from '../../../data/verified/ranked-campus-media-8.json';
-import {getRankedCampusMedia,getRankedCampusMediaReviewedOn,validateRankedCampusMedia5,validateRankedCampusMedia6,validateRankedCampusMedia7,validateRankedCampusMedia8} from '@/lib/ranked-campus-media';
+import data9 from '../../../data/verified/ranked-campus-media-9.json';
+import {getRankedCampusMedia,getRankedCampusMediaReviewedOn,validateRankedCampusMedia5,validateRankedCampusMedia6,validateRankedCampusMedia7,validateRankedCampusMedia8,validateRankedCampusMedia9} from '@/lib/ranked-campus-media';
 const college=(row:typeof data.rows[number])=>({name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,status:'published',isDeleted:false,contact:{website:row.officialWebsite},dataSourceNote:'NIRF 2025 ('+row.sourceId+'): '+row.rankingSource+'.'});
 describe('ranked campus media source links',()=>{
     it('resolves all 25 exact published fingerprints only',()=>{
@@ -153,6 +154,41 @@ describe('cohort8 four exact historical campus photo-document links',()=>{
             (m:typeof data8)=>{m.rows[0]!.city='Raipur';}
         ]){
             const altered=structuredClone(data8);mutate(altered);expect(validateRankedCampusMedia8(altered)).toBe(false);
+        }
+    });
+});
+
+describe('cohort9 four named historical campus photo-document pages',()=>{
+    it('resolves exact published source marker, old geographical labels and physical pages only',()=>{
+        expect(validateRankedCampusMedia9(data9)).toBe(true);
+        expect(data9.rows.map(r=>r.sourceId)).toEqual(['IR-P-I-1077','IR-C-C-41124','IR-G-U-0518','IR-N-C-28507']);
+        expect(data9.rows.map(r=>new URL(r.sourceUrl).hash)).toEqual(['#page=24','#page=1','#page=73','#page=48']);
+        expect(data9.rows[0]!.sourceScope).toContain('predates Telangana statehood');
+        expect(data9.rows[2]!.sourceScope).toContain('Not the Mukteswar or Bengaluru campus');
+        expect(data9.rows[3]!.sourceScope).toContain('Not the adjacent Maulana Azad Medical College');
+        for(const row of data9.rows){
+            const p=college(row);
+            expect(getRankedCampusMedia(p)).toEqual([row]);
+            expect(getRankedCampusMediaReviewedOn(getRankedCampusMedia(p)[0]!)).toBe('2026-12-28');
+            expect(row.kind).toBe('photo-document');expect(row.sourceScope).toContain('Historical');
+            for(const patch of [{name:'Other institution'},{cityName:'Other city'},{stateName:'Other state'},{ownership:'Other'},{status:'draft'},{isDeleted:true},{dataSourceNote:'No marker'},{dataSourceNote:p.dataSourceNote+' Demo data'},{contact:{website:'https://wrong.example/'}}]){
+                expect(getRankedCampusMedia({...p,...patch})).toEqual([]);
+            }
+            expect(row).not.toHaveProperty('photos');expect(row).not.toHaveProperty('thumbnail');expect(row).not.toHaveProperty('embed');
+        }
+        expect(getRankedCampusMedia(college(data7.rows[0]!))).toEqual([data7.rows[0]]);
+        expect(getRankedCampusMedia(college(data8.rows[0]!))).toEqual([data8.rows[0]]);
+    });
+    it('rejects changed physical page, query URL, geographic relabeling, duplicate and copied prior cohort',()=>{
+        for(const mutate of [
+            (m:typeof data9)=>{m.rows[0]!.sourceUrl=m.rows[0]!.sourceUrl.replace('#page=24','#page=23');},
+            (m:typeof data9)=>{m.rows[3]!.sourceUrl=m.rows[3]!.sourceUrl.replace('.pdf#','.pdf?x=1#');},
+            (m:typeof data9)=>{m.rows[0]!.state='Andhra Pradesh';},
+            (m:typeof data9)=>{m.rows[2]!.city='Bengaluru';},
+            (m:typeof data9)=>{m.rows[1]=m.rows[0]!;},
+            (m:typeof data9)=>{m.rows[3]=data8.rows[0]!;}
+        ]){
+            const altered=structuredClone(data9);mutate(altered);expect(validateRankedCampusMedia9(altered)).toBe(false);
         }
     });
 });

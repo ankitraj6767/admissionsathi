@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "notes": [
+    "Four exact previously-empty published gallery profiles, precise historical issuer photograph-document pages only; no local preview, copied media, facility availability or current admission claim."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-P-I-1077",
+      "institutionName": "National Institute of Pharmaceutical Education and Research Hyderabad",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.niperhyd.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "sourceUrl": "https://niperhyd.ac.in/images/services/Scientificjournal/CTPS01%20%282%29.pdf#page=24",
+      "kind": "photo-document",
+      "title": "NIPER Hyderabad historical Balanagar building photograph",
+      "sourceScope": "Historical Current Trends in Pharmaceutical Sciences journal, volume 1 issue 1 (2013), physical page 24 shows the signposted Balanagar institute building. The printed Andhra Pradesh address predates Telangana statehood; not a different current campus or facility-access claim."
+    },
+    {
+      "sourceId": "IR-C-C-41124",
+      "institutionName": "PSG College of Arts and Science",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "ownership": "Government-Aided",
+      "officialWebsite": "https://www.psgcas.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "sourceUrl": "https://www.psgcas.ac.in/documents/Flipbook/March%202026%20-%20Flipbook.pdf#page=1",
+      "kind": "photo-document",
+      "title": "PSG College of Arts and Science Coimbatore campus entrance",
+      "sourceScope": "Historical March 2026 PSGCAS Mirror newsletter cover, physical page 1 shows the signposted college entrance and campus buildings in Coimbatore. Not another PSG institution or evidence of current facilities or availability."
+    },
+    {
+      "sourceId": "IR-G-U-0518",
+      "institutionName": "Indian Veterinary Research Institute, Izatnagar",
+      "city": "Bareilly",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.ivri.nic.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "sourceUrl": "https://ivri.nic.in/Naac/CriteriaI/1.3.1/1.3.1_Criteria.pdf#page=73",
+      "kind": "photo-document",
+      "title": "Indian Veterinary Research Institute Izatnagar university-office photograph",
+      "sourceScope": "Historical 2023–24 institute prospectus reproduced in its official accreditation supporting document, physical page 73 shows the university-office building in Izatnagar, Bareilly. Not the Mukteswar or Bengaluru campus or a current admissions claim."
+    },
+    {
+      "sourceId": "IR-N-C-28507",
+      "institutionName": "Maulana Azad Institute of Dental Sciences",
+      "city": "Delhi",
+      "state": "Delhi",
+      "ownership": "Government",
+      "officialWebsite": "https://maids.delhi.gov.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/DentalRanking.html",
+      "sourceUrl": "https://maids.delhi.gov.in/sites/default/files/maids/generic_multiple_files/annual_yearbook_2020-21.pdf#page=48",
+      "kind": "photo-document",
+      "title": "Maulana Azad Institute of Dental Sciences Delhi building photograph",
+      "sourceScope": "Historical 2020–21 institute yearbook, physical page 48 shows a signposted Maulana Azad Institute of Dental Sciences building in Delhi. Not the adjacent Maulana Azad Medical College, current facility access or a current healthcare service claim."
+    }
+  ]
+}
