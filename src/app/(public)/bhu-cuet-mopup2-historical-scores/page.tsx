@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {PageHeader} from '@/components/shared/page-header';
+import {BhuSourceArchiveLink} from '@/components/predictors/bhu-source-archive-link';
 import {IntentLink as Link} from '@/components/ui/intent-link';
 import {buildMetadata} from '@/lib/seo/metadata';
 import {BHU_SOURCE,BHU_OPTIONS,BHU_COUNTS,parseBhuFilters,queryBhuScores,bhuScoresHref} from '@/lib/bhu-cuet-mopup2-historical-scores';
@@ -22,6 +23,7 @@ export default async function BhuHistoricalScoresPage({searchParams}:{searchPara
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">Scores are the issuer’s literal minimum score values, not a national CUET rank or percentile. Programme-specific scoring bases and eligibility differ; do not rank across programmes or infer a 2027 threshold, admission probability, or offer. No personal score input is requested.</p>
                 <p className="mt-2 text-xs text-ink-soft">{BHU_SOURCE.note} (historical issuer note). Reviewed {BHU_SOURCE.reviewed}.</p>
                 <div className="mt-2 flex flex-wrap gap-x-4"><a className="inline-flex min-h-11 items-center font-bold text-navy-700 underline" href={BHU_SOURCE.portal} target="_blank" rel="noopener noreferrer">Official BHU cutoff portal ↗</a><a className="inline-flex min-h-11 items-center font-bold text-navy-700 underline" href={BHU_SOURCE.csv} target="_blank" rel="noopener noreferrer">Official MOP-UP Round-2 aggregate CSV ↗</a></div>
+                <BhuSourceArchiveLink/>
                 <details className="mt-3 text-sm text-ink-soft"><summary className="cursor-pointer font-bold">Other portal rounds (counts only)</summary><p className="mt-2">The portal snapshot contained {format(BHU_COUNTS.portalTotal)} aggregate rows across 11 exact round labels, including four regular rounds and the separate UG MOP-UP Round-2. This explorer includes only UG MOP-UP Round-2; the other round scores are not included or compared.</p><ul className="mt-2 space-y-1">{BHU_SOURCE.roundCounts.map(([r,n])=><li key={String(r)}>{r}: {format(Number(n))}</li>)}</ul></details>
             </section>
             <section className="rounded-2xl border border-line bg-card p-4 sm:p-6" aria-labelledby="bhu-filters">

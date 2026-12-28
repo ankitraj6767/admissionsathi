@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { Field, Input, Select, Textarea } from '@/components/ui/field';
 import { Button } from '@/components/ui/button';
@@ -28,28 +28,53 @@ export function LeadCreateForm({
     const [pending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+    const creation = useRef<'idle' | 'creating' | 'uncertain' | 'created'>('idle');
+    const [uncertain, setUncertain] = useState(false);
+    const [created, setCreated] = useState<{ leadId: string; reference: string } | null>(null);
+    const blocked = pending || uncertain || created !== null;
 
     const submit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        if (blocked || creation.current !== 'idle') return;
+        creation.current = 'creating';
         const formData = new FormData(event.currentTarget);
         const payload = Object.fromEntries(formData.entries());
 
         startTransition(async () => {
             setError(null);
             setFieldErrors({});
-            const result = await createLeadAction(payload);
-
-            if (result.ok) {
-                router.push(`/admin/leads/${result.data.leadId}`);
-                return;
+            try {
+                const result = await createLeadAction(payload);
+                if (result.ok) {
+                    // The lead now exists even if navigation is delayed.
+                    creation.current = 'created';
+                    setCreated(result.data);
+                    router.push(`/admin/leads/${result.data.leadId}`);
+                    return;
+                }
+                if (!['VALIDATION', 'UNAUTHENTICATED', 'FORBIDDEN', 'CONFLICT'].includes(result.code ?? '')) {
+                    // A write can succeed before activity/audit fails. An
+                    // unexpected or missing error code is not proof of rollback.
+                    creation.current = 'uncertain';
+                    setUncertain(true);
+                    return;
+                }
+                setError(result.error);
+                setFieldErrors(result.fieldErrors ?? {});
+            } catch {
+                if (creation.current !== 'created') {
+                    creation.current = 'uncertain';
+                    setUncertain(true);
+                }
+            } finally {
+                if (creation.current === 'creating') creation.current = 'idle';
             }
-            setError(result.error);
-            setFieldErrors(result.fieldErrors ?? {});
         });
     };
 
     return (
         <form onSubmit={submit} className="space-y-4 rounded-panel border border-line bg-white p-4 shadow-card md:p-5">
+            <fieldset disabled={blocked} className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
                 <Field label="Student name" htmlFor="name" required error={fieldErrors.name?.[0]}>
                     <Input id="name" name="name" required maxLength={120} autoComplete="off" />
@@ -118,10 +143,22 @@ export function LeadCreateForm({
                 <Textarea id="message" name="message" rows={3} maxLength={2000} />
             </Field>
 
+            </fieldset>
             <p className="rounded-[10px] border border-orange-100 bg-orange-50 px-3 py-2 text-[11.5px] leading-relaxed text-orange-700">
                 Only create a lead when the student has agreed to be contacted. Consent is recorded against your account as
                 verbal consent taken by staff.
             </p>
+
+            {uncertain ? <div role="alert" className="space-y-2 rounded-lg border border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>Lead creation could not be confirmed. The lead may already exist. Your draft is still shown; review the existing lead list, or ask an authorized colleague to check it, before entering this enquiry again.</p>
+                <Button type="button" variant="outline" size="sm" onClick={() => {
+                    if (window.confirm('Leave this form to review the lead list? Any unsaved local draft will be discarded.')) router.push('/admin/leads');
+                }}>Review existing leads</Button>
+            </div> : null}
+            {created ? <div role="status" className="space-y-2 rounded-lg border border-green-100 bg-green-50 p-3 text-sm text-ink">
+                <p>Lead {created.reference} created. Do not submit it again.</p>
+                <Button type="button" variant="outline" size="sm" onClick={() => router.push(`/admin/leads/${created.leadId}`)}>Open created lead</Button>
+            </div> : null}
 
             <div aria-live="polite">
                 {error ? (
@@ -132,10 +169,10 @@ export function LeadCreateForm({
             </div>
 
             <div className="flex flex-wrap gap-2">
-                <Button type="submit" loading={pending} loadingText="Creating…">
+                <Button type="submit" loading={pending} disabled={blocked} loadingText="Creating…">
                     Create lead
                 </Button>
-                <Button type="button" variant="outline" onClick={() => router.push('/admin/leads')}>
+                <Button type="button" variant="outline" disabled={blocked} onClick={() => router.push('/admin/leads')}>
                     Cancel
                 </Button>
             </div>

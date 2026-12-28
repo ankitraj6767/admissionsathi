@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import {PageHeader} from '@/components/shared/page-header';
+import {BhuSourceArchiveLink} from '@/components/predictors/bhu-source-archive-link';
 import {IntentLink as Link} from '@/components/ui/intent-link';
 import {buildMetadata} from '@/lib/seo/metadata';
 import {BHU_ARTS_COUNTS,BHU_PORTAL,BHU_ARTS_SOURCES,parseBhuArtsFilters,queryBhuArtsScores,bhuArtsHref} from '@/lib/bhu-cuet-arts-historical-scores';
@@ -22,6 +23,7 @@ export default async function BhuArtsPage({searchParams}:{searchParams:Promise<R
                 <p className="mt-4 text-sm leading-relaxed text-ink-soft">All 410 arts rows match the official linked CSV records in source order and all four cells character-for-character. Six lowercase ward rows appear only in the underlying CSV files and are withheld, with no reason inferred. Together with the eight other separately verified BHU source rounds, the source archive covers all {format(BHU_ARTS_COUNTS.portalTotal)} portal aggregate rows across 11 exact round labels. This is source evidence, not a canonical database import.</p>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">The minimum scores are the university’s literal published values. Select one source at a time: no cross-round or category equivalence is inferred, no national CUET rank or percentile conversion, no admission probability or 2027 forecast, and no personal score input. Arts scoring bases may differ from other programmes.</p>
                 <a className="mt-2 inline-flex min-h-11 items-center font-bold text-navy-700 underline" href={BHU_PORTAL} target="_blank" rel="noopener noreferrer">Official BHU cutoff portal ↗</a>
+                <div><BhuSourceArchiveLink/></div>
             </section>
             <section className="rounded-2xl border border-line bg-card p-4 sm:p-6" aria-labelledby="bhu-art-rounds">
                 <h2 id="bhu-art-rounds" className="text-lg font-extrabold text-ink">Choose one exact issuer source</h2>
