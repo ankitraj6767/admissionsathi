@@ -1,3 +1,4 @@
+import { getNonrankedCampusMediaReferencesCohort4, nonrankedCampusMediaCohort4ReviewedOn } from '@/lib/nonranked-campus-media-cohort4';
 import { getNonrankedCampusMediaReferencesCohort3, nonrankedCampusMediaCohort3ReviewedOn } from '@/lib/nonranked-campus-media-cohort3';
 import { getNonrankedCampusMediaReferencesCohort2, nonrankedCampusMediaCohort2ReviewedOn } from '@/lib/nonranked-campus-media-cohort2';
 import { NonrankedCampusMediaPanel } from '@/components/colleges/nonranked-campus-media';
@@ -42,7 +43,8 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
     const firstNonrankedMedia = references || rankedMedia.length ? [] : getNonrankedCampusMediaReferences(college);
     const secondNonrankedMedia = references || rankedMedia.length ? [] : getNonrankedCampusMediaReferencesCohort2(college);
     const thirdNonrankedMedia = references || rankedMedia.length || firstNonrankedMedia.length || secondNonrankedMedia.length ? [] : getNonrankedCampusMediaReferencesCohort3(college);
-    const nonrankedMedia = [...firstNonrankedMedia, ...secondNonrankedMedia, ...thirdNonrankedMedia];
+    const fourthNonrankedMedia = references || rankedMedia.length || firstNonrankedMedia.length || secondNonrankedMedia.length || thirdNonrankedMedia.length ? [] : getNonrankedCampusMediaReferencesCohort4(college);
+    const nonrankedMedia = [...firstNonrankedMedia, ...secondNonrankedMedia, ...thirdNonrankedMedia, ...fourthNonrankedMedia];
     const hasOfficialReferences=Boolean(references||rankedMedia.length||nonrankedMedia.length);
     const hasReviewedPhoto=Boolean(references?.photos.length||supplementalPhoto);
 
@@ -66,6 +68,7 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
             <NonrankedCampusMediaPanel rows={firstNonrankedMedia} />
             <NonrankedCampusMediaPanel rows={secondNonrankedMedia} reviewedOn={nonrankedCampusMediaCohort2ReviewedOn} />
             <NonrankedCampusMediaPanel rows={thirdNonrankedMedia} reviewedOn={nonrankedCampusMediaCohort3ReviewedOn} />
+            <NonrankedCampusMediaPanel rows={fourthNonrankedMedia} reviewedOn={nonrankedCampusMediaCohort4ReviewedOn} />
         </div>
     );
 }

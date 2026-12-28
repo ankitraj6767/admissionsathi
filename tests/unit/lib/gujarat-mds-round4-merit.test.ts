@@ -1,0 +1,28 @@
+import {describe,it,expect} from 'vitest';
+import raw from '../../../data/verified/gujarat-mds-2026-round4.json';
+import {gujMdsR4Data,GUJ_MDS_R4_SUBJECTS,parseGujMdsR4,queryGujMdsR4} from '@/lib/gujarat-mds-round4-merit';
+describe('Gujarat MDS R4 exact source Last Merit',()=>{
+ it('preserves 123 rows and separates 46 conversion markers from 202 ordinary values',()=>{
+  expect(gujMdsR4Data.records).toHaveLength(123);expect(GUJ_MDS_R4_SUBJECTS).toHaveLength(9);
+  const v=gujMdsR4Data.records.flatMap(r=>r.values);expect(v.filter(x=>x==='99999')).toHaveLength(46);expect(v.filter(x=>x!==null&&x!=='99999')).toHaveLength(202);expect(v.filter(x=>x!==null&&x.includes('.'))).toHaveLength(7);
+ });
+ it('all exact scopes partition the source slots with bounded result pages',()=>{
+  let m=0,b=0,c=0;
+  for(const subject of GUJ_MDS_R4_SUBJECTS)for(const quota of gujMdsR4Data.quotas)for(const category of gujMdsR4Data.categories){
+   const q=queryGujMdsR4({subject,quota,category})!;m+=q.total;b+=q.blank;c+=q.conversions.length;
+   let count=0;for(let p=1;p<=q.pages;p++){const rows=queryGujMdsR4({subject,quota,category,page:String(p)})!.rows;expect(rows.length).toBeLessThanOrEqual(24);expect(rows.every(r=>r.merit!=='99999')).toBe(true);count+=rows.length;}
+   expect(count).toBe(q.total);
+  }
+  expect([m,b,c]).toEqual([202,1597,46]);
+ });
+ it('preserves decimal strings and rejects category aliases and malformed input',()=>{
+  expect(queryGujMdsR4({})!.rows.find(r=>r.collegeCode==='AMCD-NQ')?.merit).toBe('0.5');
+  const q=queryGujMdsR4({category:'EWS'})!;
+  expect(q.conversions).toContainEqual({collegeCode:'AMRD',governmentMarker:false,page:1});
+  expect(q.rows.some(r=>r.collegeCode==='AMRD')).toBe(false);
+  for(const f of [{quota:'AIQ'},{category:'UR'},{category:['OPEN','EWS']},{page:'0'},{page:'999'},{subject:'MD'}])expect(queryGujMdsR4(f)).toBeNull();
+ });
+ it('rejects modified data, metric or conversion count',()=>{
+  for(const v of [{...raw,metric:'AIR'},{...raw,conversionMarkers:0},{...raw,records:raw.records.map(r=>({...r,values:r.values.map(v=>v==='99999'?'99998':v)}))}])expect(()=>parseGujMdsR4(v)).toThrow();
+ });
+});

@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
 import { DirectoryMobileJump } from '@/components/shared/directory-mobile-jump';
 import { DirectoryQueryScope } from '@/components/shared/directory-query-scope';
+import { DirectoryPaginationPending } from '@/components/shared/directory-pagination-pending';
 import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
 import { SearchBox } from '@/components/search/search-box';
@@ -107,7 +108,7 @@ export default async function ExamsPage({
                             {result.items.map(exam=><li key={String(exam._id)} className="min-w-0"><ExamDirectoryCard exam={exam}/></li>)}
                         </ul>}
 
-                        {!resultRead.unavailable&&!outOfRange&&!unresolved.length&&<Pagination
+                        {!resultRead.unavailable&&!outOfRange&&!unresolved.length&&<DirectoryPaginationPending basePath="/exams"><Pagination
                             className="mt-6"
                             basePath="/exams"
                             params={params as Record<string, string | undefined>}
@@ -115,7 +116,7 @@ export default async function ExamsPage({
                             totalPages={result.totalPages}
                             total={result.total}
                             pageSize={result.pageSize}
-                        />}
+                        /></DirectoryPaginationPending>}
                     </section>
                 </div>
                 </DirectoryQueryScope>

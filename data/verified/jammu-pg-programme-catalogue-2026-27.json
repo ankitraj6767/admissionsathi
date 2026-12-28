@@ -1,0 +1,637 @@
+{
+  "institution": "University of Jammu",
+  "academicCycle": "2026-27",
+  "reviewedOn": "2026-12-28",
+  "prospectusUrl": "https://www.jammuuniversity.ac.in/sites/default/files/inline-files/UoJ%20PG%20Adm-Brochure-IB-2026_c1.pdf",
+  "prospectusSha256": "35d5edf5dc367a1a454dfbc71cd040571e9dce12c53f43b5e2fb2c0e67ddf93d",
+  "admissionsUrl": "https://www.jammuuniversity.ac.in/Adm/2026-27",
+  "records": [
+    {
+      "id": "m-sc-chemistry",
+      "degree": "M.Sc",
+      "subject": "Chemistry",
+      "sourceRow": 1,
+      "eligibilityPage": 30,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "SCQP08",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Chemistry as core/major OR 50% of credits in Chemistry under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Chemistry may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-geography",
+      "degree": "M.Sc",
+      "subject": "Geography",
+      "sourceRow": 2,
+      "eligibilityPage": 30,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP08",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Geography as core/major OR 50% of credits in Geography under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Geography may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-home-science",
+      "degree": "M.Sc",
+      "subject": "Home Science",
+      "sourceRow": 3,
+      "eligibilityPage": 30,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP11",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Home Science as core/major OR 50% of credits in Home Science under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Home Science may be considered. Candidates with 50% credits in Psychology, Sociology, Education, Botany or Zoology may also be considered if seats remain vacant.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-physics",
+      "degree": "M.Sc",
+      "subject": "Physics",
+      "sourceRow": 4,
+      "eligibilityPage": 30,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "SCQP24",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Physics as core/major OR 50% of credits in Physics under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Physics may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-electronics",
+      "degree": "M.Sc",
+      "subject": "Electronics",
+      "sourceRow": 5,
+      "eligibilityPage": 30,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "SCQP24",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Electronics, Physics, Mathematics or Computer Science as core/major OR 50% of credits in Electronics, Physics, Mathematics or Computer Science under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Electronics, Physics, Mathematics or Computer Science may be considered. B.E./B.Tech in Electronics & Communication, Electrical or Computer Science may also be considered if seats remain vacant.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-applied-geology",
+      "degree": "M.Sc",
+      "subject": "Applied Geology",
+      "sourceRow": 6,
+      "eligibilityPage": 30,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "SCQP14",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Geology as core/major OR 50% of credits in Geology under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Geology may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-mathematics",
+      "degree": "M.Sc",
+      "subject": "Mathematics",
+      "sourceRow": 7,
+      "eligibilityPage": 31,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "SCQP19",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Mathematics as core/major OR 50% of credits in Mathematics under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Mathematics may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-statistics",
+      "degree": "M.Sc",
+      "subject": "Statistics",
+      "sourceRow": 8,
+      "eligibilityPage": 31,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "SCQP27",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Statistics as core/major OR 50% of credits in Statistics under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Statistics may be considered. If seats remain vacant, candidates with 50% credits in Mathematics or B.E./B.Tech may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "mca-computer-science",
+      "degree": "MCA",
+      "subject": "Computer Science",
+      "sourceRow": 10,
+      "eligibilityPage": 31,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "SCQP09",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s in any discipline OR four-year Engineering degree in any branch with 50% aggregate marks/credits (45% SC/ST).",
+      "conditionalVacancyEligibility": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-tech-computer-science",
+      "degree": "M.Tech",
+      "subject": "Computer Science",
+      "sourceRow": 11,
+      "eligibilityPage": 31,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "MTQP04",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "B.E./B.Tech in Computer Science, IT, Electrical Engineering or ECE OR MCA/M.Sc in Computer Science, IT, Electronics, Mathematics, Statistics, Physics or Operations Research; 50% aggregate marks/credits (45% SC/ST).",
+      "conditionalVacancyEligibility": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-environmental-sciences",
+      "degree": "M.Sc",
+      "subject": "Environmental Sciences",
+      "sourceRow": 12,
+      "eligibilityPage": 31,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "SCQP11",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s in Science, Forestry, Agriculture, Pharmacy, Medicine, Veterinary Science or Engineering with 50% aggregate marks/credits (45% SC/ST), and Biology or Environmental Sciences as an elective at 10+2.",
+      "conditionalVacancyEligibility": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-botany",
+      "degree": "M.Sc",
+      "subject": "Botany",
+      "sourceRow": 13,
+      "eligibilityPage": 31,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "SCQP07",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Botany as core/major OR 50% of credits in Botany under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Botany may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-zoology",
+      "degree": "M.Sc",
+      "subject": "Zoology",
+      "sourceRow": 14,
+      "eligibilityPage": 31,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "SCQP28",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Zoology as core/major OR 50% of credits in Zoology under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Zoology may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-dogri",
+      "degree": "M.A.",
+      "subject": "Dogri",
+      "sourceRow": 19,
+      "eligibilityPage": 32,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP11",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Dogri as core/major OR 50% of credits in Dogri under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Dogri may be considered. Bachelor’s in any discipline may also be considered if seats remain vacant.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-english",
+      "degree": "M.A.",
+      "subject": "English",
+      "sourceRow": 20,
+      "eligibilityPage": 32,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP01",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with English (Honours) or English Literature as core/major OR 50% credits in English or English Literature under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 minor credits in English or English Literature, or bachelor’s without English Literature may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-hindi",
+      "degree": "M.A.",
+      "subject": "Hindi",
+      "sourceRow": 21,
+      "eligibilityPage": 32,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP02",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Hindi Honours or Hindi core/major OR 50% credits in Hindi under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 minor credits in Hindi may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-sanskrit",
+      "degree": "M.A.",
+      "subject": "Sanskrit",
+      "sourceRow": 22,
+      "eligibilityPage": 32,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP03",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Sanskrit Honours or Sanskrit core/major OR 50% credits in Sanskrit under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 minor credits in Sanskrit or bachelor’s in any discipline may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-urdu",
+      "degree": "M.A.",
+      "subject": "Urdu",
+      "sourceRow": 23,
+      "eligibilityPage": 32,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP37",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Urdu OR 50% credits in Urdu under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 minor credits in Urdu or 50% credits in Persian, Arabic, Islamic Studies or Kashmiri may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-buddhist-studies",
+      "degree": "M.A.",
+      "subject": "Buddhist Studies",
+      "sourceRow": 24,
+      "eligibilityPage": 32,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "ACQP04",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s in Arts with 50% aggregate marks/credits (45% SC/ST).",
+      "conditionalVacancyEligibility": "If seats remain vacant, bachelor’s in disciplines other than Arts may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-punjabi",
+      "degree": "M.A.",
+      "subject": "Punjabi",
+      "sourceRow": 25,
+      "eligibilityPage": 32,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "LAQP33",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Punjabi as core/major OR 50% of credits in Punjabi under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Punjabi may be considered. Graduation with Giyani Honours examination or bachelor’s in any discipline may also be considered if seats remain vacant.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-journalism-media-studies",
+      "degree": "M.A.",
+      "subject": "Journalism & Media Studies",
+      "sourceRow": 28,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP17",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s in any discipline with 50% aggregate marks/credits (45% SC/ST).",
+      "conditionalVacancyEligibility": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-history",
+      "degree": "M.A.",
+      "subject": "History",
+      "sourceRow": 29,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP09",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with History as core/major OR 50% of credits in History under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in History may be considered. Candidates having studied Allied/Social Sciences as a graduation subject with 50% credits may also be considered if seats remain vacant.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-political-science",
+      "degree": "M.A.",
+      "subject": "Political Science",
+      "sourceRow": 30,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP18",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Political Science as core/major OR 50% of credits in Political Science under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Political Science may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-economics",
+      "degree": "M.A.",
+      "subject": "Economics",
+      "sourceRow": 31,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP10",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Economics as core/major OR 50% of credits in Economics under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Economics may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-sociology",
+      "degree": "M.A.",
+      "subject": "Sociology",
+      "sourceRow": 32,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP22",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Sociology as core/major OR 50% of credits in Sociology under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Sociology may be considered. Candidates with BA (other than Sociology as a subject), B.Com, BBA, B.Sc, B.Sc Agriculture or LL.B Professional may also be considered if seats remain vacant.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-psychology",
+      "degree": "M.A.",
+      "subject": "Psychology",
+      "sourceRow": 33,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP20",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Psychology as core/major OR 50% of credits in Psychology under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Psychology may be considered.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-rural-studies",
+      "degree": "M.A.",
+      "subject": "Rural Studies",
+      "sourceRow": 34,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP11",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s in any stream with 50% aggregate marks/credits (45% SC/ST).",
+      "conditionalVacancyEligibility": null,
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-philosophy",
+      "degree": "M.A.",
+      "subject": "Philosophy",
+      "sourceRow": 35,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "HUQP16",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s with Philosophy as core/major OR 50% of credits in Philosophy under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 credits as minor in Philosophy may be considered. Bachelor’s in any stream may also be considered if seats remain vacant.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-defence-strategic-studies",
+      "degree": "M.A.",
+      "subject": "Defence & Strategic Studies",
+      "sourceRow": 36,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP11",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s in any stream with 50% aggregate marks/credits (45% SC/ST).",
+      "conditionalVacancyEligibility": null,
+      "scopeNote": null
+    },
+    {
+      "id": "integrated-b-lib-m-lib-i-sc-library-sciences",
+      "degree": "Integrated B.Lib–M.Lib.I.Sc",
+      "subject": "Library Sciences",
+      "sourceRow": 38,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP11",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s in any stream with 50% aggregate marks/credits (45% SC/ST).",
+      "conditionalVacancyEligibility": null,
+      "scopeNote": "Two-year integrated programme; distinct from the one-year standalone M.Lib.I.Sc row, which is not included."
+    },
+    {
+      "id": "m-ed-education",
+      "degree": "M.Ed",
+      "subject": "Education",
+      "sourceRow": 40,
+      "eligibilityPage": 33,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP15",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "B.Ed examination with 50% aggregate marks/credits (45% SC/ST).",
+      "conditionalVacancyEligibility": null,
+      "scopeNote": "Separate M.Ed row; unclear M.A. Education degree-column conflict is withheld."
+    },
+    {
+      "id": "ll-m-law",
+      "degree": "LL.M",
+      "subject": "Law",
+      "sourceRow": 42,
+      "eligibilityPage": 34,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP14",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "Bachelor’s in Law with 55% aggregate marks/credits (50% SC/ST).",
+      "conditionalVacancyEligibility": null,
+      "scopeNote": "Programme-specific historical law threshold supersedes general PG minimum."
+    },
+    {
+      "id": "m-com-commerce",
+      "degree": "M.Com",
+      "subject": "Commerce",
+      "sourceRow": 43,
+      "eligibilityPage": 34,
+      "durationPages": [
+        11,
+        13
+      ],
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "cuetPgPaperCode": "COQP08",
+      "admissionRoute": "Historical four-preference PG admission rules",
+      "eligibilityReference": "B.Com Honours or B.Com General OR 50% credits in B.Com under NEP-2020.",
+      "conditionalVacancyEligibility": "If seats remain vacant, 24 minor credits in B.Com may be considered.",
+      "scopeNote": null
+    }
+  ]
+}

@@ -74,6 +74,7 @@ export default async function ClatHistoricalRanksPage({searchParams}:{searchPara
                     </>}
             </section>
             <Link href="/du-clat-ilc-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Explore University of Delhi CLAT integrated law historical cutoff scores →</Link>
+            <Link href="/ipu-law-round3-historical-ranks" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Explore separate GGSIPU integrated law Round 3 source rank pairs →</Link>
             <Link href="/rank-evidence" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Back to official rank and score evidence →</Link>
         </div>
     </>;

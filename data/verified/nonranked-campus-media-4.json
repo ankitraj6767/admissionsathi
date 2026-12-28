@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "scope": "Four exact previously-empty published nonranked galleries, institution-hosted historical source-document links only; no copied media, capture date or current facility claim.",
+  "rows": [
+    {
+      "sourceId": "issuer-nid-haryana",
+      "institutionName": "National Institute of Design Haryana",
+      "city": "Kurukshetra",
+      "state": "Haryana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nidh.ac.in/",
+      "governmentSource": "https://www.dpiit.gov.in/static/uploads/2025/06/9900260e5d2ed688900dce995ec501d9.pdf#page=179",
+      "locationSource": "https://www.nidh.ac.in/_files/ugd/f0c2c3_f4c153070157453c88abb2415defc913.pdf#page=2",
+      "kind": "photo-document",
+      "title": "NID Haryana historical campus building photograph",
+      "sourceUrl": "https://www.nidh.ac.in/_files/ugd/f0c2c3_8a8e591ed712467188dfb4a8661865eb.pdf#page=5",
+      "sourceScope": "2025–26 admissions prospectus, physical page 5, “About NID Haryana” showing the institution exterior. Individual capture date not independently established; historical reference, not present facilities."
+    },
+    {
+      "sourceId": "issuer-aiims-bibinagar",
+      "institutionName": "All India Institute of Medical Sciences Bibinagar",
+      "city": "Bibinagar",
+      "state": "Telangana",
+      "ownership": "Government",
+      "officialWebsite": "https://aiimsbibinagar.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "locationSource": "https://aiimsbibinagar.edu.in/pdf/AiimsBibinagarLocation.pdf#page=1",
+      "kind": "photo-document",
+      "title": "AIIMS Bibinagar institution building photographs",
+      "sourceUrl": "https://aiimsbibinagar.edu.in/pdf/magazines/invictus%20book.pdf#page=2",
+      "sourceScope": "Institution-hosted Invictus publication labelled batch 2019–20, Bibinagar near Hyderabad. Physical page 2 shows institutional exterior views. Batch label is not the photograph capture date; no current facility or admissions claim."
+    },
+    {
+      "sourceId": "issuer-mahatma-gandhi-central-university",
+      "institutionName": "Mahatma Gandhi Central University",
+      "city": "Motihari",
+      "state": "Bihar",
+      "ownership": "Government",
+      "officialWebsite": "https://mgcub.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://mgcub.ac.in/index.php/contact-us/address",
+      "kind": "photo-document",
+      "title": "Mahatma Gandhi Central University historical building reference",
+      "sourceUrl": "https://www.mgcub.ac.in/storage/content_files/20200621104341d7ac1a1f13.pdf#page=1",
+      "sourceScope": "Institution progress document issued before its fourth Annual Day in October 2020; physical page 1 depicts a building and describes three historical Motihari campuses. The individual building subsite and capture date are not specified; no current campus or facility inference."
+    },
+    {
+      "sourceId": "issuer-central-university-andhra-pradesh",
+      "institutionName": "Central University of Andhra Pradesh",
+      "city": "Anantapur",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://cuap.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cuap.ac.in/contact/",
+      "kind": "photo-document",
+      "title": "Central University of Andhra Pradesh historical campus landscape",
+      "sourceUrl": "https://cuap.ac.in/assets/docs/admission_2023/CUAP%20Brochure%202023%20%28SD%29.pdf#page=21",
+      "sourceScope": "2023 institution brochure physical page 21 (printed page 18), “Picturesque Environment,” shows tree-lined campus roads. The individual campus subsite and capture date are not specified; no claim that these views depict the permanent campus or current facilities."
+    }
+  ]
+}

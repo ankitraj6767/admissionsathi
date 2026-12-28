@@ -7,6 +7,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
 import { DirectoryMobileJump } from '@/components/shared/directory-mobile-jump';
 import { DirectoryQueryScope } from '@/components/shared/directory-query-scope';
+import { DirectoryPaginationPending } from '@/components/shared/directory-pagination-pending';
 import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
 import { CollegeCard, toCollegeCard } from '@/components/colleges/college-card';
@@ -192,7 +193,7 @@ export default async function CollegesPage({
                             )}
                         </Suspense>
 
-                        {!resultRead.unavailable && !outOfRange && !unresolved.length && <Pagination
+                        {!resultRead.unavailable && !outOfRange && !unresolved.length && <DirectoryPaginationPending basePath="/colleges"><Pagination
                             className="mt-6"
                             basePath="/colleges"
                             params={params as Record<string, string | undefined>}
@@ -201,7 +202,7 @@ export default async function CollegesPage({
                             total={result.total}
                             pageSize={result.pageSize}
                             showTotal={!directoryOnly}
-                        />}
+                        /></DirectoryPaginationPending>}
                     </section>
                 </div>
                 </DirectoryQueryScope>

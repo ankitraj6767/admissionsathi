@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { PageHeader } from '@/components/shared/page-header';
 import { FilterPanel } from '@/components/shared/filter-panel';
 import { DirectoryMobileJump } from '@/components/shared/directory-mobile-jump';
+import { DirectoryPaginationPending } from '@/components/shared/directory-pagination-pending';
 import { DirectoryQueryScope } from '@/components/shared/directory-query-scope';
 import { SortSelect } from '@/components/shared/sort-select';
 import { Pagination } from '@/components/shared/pagination';
@@ -100,6 +101,7 @@ export default async function CoursesPage({
                     <Link href="/official-uoh-integrated-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">UoH historical integrated and other routes</Link>
                     <Link href="/official-curaj-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">CURAJ historical PG programme catalogue</Link>
                     <Link href="/official-sikkim-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">Sikkim University historical PG programme catalogue</Link>
+                    <Link href="/official-jammu-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">University of Jammu historical PG programme catalogue</Link>
                     <Link href="/official-jmi-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">JMI historical PG programme catalogue</Link>
                     <Link href="/official-du-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">DU historical PG programme catalogue</Link>
                     <Link href="/official-jnu-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">JNU historical PG programme catalogue</Link>
@@ -126,7 +128,7 @@ export default async function CoursesPage({
                             {cards.map(course=><CourseCard key={course.id} course={course}/>)}
                         </div>}
 
-                        {!resultRead.unavailable&&!outOfRange&&!unresolved.length&&<Pagination
+                        {!resultRead.unavailable&&!outOfRange&&!unresolved.length&&<DirectoryPaginationPending basePath="/courses"><Pagination
                             className="mt-6"
                             basePath="/courses"
                             params={params as Record<string, string | undefined>}
@@ -134,7 +136,7 @@ export default async function CoursesPage({
                             totalPages={result.totalPages}
                             total={result.total}
                             pageSize={result.pageSize}
-                        />}
+                        /></DirectoryPaginationPending>}
                     </section>
                 </div>
                 </DirectoryQueryScope>
