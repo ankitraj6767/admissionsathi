@@ -89,6 +89,7 @@ export default async function DuCuetHistoricalScoresPage({searchParams}:{searchP
             <Link href="/allahabad-cuet-law-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">University of Allahabad CUET BA LL.B. historical cut-off notices →</Link>
             <Link href="/du-cuet-spot-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Explore separate official DU Spot Round historical scores →</Link>
             <Link href="/du-cuet-round2-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Explore separate official DU Regular Round II historical scores →</Link>
+            <Link href="/cujammu-cuet-historical-scores" className="mr-4 inline-flex min-h-11 items-center font-bold text-navy-700 underline">Central University of Jammu official CUET cut-off notices →</Link>
             <Link href="/rank-evidence" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">Back to official rank and score evidence →</Link>
         </div>
     </>;

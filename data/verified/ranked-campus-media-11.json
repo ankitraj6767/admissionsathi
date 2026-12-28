@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "notes": [
+    "Three previously-empty exact published gallery profiles; historical issuer PDF references only. No copied or licensed local media, and no current facility or admission claim."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-G-U-0171",
+      "institutionName": "ICAR - National Dairy Research Institute",
+      "city": "Karnal",
+      "state": "Haryana",
+      "ownership": "Government",
+      "officialWebsite": "https://www.ndri.res.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "sourceUrl": "https://ndri.res.in/sites/default/files/Information%20Bulletin%20Academic%20session%202025-26.pdf#page=1",
+      "kind": "photo-document",
+      "title": "ICAR–NDRI Karnal campus building photograph",
+      "sourceScope": "Historical 2025–26 information bulletin, physical page 1 shows the signposted National Dairy Research Institute building at Karnal. No current facility or admissions-availability claim."
+    },
+    {
+      "sourceId": "IR-G-U-0087",
+      "institutionName": "Indira Gandhi Krishi Vishwavidyalaya, Raipur",
+      "city": "Raipur",
+      "state": "Chhattisgarh",
+      "ownership": "Government",
+      "officialWebsite": "https://igkv.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/AgricultureRanking.html",
+      "sourceUrl": "https://igkv.ac.in/_Attachment/__impfix/IGKVProfile2024-25.pdf#page=11",
+      "kind": "photo-document",
+      "title": "Indira Gandhi Krishi Vishwavidyalaya Raipur Cluster Classroom building",
+      "sourceScope": "Historical 2024–25 university profile, physical page 11 shows the Cluster Classroom building entrance explicitly labelled Indira Gandhi Krishi Vishwavidyalaya, Raipur. Not a whole-campus view or evidence of current classroom facilities."
+    },
+    {
+      "sourceId": "IR-P-C-35006",
+      "institutionName": "JSS College of Pharmacy",
+      "city": "Ooty",
+      "state": "Tamil Nadu",
+      "ownership": "Private",
+      "officialWebsite": "https://www.jssuni.edu.in/jssaher/college-of-pharmacy-ooty/cpo-home.html",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "sourceUrl": "https://www.jssuni.edu.in/JSSWeb/UDData/Docs/Annual_Report_2012-2013.pdf#page=106",
+      "kind": "photo-document",
+      "title": "JSS College of Pharmacy Ooty campus panorama",
+      "sourceScope": "Historical 2012–13 university annual report, physical page 106 is headed JSS College of Pharmacy, Ooty and shows the signposted college building. Exact Ooty campus, not Mysuru; no present facilities or admission availability inferred."
+    }
+  ]
+}

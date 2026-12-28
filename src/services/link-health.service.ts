@@ -247,13 +247,13 @@ async function runScan(): Promise<LinkHealthReport> {
     };
 }
 
-/**
- * Cached so re-opening the SEO screen does not re-scan. The report is advisory, so
- * an hour-stale view is fine — and the screen offers a forced rescan.
- */
-export const getLinkHealthReport = cached(runScan, ['link-health-v2-active-city-parent'], {
+// Keep the versioned cache key separate from the stable admin-only invalidation
+// tag. A new key avoids serving entries created under the old mismatched tag.
+export const LINK_HEALTH_CACHE_TAG = 'link-health';
+/** Cached advisory report; the admin can expire its exact tag and rescan. */
+export const getLinkHealthReport = cached(runScan, ['link-health-v3-cache-tag'], {
     revalidate: CACHE_TTL.long,
-    tags: ['link-health-v2-active-city-parent'],
+    tags: [LINK_HEALTH_CACHE_TAG],
 });
 
 export async function scanLinkHealthNow(): Promise<LinkHealthReport> {

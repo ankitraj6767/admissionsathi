@@ -6,6 +6,7 @@ import data7 from '../../data/verified/ranked-campus-media-7.json';
 import data8 from '../../data/verified/ranked-campus-media-8.json';
 import data9 from '../../data/verified/ranked-campus-media-9.json';
 import data10 from '../../data/verified/ranked-campus-media-10.json';
+import data11 from '../../data/verified/ranked-campus-media-11.json';
 import {createHash} from 'node:crypto';
 import cohort3 from '../../data/verified/nirf-2025-cohort-3.json';
 import cohort2 from '../../data/verified/nirf-2025-cohort-2.json';
@@ -160,10 +161,29 @@ export function validateRankedCampusMedia10(value:typeof data10):boolean{
     return true;
 }
 const reviewed10=validateRankedCampusMedia10(data10)?data10.rows:[];
-export function getRankedCampusMediaReviewedOn(row:RankedCampusMedia){
-    return reviewed10.includes(row)?data10.reviewedOn:reviewed9.includes(row)?data9.reviewedOn:reviewed8.includes(row)?data8.reviewedOn:reviewed7.includes(row)?data7.reviewedOn:reviewed6.includes(row)?data6.reviewedOn:reviewed5.includes(row)?data5.reviewedOn:data.reviewedOn;
+// Cohort11 adds three exact historical issuer PDF photograph pages, not local media.
+const approved11Ids=new Set(['IR-G-U-0171','IR-G-U-0087','IR-P-C-35006']);
+const cohort11Pin='e55fd37b6156afca01333c444fa7f1c23bb519df5de4189dcbb21ffeff5245dd';
+export function validateRankedCampusMedia11(value:typeof data11):boolean{
+    if(!validateRankedCampusMedia10(data10)||value.schemaVersion!==1||value.reviewedOn!=='2026-12-28'||value.rows.length!==3
+        ||createHash('sha256').update(JSON.stringify(value,null,2)+'\n').digest('hex')!==cohort11Pin)return false;
+    const previousIds=new Set([...existingIds,...reviewed5.map(r=>r.sourceId),...reviewed6.map(r=>r.sourceId),...reviewed7.map(r=>r.sourceId),...reviewed8.map(r=>r.sourceId),...reviewed9.map(r=>r.sourceId),...reviewed10.map(r=>r.sourceId)]);
+    const ids=new Set<string>(),urls=new Set<string>();
+    for(const row of value.rows){
+        const matches=[...cohort2.institutions,...cohort5.institutions].filter(i=>i.sourceId===row.sourceId),i=matches[0];
+        if(!approved11Ids.has(row.sourceId)||previousIds.has(row.sourceId)||ids.has(row.sourceId)||urls.has(row.sourceUrl)
+            ||!i||matches.length!==1||i.name!==row.institutionName||i.city!==row.city||i.state!==row.state
+            ||i.ownership!==row.ownership||i.website!==row.officialWebsite||i.rankingSource!==row.rankingSource
+            ||row.kind!=='photo-document'||!sourceLinkAllowed(row))return false;
+        ids.add(row.sourceId);urls.add(row.sourceUrl);
+    }
+    return true;
 }
-for(const row of [...data.rows,...reviewed5,...reviewed6,...reviewed7,...reviewed8,...reviewed9,...reviewed10]){
+const reviewed11=validateRankedCampusMedia11(data11)?data11.rows:[];
+export function getRankedCampusMediaReviewedOn(row:RankedCampusMedia){
+    return reviewed11.includes(row)?data11.reviewedOn:reviewed10.includes(row)?data10.reviewedOn:reviewed9.includes(row)?data9.reviewedOn:reviewed8.includes(row)?data8.reviewedOn:reviewed7.includes(row)?data7.reviewedOn:reviewed6.includes(row)?data6.reviewedOn:reviewed5.includes(row)?data5.reviewedOn:data.reviewedOn;
+}
+for(const row of [...data.rows,...reviewed5,...reviewed6,...reviewed7,...reviewed8,...reviewed9,...reviewed10,...reviewed11]){
     if(!sourceLinkAllowed(row))continue;
     const key=exactKey(row.institutionName,row.city,row.state),existing=byIdentity.get(key)??[];
     existing.push(row);byIdentity.set(key,existing);

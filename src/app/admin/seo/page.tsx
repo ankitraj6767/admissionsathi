@@ -129,7 +129,7 @@ export default async function AdminSeoPage() {
                 <SectionCard
                     title="Internal link health"
                     icon="Link2"
-                    description="Links stored in articles, news, pages, menus and redirects, resolved against live routes."
+                    description="Bounded check of stored links in articles, news, pages, menus and redirects against known routes and slugs."
                     className="lg:col-span-2"
                 >
                     {linkHealth ? (

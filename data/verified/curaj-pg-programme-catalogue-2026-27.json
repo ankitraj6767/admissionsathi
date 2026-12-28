@@ -1,0 +1,515 @@
+{
+  "institution": "Central University of Rajasthan",
+  "academicCycle": "2026-27",
+  "reviewedOn": "2026-12-28",
+  "prospectusUrl": "https://curaj.ac.in/public/files/University%20Admissions%20Prospectus%202026-27.pdf",
+  "prospectusSha256": "f8aa3350dd8433e3d59557aaf06b9640b7acc5be3534ac3782e8e7c11247c08c",
+  "mappingUrl": "https://curaj.ac.in/public/files/Eligiblity%20Criteria%20for%20PG%20Programmes%202026-27.pdf",
+  "mappingSha256": "843a2582f43744ba964420199985f325fce4eb6309c4d16cce91d039564392cf",
+  "admissionsUrl": "https://www.curaj.ac.in/acts/admission-2026-27",
+  "records": [
+    {
+      "id": "m-com-commerce",
+      "degree": "M.Com",
+      "subject": "Commerce",
+      "sourceRow": 1,
+      "eligibilityPages": [
+        13
+      ],
+      "durationPage": 31,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 1,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "COQP08"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "B.Com. (Hons.) or B.Com., including all subjects in aggregate. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-economics",
+      "degree": "M.A.",
+      "subject": "Economics",
+      "sourceRow": 2,
+      "eligibilityPages": [
+        13
+      ],
+      "durationPage": 71,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 1,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "COQP10"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s degree from recognised university. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-digital-society",
+      "degree": "M.Sc.",
+      "subject": "Digital Society",
+      "sourceRow": 3,
+      "eligibilityPages": [
+        13
+      ],
+      "durationPage": 76,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 1,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "COQP11",
+        "COQP12",
+        "SCQP09",
+        "HUQP18",
+        "HUQP21",
+        "COQP10",
+        "COQP08",
+        "COQP17",
+        "HUQP20",
+        "HUQP06",
+        "SCQP11",
+        "COQP01",
+        "COQP09",
+        "SCQP01"
+      ],
+      "orderedPreference": true,
+      "eligibilityReference": "Three-year graduate degree from recognised university in Sciences, Social Sciences, Commerce and Management, Arts and Humanities, Computer Sciences or Engineering. Minimum 55% or equivalent grade for General, 50% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": "Starred issuer order of preference for merit list retained."
+    },
+    {
+      "id": "mba-business-administration",
+      "degree": "MBA",
+      "subject": "Business Administration",
+      "sourceRow": 4,
+      "eligibilityPages": [
+        13
+      ],
+      "durationPage": 32,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 1,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "COQP12"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s degree in any discipline from recognised university. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-culture-and-media-studies",
+      "degree": "M.A.",
+      "subject": "Culture and Media Studies",
+      "sourceRow": 5,
+      "eligibilityPages": [
+        13
+      ],
+      "durationPage": 72,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 1,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [],
+      "orderedPreference": false,
+      "eligibilityReference": "Three-year graduate degree in any discipline from a recognised university. Minimum 50% or equivalent grade for General, 45% marks for SC/ST/OBC/PWD/EWS. International/foreign candidates may use ICCR or other proper channel.",
+      "scopeNote": "Full paper list withheld: the issuer’s starred sequence includes malformed tokens (e.g. HUQP022). Consult the official issuer before choosing a paper; no repairs or partial preference claims."
+    },
+    {
+      "id": "m-sc-sports-physiology",
+      "degree": "M.Sc.",
+      "subject": "Sports Physiology",
+      "sourceRow": 6,
+      "eligibilityPages": [
+        13
+      ],
+      "durationPage": 79,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 1,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "COQP20"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s in Physiology, Life Sciences, another science discipline, recognised equivalent or higher degree, or medical (MBBS/BDS/BAMS), BPT or allied medical sciences. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD (EWS not stated in row).",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-sports-nutrition",
+      "degree": "M.Sc.",
+      "subject": "Sports Nutrition",
+      "sourceRow": 7,
+      "eligibilityPages": [
+        13
+      ],
+      "durationPage": 79,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 1,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "COQP20"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s in Life Sciences, Nutrition, another science discipline, recognised equivalent or higher degree, or medical (MBBS/BDS/BAMS), BPT or allied medical sciences. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD (EWS not stated in row).",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-public-policy-law-and-governance",
+      "degree": "M.A.",
+      "subject": "Public Policy, Law and Governance",
+      "sourceRow": 9,
+      "eligibilityPages": [
+        13,
+        14
+      ],
+      "durationPage": 74,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 1,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "HUQP18",
+        "COQP14",
+        "COQP10",
+        "HUQP06",
+        "COQP09",
+        "HUQP22",
+        "COQP11"
+      ],
+      "orderedPreference": true,
+      "eligibilityReference": "Bachelor’s degree in any discipline from recognised university. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": "Starred preference order retained; issuer table punctuation differs from department title."
+    },
+    {
+      "id": "m-a-m-sc-sports-psychology",
+      "degree": "M.A./M.Sc.",
+      "subject": "Sports Psychology",
+      "sourceRow": 10,
+      "eligibilityPages": [
+        14
+      ],
+      "durationPage": 81,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 1,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "HUQP20"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s in Arts/Science with Psychology, recognised equivalent or higher degree. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": "Grouped M.A./M.Sc. award counted once as one source row."
+    },
+    {
+      "id": "m-a-english",
+      "degree": "M.A.",
+      "subject": "English",
+      "sourceRow": 12,
+      "eligibilityPages": [
+        14
+      ],
+      "durationPage": 59,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 2,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "LAQP01"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s with English as a subject from recognised university. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-a-hindi",
+      "degree": "M.A.",
+      "subject": "Hindi",
+      "sourceRow": 13,
+      "eligibilityPages": [
+        14
+      ],
+      "durationPage": 60,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 2,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "LAQP02"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s in any discipline with Hindi as a studied subject or Hindi-medium education from recognised university. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-chemistry",
+      "degree": "M.Sc.",
+      "subject": "Chemistry",
+      "sourceRow": 15,
+      "eligibilityPages": [
+        14
+      ],
+      "durationPage": 28,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 2,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "SCQP08"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "B.Sc. or recognised equivalent with Chemistry as a main subject. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-computer-science",
+      "degree": "M.Sc.",
+      "subject": "Computer Science",
+      "sourceRow": 16,
+      "eligibilityPages": [
+        14
+      ],
+      "durationPage": 64,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 2,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "SCQP09"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "BCA/B.Sc. Computer Science/B.Sc. IT/B.Tech Computer Engineering/B.Tech IT or equivalent, OR B.Sc. with Computer Science at graduation level, OR graduation with Mathematics and class 12 Science. Minimum 50% at graduation general category; 45% for reserved categories as stated in row.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-environmental-science",
+      "degree": "M.Sc.",
+      "subject": "Environmental Science",
+      "sourceRow": 18,
+      "eligibilityPages": [
+        14
+      ],
+      "durationPage": 48,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 2,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "SCQP11"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s in Science or Engineering from recognised university. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-biochemistry",
+      "degree": "M.Sc.",
+      "subject": "Biochemistry",
+      "sourceRow": 19,
+      "eligibilityPages": [
+        14
+      ],
+      "durationPage": 50,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 2,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "SCQP17"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s in Microbiology, Zoology, Botany, Life Sciences, Biochemistry, Genetics, Biotechnology, Medicine, Pharmacy or another biological sciences discipline. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-microbiology",
+      "degree": "M.Sc.",
+      "subject": "Microbiology",
+      "sourceRow": 21,
+      "eligibilityPages": [
+        14
+      ],
+      "durationPage": 55,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 3,
+      "mappingExtraPage": 2,
+      "cuetPgPaperCodes": [
+        "SCQP17"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s in Microbiology, Zoology, Botany, Life Sciences, Biochemistry, Genetics, Biotechnology, Medicine, Pharmacy or another biological sciences discipline. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": "Merged paper cell begins on mapping PDF p2 and continues onto p3."
+    },
+    {
+      "id": "m-sc-mathematics",
+      "degree": "M.Sc.",
+      "subject": "Mathematics",
+      "sourceRow": 22,
+      "eligibilityPages": [
+        14,
+        15
+      ],
+      "durationPage": 67,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 3,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "SCQP19"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "B.Sc. in Mathematics from recognised university. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-physics",
+      "degree": "M.Sc.",
+      "subject": "Physics",
+      "sourceRow": 26,
+      "eligibilityPages": [
+        15
+      ],
+      "durationPage": 85,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 4,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "SCQP24"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "B.E./B.Tech or B.Sc. with Physics as a subject from recognised university. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-statistics",
+      "degree": "M.Sc.",
+      "subject": "Statistics",
+      "sourceRow": 27,
+      "eligibilityPages": [
+        15
+      ],
+      "durationPage": 69,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 4,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "SCQP27"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "B.Sc./B.A. in Statistics or Mathematics with Statistics for at least two years in annual system OR at least four core Statistics papers per UGC model semester curriculum. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-atmospheric-science",
+      "degree": "M.Sc.",
+      "subject": "Atmospheric Science",
+      "sourceRow": 28,
+      "eligibilityPages": [
+        15
+      ],
+      "durationPage": 45,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 4,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "SCQP29"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s in Science or Engineering with Physics or Mathematics as a subject from recognised university. Minimum 50% or equivalent grade for general category, 45% or equivalent grade for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-sc-neuroscience",
+      "degree": "M.Sc.",
+      "subject": "Neuroscience",
+      "sourceRow": 30,
+      "eligibilityPages": [
+        15
+      ],
+      "durationPage": 88,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 4,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "SCQP17"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Graduation in Biology, Biotechnology, Biochemistry, Microbiology, Neurobiology, Neuroscience, Zoology or Pharmacology with Chemistry OR MBBS/BDS/BHMS/BUMS/BVSc/BPT/B.Pharm/BMLS/M.Pharm/B.Sc. Nursing/BAMS or equivalent. Minimum 55% and 50% for SC/ST/OBC/PWD/EWS.",
+      "scopeNote": null
+    },
+    {
+      "id": "m-plan-master-of-planning",
+      "degree": "M.Plan",
+      "subject": "Master of Planning",
+      "sourceRow": 31,
+      "eligibilityPages": [
+        15
+      ],
+      "durationPage": 23,
+      "durationYears": 2,
+      "programmeCode": null,
+      "studyMode": null,
+      "admissionRoute": "CUET-PG 2026",
+      "mappingPage": 4,
+      "mappingExtraPage": null,
+      "cuetPgPaperCodes": [
+        "SCQP04"
+      ],
+      "orderedPreference": false,
+      "eligibilityReference": "Bachelor’s in Planning, Architecture, Civil Engineering or Architectural Engineering with 55%, OR M.A. Geography, M.Sc. Environmental Science, M.A./M.Sc. Economics with 60%, from recognised university or equivalent. No other threshold inferred.",
+      "scopeNote": null
+    }
+  ]
+}
