@@ -1,6 +1,7 @@
 /** @vitest-environment jsdom */
 import {cleanup,render,screen,within} from '@testing-library/react';
 import {afterEach,describe,expect,it,vi} from 'vitest';
+import raw2 from '../../../data/verified/jmi-pg-programme-catalogue-cohort2-2026-27.json';
 import raw from '../../../data/verified/jmi-pg-programme-catalogue-2026-27.json';
 import {getJmiPgProgrammePage,jmiPgProgrammeInfo,jmiPgProgrammePageHref,validateJmiPgProgrammeCatalogue} from '@/lib/jmi-pg-programme-catalogue';
 import JmiPgProgrammesPage from '@/app/(public)/official-jmi-pg-programmes/page';
@@ -9,7 +10,7 @@ afterEach(cleanup);
 describe('reviewed JMI historical postgraduate programme catalogue',()=>{
     it('pins 39 distinct exact codes and explicitly separates single CUET route from institution test',()=>{
         expect(validateJmiPgProgrammeCatalogue(raw)).toEqual(raw);
-        expect(jmiPgProgrammeInfo.total).toBe(39);
+        expect(jmiPgProgrammeInfo.total).toBe(67);
         expect(new Set(raw.records.map(r=>r.code)).size).toBe(39);
         expect(raw.records.filter(r=>r.admissionRoute==='JMI entrance test (2026)')).toHaveLength(38);
         expect(raw.records.filter(r=>r.cuetPgPaperCode!==null).map(r=>[r.code,r.cuetPgPaperCode])).toEqual([['M87','LAQP20']]);
@@ -21,14 +22,14 @@ describe('reviewed JMI historical postgraduate programme catalogue',()=>{
         expect(()=>validateJmiPgProgrammeCatalogue(altered)).toThrow();
     });
     it('bounds all pages and rejects arbitrary repeated or malformed page input',()=>{
-        expect(['1','2','3','4'].flatMap(page=>getJmiPgProgrammePage(page).records)).toEqual(raw.records);
-        expect(['1','2','3','4'].map(page=>getJmiPgProgrammePage(page).records.length)).toEqual([12,12,12,3]);
-        for(const invalid of [undefined,'0','5','01','1.2','1e0','2 ','1&x=2',['2'],['2','3'],999])expect(getJmiPgProgrammePage(invalid).page).toBe(1);
+        expect(['1','2','3','4','5','6'].flatMap(page=>getJmiPgProgrammePage(page).records)).toEqual([...raw.records,...raw2.records]);
+        expect(['1','2','3','4','5','6'].map(page=>getJmiPgProgrammePage(page).records.length)).toEqual([12,12,12,12,12,7]);
+        for(const invalid of [undefined,'0','7','01','1.2','1e0','2 ','1&x=2',['2'],['2','3'],999])expect(getJmiPgProgrammePage(invalid).page).toBe(1);
         expect(jmiPgProgrammePageHref(4)).toBe('/official-jmi-pg-programmes?page=4');
     });
     it('keeps JMI entry route not paper and eligibility distinct, including historical sociology NEP and old grades',async()=>{
         render(await JmiPgProgrammesPage({searchParams:Promise.resolve({page:'1'})}));
-        expect(screen.getByText(/Showing 1–12 of 39 source records/)).toBeInTheDocument();
+        expect(screen.getByText(/Showing 1–12 of 67 source records/)).toBeInTheDocument();
         expect(screen.getByText(/not canonical course records, current 2027 eligibility/)).toBeInTheDocument();
         const arabic=screen.getByRole('heading',{name:'M.A. (Arabic)'}).closest('li')!;
         expect(within(arabic).getByText('JMI M01')).toBeInTheDocument();
@@ -49,9 +50,9 @@ describe('reviewed JMI historical postgraduate programme catalogue',()=>{
         expect(within(library).getByText('2 semesters')).toBeInTheDocument();
         expect(within(library).getByText('Self-financed (original prospectus)')).toBeInTheDocument();
     });
-    it('retains exact CUET Korean route, banking selection and explicit final bounded page',async()=>{
+    it('retains exact CUET Korean route, banking selection and explicit bounded page',async()=>{
         render(await JmiPgProgrammesPage({searchParams:Promise.resolve({page:'4'})}));
-        expect(screen.getByText(/Showing 37–39 of 39 source records/)).toBeInTheDocument();
+        expect(screen.getByText(/Showing 37–48 of 67 source records/)).toBeInTheDocument();
         const korean=screen.getByRole('heading',{name:'Master of Arts in Korean Language & Literature'}).closest('li')!;
         expect(within(korean).getByText('JMI M87')).toBeInTheDocument();
         expect(within(korean).getByText('CUET-PG 2026')).toBeInTheDocument();

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
 import { GripVertical, Loader2, Phone } from 'lucide-react';
@@ -69,32 +69,58 @@ export function LeadBoard({
     const [hoverStatus, setHoverStatus] = useState<string | null>(null);
     const [notice, setNotice] = useState<{ tone: 'ok' | 'error'; text: string } | null>(null);
 
+    const mutation = useRef<'idle' | 'saving' | 'uncertain'>('idle');
+    const [uncertain, setUncertain] = useState(false);
+    const blocked = pending || uncertain;
+    const currentLead = (id: string) => columns.flatMap(column => column.items).find(lead => lead._id === id);
+    const canEdit = (id: string) => {
+        const lead = currentLead(id);
+        return canUpdate && !blocked && mutation.current === 'idle' && lead != null && lead.ownerWithdrawnAt == null;
+    };
+    const submit = (payload: { id: string; status: string } | { id: string; assignedTo: string }, message: string) => {
+        if (!canEdit(payload.id)) return;
+        mutation.current = 'saving';
+        setDragging(null);
+        setHoverStatus(null);
+        setNotice(null);
+        startTransition(async () => {
+            try {
+                const result = await updateLeadWorkflowAction(payload);
+                if (!result.ok && (!result.code || result.code === 'INTERNAL')) {
+                    mutation.current = 'uncertain';
+                    setUncertain(true);
+                    return;
+                }
+                setNotice(result.ok ? { tone: 'ok', text: result.message ?? message } : { tone: 'error', text: result.error });
+                router.refresh();
+            } catch {
+                // Do not reissue a workflow mutation if its result was lost.
+                mutation.current = 'uncertain';
+                setUncertain(true);
+            } finally {
+                if (mutation.current === 'saving') mutation.current = 'idle';
+            }
+        });
+    };
     const move = (leadId: string, status: string) => {
-        startTransition(async () => {
-            const result = await updateLeadWorkflowAction({ id: leadId, status });
-            setNotice(
-                result.ok
-                    ? { tone: 'ok', text: result.message ?? 'Lead moved.' }
-                    : { tone: 'error', text: result.error },
-            );
-            router.refresh();
-        });
+        if (currentLead(leadId)?.status === status || !columns.some(column => column.status === status)) return;
+        submit({ id: leadId, status }, 'Lead moved.');
     };
-
     const assign = (leadId: string, assignedTo: string) => {
-        startTransition(async () => {
-            const result = await updateLeadWorkflowAction({ id: leadId, assignedTo });
-            setNotice(
-                result.ok
-                    ? { tone: 'ok', text: result.message ?? 'Lead assigned.' }
-                    : { tone: 'error', text: result.error },
-            );
-            router.refresh();
-        });
+        if (!canAssign || !counsellors.some(counsellor => counsellor.id === assignedTo)) return;
+        submit({ id: leadId, assignedTo }, 'Lead assigned.');
     };
+    // The dragged card may disappear, move or become read-only while the
+    // server refreshes the visible query result. Recheck at the actual drop.
+    const draggedLead = dragging ? currentLead(dragging._id) : undefined;
+    const validDrag = canUpdate && !blocked && dragging != null && draggedLead != null && draggedLead.ownerWithdrawnAt == null && draggedLead.status === dragging.status;
 
     return (
         <div className="space-y-3">
+            {uncertain ? <div role="alert" className="space-y-2 rounded-lg border border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>The workflow update could not be confirmed. It may already have been saved. Reload and review the current board before making another change.</p>
+                <button type="button" className="min-h-11 rounded-lg border border-line bg-white px-3 font-semibold" onClick={() => window.location.reload()}>Reload current board</button>
+            </div> : null}
             <div aria-live="polite" className="min-h-0">
                 {notice ? (
                     <p
@@ -117,13 +143,13 @@ export function LeadBoard({
 
             <div className="-mx-1 flex snap-x gap-3 overflow-x-auto px-1 pb-3">
                 {columns.map((column) => {
-                    const isTarget = hoverStatus === column.status && dragging?.status !== column.status;
+                    const isTarget = validDrag && hoverStatus === column.status && dragging?.status !== column.status;
                     return (
                         <section
                             key={column.status}
                             aria-label={LEAD_STATUS_LABELS[column.status] ?? column.status}
                             onDragOver={(event) => {
-                                if (!canUpdate || !dragging) return;
+                                if (!validDrag) return;
                                 event.preventDefault();
                                 setHoverStatus(column.status);
                             }}
@@ -131,9 +157,9 @@ export function LeadBoard({
                             onDrop={(event) => {
                                 event.preventDefault();
                                 setHoverStatus(null);
-                                if (!canUpdate || !dragging || dragging.status === column.status) return;
-                                move(dragging._id, column.status);
                                 setDragging(null);
+                                if (!validDrag || !dragging || dragging.status === column.status) return;
+                                move(dragging._id, column.status);
                             }}
                             className={`flex w-[268px] shrink-0 snap-start flex-col rounded-panel border bg-page/60 ${isTarget ? 'border-orange bg-orange-50/60' : 'border-line'
                                 }`}
@@ -152,8 +178,11 @@ export function LeadBoard({
                                     column.items.map((lead) => (
                                         <article
                                             key={lead._id}
-                                            draggable={canUpdate && lead.ownerWithdrawnAt == null}
-                                            onDragStart={() => { if (lead.ownerWithdrawnAt == null) setDragging(lead); }}
+                                            draggable={canUpdate && !blocked && lead.ownerWithdrawnAt == null}
+                                            onDragStart={(event) => {
+                                                if (!canEdit(lead._id)) { event.preventDefault(); setDragging(null); setHoverStatus(null); return; }
+                                                setDragging(lead);
+                                            }}
                                             onDragEnd={() => {
                                                 setDragging(null);
                                                 setHoverStatus(null);
@@ -200,7 +229,7 @@ export function LeadBoard({
                                                     <select
                                                         id={`stage-${lead._id}`}
                                                         value={lead.status}
-                                                        disabled={pending}
+                                                        disabled={blocked}
                                                         onChange={(event) => move(lead._id, event.target.value)}
                                                         className="h-8 w-full rounded-[8px] border border-line bg-white px-2 text-[11.5px] outline-none focus:border-navy-300"
                                                     >
@@ -218,8 +247,8 @@ export function LeadBoard({
                                                             </label>
                                                             <select
                                                                 id={`assign-${lead._id}`}
-                                                                defaultValue=""
-                                                                disabled={pending}
+                                                                value=""
+                                                                disabled={blocked}
                                                                 onChange={(event) =>
                                                                     event.target.value && assign(lead._id, event.target.value)
                                                                 }

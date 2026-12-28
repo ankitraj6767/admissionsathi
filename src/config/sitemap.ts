@@ -191,6 +191,7 @@ const STATIC_ROUTES: { path: string; priority: number; changeFrequency: SitemapE
     { path: '/himachal-hpcet-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/ipu-mba-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/ipu-btech-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/ipu-mbbs-historical-ranks', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/jac-delhi-cutoffs', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/nift-ug-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/nift-pg-historical-ranks', priority: 0.8, changeFrequency: 'weekly' },

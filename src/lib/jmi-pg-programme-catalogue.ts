@@ -1,5 +1,6 @@
 import 'server-only';
 import {createHash} from 'node:crypto';
+import raw2 from '../../data/verified/jmi-pg-programme-catalogue-cohort2-2026-27.json';
 import raw from '../../data/verified/jmi-pg-programme-catalogue-2026-27.json';
 
 export const JMI_PG_PROGRAMME_ROUTE='/official-jmi-pg-programmes';
@@ -41,16 +42,53 @@ export function validateJmiPgProgrammeCatalogue(input:unknown):Snapshot{
     return structuredClone(raw);
 }
 const reviewed=validateJmiPgProgrammeCatalogue(raw);
+const digest2='c61e59357d5fe3cbd45c9428921f442cad9e39873138dc08abf7f80ead674bbb';
+const facultyPages2:Record<string,readonly number[]>={
+    'Faculty of Engineering & Technology':[38],
+    'Faculty of Fine Arts':[42,43],
+    'Centres of Studies':[46,47],
+    'Faculty of Management Studies':[44],
+    'Faculty of Architecture and Ekistics':[41,42],
+    'Faculty of Law':[41],
+};
+export function validateJmiPgProgrammeCatalogue2(input:unknown):typeof raw2{
+    const serialized=JSON.stringify(input);
+    if(!serialized||createHash('sha256').update(serialized).digest('hex')!==digest2)throw Error('Reviewed JMI programme cohort2 differs');
+    if(raw2.institution!==reviewed.institution||raw2.academicCycle!==reviewed.academicCycle||raw2.prospectusUrl!==pdf||
+        raw2.prospectusSha256!==pdfDigest||raw2.admissionsUrl!==admission||raw2.records.length!==28)
+        throw Error('Reviewed JMI cohort2 source context differs');
+    const codes=new Set(reviewed.records.map(r=>r.code));
+    for(const r of raw2.records){
+        const extra=r.code==='M88'?45:r.code==='M59'?134:null;
+        const extraPages:readonly number[]=r.additionalSourcePages;
+        if(codes.has(r.code)||!/^M[0-9]{2}$/.test(r.code)||!r.title||r.level!=='Postgraduate'||
+            r.durationYears!==(r.code==='M59'?2:null)||r.durationSemesters!==(r.code==='M59'?null:4)||r.studyMode!==null||
+            !facultyPages2[r.faculty]?.includes(r.programmeListPage)||
+            !Number.isInteger(r.eligibilityPage)||r.eligibilityPage<85||r.eligibilityPage>104||
+            r.admissionRoute!==(r.code==='M88'?'JMI entrance test (regular/self-financed 2026)':'JMI entrance test (2026)')||
+            r.cuetPgPaperCode!==null||r.routePage!==null||
+            extraPages.length!==(extra===null?0:1)||(extra!==null&&!extraPages.includes(extra))||
+            r.pdfPages.length!==(extra===null?2:3)||new Set(r.pdfPages).size!==r.pdfPages.length||
+            !r.pdfPages.includes(r.programmeListPage)||!r.pdfPages.includes(r.eligibilityPage)||
+            (extra!==null&&!r.pdfPages.includes(extra))||!r.eligibilityReference||
+            typeof r.selfFinanced!=='boolean'||r.historicalSchedule!==null)
+            throw Error('Invalid reviewed JMI cohort2 programme identity');
+        codes.add(r.code);
+    }
+    return structuredClone(raw2);
+}
+const reviewed2=validateJmiPgProgrammeCatalogue2(raw2);
+const records=[...reviewed.records,...reviewed2.records];
 export const jmiPgProgrammeInfo={
     institution:reviewed.institution,academicCycle:reviewed.academicCycle,reviewedOn:reviewed.reviewedOn,
-    prospectusUrl:reviewed.prospectusUrl,admissionsUrl:reviewed.admissionsUrl,total:reviewed.records.length,
+    prospectusUrl:reviewed.prospectusUrl,admissionsUrl:reviewed.admissionsUrl,total:records.length,
 };
 const PAGE_SIZE=12;
 export function getJmiPgProgrammePage(value:unknown){
-    const total=reviewed.records.length,pageCount=Math.ceil(total/PAGE_SIZE);
+    const total=records.length,pageCount=Math.ceil(total/PAGE_SIZE);
     const page=typeof value==='string'&&/^[1-9][0-9]{0,2}$/.test(value)&&Number(value)<=pageCount?Number(value):1;
     const start=(page-1)*PAGE_SIZE;
-    return {page,pageCount,total,first:start+1,last:Math.min(start+PAGE_SIZE,total),records:reviewed.records.slice(start,start+PAGE_SIZE)};
+    return {page,pageCount,total,first:start+1,last:Math.min(start+PAGE_SIZE,total),records:records.slice(start,start+PAGE_SIZE)};
 }
 export function jmiPgProgrammePageHref(page:number){
     return page===1?JMI_PG_PROGRAMME_ROUTE:JMI_PG_PROGRAMME_ROUTE+'?page='+page;

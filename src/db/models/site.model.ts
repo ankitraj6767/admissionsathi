@@ -500,6 +500,7 @@ export const RESERVED_PAGE_SLUGS = [
     'himachal-hpcet-cutoffs',
     'ipu-mba-historical-ranks',
     'ipu-btech-historical-ranks',
+    'ipu-mbbs-historical-ranks',
     'jac-delhi-cutoffs',
     'nift-ug-historical-ranks',
     'nift-pg-historical-ranks',

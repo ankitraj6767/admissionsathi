@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "institution-campus-photo-preview-9",
+  "reviewedOn": "2026-12-28",
+  "baseReviewedIdentityCommit": "b6bba6a52472f1a9abe1cba1baaada23e4b0adc4",
+  "scope": "Two exact historic campus architecture photographs for previously empty published Dibrugarh University and Presidency College Chennai galleries. No current facility or admission availability inference.",
+  "previewPolicy": "Commons-generated 500px JPEG unchanged bytes; no APP/COM, EXIF, XMP or private metadata. CC BY-SA 4.0 own-work declarations, verified exact revisions and visibly attributed. No originals, reencoding or hotlinks.",
+  "rows": [
+    {
+      "sourceId": "IR-P-U-0051",
+      "institutionName": "Dibrugarh University",
+      "city": "Dibrugarh",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://www.dibru.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Dibrugarh university Entrance.jpg",
+          "caption": "Dibrugarh University main entrance, Dibrugarh (2024)",
+          "author": "Balajijagadesh",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dibrugarh_university_Entrance.jpg",
+          "filePageId": 147476204,
+          "filePageRevisionId": 1204272262,
+          "filePageRevisionTimestamp": "2026-04-27T01:05:25Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3ADibrugarh_university_Entrance.jpg&oldid=1204272262",
+          "imageRevisionTimestamp": "2024-04-18T03:56:01Z",
+          "originalSha1": "8c3f57843adec4c027d0510e0a9f8e242f02f51e",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 4000,
+            "height": 3000
+          },
+          "sourceDateLabel": "15 April 2024 (Commons file date)",
+          "issuerProofUrl": "https://oldweb.dibru.ac.in/wp-content/uploads/2024/04/Institutional-Development-Plan.pdf#page=1",
+          "issuerProofScope": "2023–2028 university institutional development plan cover depicts the same entrance architecture and university emblem, corroborating the Dibrugarh campus main gate.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Dibrugarh_university_Entrance.jpg/500px-Dibrugarh_university_Entrance.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort9/ir-p-u-0051.jpg",
+            "bytes": 71199,
+            "sha256": "01f4721ea4a321377d9072b71e8b2a93639dcdf5611b0c61f2956c7306bbd42f",
+            "width": 500,
+            "height": 375
+          },
+          "reviewedVisualNote": "Visible university name on both signs, recognisable main-gate architecture and distant grounds; no prominent people or protest signage. Historical photo, no current facility or access inference."
+        }
+      ]
+    },
+    {
+      "sourceId": "IR-C-C-43921",
+      "institutionName": "Presidency College",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "ownership": "Government",
+      "officialWebsite": "https://www.pcc.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Chennai Presidency College building in Chennai 21.jpg",
+          "caption": "Presidency College historic clock-tower building, Chennai (2022)",
+          "author": "Pinakpani",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chennai_Presidency_College_building_in_Chennai_21.jpg",
+          "filePageId": 124013678,
+          "filePageRevisionId": 855496517,
+          "filePageRevisionTimestamp": "2024-02-24T20:34:07Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AChennai_Presidency_College_building_in_Chennai_21.jpg&oldid=855496517",
+          "imageRevisionTimestamp": "2022-10-10T18:42:50Z",
+          "originalSha1": "203b204c344dd000d4be0e6782247b20147bdb9d",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 4128,
+            "height": 3096
+          },
+          "sourceDateLabel": "7 October 2022 (Commons file date)",
+          "issuerProofUrl": "https://www.pcc.ac.in/AboutUs/History",
+          "issuerProofScope": "Institutional history identifies the Marina college building and centenary memorial dome with the four-faced Fyson clock, matching the photographed architectural landmark in Chennai.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Chennai_Presidency_College_building_in_Chennai_21.jpg/500px-Chennai_Presidency_College_building_in_Chennai_21.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort9/ir-c-c-43921.jpg",
+            "bytes": 68980,
+            "sha256": "ac446b8005aa40fc5d28900e1902f66aa9a99525856691d49933176acbe6372f",
+            "width": 500,
+            "height": 375
+          },
+          "reviewedVisualNote": "Brick-red building and clock dome visible, exterior composition without prominent people. Historical photograph, not another Presidency institution or proof of present facilities."
+        }
+      ]
+    }
+  ]
+}
