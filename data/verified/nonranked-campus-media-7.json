@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "scope": "Two exact previously-empty published engineering institute galleries; reviewed historical source-document links only, no copied media or current facility claims.",
+  "rows": [
+    {
+      "sourceId": "issuer-iit-tirupati",
+      "institutionName": "Indian Institute of Technology Tirupati",
+      "city": "Yerpedu",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://iittp.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/PIB2042312.pdf#page=1",
+      "locationSource": "https://www.iittp.ac.in/hostel/contact.php",
+      "kind": "photo-document",
+      "title": "IIT Tirupati Yerpedu campus entrance photograph",
+      "sourceUrl": "https://files.iittp.ac.in/pdfs/btech/2023/Orientation_Yuvantar%2801-Aug-23%29.pdf#page=1",
+      "sourceScope": "August 2023 Yuvantar B.Tech. orientation and induction programme booklet, physical page 1, identifies Yerpedu–Venkatagiri Road and depicts the entrance sign naming IIT Tirupati. Historical image of this campus only; no temporary-campus substitution, current facilities or independently verified capture date."
+    },
+    {
+      "sourceId": "issuer-nit-andhra-pradesh",
+      "institutionName": "National Institute of Technology Andhra Pradesh",
+      "city": "Tadepalligudem",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://nitandhra.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=24",
+      "locationSource": "https://nitandhra.ac.in/main/contact.php",
+      "kind": "photo-document",
+      "title": "NIT Andhra Pradesh historical campus building photographs",
+      "sourceUrl": "https://nitandhra.ac.in/main/Annual%20Reports/2021_22_Annual%20Report_English.pdf#page=103",
+      "sourceScope": "2021–22 institutional annual report, physical and printed page 103 labels the Netaji Indoor Sports Complex and Ravindra Kala Bharathi exterior photographs. Historical institution source only; individual capture dates and current availability or access are not established."
+    }
+  ]
+}

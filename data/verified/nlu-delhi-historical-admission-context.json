@@ -1,0 +1,20 @@
+{
+  "sourceIndex":"https://nludelhi.ac.in/research/research-annual-report/",
+  "sources":[
+    {"report":"2020–21","cohort":"Academic Year 2020–2021","url":"https://nludelhi.ac.in/wp-content/uploads/2024/06/Annual-Report-2020-21.pdf","sha256":"77a7b4754769a464e4b0d76ba8b17a0e02cd37e41bd4c01f0e937e86d6d0540f","verification":"Independent PDF text extraction"},
+    {"report":"2022–23","cohort":"Admissions (2023)","url":"https://nludelhi.ac.in/wp-content/uploads/2024/06/Annual-Report-2022-2023.pdf","sha256":"d673a3f31475651d4b10674ed7a13b63146e9b1e9cdbbbc3f064e9323c187338","verification":"Independent PDF text extraction"},
+    {"report":"2023–24","cohort":"Admissions (2024)","url":"https://nludelhi.ac.in/wp-content/uploads/2025/05/Annual-Report-2023-24_web.pdf","sha256":"28362951de1aa29267e1a0238e49cf583e2c0a36024e2f4bfa0c7a702e510d6e","verification":"Image-only PDF, OCR and visual verification"},
+    {"report":"2024–25","cohort":"Admissions (2025)","url":"https://nludelhi.ac.in/wp-content/uploads/2026/04/annual-report-20-1-26.pdf","sha256":"0606eab51e085fceaec2668d1559d8c0e70023bcb93b9cf132207a8d3be51426","verification":"Independent PDF text extraction"}
+  ],
+  "records":[
+    {"source":0,"page":31,"label":"B.A.LL.B. (Hons.)","applied":16752,"appeared":13824,"capacity":[{"label":"Intake Capacity","value":123}]},
+    {"source":0,"page":33,"label":"LL.M. (One-Year) Programme","applied":2869,"appeared":2235,"capacity":[{"label":"Intake Capacity","value":81}]},
+    {"source":1,"page":35,"label":"B.A.LL.B (Hons)","applied":16058,"appeared":15454,"capacity":[{"label":"Intake Capacity","value":123}]},
+    {"source":1,"page":38,"label":"LL.M. Programme","applied":1229,"appeared":1068,"capacity":[{"label":"Intake Capacity","value":81}]},
+    {"source":2,"page":90,"label":"B.A.LL.B.(Hons.)","applied":18070,"appeared":17174,"capacity":[{"label":"Intake Capacity","value":123}]},
+    {"source":2,"page":92,"label":"LL.M. Programme","applied":1867,"appeared":1457,"capacity":[{"label":"Intake Capacity","value":81}]},
+    {"source":2,"page":94,"label":"IP Joint Masters/LL.M","applied":372,"appeared":104,"capacity":[{"label":"Intake Capacity","value":80}]},
+    {"source":3,"page":107,"label":"B.A.LL.B (Hons)","applied":19830,"appeared":18718,"capacity":[{"label":"Intake Capacity","value":120}]},
+    {"source":3,"page":109,"label":"LL.M. One Year Programme and Joint Master's/LL.M. Programme in Intellectual Property (IP) Law and Management","applied":2639,"appeared":2437,"capacity":[{"label":"LL.M. One Year Programme","value":81},{"label":"Joint Master's/LL.M. Programme","value":80}]}
+  ]
+}

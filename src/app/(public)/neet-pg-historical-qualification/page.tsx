@@ -43,6 +43,7 @@ export default function NeetPgHistoricalQualificationPage(){
                 <h2 className="font-extrabold text-ink">Qualifying percentile is not an overall rank or admission cutoff</h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">A percentile expresses relative performance in an examination cohort; it is not the percentage of the maximum marks. Several candidates can have the same score and the issuer uses tie-breaking criteria. No complete compatible aggregate score-to-rank distribution is verified here, so this tool cannot translate a score or a qualifying percentile into an AIR. For historical rank comparisons, use a compatible overall rank from the official scorecard.</p>
                 <div className="mt-3 flex flex-wrap gap-x-4">
+                    <Link href="/neet-pg-qualification-policy-archive" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Selected separate NBEMS 2021–2024 historical qualification notices →</Link>
                     <Link href="/neet-pg-mcc-historical-ranks" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">MCC PG historical rank evidence →</Link>
                     <Link href="/rank-evidence" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">All official rank evidence →</Link>
                 </div>

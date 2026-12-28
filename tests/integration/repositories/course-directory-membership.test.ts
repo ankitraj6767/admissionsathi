@@ -118,6 +118,57 @@ describe('degree-family directory memberships — real MongoDB',()=>{
         expect(result.items.find(r=>r.slug==='legacy-comma')?.courseDirectoryEvidence).toEqual({kind:'official-josaa-reference',sourceUrl:legacy!.sourceUrl,programmeCount:legacy!.programmeCount,cycle:'2026–27'});
         expect((await listDegreeFamilyDirectoryCounts()).find(c=>c.rootId===String(root._id))).toMatchObject({total:3,active:0,officialReferences:3});
     });
+    it('excludes malformed array identities from directory results, family counts and offered routes before pagination',async()=>{
+        const root=await course(mba.root);
+        const member=await course(mba.members.find(m=>m.slug==='mba-abm')!);
+        const valid=await college('Valid scalar college','valid-scalar');
+        await relation(valid,member);
+        const legacy=await college('Legacy missing deletion marker','legacy-scalar');
+        await relation(legacy,member);
+        await College.collection.updateOne({_id:legacy._id},{$unset:{isDeleted:''}});
+        await Course.collection.updateOne({_id:member._id},{$unset:{isDeleted:''}});
+        const makeMalformed=async (slug:string,change:(collegeId:Types.ObjectId)=>Record<string,unknown>)=>{
+            const c=await college('Malformed '+slug,slug);
+            const r=await relation(c,member);
+            await CollegeCourse.collection.updateOne({_id:r._id},{$set:change(c._id) as never});
+        };
+        await makeMalformed('array-college',id=>({college:[id]}));
+        await makeMalformed('array-course',()=>({course:[member._id]}));
+        await makeMalformed('array-status',()=>({status:['active']}));
+        await makeMalformed('array-level',()=>({level:[member.level]}));
+        await makeMalformed('array-course-name',()=>({courseName:[member.name]}));
+        const invalidCollege=await college('Malformed public status','array-college-status');
+        await relation(invalidCollege,member);
+        // Existing compound multikey indexes reject parallel arrays. Remove
+        // optional fixture arrays so this single malformed status remains representable.
+        await College.collection.updateOne({_id:invalidCollege._id},{$set:{status:['published']} as never,$unset:{examsAccepted:'',courses:'',categories:''}});
+        const malformedDelete=await college('Malformed deletion flag','array-deletion-flag');
+        await relation(malformedDelete,member);
+        await College.collection.updateOne({_id:malformedDelete._id},{$set:{isDeleted:[false]} as never});
+        for(const id of [root._id,member._id]){
+            const listed=await listColleges({courseId:String(id),sort:'name-asc'});
+            expect(listed.total).toBe(2);
+            expect(listed.items.map(row=>row.slug).sort()).toEqual(['legacy-scalar','valid-scalar']);
+            const pages=await Promise.all([1,2].map(page=>listColleges({courseId:String(id),sort:'name-asc',page,pageSize:1})));
+            expect(pages.map(page=>page.total)).toEqual([2,2]);
+            expect(new Set(pages.flatMap(page=>page.items.map(row=>row.slug)))).toEqual(new Set(['legacy-scalar','valid-scalar']));
+        }
+        expect((await listDegreeFamilyDirectoryCounts()).find(row=>row.rootId===String(root._id))).toMatchObject({active:2,officialReferences:0,total:2});
+        const scalarStandalone=await course({slug:'custom-scalar',name:'Custom Scalar Course',categoryName:'Management',level:'Postgraduate',relationNames:[]});
+        await relation(await college('Scalar standalone provider','scalar-standalone'),scalarStandalone);
+        const malformedStandalone=await course({slug:'custom-array',name:'Custom Array Course',categoryName:'Management',level:'Postgraduate',relationNames:[]});
+        const badRelation=await relation(await college('Array standalone provider','array-standalone'),malformedStandalone);
+        await CollegeCourse.collection.updateOne({_id:badRelation._id},{$set:{course:[malformedStandalone._id]} as never});
+        expect((await listColleges({courseId:String(malformedStandalone._id)})).total).toBe(0);
+        const malformedCourse=await course({slug:'invalid-canonical',name:'Invalid Canonical Status',categoryName:'Management',level:'Postgraduate',relationNames:[]});
+        await relation(await college('Malformed canonical provider','malformed-canonical'),malformedCourse);
+        await Course.collection.updateOne({_id:malformedCourse._id},{$set:{status:['published']} as never});
+        expect((await listColleges({courseId:String(malformedCourse._id)})).total).toBe(0);
+        const offered=(await distinctOfferedCourseIds()).map(String);
+        expect(offered).toEqual(expect.arrayContaining([String(root._id),String(member._id),String(scalarStandalone._id)]));
+        expect(offered).not.toContain(String(malformedStandalone._id));
+        expect(offered).not.toContain(String(malformedCourse._id));
+    });
     it('keeps MBA, PGDM and plain PGP distinct, and refuses a mislabeled generic parent',async()=>{
         const root=await course(mba.root);
         const mbaAbm=await course(mba.members.find(m=>m.slug==='mba-abm')!);

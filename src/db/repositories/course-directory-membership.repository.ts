@@ -34,14 +34,22 @@ const candidateByIdentity=new Map(identityKeys);
 // matcher additionally checks canonical website and exact source marker.
 const sourceCandidates=candidateByIdentity.size===identityKeys.length&&identityKeys.length<=100?candidates:[];
 /** Version public cache keys on reviewed maps, including same-day source revisions. */
-export const directoryMembershipVersion=createHash('sha256').update(JSON.stringify([DEGREE_FAMILIES,sourceCandidates,identityKeys,'reviewed-marker-compatibility-v2'])).digest('hex');
+export const directoryMembershipVersion=createHash('sha256').update(JSON.stringify([DEGREE_FAMILIES,sourceCandidates,identityKeys,'reviewed-marker-compatibility-v2+scalar-active-membership-v1'])).digest('hex');
 
+/** Query equality in MongoDB accepts array members. Public membership
+ * requires a literal published Course and scalar course identity fields.
+ * Legacy absent/null deletion markers remain accepted, as do false. */
+function scalarPublishedCourse(row:CourseIdentity): boolean {
+    return row._id instanceof Types.ObjectId && row.status==='published'
+        && (row.isDeleted===false||row.isDeleted===undefined||row.isDeleted===null)
+        && [row.slug,row.name,row.level,row.categoryName].every(value=>typeof value==='string');
+}
 function scopeFromCourse(course:CourseIdentity, related:CourseIdentity[]):Scope {
     const family=degreeFamilyRoot(course);
     if(!family)return {targets:[{id:course._id,level:course.level}],suppressionIds:[course._id],rootId:course._id};
     const members=related.flatMap(row=>{
         const member=degreeFamilyMember(row,family);
-        return member&&row.status==='published'&&row.isDeleted!==true
+        return member&&scalarPublishedCourse(row)
             ? [{id:row._id,level:member.level,names:member.relationNames}] : [];
     });
     // Suppress a source-only fallback when an editor already has ANY row for
@@ -53,7 +61,7 @@ function scopeFromCourse(course:CourseIdentity, related:CourseIdentity[]):Scope 
 async function readScope(courseId:string):Promise<Scope|null>{
     if(!idPattern.test(courseId))return null;
     const selected=await findOneLean<CourseDoc>(Course,{_id:new Types.ObjectId(courseId),...published},{projection:courseProjection});
-    if(!selected)return null;
+    if(!selected||!scalarPublishedCourse(selected))return null;
     const family=degreeFamilyRoot(selected);
     // One bounded exact slug lookup; never scan the catalogue by prefix.
     const related=family?await findLean<CourseDoc>(Course,{slug:{$in:family.members.map(row=>row.slug)}},{limit:family.members.length,projection:courseProjection}):[];
@@ -61,18 +69,34 @@ async function readScope(courseId:string):Promise<Scope|null>{
 }
 async function readFamilyScopes():Promise<Scope[]>{
     const rows=await findLean<CourseDoc>(Course,{slug:{$in:allFamilySlugs}},{limit:allFamilySlugs.length,projection:courseProjection});
-    return rows.filter(row=>row.status==='published'&&row.isDeleted!==true&&degreeFamilyRoot(row)).map(row=>scopeFromCourse(row,rows));
+    return rows.filter(row=>scalarPublishedCourse(row)&&degreeFamilyRoot(row)).map(row=>scopeFromCourse(row,rows));
 }
 
+/** Indexed equality remains in the outer $match for selection. The
+ * expression adds scalar type checks before a join, count, grouping or limit. */
+function scalarActiveRelation() {
+    return {$and:[
+        {$eq:['$status','active']},
+        ...['college','course'].map(field=>({$eq:[{$type:'$'+field},'objectId']})),
+        ...['level','courseName','collegeName','collegeSlug'].map(field=>({$eq:[{$type:'$'+field},'string']})),
+    ]};
+}
+function scalarPublishedIdentity(fields:readonly string[]) {
+    return {$and:[
+        {$eq:['$status','published']},
+        {$in:[{$type:'$isDeleted'},['missing','null','bool']]},
+        ...fields.map(field=>({$eq:[{$type:'$'+field},'string']})),
+    ]};
+}
 function relationMatch(targets:Target[]){
-    return {status:'active',$or:targets.map(target=>({
+    return {status:'active',$expr:scalarActiveRelation(),$or:targets.map(target=>({
         course:target.id,level:target.level,...(target.names?{courseName:{$in:[...target.names]}}:{}),
     }))};
 }
 function identityJoin(filter:FilterQuery<CollegeDoc>,projection:Record<string,unknown>):PipelineStage[]{
     return [
         {$lookup:{from:College.collection.name,localField:'college',foreignField:'_id',as:'institution',pipeline:[
-            {$match:filter},{$project:projection},
+            {$match:{$and:[filter,{$expr:scalarPublishedIdentity(['name','slug'])}]}},{$project:projection},
         ]}},
         {$unwind:'$institution'},
         {$match:{$expr:{$and:[{$eq:['$collegeName','$institution.name']},{$eq:['$collegeSlug','$institution.slug']}]}}},
@@ -198,10 +222,10 @@ export async function listDegreeFamilyDirectoryCounts():Promise<DegreeFamilyDire
 export async function listOfferedDirectoryCourseIds():Promise<unknown[]>{
     const [exact,families]=await Promise.all([
         aggregateLean<{_id:Types.ObjectId}>(CollegeCourse,[
-            {$match:{status:'active'}},
+            {$match:{status:'active',$expr:scalarActiveRelation()}},
             ...identityJoin(collegePublished,{name:1,slug:1}),
             {$lookup:{from:Course.collection.name,localField:'course',foreignField:'_id',as:'qualification',pipeline:[
-                {$match:published},{$project:{level:1}},
+                {$match:{$and:[published,{$expr:scalarPublishedIdentity(['name','slug','level','categoryName'])}]}},{$project:{level:1}},
             ]}},
             {$unwind:'$qualification'},
             {$match:{$expr:{$eq:['$level','$qualification.level']}}},

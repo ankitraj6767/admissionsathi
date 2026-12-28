@@ -1,3 +1,4 @@
+import { getNonrankedCampusMediaReferencesCohort7, nonrankedCampusMediaCohort7ReviewedOn } from '@/lib/nonranked-campus-media-cohort7';
 import { getNonrankedCampusMediaReferencesCohort6, nonrankedCampusMediaCohort6ReviewedOn } from '@/lib/nonranked-campus-media-cohort6';
 import { getNonrankedCampusMediaReferencesCohort5, nonrankedCampusMediaCohort5ReviewedOn } from '@/lib/nonranked-campus-media-cohort5';
 import { getNonrankedCampusMediaReferencesCohort4, nonrankedCampusMediaCohort4ReviewedOn } from '@/lib/nonranked-campus-media-cohort4';
@@ -48,7 +49,8 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
     const fourthNonrankedMedia = references || rankedMedia.length || firstNonrankedMedia.length || secondNonrankedMedia.length || thirdNonrankedMedia.length ? [] : getNonrankedCampusMediaReferencesCohort4(college);
     const fifthNonrankedMedia = references || rankedMedia.length || firstNonrankedMedia.length || secondNonrankedMedia.length || thirdNonrankedMedia.length || fourthNonrankedMedia.length ? [] : getNonrankedCampusMediaReferencesCohort5(college);
     const sixthNonrankedMedia = references || rankedMedia.length || firstNonrankedMedia.length || secondNonrankedMedia.length || thirdNonrankedMedia.length || fourthNonrankedMedia.length || fifthNonrankedMedia.length ? [] : getNonrankedCampusMediaReferencesCohort6(college);
-    const nonrankedMedia = [...firstNonrankedMedia, ...secondNonrankedMedia, ...thirdNonrankedMedia, ...fourthNonrankedMedia, ...fifthNonrankedMedia, ...sixthNonrankedMedia];
+    const seventhNonrankedMedia = references || rankedMedia.length || firstNonrankedMedia.length || secondNonrankedMedia.length || thirdNonrankedMedia.length || fourthNonrankedMedia.length || fifthNonrankedMedia.length || sixthNonrankedMedia.length ? [] : getNonrankedCampusMediaReferencesCohort7(college);
+    const nonrankedMedia = [...firstNonrankedMedia, ...secondNonrankedMedia, ...thirdNonrankedMedia, ...fourthNonrankedMedia, ...fifthNonrankedMedia, ...sixthNonrankedMedia, ...seventhNonrankedMedia];
     const hasOfficialReferences=Boolean(references||rankedMedia.length||nonrankedMedia.length);
     const hasReviewedPhoto=Boolean(references?.photos.length||supplementalPhoto);
 
@@ -75,6 +77,7 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
             <NonrankedCampusMediaPanel rows={fourthNonrankedMedia} reviewedOn={nonrankedCampusMediaCohort4ReviewedOn} />
             <NonrankedCampusMediaPanel rows={fifthNonrankedMedia} reviewedOn={nonrankedCampusMediaCohort5ReviewedOn} />
             <NonrankedCampusMediaPanel rows={sixthNonrankedMedia} reviewedOn={nonrankedCampusMediaCohort6ReviewedOn} />
+            <NonrankedCampusMediaPanel rows={seventhNonrankedMedia} reviewedOn={nonrankedCampusMediaCohort7ReviewedOn} />
         </div>
     );
 }

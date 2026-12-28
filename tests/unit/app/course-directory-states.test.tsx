@@ -33,6 +33,25 @@ describe('main and level course directory recovery',()=>{
         expect(html.match(/Jump to filters &amp; results/g)).toHaveLength(1);
         expect(html).toContain('id="courses-directory-controls"');
     });
+    it('keeps official source links in one native disclosure before published results',async()=>{
+        const html=renderToStaticMarkup(await Courses({searchParams:Promise.resolve({q:'MBA'})}));
+        const disclosure=html.match(/<details id="course-source-catalogues"[^>]*>[\s\S]*?<\/details>/)?.[0];
+        expect(disclosure).toBeDefined();
+        const summary=disclosure?.match(/<summary[^>]*>[\s\S]*?<\/summary>/)?.[0];
+        expect(summary).toContain('Official course source catalogues');
+        expect(summary).toContain('not published course profiles or verified current offerings');
+        expect(summary).toContain('min-h-11');
+        expect(summary).toContain('focus-visible:outline-2');
+        expect(disclosure?.match(/^<details[^>]+>/)?.[0]).not.toMatch(/\bopen(?:=|>|\s)/);
+        expect(disclosure).toContain('aria-label="Official course source catalogues"');
+        expect(disclosure).toContain('101 distinct course IDs and 116 exact institute/course/paper combinations');
+        const sourceLinks=[...(disclosure?.matchAll(/href="([^"]+)"/g)??[])].map(match=>match[1]);
+        expect(sourceLinks.length).toBeGreaterThanOrEqual(18);
+        expect(new Set(sourceLinks).size).toBe(sourceLinks.length);
+        for(const href of sourceLinks) expect(html.split('href="'+href+'"')).toHaveLength(2);
+        expect(html.indexOf('id="course-source-catalogues"')).toBeLessThan(html.indexOf('id="courses-directory-controls"'));
+        expect(mocks.search).toHaveBeenCalledTimes(1);
+    });
     it('distinguishes unavailable selected filters, narrow removal preserving keyword and zero fee',async()=>{
         mocks.resolve.mockResolvedValue({page:1,pageSize:12,unresolvedFilters:['exam']});
         const html=renderToStaticMarkup(await Courses({searchParams:Promise.resolve({q:'MBA',exam:'unknown',feeMax:'0',sort:'name-asc'})}));
