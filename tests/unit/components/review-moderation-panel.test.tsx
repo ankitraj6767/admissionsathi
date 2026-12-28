@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 const mock = vi.hoisted(() => ({ moderate: vi.fn(), refresh: vi.fn() }));
 vi.mock('@/actions/review.actions', () => ({ moderateReviewAction: mock.moderate }));
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: mock.refresh }) }));
 import { ReviewModerationPanel } from '@/components/admin/review-moderation-panel';
 describe('dedicated moderation form', () => {
+    beforeEach(() => vi.resetAllMocks());
     it('allows guarded moderation only; hiding cannot retain featured status', async () => {
         const user = userEvent.setup();
         mock.moderate.mockResolvedValue({ ok: true, data: { id: 'fixture' } });
@@ -35,5 +36,39 @@ describe('dedicated moderation form', () => {
         expect(mock.moderate).toHaveBeenCalledWith({ id: 'fixture', moderationStatus: 'approved', moderationNote: '', isFeatured: true });
         expect(await screen.findByRole('alert')).toHaveTextContent('Review changed. Reload.');
         expect(mock.refresh).not.toHaveBeenCalled();
+        expect(screen.getByRole('button', { name: /save moderation decision/i })).toBeEnabled();
+        mock.moderate.mockResolvedValueOnce({ ok: true, data: { id: 'fixture' } });
+        await user.click(screen.getByRole('button', { name: /save moderation decision/i }));
+        expect(mock.moderate).toHaveBeenCalledTimes(2);
+    });
+    it('blocks concurrent submit and an ambiguous decision without losing the draft', async () => {
+        const user = userEvent.setup();
+        let reject!: (error: Error) => void;
+        mock.moderate.mockImplementation(() => new Promise((_resolve, fail) => { reject = fail; }));
+        const confirm = vi.spyOn(window, 'confirm').mockReturnValue(false);
+        render(<ReviewModerationPanel id="fixture" status="approved" note="Original" featured />);
+        await user.selectOptions(screen.getByRole('combobox', { name: /moderation status/i }), 'hidden');
+        const note = screen.getByLabelText('Internal moderation note');
+        await user.clear(note);
+        await user.type(note, 'Draft reason');
+        const save = screen.getByRole('button', { name: /save moderation decision/i });
+        const form = save.closest('form')!;
+        act(() => { fireEvent.submit(form); fireEvent.submit(form); });
+        expect(mock.moderate).toHaveBeenCalledTimes(1);
+        expect(mock.moderate).toHaveBeenCalledWith({ id: 'fixture', moderationStatus: 'hidden', moderationNote: 'Draft reason', isFeatured: false });
+        expect(save).toBeDisabled();
+        await act(async () => reject(new Error('response lost')));
+        expect(await screen.findByRole('alert')).toHaveTextContent('may already have been saved');
+        expect(note).toHaveValue('Draft reason');
+        expect(note).toBeDisabled();
+        expect(save).toBeDisabled();
+        fireEvent.submit(form);
+        expect(mock.moderate).toHaveBeenCalledTimes(1);
+        await user.click(screen.getByRole('button', { name: 'Reload current review' }));
+        expect(confirm).toHaveBeenCalledTimes(1);
+        expect(note).toHaveValue('Draft reason');
+        expect(save).toBeDisabled();
+        expect(mock.refresh).not.toHaveBeenCalled();
+        confirm.mockRestore();
     });
 });
