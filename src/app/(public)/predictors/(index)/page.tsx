@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { ArrowRight, BarChart3, Compass, GraduationCap, ListChecks, ShieldCheck } from 'lucide-react';
+import { ArrowDown, ArrowRight, BarChart3, Compass, GraduationCap, ListChecks, ShieldCheck } from 'lucide-react';
 import { HISTORICAL_RANK_GUIDES } from '@/config/historical-rank-guides';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { PageHeader } from '@/components/shared/page-header';
 import { CtaBanner, SectionCard } from '@/components/shared/content-blocks';
 import { EmptyState, IconTile } from '@/components/ui/primitives';
-import { VERIFIED_PREDICTOR_SLUGS, getVerifiedPredictorEntrypoint } from '@/lib/verified-predictor-entrypoints';
+import { VERIFIED_PREDICTOR_SLUGS, getVerifiedPredictorEntrypoint, type VerifiedPredictorSlug } from '@/lib/verified-predictor-entrypoints';
 import { getPredictorList } from '@/services/predictor.service';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { JsonLd, buildBreadcrumbJsonLd, buildItemListJsonLd } from '@/lib/seo/json-ld';
@@ -16,6 +16,17 @@ export const metadata: Metadata = buildMetadata({
         'Browse published admissions prediction tools where available and separate official historical rank, merit and mark guides. Historical data is not a guarantee of admission.',
     path: '/predictors',
 });
+
+/** A visible metric label keeps similar-looking evidence routes distinct. */
+const EVIDENCE_METRICS: Record<VerifiedPredictorSlug, string> = {
+    'jee-main-college-predictor': 'Historical ranks',
+    'jee-advanced-college-predictor': 'Opening & closing ranks',
+    'neet-ug-college-predictor': 'Historical ranks',
+    'neet-pg-college-predictor': 'Historical ranks',
+    'cuet-college-predictor': 'DU minimum scores',
+    'cat-college-predictor': 'Minimum percentile policy',
+    'clat-college-predictor': 'Historical ranks',
+};
 
 function TaskLink({ href, label, detail }: { href: string; label: string; detail: string }) {
     return <Link href={href} className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line p-3 text-sm font-bold text-navy-800 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">
@@ -53,9 +64,38 @@ export default async function PredictorsPage() {
             />
 
             <div className="shell space-y-4 py-6">
+                <section aria-labelledby="predictor-exam-guides" className="min-w-0 rounded-2xl border border-navy-100 bg-card p-4 shadow-card sm:p-6">
+                    <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+                        <div className="min-w-0 max-w-3xl">
+                            <p className="text-xs font-bold uppercase tracking-wide text-navy-600">Find your exam</p>
+                            <h2 id="predictor-exam-guides" className="mt-1 text-xl font-extrabold text-navy-900 sm:text-2xl">{evidenceGuides.length} official evidence guides</h2>
+                            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Open the exact exam and source scope. These tools are available independently of published predictor datasets. None is a prediction of admission probability.</p>
+                        </div>
+                        <a href="#predictor-start" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm font-bold text-navy-800 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">
+                            <span className="min-w-0 break-words">Choose by marks, rank or percentile</span> <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0"/>
+                        </a>
+                    </div>
+                    <ul className="mt-4 grid min-w-0 gap-3 min-[375px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        {evidenceGuides.map(({slug,entry}) => (
+                            <li key={slug} className="min-w-0">
+                                <Link href={`/predictors/${slug}`} aria-labelledby={slug+'-title'} aria-describedby={slug+'-metric '+slug+'-source '+slug+'-scope'} className="flex h-full min-h-11 min-w-0 flex-col rounded-xl border border-line bg-muted/50 p-3 transition-colors hover:border-navy-300 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:p-4">
+                                    <div className="flex min-w-0 items-start justify-between gap-1.5">
+                                        <h3 id={slug+'-title'} className="min-w-0 break-words text-sm font-extrabold text-navy-900 [overflow-wrap:anywhere] sm:text-base">{entry.exam} <span className="block text-xs font-semibold text-ink-soft">admission evidence</span></h3>
+                                        <ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-navy-700"/>
+                                    </div>
+                                    <p id={slug+'-metric'} className="mt-2 self-start rounded-md border border-navy-100 bg-white px-2 py-1 text-xs font-bold text-navy-800 [overflow-wrap:anywhere]">{EVIDENCE_METRICS[slug]}</p>
+                                    <p id={slug+'-source'} className="mt-2 break-words text-xs font-semibold leading-relaxed text-navy-700">{entry.source}</p>
+                                    <p id={slug+'-scope'} className="mt-2 flex-1 break-words text-xs leading-relaxed text-ink-soft [overflow-wrap:anywhere]">{entry.scope}</p>
+                                    <span className="mt-3 self-start text-xs font-bold text-navy-700 underline underline-offset-2 sm:text-sm">Open evidence guide →</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+
                 <section aria-labelledby="predictor-start" className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h2 id="predictor-start" className="text-xl font-extrabold text-navy-900">What would you like to do?</h2>
+                        <h2 id="predictor-start" tabIndex={-1} className="text-xl font-extrabold text-navy-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">What would you like to do?</h2>
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1.5 text-xs font-bold text-navy-700"><ShieldCheck aria-hidden="true" className="h-4 w-4"/> Source-aware guidance</span>
                     </div>
                     <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
@@ -108,21 +148,6 @@ export default async function PredictorsPage() {
                         </div>
                     </div>
                 </section>
-
-                <SectionCard title={`${evidenceGuides.length} official evidence guides`} icon="BookOpenCheck" description="These source-native tools are available independently of published predictor datasets. Each uses its own historical source or documented selection criteria; none is a prediction of admission probability.">
-                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                        {evidenceGuides.map(({slug,entry}) => (
-                            <li key={slug}>
-                                <Link href={`/predictors/${slug}`} className="flex h-full min-h-11 flex-col rounded-panel border border-line bg-white p-4 hover:border-navy-200 hover:shadow-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">
-                                    <h3 className="break-words text-sm font-extrabold text-navy-900">{entry.exam} admission evidence</h3>
-                                    <p className="mt-1 text-xs font-semibold text-navy-700">{entry.source}</p>
-                                    <p className="mt-2 flex-1 text-xs leading-relaxed text-ink-soft">{entry.scope}</p>
-                                    <span className="mt-3 self-start text-sm font-bold text-navy-700 underline underline-offset-2">Open evidence guide →</span>
-                                </Link>
-                            </li>
-                        ))}
-                    </ul>
-                </SectionCard>
 
                 <SectionCard title="Other published catalogue tools" icon="Target" description="These separately published profiles use their own datasets where a matching reviewed dataset is available.">
                     {predictors.length === 0 ? (

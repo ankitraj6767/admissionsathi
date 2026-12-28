@@ -2,7 +2,7 @@
 import {cleanup,render,screen,within} from '@testing-library/react';
 import {afterEach,describe,expect,it,vi} from 'vitest';
 import Page from '@/app/(public)/predictors/(index)/page';
-import {VERIFIED_PREDICTOR_SLUGS} from '@/lib/verified-predictor-entrypoints';
+import {VERIFIED_PREDICTOR_SLUGS,getVerifiedPredictorEntrypoint} from '@/lib/verified-predictor-entrypoints';
 import {HISTORICAL_RANK_GUIDES} from '@/config/historical-rank-guides';
 const {list}=vi.hoisted(()=>({list:vi.fn()}));
 vi.mock('@/services/predictor.service',()=>({getPredictorList:list}));
@@ -47,6 +47,30 @@ describe('independent official predictor guide discovery',()=>{
         expect(taskUrls).toHaveLength(10);
         for(const link of tasks.querySelectorAll('a'))expect(link).toHaveClass('min-h-11');
         expect(list).toHaveBeenCalledTimes(1);
+    });
+    it('places the exact source-native cards first, distinguishes source metrics, and preserves full caveats',async()=>{
+        list.mockResolvedValue([]);
+        render(await Page());
+        const evidence=screen.getByRole('region',{name:`${VERIFIED_PREDICTOR_SLUGS.length} official evidence guides`});
+        const tasks=screen.getByRole('region',{name:'What would you like to do?'});
+        expect(evidence.compareDocumentPosition(tasks)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(within(evidence).getByRole('link',{name:'Choose by marks, rank or percentile'})).toHaveAttribute('href','#predictor-start');
+        expect(within(tasks).getByRole('heading',{name:'What would you like to do?'})).toHaveAttribute('tabindex','-1');
+        for(const slug of VERIFIED_PREDICTOR_SLUGS){
+            const entry=getVerifiedPredictorEntrypoint(slug)!;
+            const link=within(evidence).getByRole('link',{name:new RegExp(entry.exam+' admission evidence')});
+            expect(link).toHaveAttribute('href','/predictors/'+slug);
+            expect(link).toHaveClass('min-h-11','min-w-0');
+            expect(link).toHaveAccessibleName(entry.exam+' admission evidence');
+            expect(link).toHaveAttribute('aria-describedby',slug+'-metric '+slug+'-source '+slug+'-scope');
+            expect(within(link).getByText(entry.scope)).toBeInTheDocument();
+            expect(within(link).getByText(entry.source)).toBeInTheDocument();
+            expect(link.querySelector('[class*="line-clamp"],[class*="truncate"],[class*="sr-only"]')).toBeNull();
+        }
+        expect(within(evidence).getByText('DU minimum scores')).toBeInTheDocument();
+        expect(within(evidence).getByText('Minimum percentile policy')).toBeInTheDocument();
+        expect(within(evidence).getByText('Opening & closing ranks')).toBeInTheDocument();
+        expect(evidence).toHaveTextContent('None is a prediction of admission probability.');
     });
     it('deduplicates matching CMS slugs while preserving unrelated published tool copy and link',async()=>{
         list.mockResolvedValue([{_id:'one',slug:'jee-advanced-college-predictor',name:'Legacy title',description:'Legacy promise'},

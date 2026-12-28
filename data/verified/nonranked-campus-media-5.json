@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "scope": "Three exact previously-empty published nonranked galleries; historical institution-hosted photo-document links only. No copied media or current facility claim.",
+  "rows": [
+    {
+      "sourceId": "issuer-nid-ahmedabad",
+      "institutionName": "National Institute of Design Ahmedabad",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Government",
+      "officialWebsite": "https://www.nid.edu/",
+      "governmentSource": "https://www.dpiit.gov.in/ministry/our-organisation",
+      "locationSource": "https://nid.edu/about/campuses.html",
+      "kind": "photo-document",
+      "title": "NID Ahmedabad historical campus building photograph",
+      "sourceUrl": "https://www.nid.edu/~nidedu/public/documents/KJzdZlCsLk.pdf#page=8",
+      "sourceScope": "National Institute of Design 63rd annual report 2023–24, physical page 8 (printed page 7), explicitly labelled Ahmedabad Campus. Historical image only, not Gandhinagar, Bengaluru or present facility availability. Capture date not separately established."
+    },
+    {
+      "sourceId": "issuer-central-university-odisha",
+      "institutionName": "Central University of Odisha",
+      "city": "Sunabeda",
+      "state": "Odisha",
+      "ownership": "Government",
+      "officialWebsite": "https://cuo.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cuo.ac.in/downloads/Prospectus-2025-26.pdf#page=2",
+      "kind": "photo-document",
+      "title": "Central University of Odisha historical Sunabeda hostel buildings",
+      "sourceUrl": "https://cuo.ac.in/Downloads/CUO-Annual-Report-2014-2015-English.pdf#page=2",
+      "sourceScope": "Central University of Orissa 2014–15 annual report, physical page 2, two historical building photographs captioned boys’ and girls’ hostels at CUO permanent campus, Sunabeda. Both captions describe future opening in that historical report; no present operation, current accommodation or capture date inferred."
+    },
+    {
+      "sourceId": "issuer-central-university-himachal-pradesh",
+      "institutionName": "Central University of Himachal Pradesh",
+      "city": "Dharamshala",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.cuhimachal.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.cuhimachal.ac.in/index.php/Home/contact",
+      "kind": "photo-document",
+      "title": "Central University of Himachal Pradesh Dharamshala campus building",
+      "sourceUrl": "https://www.cuhimachal.ac.in/admin/assets/uploads/docs/202605142156121c9f80b503.pdf#page=16",
+      "sourceScope": "2026–27 institution prospectus, physical page 16 (printed page 15), explicitly labels the Dhauladhar Campus-I academic building, Dharamshala. This reference concerns that labelled picture only, not the separately pictured Shahpur, Dehra or Kangra buildings. No capture date, current facilities or occupancy inferred."
+    }
+  ]
+}
