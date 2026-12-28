@@ -1,3 +1,4 @@
+import { getNonrankedCampusMediaReferencesCohort3, nonrankedCampusMediaCohort3ReviewedOn } from '@/lib/nonranked-campus-media-cohort3';
 import { getNonrankedCampusMediaReferencesCohort2, nonrankedCampusMediaCohort2ReviewedOn } from '@/lib/nonranked-campus-media-cohort2';
 import { NonrankedCampusMediaPanel } from '@/components/colleges/nonranked-campus-media';
 import { getNonrankedCampusMediaReferences } from '@/lib/nonranked-campus-references';
@@ -40,7 +41,8 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
     const rankedMedia = references ? [] : getRankedCampusMedia(college);
     const firstNonrankedMedia = references || rankedMedia.length ? [] : getNonrankedCampusMediaReferences(college);
     const secondNonrankedMedia = references || rankedMedia.length ? [] : getNonrankedCampusMediaReferencesCohort2(college);
-    const nonrankedMedia = [...firstNonrankedMedia, ...secondNonrankedMedia];
+    const thirdNonrankedMedia = references || rankedMedia.length || firstNonrankedMedia.length || secondNonrankedMedia.length ? [] : getNonrankedCampusMediaReferencesCohort3(college);
+    const nonrankedMedia = [...firstNonrankedMedia, ...secondNonrankedMedia, ...thirdNonrankedMedia];
     const hasOfficialReferences=Boolean(references||rankedMedia.length||nonrankedMedia.length);
     const hasReviewedPhoto=Boolean(references?.photos.length||supplementalPhoto);
 
@@ -63,6 +65,7 @@ export default async function CollegeGalleryPage({ params }: { params: Promise<{
             <RankedCampusMediaPanel rows={rankedMedia} licensedPreviewAvailable={Boolean(supplementalPhoto)} />
             <NonrankedCampusMediaPanel rows={firstNonrankedMedia} />
             <NonrankedCampusMediaPanel rows={secondNonrankedMedia} reviewedOn={nonrankedCampusMediaCohort2ReviewedOn} />
+            <NonrankedCampusMediaPanel rows={thirdNonrankedMedia} reviewedOn={nonrankedCampusMediaCohort3ReviewedOn} />
         </div>
     );
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -23,9 +23,19 @@ export function MediaLibrary({ assets, canManage, total, page, pageSize, filtere
     const [notice, setNotice] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [pending, startTransition] = useTransition();
+    const mutationState = useRef<'idle' | 'upload' | 'archive' | 'uncertain'>('idle');
+    const [uncertain, setUncertain] = useState<'upload' | 'archive' | null>(null);
+    const blocked = uploading || pending || uncertain !== null;
+    const unknownOutcome = (kind: 'upload' | 'archive') => {
+        mutationState.current = 'uncertain';
+        setUncertain(kind);
+        setError(null);
+        setNotice(null);
+    };
 
     const upload = async (file: File) => {
-        if (!canManage || !window.confirm('This file will have a publicly accessible URL. Upload only material approved for public sharing. Continue?')) return;
+        if (!canManage || mutationState.current !== 'idle' || !window.confirm('This file will have a publicly accessible URL. Upload only material approved for public sharing. Continue?')) return;
+        mutationState.current = 'upload';
         setUploading(true);
         setError(null);
         setNotice(null);
@@ -39,28 +49,50 @@ export function MediaLibrary({ assets, canManage, total, page, pageSize, filtere
 
         try {
             const response = await fetch('/api/admin/upload', { method: 'POST', body });
-            const data = (await response.json()) as { error?: string };
-            if (!response.ok) setError(data.error ?? 'Upload failed.');
-            else {
+            const data = (await response.json()) as { error?: string; asset?: { id?: unknown } };
+            if (!response.ok) {
+                // Only explicit, pre-storage rejection statuses can safely be
+                // corrected/retried. A response failure after storage is unknown.
+                if ([400, 401, 403, 413, 415, 429].includes(response.status)) {
+                    setError(typeof data.error === 'string' ? data.error : 'Upload rejected.');
+                } else unknownOutcome('upload');
+            } else if (typeof data.asset?.id !== 'string' || !/^[a-f0-9]{24}$/i.test(data.asset.id)) {
+                unknownOutcome('upload');
+            } else {
                 setNotice(`${file.name} uploaded.${page > 1 || filtered ? ' Open the newest page or adjust filters to find it.' : ''}`);
                 setAltText('');
                 router.refresh();
             }
         } catch {
-            setError('Upload failed. Check your connection and try again.');
+            unknownOutcome('upload');
         } finally {
+            if (mutationState.current === 'upload') mutationState.current = 'idle';
             setUploading(false);
         }
     };
 
-    const remove = (id: string) =>
+    const remove = (id: string) => {
+        if (!canManage || mutationState.current !== 'idle' || !assets.some(asset => asset.id === id) || !window.confirm('Archive this media asset from the library? Existing public URLs remain accessible.')) return;
+        mutationState.current = 'archive';
+        setError(null);
+        setNotice(null);
         startTransition(async () => {
-            if (!canManage || !window.confirm('Archive this media asset from the library? Existing public URLs remain accessible.')) return;
-            const result = await deleteMediaAction(id);
-            setNotice(result.ok ? (result.message ?? 'Archived.') : null);
-            setError(result.ok ? null : result.error);
-            router.refresh();
+            try {
+                const result = await deleteMediaAction(id);
+                if (!result.ok && (!result.code || result.code === 'INTERNAL')) {
+                    unknownOutcome('archive');
+                    return;
+                }
+                setNotice(result.ok ? (result.message ?? 'Archived.') : null);
+                setError(result.ok ? null : result.error);
+                router.refresh();
+            } catch {
+                unknownOutcome('archive');
+            } finally {
+                if (mutationState.current === 'archive') mutationState.current = 'idle';
+            }
         });
+    };
 
     return (
         <div className="space-y-4">
@@ -70,13 +102,13 @@ export function MediaLibrary({ assets, canManage, total, page, pageSize, filtere
 
                 <div className="grid gap-3 sm:grid-cols-3">
                     <Field label="Folder" htmlFor="media-folder" hint="Use paths such as /college/logos (letters, numbers, hyphens, underscores).">
-                        <Input id="media-folder" maxLength={120} value={folder} onChange={(e) => setFolder(e.target.value)} />
+                        <Input id="media-folder" disabled={blocked} maxLength={120} value={folder} onChange={(e) => { if (mutationState.current === 'idle') setFolder(e.target.value); }} />
                     </Field>
                     <Field label="Alt text" htmlFor="media-alt" hint="Required for accessibility on images">
-                        <Input id="media-alt" maxLength={300} value={altText} onChange={(e) => setAltText(e.target.value)} />
+                        <Input id="media-alt" disabled={blocked} maxLength={300} value={altText} onChange={(e) => { if (mutationState.current === 'idle') setAltText(e.target.value); }} />
                     </Field>
                     <Field label="Tags" htmlFor="media-tags" hint="Comma separated">
-                        <Input id="media-tags" maxLength={840} value={tags} onChange={(e) => setTags(e.target.value)} />
+                        <Input id="media-tags" disabled={blocked} maxLength={840} value={tags} onChange={(e) => { if (mutationState.current === 'idle') setTags(e.target.value); }} />
                     </Field>
                 </div>
 
@@ -90,7 +122,7 @@ export function MediaLibrary({ assets, canManage, total, page, pageSize, filtere
                         id="media-file"
                         type="file"
                         accept={IMAGE_ACCEPT + ',' + DOCUMENT_ACCEPT}
-                        disabled={uploading}
+                        disabled={blocked}
                         onChange={(e) => {
                             const file = e.target.files?.[0];
                             if (file) void upload(file);
@@ -107,6 +139,13 @@ export function MediaLibrary({ assets, canManage, total, page, pageSize, filtere
                     </p>
                 ) : null}
             </section> : null}
+            {uncertain ? <div role="alert" className="space-y-2 rounded-panel border border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>{uncertain === 'upload' ? 'The public upload could not be confirmed. The file may already be publicly accessible even if the library has no matching record. Check the media library and configured storage with an authorized administrator before uploading it again.' : 'The archive could not be confirmed. The library record may already have changed; existing public file URLs remain accessible. Review the current library before another change.'}</p>
+                <p>Any upload metadata draft stays visible. Do not repeat the operation until the result has been reviewed.</p>
+                <button type="button" className="min-h-11 rounded-lg border border-line bg-white px-3 font-semibold" onClick={() => {
+                    if (window.confirm('Reload current media library? Unsaved upload metadata will be discarded.')) window.location.reload();
+                }}>Reload media library for review</button>
+            </div> : null}
             {notice ? <p role="status" className="rounded-panel border border-green/25 bg-green-50 p-3 text-sm font-semibold text-green">{notice}</p> : null}
             {error ? <p role="alert" className="rounded-panel border border-red-100 bg-red-50 p-3 text-sm font-semibold text-red-alert">{error}</p> : null}
 
@@ -175,7 +214,7 @@ export function MediaLibrary({ assets, canManage, total, page, pageSize, filtere
                                         </button>
                                         {canManage && asset.id !== null ? <button
                                             type="button"
-                                            disabled={pending}
+                                            disabled={blocked}
                                             title="Archive from library"
                                             aria-label={`Archive ${asset.originalName}`}
                                             onClick={() => { if (asset.id) remove(asset.id); }}

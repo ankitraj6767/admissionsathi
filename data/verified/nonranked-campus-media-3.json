@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "scope": "Three exact previously-empty published nonranked campus galleries, official photo-document links only. Historical or capture-date-unknown source scope, no local media or facility claims.",
+  "rows": [
+    {
+      "sourceId": "issuer-aiims-gorakhpur",
+      "institutionName": "All India Institute of Medical Sciences Gorakhpur",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://aiimsgorakhpur.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?font=Normal&lang=1&level=1&lid=38&sublinkid=70",
+      "locationSource": "https://aiimsgorakhpur.edu.in/",
+      "kind": "photo-document",
+      "title": "AIIMS Gorakhpur institution building photograph",
+      "sourceUrl": "https://aiimsgorakhpur.edu.in/wp-content/uploads/2026/10/Brochure.pdf#page=1",
+      "sourceScope": "Historical institution Anatomy department workshop brochure for 30–31 October 2026; physical page 1 shows the institution building. Photograph capture date is not independently established; no present facilities or admissions availability inferred."
+    },
+    {
+      "sourceId": "issuer-indira-gandhi-national-tribal-university",
+      "institutionName": "Indira Gandhi National Tribal University",
+      "city": "Amarkantak",
+      "state": "Madhya Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.igntu.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://www.igntu.ac.in/contact",
+      "kind": "photo-document",
+      "title": "IGNTU Amarkantak campus entrance photograph",
+      "sourceUrl": "https://www.igntu.ac.in/download/AnnualReport2023-24.pdf#page=7",
+      "sourceScope": "2023–24 institution annual report, physical page 7 displays the main entrance sign naming Indira Gandhi National Tribal University, Amarkantak. Not the separate Imphal regional campus or evidence of current facilities."
+    },
+    {
+      "sourceId": "issuer-central-university-jharkhand",
+      "institutionName": "Central University of Jharkhand",
+      "city": "Cheri-Manatu",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://cuj.ac.in/",
+      "governmentSource": "https://www.education.gov.in/sites/upload_files/mhrd/files/upload_document/Citizen_Charter_HE_2025.pdf#page=26",
+      "locationSource": "https://cuj.ac.in/contact-us.php",
+      "kind": "photo-document",
+      "title": "Central University of Jharkhand Cheri-Manatu campus building",
+      "sourceUrl": "https://www.cuj.ac.in/NAAC_2024/Criterion_4/4.1.1%20%2803%29-infrastructure.pdf#page=6",
+      "sourceScope": "Institution NAAC infrastructure reference from its 2024 directory, physical page 6 separately labels the Cheri-Manatu girls hostel photograph and a different Brambe campus hostel. This reference concerns the Cheri-Manatu image only; no capture date, present accommodation capacity or availability is established."
+    }
+  ]
+}
