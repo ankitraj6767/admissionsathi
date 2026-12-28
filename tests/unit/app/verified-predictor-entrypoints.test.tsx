@@ -52,6 +52,25 @@ describe('source-native predictor entrypoints', () => {
         else expect(neet).not.toBeInTheDocument();
         if(slug==='clat-college-predictor')expect(clat).toHaveAttribute('href','/clat-pg-historical-ranks');
         else expect(clat).not.toBeInTheDocument();
+        const pg=screen.queryByRole('link',{name:'Separate NEET PG guidance'});
+        if(slug==='neet-ug-college-predictor')expect(pg).toHaveAttribute('href','/predictors/neet-pg-college-predictor');
+        else expect(pg).not.toBeInTheDocument();
+        const archiveLinks=[
+            ['NEET PG 2025 qualification score checker','/neet-pg-historical-qualification'],
+            ['NEET PG selected 2021–2024 qualification notices','/neet-pg-qualification-policy-archive'],
+            ...[1,2].map(round=>['PG medical Round '+round,'/gujarat-pg-round'+round+'-historical-merit']),
+            ...[1,2,3,4].map(round=>['MDS Round '+round,'/gujarat-mds-round'+round+'-historical-merit']),
+        ];
+        for(const [name,path] of archiveLinks){
+            const link=screen.queryByRole('link',{name});
+            if(slug==='neet-pg-college-predictor')expect(link).toHaveAttribute('href',path);
+            else expect(link).not.toBeInTheDocument();
+        }
+        if(slug==='neet-pg-college-predictor'){
+            expect(screen.getByText(/historical Last Merit values are not AIR/)).toBeInTheDocument();
+            expect(screen.getByText(/MDS uses a distinct dental counselling scope/)).toBeInTheDocument();
+        }
+
 
         expect(screen.getByText(/not an admission probability or a guarantee/i)).toBeInTheDocument();
         expect(screen.getByRole('heading', {name:'Before you compare'})).toBeInTheDocument();

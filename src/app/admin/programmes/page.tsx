@@ -14,6 +14,15 @@ export const metadata: Metadata = { title: 'Programme evidence' };
 export default async function AdminProgrammesPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
     const actor = await requirePermissionPage('college.read');
     const query = parseProgrammeReviewQuery(await searchParams);
+    if (!query) return (
+        <div className="mx-auto max-w-[1500px] space-y-4">
+            <AdminPageHeader title="Programme evidence" icon="GraduationCap" description="Review source-linked college programme records and student-facing admissions information." breadcrumbs={[{ label: 'Programme evidence' }]} />
+            <SectionCard title="Invalid programme review filters" icon="Info">
+                <p role="alert" className="text-sm leading-relaxed text-ink-soft">Choose one valid institution, record status, admission state and page. No programme records were read for the invalid selection.</p>
+                <Link href="/admin/programmes" className="mt-3 inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm font-semibold text-navy-700">Reset filters</Link>
+            </SectionCard>
+        </div>
+    );
     const editable = canEditProgrammeEvidence(actor);
     const report = await listProgrammeEvidence(actor, query).catch(() => null);
     const pages = report ? Math.ceil(report.total / report.pageSize) : 0;

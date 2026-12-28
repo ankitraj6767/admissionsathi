@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/shared/page-header';
 import { FaqAccordion, SectionCard } from '@/components/shared/content-blocks';
 import { PredictorRunner } from '@/components/predictors/predictor-runner';
+import { MedicalPgSourceLinks } from '@/components/predictors/medical-pg-source-links';
 import { getPredictor, getPredictorList, getPredictorOptions } from '@/services/predictor.service';
 import { getLayoutSettings } from '@/services/public-layout.service';
 import { readString } from '@/services/settings.service';
@@ -81,7 +82,10 @@ function VerifiedSourcePage({ entry }: { entry: VerifiedPredictorEntrypoint }) {
                         {entry.exam === "NEET UG" ? <>
                             <p className="text-sm leading-relaxed text-ink-soft">Have marks instead of AIR? Review published aggregate score-count thresholds, which support historical bounds, not a precise marks-to-rank conversion.</p>
                             <Link href="/neet-ug-score-evidence" className="flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">NTA historical score and rank bounds</Link>
+                            <p className="text-xs leading-relaxed text-ink-soft">Looking for postgraduate medical counselling? It is a separate examination and rank scope.</p>
+                            <Link href="/predictors/neet-pg-college-predictor" className="flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Separate NEET PG guidance</Link>
                         </> : null}
+                        {entry.exam === "NEET PG" ? <MedicalPgSourceLinks/> : null}
                         {entry.exam !== "JEE Advanced" && entry.exam !== "NEET UG" ? <p className="text-sm leading-relaxed text-ink-soft">This tool compares published admission records or criteria. It does not generate an exam rank from raw marks or estimate a future seat.</p> : null}
                         {entry.exam === "CLAT UG" ? <Link href="/clat-pg-historical-ranks" className="flex min-h-11 items-center rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">CLAT PG LL.M. historical ranks</Link> : null}
                         <p className="border-t border-line pt-3 text-sm leading-relaxed text-ink-soft">If your programme or counselling route is not covered here, look for a separate official guide. Missing evidence is not proof that seats are unavailable.</p>

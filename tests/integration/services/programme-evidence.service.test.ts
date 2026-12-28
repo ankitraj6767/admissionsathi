@@ -112,6 +112,57 @@ describe('programme evidence editor against real MongoDB', () => {
         await expect(getProgrammeEvidence({ roles: ['college_manager'], permissions: [] }, String(row.id))).rejects.toMatchObject({ code: 'FORBIDDEN' });
     });
 
+    it('partitions only literal scalar admission states and restricts exact college/status scopes', async () => {
+        const open = await seed({ courseName: 'Scalar open', admissionOpen: true });
+        const closed = await seed({ courseName: 'Scalar closed', admissionOpen: false });
+        const missing = await seed({ courseName: 'Missing admission' });
+        const array = await seed({ courseName: 'Array admission' });
+        const string = await seed({ courseName: 'String admission' });
+        const nullValue = await seed({ courseName: 'Null admission' });
+        const foreign = await seed({ courseName: 'Foreign college', collegeSlug: 'other-institution', admissionOpen: true });
+        const arraySlug = await seed({ courseName: 'Malformed college slug', admissionOpen: true });
+        const arrayStatus = await seed({ courseName: 'Malformed active status', admissionOpen: true });
+        const inactive = await seed({ courseName: 'Inactive programme', status: 'inactive' });
+        await CollegeCourse.collection.updateOne({_id:array._id}, {$set:{admissionOpen:[true,false]} as never});
+        await CollegeCourse.collection.updateOne({_id:string._id}, {$set:{admissionOpen:'true'} as never});
+        await CollegeCourse.collection.updateOne({_id:nullValue._id}, {$set:{admissionOpen:null} as never});
+        await CollegeCourse.collection.updateOne({_id:arraySlug._id}, {$set:{collegeSlug:['test-institution','other-institution']} as never});
+        await CollegeCourse.collection.updateOne({_id:arrayStatus._id}, {$set:{status:['active','inactive']} as never});
+        const scoped = {college:'test-institution'};
+        const listings = await Promise.all(['open','closed','unknown'].map(admission=>listProgrammeEvidence(reader,parseProgrammeReviewQuery({...scoped,admission}))));
+        expect(listings.map(r=>r.total)).toEqual([1,1,4]);
+        expect(listings[0]!.rows.map(r=>r.id)).toEqual([String(open._id)]);
+        expect(listings[1]!.rows.map(r=>r.id)).toEqual([String(closed._id)]);
+        expect(new Set(listings[2]!.rows.map(r=>r.id))).toEqual(new Set([missing,array,string,nullValue].map(r=>String(r._id))));
+        expect(listings[2]!.rows.every(r=>r.admissionStatus==='unknown')).toBe(true);
+        const deliberateAll = await listProgrammeEvidence(reader,parseProgrammeReviewQuery({status:'all'}));
+        expect(deliberateAll.total).toBe(10);
+        expect(deliberateAll.rows.find(r=>r.id===String(arrayStatus._id))?.status).toBe('unknown');
+        expect(deliberateAll.rows.find(r=>r.id===String(foreign._id))?.admissionStatus).toBe('open');
+        expect(deliberateAll.rows.find(r=>r.id===String(inactive._id))?.status).toBe('inactive');
+        const inactiveOnly=await listProgrammeEvidence(reader,parseProgrammeReviewQuery({status:'inactive',...scoped}));
+        expect(inactiveOnly.rows.map(r=>r.id)).toEqual([String(inactive._id)]);
+    });
+
+    it('rejects malformed or repeated review scopes, never widens them and retains permission precedence', async () => {
+        await seed();
+        const invalid:Record<string,unknown>[]=[
+            {college:['test-institution','other-institution']},{college:''},{college:'../../unsafe'},
+            {status:['active','all']},{status:'unknown'},{status:''},
+            {admission:['open','closed']},{admission:'yes'},{admission:''},
+            {page:'0'},{page:'1001'},{page:'01'},{page:'1.5'},{page:''},{page:['1','2']},
+            {q:['a','b']},{q:'x'.repeat(101)},
+        ];
+        for(const raw of invalid) {
+            const query=parseProgrammeReviewQuery(raw);
+            expect(query).toBeNull();
+            await expect(listProgrammeEvidence(reader,query)).rejects.toMatchObject({code:'CONFLICT'});
+        }
+        await expect(listProgrammeEvidence({...reader,permissions:[]},null)).rejects.toMatchObject({code:'FORBIDDEN'});
+        expect((await listProgrammeEvidence(reader,parseProgrammeReviewQuery({}))).total).toBe(1);
+        expect(await CollegeCourse.countDocuments({})).toBe(1);
+    });
+
     it('lists unknown and explicitly closed programmes separately using bounded filters', async () => {
         await seed({ courseName: 'Unknown' });
         await seed({ courseName: 'Closed', admissionOpen: false });

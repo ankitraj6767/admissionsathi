@@ -22,16 +22,30 @@ export interface ProgrammeReviewQuery {
     page: number;
 }
 
-export function parseProgrammeReviewQuery(params: Record<string, string | string[] | undefined>): ProgrammeReviewQuery {
-    const q = typeof params.q === 'string' ? params.q.trim().slice(0, 100) : '';
-    const college = typeof params.college === 'string' && /^[a-z0-9][a-z0-9-]{0,139}$/.test(params.college) ? params.college : '';
-    const admission = typeof params.admission === 'string' && (ADMISSION_STATES as readonly string[]).includes(params.admission)
-        ? params.admission as AdmissionState : 'all';
-    const status = typeof params.status === 'string' && (STATUSES as readonly string[]).includes(params.status)
-        ? params.status as ProgrammeListStatus : 'active';
-    const page = typeof params.page === 'string' && /^\d{1,4}$/.test(params.page)
-        ? Math.max(1, Math.min(1000, Number(params.page))) : 1;
-    return { q, college, admission, status, page };
+/** A supplied malformed scope must not become the unfiltered programme list. */
+export function parseProgrammeReviewQuery(params: Record<string, unknown>): ProgrammeReviewQuery | null {
+    for (const key of ['q', 'college', 'admission', 'status', 'page'] as const) {
+        if (params[key] !== undefined && typeof params[key] !== 'string') return null;
+    }
+    const q = typeof params.q === 'string' ? params.q.trim() : '';
+    const college = typeof params.college === 'string' ? params.college : '';
+    const admission = params.admission === undefined ? 'all' : params.admission;
+    const status = params.status === undefined ? 'active' : params.status;
+    const page = params.page === undefined ? 1
+        : typeof params.page === 'string' && /^[1-9][0-9]{0,3}$/.test(params.page) ? Number(params.page) : NaN;
+    if (q.length > 100 || (params.college !== undefined && !/^[a-z0-9][a-z0-9-]{0,139}$/.test(college))
+        || !(admission === 'all' || ADMISSION_STATES.some(value => value === admission))
+        || !STATUSES.some(value => value === status)
+        || !Number.isSafeInteger(page) || page < 1 || page > 1000) return null;
+    return { q, college, admission: admission as ProgrammeListAdmission, status: status as ProgrammeListStatus, page };
+}
+
+function isValidProgrammeReviewQuery(query: ProgrammeReviewQuery | null): query is ProgrammeReviewQuery {
+    return Boolean(query && typeof query.q === 'string' && query.q === query.q.trim() && query.q.length <= 100
+        && typeof query.college === 'string' && (!query.college || /^[a-z0-9][a-z0-9-]{0,139}$/.test(query.college))
+        && (query.admission === 'all' || ADMISSION_STATES.some(value => value === query.admission))
+        && STATUSES.some(value => value === query.status)
+        && Number.isSafeInteger(query.page) && query.page >= 1 && query.page <= 1000);
 }
 
 export function programmeReviewHref(query: ProgrammeReviewQuery, patch: Partial<ProgrammeReviewQuery> = {}): string {
@@ -95,7 +109,7 @@ function toProgrammeRecord(row: CollegeCourseDoc): ProgrammeEvidenceRow {
             ? row.studyMode as ProgrammeStudyMode : 'unknown',
         admissionStatus: admissionState(row.admissionOpen),
         applicationDeadline: isoDate(row.applicationDeadline),
-        status: row.status,
+        status: row.status==='active'||row.status==='inactive'||row.status==='archived' ? row.status : 'unknown',
         updatedAt: isoDate(row.updatedAt),
         provenance: row.provenance,
     };
@@ -104,16 +118,31 @@ function toProgrammeRecord(row: CollegeCourseDoc): ProgrammeEvidenceRow {
 /** No writes, bounded page reads; access is checked independently of route guards. */
 export async function listProgrammeEvidence(
     actor: Pick<SessionActor, 'roles' | 'permissions'>,
-    query: ProgrammeReviewQuery,
+    query: ProgrammeReviewQuery | null,
 ) {
     requireProgrammeReader(actor);
+    if (!isValidProgrammeReviewQuery(query)) throw new ConflictError('Choose valid, unambiguous programme review filters.');
     await connectToDatabase();
     const filter: FilterQuery<CollegeCourseDoc> = {};
-    if (query.status !== 'all') filter.status = query.status;
-    if (query.college) filter.collegeSlug = query.college;
-    if (query.admission === 'open') filter.admissionOpen = true;
-    if (query.admission === 'closed') filter.admissionOpen = false;
-    if (query.admission === 'unknown') filter.admissionOpen = { $nin: [true, false] };
+    // Mongo equality matches elements of arrays; indexed scalar predicates
+    // remain, while expressions enforce the same exact states as the renderer.
+    const scope: Record<string, unknown>[] = [];
+    if (query.status !== 'all') {
+        filter.status = query.status;
+        scope.push({ $eq: ['$status', query.status] });
+    }
+    if (query.college) {
+        filter.collegeSlug = query.college;
+        scope.push({ $eq: ['$collegeSlug', query.college] });
+    }
+    if (query.admission === 'open' || query.admission === 'closed') {
+        const open = query.admission === 'open';
+        filter.admissionOpen = open;
+        scope.push({ $eq: ['$admissionOpen', open] });
+    } else if (query.admission === 'unknown') {
+        scope.push({ $ne: [{ $type: '$admissionOpen' }, 'bool'] });
+    }
+    if (scope.length) filter.$expr = { $and: scope };
     if (query.q) {
         const expression = new RegExp(escapeRegex(query.q), 'i');
         filter.$or = [{ collegeName: expression }, { courseName: expression }, { specializationName: expression }];

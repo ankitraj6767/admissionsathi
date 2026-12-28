@@ -35,6 +35,7 @@ export default async function JacChdPage({searchParams}:{searchParams:Promise<Re
                     {result.pages>1&&<nav aria-label="Historical results pages" className="mt-4 flex flex-wrap gap-2">{Array.from({length:result.pages},(_,i)=>i+1).map(n=><Link key={n} href={jacChdHref(result.selected,n)} aria-current={n===result.page?'page':undefined} className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-line px-3 font-bold">{n}</Link>)}</nav>}
                 </>}
             </section>
+            <aside className="rounded-2xl border border-line bg-card p-4 sm:p-6"><h2 className="font-extrabold">Other independently scoped engineering evidence</h2><p className="mt-1 text-sm text-ink-soft">JoSAA and JAC Delhi publish separate rank lists and counselling scopes. Use their own source definitions rather than converting Chandigarh values.</p><div className="mt-2 flex flex-wrap gap-x-4"><Link href="/jee-main-historical-rank-match" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">JoSAA historical JEE Main rank matching →</Link><Link href="/jac-delhi-cutoffs" className="inline-flex min-h-11 items-center text-sm font-bold text-navy-700 underline">Separate JAC Delhi historical ranks →</Link></div></aside>
             <Link href="/rank-evidence" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline">All official historical rank evidence →</Link>
         </div>
     </>;
