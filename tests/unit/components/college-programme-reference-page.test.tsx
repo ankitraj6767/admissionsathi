@@ -37,6 +37,19 @@ describe('source-only college courses page integration', () => {
         expect(screen.queryByRole('heading', { name: 'Official programme references' })).toBeNull();
         expect(screen.queryByRole('heading', { name: 'Official curriculum & syllabus references' })).toBeNull();
     });
+    it('keeps the separately labelled historical PG catalogue navigable even when stored relations exist', async () => {
+        mocks.profile = {
+            _id: '0123456789abcdef01234567', slug: 'university-of-jammu-jammu', name: 'University of Jammu',
+            cityName: 'Jammu', stateName: 'Jammu and Kashmir', status: 'published', isDeleted: false,
+            ownership: 'Government', courses: [], contact: { website: 'https://jammuuniversity.ac.in/' },
+            dataSourceNote: 'Source (IR-O-U-0195): https://www.nirfindia.org/Rankings/2025/UniversityRanking.html. Reviewed.',
+        };
+        mocks.exists.mockResolvedValue(true);
+        render(await CollegeCoursesPage({ params: Promise.resolve({ slug: 'university-of-jammu-jammu' }) }));
+        expect(screen.getByRole('link', { name: /Explore historical PG programme sources/ })).toHaveAttribute('href','/official-jammu-pg-programmes');
+        expect(screen.getByText('No published programmes yet')).toBeTruthy();
+        expect(screen.queryByRole('heading', { name: 'Official programme references' })).toBeNull();
+    });
     it('does not equate read uncertainty with confirmed absence', async () => {
         mocks.exists.mockResolvedValue(null);
         render(await CollegeCoursesPage({ params: Promise.resolve({ slug: 'exact-college' }) }));

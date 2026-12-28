@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "scope": "Four exact previously-empty published nonranked medical institute galleries, historical institution-hosted source-document links only. No copied media or current facility claim.",
+  "rows": [
+    {
+      "sourceId": "issuer-aiims-bilaspur",
+      "institutionName": "All India Institute of Medical Sciences Bilaspur",
+      "city": "Bilaspur",
+      "state": "Himachal Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.aiimsbilaspur.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-11/Notice.pdf#page=1",
+      "kind": "photo-document",
+      "title": "AIIMS Bilaspur institution campus exterior",
+      "sourceUrl": "https://www.aiimsbilaspur.edu.in/sites/default/files/2026-06/pvsiauisFinal%20-%20PROSPECTUS%20FELLOWSHIP%20AIIMS%20BILASPUR%20H.P..pdf#page=1",
+      "sourceScope": "July 2026 Fellowship Programme prospectus, physical page 1 cover identifies AIIMS Bilaspur, Himachal Pradesh and depicts the campus exterior. Individual image capture date is not separately established; no current fellowship, availability or facilities inferred."
+    },
+    {
+      "sourceId": "issuer-aiims-mangalagiri",
+      "institutionName": "All India Institute of Medical Sciences Mangalagiri",
+      "city": "Mangalagiri",
+      "state": "Andhra Pradesh",
+      "ownership": "Government",
+      "officialWebsite": "https://www.aiimsmangalagiri.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://www.aiimsmangalagiri.edu.in/service-opd/",
+      "kind": "photo-document",
+      "title": "AIIMS Mangalagiri historical permanent campus building",
+      "sourceUrl": "https://www.aiimsmangalagiri.edu.in/wp-content/uploads/2024/06/15-AIIMS-MG-Prospectous-2022-23.pdf#page=1",
+      "sourceScope": "2022–23 MBBS prospectus cover, physical page 1, labels the permanent campus in Mangalagiri mandal and shows the building exterior. Date 22.10.2021 is printed on the image; capture date is not independently verified. No current admissions or facility claim."
+    },
+    {
+      "sourceId": "issuer-aiims-deoghar",
+      "institutionName": "All India Institute of Medical Sciences Deoghar",
+      "city": "Devipur",
+      "state": "Jharkhand",
+      "ownership": "Government",
+      "officialWebsite": "https://www.aiimsdeoghar.edu.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://www.aiimsdeoghar.edu.in/home/contact",
+      "kind": "photo-document",
+      "title": "AIIMS Deoghar institution campus exterior",
+      "sourceUrl": "https://www.aiimsdeoghar.edu.in/Content/resources/document/student/notice/aiims__ipph_brochure_2026_final_vs_22082026045305444.pdf#page=1",
+      "sourceScope": "August 2026 integrated public health programme prospectus, physical page 1 cover identifies AIIMS Deoghar and shows a campus exterior. Source is historical; programme details, intake, fees, capture date and current availability are not inferred."
+    },
+    {
+      "sourceId": "issuer-aiims-guwahati",
+      "institutionName": "All India Institute of Medical Sciences Guwahati",
+      "city": "Changsari",
+      "state": "Assam",
+      "ownership": "Government",
+      "officialWebsite": "https://aiimsguwahati.ac.in/",
+      "governmentSource": "https://pmssy.mohfw.gov.in/index1.php?lang=1&level=1&lid=38&sublinkid=70&theme=Green",
+      "locationSource": "https://aiimsguwahati.ac.in/page/about",
+      "kind": "photo-document",
+      "title": "AIIMS Guwahati Changsari campus entrance and exterior",
+      "sourceUrl": "https://aiimsguwahati.ac.in/uploads/pdfs/PhD%20Advertisement_July%202025.pdf#page=1",
+      "sourceScope": "July 2025 PhD prospectus dated 16 June 2025, physical page 1, identifies Changsari and shows the signposted AIIMS Guwahati entrance and institutional buildings. No temporary campus substitution, current admissions, facility availability or image capture date inferred."
+    }
+  ]
+}
