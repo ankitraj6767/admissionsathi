@@ -1,0 +1,968 @@
+{
+  "source": "https://cdnbbsr.s3waas.gov.in/s3ea119a40c1592979f51819b0bd38d39d/uploads/2026/07/20260720600865448.pdf",
+  "sourceSha256": "ed4b7a61682d670ba462916c995b6f24716ad328d1bac8174984b1dec4c33a82",
+  "sourceIndex": "https://ipu.admissions.nic.in/cut-off-2026-27/",
+  "reportDate": null,
+  "indexDate": "2026-07-20",
+  "codes": [
+    "NOKMAI",
+    "BCNOHS",
+    "BCPHHS",
+    "EWNOHS",
+    "OPDFHS",
+    "OPNOHS",
+    "OPPHHS",
+    "SCNOHS",
+    "STNOHS",
+    "EWNOOS",
+    "OPDFOS",
+    "OPNOOS",
+    "OPPHOS",
+    "SCNOOS",
+    "STNOOS"
+  ],
+  "rows": [
+    {
+      "serial": 1,
+      "institute": "Chandarprabhu Jain College of Higher Studies & School of Law, Plot No. OCF, Sector-A-8, Narela, Delhi-110040",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "31414",
+          "69850"
+        ],
+        null,
+        null,
+        null,
+        null,
+        [
+          "20507(VI)",
+          "20507(VI)"
+        ],
+        [
+          "6420",
+          "11976"
+        ],
+        [
+          "49057",
+          "49057"
+        ],
+        [
+          "37201",
+          "56019"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 2,
+      "institute": "Chandarprabhu Jain College of Higher Studies & School of Law, Plot No. OCF, Sector-A-8, Narela, Delhi-110040",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "39405",
+          "62972"
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "11232",
+          "13315"
+        ],
+        null,
+        [
+          "31428",
+          "33968"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 3,
+      "institute": "Delhi Metropolitan Education (Sunshine Education & Development Society), B-12, Sector 62, Noida, U.P.",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "11550",
+          "70727"
+        ],
+        null,
+        null,
+        null,
+        null,
+        [
+          "15166(VI)",
+          "15166(VI)"
+        ],
+        [
+          "6593",
+          "10431"
+        ],
+        [
+          "37469",
+          "37469"
+        ],
+        [
+          "26532",
+          "32869"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 4,
+      "institute": "Delhi Metropolitan Education (Sunshine Education & Development Society), B-12, Sector 62, Noida, U.P.",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "15305",
+          "69575"
+        ],
+        null,
+        null,
+        null,
+        null,
+        [
+          "20366(VI)",
+          "20366(VI)"
+        ],
+        [
+          "5652",
+          "11324"
+        ],
+        null,
+        [
+          "35773",
+          "47048"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 5,
+      "institute": "Dr. Akhilesh Das Gupta Institute of Professional Studies ( formerly Dr. Akhilesh Das Gupta Institute of Technology & Management), FC-26, Shastri Park, New Delhi - 110053",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "32531",
+          "65603"
+        ],
+        null,
+        [
+          "69295",
+          "69295"
+        ],
+        null,
+        null,
+        null,
+        [
+          "9152",
+          "11980"
+        ],
+        null,
+        [
+          "24193",
+          "24193"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 6,
+      "institute": "Dr. Akhilesh Das Gupta Institute of Professional Studies ( formerly Dr. Akhilesh Das Gupta Institute of Technology & Management), FC-26, Shastri Park, New Delhi - 110053",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "37802",
+          "70183"
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "12618",
+          "13455"
+        ],
+        null,
+        [
+          "47079",
+          "47079"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 7,
+      "institute": "Fairfield Institute of Management & Technology , Plot No.1037/1, Kapashera, New Delhi-110037",
+      "course": "INTEGRATED B.A.-L.L.B.",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "16434",
+          "72126"
+        ],
+        null,
+        null,
+        null,
+        null,
+        [
+          "62212(VI)",
+          "62212(VI)"
+        ],
+        [
+          "9467",
+          "13977"
+        ],
+        null,
+        [
+          "29633",
+          "59058"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 8,
+      "institute": "Fairfield Institute of Management & Technology , Plot No.1037/1, Kapashera, New Delhi-110037",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "23882",
+          "72458"
+        ],
+        null,
+        null,
+        null,
+        null,
+        [
+          "60498(VI)",
+          "60498(VI)"
+        ],
+        [
+          "7842",
+          "14657"
+        ],
+        null,
+        [
+          "52442",
+          "63797"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 9,
+      "institute": "Gitarattan International Business School, Rohini Educational Society at PSP, Complex-II, Madhuban Chowk, Delhi",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "22899",
+          "47466"
+        ],
+        null,
+        [
+          "62478",
+          "71474"
+        ],
+        null,
+        null,
+        [
+          "13478(VI)",
+          "13478(VI)"
+        ],
+        [
+          "6619",
+          "9569"
+        ],
+        null,
+        [
+          "22680",
+          "28369"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 10,
+      "institute": "Gitarattan International Business School, Rohini Educational Society at PSP, Complex-II, Madhuban Chowk, Delhi",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "28288",
+          "53184"
+        ],
+        null,
+        [
+          "58466",
+          "61766"
+        ],
+        null,
+        null,
+        [
+          "27722(VI)",
+          "27722(VI)"
+        ],
+        [
+          "7157",
+          "11972"
+        ],
+        [
+          "28021",
+          "28021"
+        ],
+        [
+          "26526",
+          "33591"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 11,
+      "institute": "Ideal Institute of Management and Technology, 16 X Karkardooma, (Near Telephone Exchange), Vivek Vihar, Delhi 110092",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "8657",
+          "72315"
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "8955",
+          "12588"
+        ],
+        null,
+        [
+          "47087",
+          "47946"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 12,
+      "institute": "JIMS Engineering Management Technical Campus, 48/4, Knowledge Park - III Greater Noida",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "27987",
+          "70779"
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "9119",
+          "13012"
+        ],
+        null,
+        [
+          "48986",
+          "48986"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 13,
+      "institute": "JIMS Engineering Management Technical Campus, 48/4, Knowledge Park - III Greater Noida",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "39580",
+          "55652"
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "12251",
+          "14523"
+        ],
+        null,
+        [
+          "53540",
+          "53540"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 14,
+      "institute": "KCC Institute of Legal & Higher Education 2B-2C, Knowledge Park III, Greater Noida, Gautam Budh, UP",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "34249",
+          "67706"
+        ],
+        null,
+        null,
+        null,
+        null,
+        [
+          "32442(VI)",
+          "32442(VI)"
+        ],
+        [
+          "6496",
+          "13456"
+        ],
+        null,
+        [
+          "57071",
+          "65857"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 15,
+      "institute": "KCC Institute of Legal & Higher Education 2B-2C, Knowledge Park III, Greater Noida, Gautam Budh, UP",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "13633",
+          "49560"
+        ],
+        null,
+        null,
+        null,
+        null,
+        null,
+        [
+          "11620",
+          "14855"
+        ],
+        null,
+        [
+          "52790",
+          "52790"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 16,
+      "institute": "Maharaja Agrasen Institute of Management Studies, Sector- 22, Rohini, Delhi-110085",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        [
+          "53840",
+          "53840"
+        ],
+        null,
+        null,
+        null,
+        [
+          "37431(VI)",
+          "48592(VIII)"
+        ],
+        [
+          "12473",
+          "30227"
+        ],
+        [
+          "52618",
+          "52618"
+        ],
+        [
+          "34568",
+          "60590"
+        ],
+        null,
+        null,
+        [
+          "12591(VI)",
+          "12591(VI)"
+        ],
+        [
+          "3946",
+          "5451"
+        ],
+        [
+          "29313",
+          "29313"
+        ],
+        [
+          "19194",
+          "22553"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 17,
+      "institute": "Maharaja Agrasen Institute of Management Studies, Sector- 22, Rohini, Delhi-110085",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "43171(VIII)",
+          "43171(VIII)"
+        ],
+        [
+          "10781",
+          "33134"
+        ],
+        null,
+        [
+          "43994",
+          "71930"
+        ],
+        [
+          "57436",
+          "57436"
+        ],
+        null,
+        [
+          "12952(VI)",
+          "12952(VI)"
+        ],
+        [
+          "4835",
+          "5741"
+        ],
+        null,
+        [
+          "23638",
+          "24906"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 18,
+      "institute": "Maharaja Surajmal Institute, C 4 Janak Puri, New Delhi 110058",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        [
+          "26372",
+          "26372"
+        ],
+        null,
+        null,
+        null,
+        [
+          "52923(VIII)",
+          "52923(VIII)"
+        ],
+        [
+          "4917",
+          "30498"
+        ],
+        null,
+        [
+          "37248",
+          "49720"
+        ],
+        null,
+        null,
+        null,
+        [
+          "5402",
+          "6861"
+        ],
+        null,
+        [
+          "23656",
+          "24019"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 19,
+      "institute": "Maharaja Surajmal Institute, C 4 Janak Puri, New Delhi 110058",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "49895(VIII)",
+          "49895(VIII)"
+        ],
+        [
+          "10079",
+          "33240"
+        ],
+        null,
+        [
+          "51605",
+          "67292"
+        ],
+        [
+          "70974",
+          "70974"
+        ],
+        null,
+        null,
+        [
+          "5788",
+          "7741"
+        ],
+        null,
+        [
+          "26239",
+          "26239"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 20,
+      "institute": "Trinity Institute of Professional Studies, Sector-9, Dwarka (Adj. Pillar No. 1160), New Delhi-110075",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "58879(VI)",
+          "62857(VIII)"
+        ],
+        [
+          "13229",
+          "41310"
+        ],
+        null,
+        [
+          "52853",
+          "67880"
+        ],
+        null,
+        null,
+        null,
+        [
+          "5886",
+          "8109"
+        ],
+        null,
+        [
+          "22964",
+          "22964"
+        ],
+        null
+      ]
+    },
+    {
+      "serial": 21,
+      "institute": "University School of Law & Legal Studies, GGSIP University Campus, Sector 16C, Dwarka, New Delhi - 75",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        [
+          "49876",
+          "49876"
+        ],
+        [
+          "4343",
+          "24056"
+        ],
+        [
+          "60322",
+          "60322"
+        ],
+        [
+          "6365",
+          "18235"
+        ],
+        [
+          "38286(IV)",
+          "56403(IV)"
+        ],
+        [
+          "1438",
+          "4140"
+        ],
+        [
+          "23728",
+          "47915"
+        ],
+        [
+          "10019",
+          "20664"
+        ],
+        [
+          "26341",
+          "39299"
+        ],
+        [
+          "3115",
+          "3192"
+        ],
+        [
+          "4124(VI)",
+          "4124(VI)"
+        ],
+        [
+          "825",
+          "2194"
+        ],
+        [
+          "17068",
+          "17068"
+        ],
+        [
+          "14677",
+          "15698"
+        ],
+        [
+          "27605",
+          "27605"
+        ]
+      ]
+    },
+    {
+      "serial": 22,
+      "institute": "University School of Law & Legal Studies, GGSIP University Campus, Sector 16C, Dwarka, New Delhi - 75",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        [
+          "6121",
+          "20415"
+        ],
+        null,
+        [
+          "9216",
+          "20495"
+        ],
+        [
+          "11674(VI)",
+          "11674(VI)"
+        ],
+        [
+          "1822",
+          "4856"
+        ],
+        [
+          "27817",
+          "27817"
+        ],
+        [
+          "10622",
+          "25661"
+        ],
+        [
+          "23003",
+          "48481"
+        ],
+        [
+          "3642",
+          "3642"
+        ],
+        null,
+        [
+          "2328",
+          "2536"
+        ],
+        null,
+        [
+          "14422",
+          "14422"
+        ],
+        [
+          "28544",
+          "28544"
+        ]
+      ]
+    },
+    {
+      "serial": 23,
+      "institute": "Vivekananda Institute of Professional Studies-Technical Campus, AU Block (Outer Ring Road), Pitampura, New Delhi- 110034",
+      "course": "INTEGRATED B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "17538(VI)",
+          "44257(VI)"
+        ],
+        [
+          "4127",
+          "16979"
+        ],
+        [
+          "32038",
+          "53284"
+        ],
+        [
+          "19843",
+          "36462"
+        ],
+        [
+          "40645",
+          "67094"
+        ],
+        null,
+        [
+          "4279(VI)",
+          "4704(VI)"
+        ],
+        [
+          "2250",
+          "3958"
+        ],
+        [
+          "25450",
+          "26205"
+        ],
+        [
+          "15472",
+          "19063"
+        ],
+        [
+          "38247",
+          "61772"
+        ]
+      ]
+    },
+    {
+      "serial": 24,
+      "institute": "Vivekananda Institute of Professional Studies-Technical Campus, AU Block (Outer Ring Road), Pitampura, New Delhi- 110034",
+      "course": "INTEGRATED B.B.A.-L.L.B. (HONS.)",
+      "pairs": [
+        null,
+        null,
+        null,
+        null,
+        [
+          "23939(VI)",
+          "64233(VI)"
+        ],
+        [
+          "4912",
+          "21390"
+        ],
+        [
+          "31697",
+          "47176"
+        ],
+        [
+          "26187",
+          "53111"
+        ],
+        [
+          "56739",
+          "56739"
+        ],
+        null,
+        [
+          "5699(VI)",
+          "5699(VI)"
+        ],
+        [
+          "2622",
+          "4818"
+        ],
+        [
+          "26829",
+          "26829"
+        ],
+        [
+          "16081",
+          "22720"
+        ],
+        [
+          "35731",
+          "41286"
+        ]
+      ]
+    }
+  ]
+}

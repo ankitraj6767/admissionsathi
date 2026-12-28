@@ -1,0 +1,6 @@
+# GGSIPU Code 121 integrated law 2026–27 Round 2 aggregate source
+- Official index: https://ipu.admissions.nic.in/cut-off-2026-27/
+- Pinned PDF: https://cdnbbsr.s3waas.gov.in/s3ea119a40c1592979f51819b0bd38d39d/uploads/2026/07/20260720600865448.pdf
+- Issuer index labels this Round 2 source 20 July 2026; the PDF title itself does not print a date. Accessed 28 December 2026 IST. PDF SHA256 ed4b7a61682d670ba462916c995b6f24716ad328d1bac8174984b1dec4c33a82.
+- Complete two-page aggregate table: 24 institute–programme rows, 15 reservation columns, 138 printed pairs and 222 blanks. The full 25 × 18 logical table reconciles between pdfplumber and independent Poppler bbox extraction. Page 1 footer “Page 1 of 2” overlaps two otherwise empty row 14 cells OPPHHS/SCNOHS; exact text and location visually confirmed. The extraction asserts and removes only this pagination text; no merit inference. Other labels and priority suffixes retain original spelling and casing; whitespace wrapping only normalized. No AIR/category-rank equivalence, eligibility, vacancy inference, odds, personal data, or cross-round comparison.
+- Rebuild: python scripts/build-ipu-law-round2-2026.py /path/to/official.pdf data/verified/ipu-law-round2-2026.json

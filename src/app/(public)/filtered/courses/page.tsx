@@ -76,6 +76,7 @@ export default async function CoursesPage({
                 ]}
             />
 
+            <DirectoryQueryScope basePath="/courses">
             <PageHeader
                 variant="directory"
                 eyebrow="Course discovery"
@@ -102,6 +103,7 @@ export default async function CoursesPage({
                     <Link href="/official-curaj-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">CURAJ historical PG programme catalogue</Link>
                     <Link href="/official-sikkim-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">Sikkim University historical PG programme catalogue</Link>
                     <Link href="/official-jammu-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">University of Jammu historical PG programme catalogue</Link>
+                    <Link href="/official-cup-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">Central University of Punjab historical PG programme catalogue</Link>
                     <Link href="/official-jmi-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">JMI historical PG programme catalogue</Link>
                     <Link href="/official-du-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">DU historical PG programme catalogue</Link>
                     <Link href="/official-jnu-pg-programmes" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">JNU historical PG programme catalogue</Link>
@@ -110,7 +112,6 @@ export default async function CoursesPage({
                     <Link href="/iit-jam-historical-ranks" className="inline-flex min-h-11 items-center rounded-xl border border-line bg-white px-3 text-xs font-bold text-navy-700 hover:bg-navy-50">IIT JAM 2026 programme and rank evidence</Link>
                 </nav>
                 <p className="mb-4 text-xs leading-relaxed text-ink-soft">For postgraduate science, the IIT JAM 2026 source guide covers 101 distinct course IDs and 116 exact institute/course/paper combinations. These are historical issuer records, not published course profiles or verified current offerings; they do not increase the directory result count.</p>
-                <DirectoryQueryScope basePath="/courses">
                 <Suspense><CourseStreamShortcuts categories={categories.map(category=>({label:category.name,value:category.slug}))} initialParams={params}/></Suspense>
                 {(filtersRead.unavailable||categoriesRead.unavailable)&&<p role="status" className="mb-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">Some filter options could not be loaded. Existing selections can still be removed.</p>}
                 <div id="courses-directory-controls" tabIndex={-1} role="group" aria-label="Course filters and results" className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
@@ -139,8 +140,8 @@ export default async function CoursesPage({
                         /></DirectoryPaginationPending>}
                     </section>
                 </div>
-                </DirectoryQueryScope>
             </div>
+            </DirectoryQueryScope>
         </>
     );
 }

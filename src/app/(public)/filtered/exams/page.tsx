@@ -68,6 +68,7 @@ export default async function ExamsPage({
                 ]}
             />
 
+            <DirectoryQueryScope basePath="/exams">
             <PageHeader
                 variant="directory"
                 eyebrow="Exam tracker"
@@ -92,7 +93,6 @@ export default async function ExamsPage({
                     </div>
                 </div>
                 {groupsRead.unavailable&&<p role="status" className="mb-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">Some exam cycle options could not be loaded. Existing selections can still be removed.</p>}
-                <DirectoryQueryScope basePath="/exams">
                 <div id="exams-directory-controls" tabIndex={-1} role="group" aria-label="Exam filters and results" className="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
                     <Suspense><FilterPanel groups={filterGroups} basePath="/exams" contextFilters={Object.entries(EXAM_FILTER_LABELS).filter(([key])=>!!params[key as keyof ExamSearchParams]&&!filterGroups.some(group=>group.key===key)).map(([key,label])=>({key,label}))} className="sticky top-24 self-start" /></Suspense>
 
@@ -119,8 +119,8 @@ export default async function ExamsPage({
                         /></DirectoryPaginationPending>}
                     </section>
                 </div>
-                </DirectoryQueryScope>
             </div>
+            </DirectoryQueryScope>
         </>
     );
 }

@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { parseSearchScope, publicSearchResultHref, searchResultsHref, searchTerm, visibleSearchGroups } from '@/lib/search-results-presentation';
 import type { SearchGroup, SearchHit } from '@/services/search.service';
 import { directoryHref } from '@/lib/directory-query';
+import { useDirectoryQueryScope } from '@/components/shared/directory-query-scope';
 import { normalizeEditorialDirectory } from '@/lib/editorial-directory-query';
 import { Icon } from '@/components/ui/icon';
 import { useDebouncedValue } from '@/hooks/use-debounced-value';
@@ -79,6 +80,7 @@ export function SearchBox({
     panelPlacement = 'dropdown',
 }: SearchBoxProps) {
     const router = useRouter();
+    const directoryScope = useDirectoryQueryScope(searchPath ?? '');
     const [term, setTerm] = useState(searchTerm(initialQuery));
     const [revision, setRevision] = useState(0);
     const [suggestions, setSuggestions] = useState<{ term: string; revision: number; groups: SearchGroup[]; typeFilter?: string; unavailable?: boolean } | null>(null);
@@ -90,16 +92,31 @@ export function SearchBox({
     const containerRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
     const listId = 'search-suggestions-' + useId();
+    // A matching directory provider owns the newest in-flight query. Compose
+    // the keyword with those exact facets rather than replacing them with the
+    // older committed URL. Outside that provider, preserve the existing policy.
     // Static directory rewrites can share a build output for several empty facet
     // combinations. Read the actual public URL at submit time rather than the
     // representative build-time query embedded in the page.
     // Full-site search accepts only its sanitized q/type from the page, unlike
     // static directory rewrites that need to preserve the actual facet URL.
+    const optimisticQuery = directoryScope?.optimisticQuery;
     const directoryQuery = useCallback(() => {
+        if (optimisticQuery != null) return new URLSearchParams(optimisticQuery);
         const current=searchPath&&searchPath!=='/search'&&typeof window!=='undefined'&&window.location.pathname===searchPath
             ?new URLSearchParams(window.location.search):directoryParams??{};
         return searchPath==='/articles'?normalizeEditorialDirectory(current,'article').params:current;
-    },[searchPath,directoryParams]);
+    },[searchPath,directoryParams,optimisticQuery]);
+    const appliedKeyword = optimisticQuery != null
+        ? new URLSearchParams(optimisticQuery).get('q') : initialQuery;
+    const navigateDirectory = useCallback((query: string | undefined) => {
+        if (!searchPath) return;
+        const href = directoryHref(searchPath, directoryQuery(), { q: query });
+        if (directoryScope) {
+            const next = new URL(href, 'https://directory.invalid').searchParams;
+            directoryScope.navigate(next, (destination) => router.push(destination));
+        } else router.push(href);
+    }, [searchPath, directoryQuery, directoryScope, router]);
     const cleanTerm = searchTerm(term);
     // A previous fetch can resolve while a new keyword is being debounced.
     // Tag every response so stale suggestions can never be selected or announced.
@@ -195,11 +212,10 @@ export function SearchBox({
             push(clean);
             setOpen(false);
             onNavigate?.();
-            router.push(!searchPath || searchPath === '/search'
-                ? searchResultsHref(clean, parseSearchScope(directoryParams?.type))
-                : directoryHref(searchPath, directoryQuery(), { q: clean }));
+            if (!searchPath || searchPath === '/search') router.push(searchResultsHref(clean, parseSearchScope(directoryParams?.type)));
+            else navigateDirectory(clean);
         },
-        [onNavigate, push, router, searchPath, directoryQuery, directoryParams?.type],
+        [onNavigate, push, router, searchPath, navigateDirectory, directoryParams?.type],
     );
 
     const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -280,12 +296,11 @@ export function SearchBox({
                                     setRevision(value=>value+1);
                                     setSuggestions(null);
                                     setActiveIndex(-1);
-                                    if (searchPath && initialQuery) {
+                                    if (searchPath && appliedKeyword) {
                                         setOpen(false);
                                         onNavigate?.();
-                                        router.push(searchPath === '/search'
-                                            ? searchResultsHref('', parseSearchScope(directoryParams?.type))
-                                            : directoryHref(searchPath, directoryQuery(), { q: undefined }));
+                                        if (searchPath === '/search') router.push(searchResultsHref('', parseSearchScope(directoryParams?.type)));
+                                        else navigateDirectory(undefined);
                                     } else {
                                         inputRef.current?.focus();
                                     }
