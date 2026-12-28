@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "institution-campus-photo-preview-10",
+  "reviewedOn": "2026-12-28",
+  "baseReviewedIdentityCommit": "b6bba6a52472f1a9abe1cba1baaada23e4b0adc4",
+  "scope": "One exact historical University of Kashmir main-campus department entrance photograph, existing official source references retained. No current facility or admission availability inference.",
+  "previewPolicy": "Commons-generated 500px JPEG unchanged bytes; no APP/COM, EXIF, XMP or private metadata; exact own-work CC BY-SA 4.0 revision and visible attribution. No originals, reencoding or hotlinks.",
+  "rows": [
+    {
+      "sourceId": "IR-O-U-0196",
+      "institutionName": "University of Kashmir",
+      "city": "Srinagar",
+      "state": "Jammu and Kashmir",
+      "ownership": "Government",
+      "officialWebsite": "https://kashmiruniversity.net/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "photoState": "local-preview",
+      "photos": [
+        {
+          "fileTitle": "File:Shah-i-Hamadan Institute of Islamic Studies, Srinagar, Kashmir.jpg",
+          "caption": "Shah-i-Hamadan Institute of Islamic Studies and Psychology entrance, University of Kashmir, Srinagar (2024)",
+          "author": "TheAutumnal",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shah-i-Hamadan_Institute_of_Islamic_Studies,_Srinagar,_Kashmir.jpg",
+          "filePageId": 150903666,
+          "filePageRevisionId": 1061434309,
+          "filePageRevisionTimestamp": "2025-07-26T03:18:37Z",
+          "filePageRevisionUrl": "https://commons.wikimedia.org/w/index.php?title=File%3AShah-i-Hamadan_Institute_of_Islamic_Studies%2C_Srinagar%2C_Kashmir.jpg&oldid=1061434309",
+          "imageRevisionTimestamp": "2024-07-27T18:56:52Z",
+          "originalSha1": "d5f1cb083a10f58a973c7f5b25b660077d96fa2d",
+          "originalMime": "image/jpeg",
+          "originalDimensions": {
+            "width": 4000,
+            "height": 3000
+          },
+          "sourceDateLabel": "3 July 2024 (Commons file date)",
+          "issuerProofUrl": "https://www.kashmiruniversity.net/ForthComingEvents/279.pdf#page=1",
+          "issuerProofScope": "University-issued 8–9 March 2023 seminar brochure identifies Shah-i-Hamadan Institute of Islamic Studies, University of Kashmir, Main Campus Hazratbal, Srinagar. The exact pictured entrance sign identifies that institute and Psychology.",
+          "previewSourceUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Shah-i-Hamadan_Institute_of_Islamic_Studies%2C_Srinagar%2C_Kashmir.jpg/500px-Shah-i-Hamadan_Institute_of_Islamic_Studies%2C_Srinagar%2C_Kashmir.jpg",
+          "preview": {
+            "path": "/media/verified-campus-cohort10/ir-o-u-0196.jpg",
+            "bytes": 75256,
+            "sha256": "0719a7a73e321b3cb3b5752b8a72c0146761b02ad5d98a410b45e0a73d1bf224",
+            "width": 500,
+            "height": 375
+          },
+          "reviewedVisualNote": "Department-specific entrance with both labelled signs, parked scooters, no identifiable people or private metadata. Historical image of this entrance, not a whole-campus panorama or present facilities evidence."
+        }
+      ]
+    }
+  ]
+}

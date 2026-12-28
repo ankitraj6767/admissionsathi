@@ -168,7 +168,7 @@ describe('cohort5 official source-only campus media pages',()=>{
 });
 
 describe('cohort6 historical issuer photograph-document pages',()=>{
- it.each(ranked6.rows)('links exact historical issuer PDF page without a claimed local photo for $institutionName',async row=>{
+ it.each(ranked6.rows)('links exact historical issuer PDF page with exact source and independently licensed preview when approved for $institutionName',async row=>{
   const p={_id:'reviewed-profile',slug:'reviewed-college',name:row.institutionName,cityName:row.city,stateName:row.state,ownership:row.ownership,status:'published',isDeleted:false,
    contact:{website:row.officialWebsite},gallery:[],dataSourceNote:`Reviewed identity (${row.sourceId}): ${row.rankingSource}.`};
   mock.getCollegeDetail.mockReset().mockResolvedValue({college:p});
@@ -176,10 +176,12 @@ describe('cohort6 historical issuer photograph-document pages',()=>{
   expect(screen.getByRole('heading',{name:row.title})).toBeVisible();
   expect(screen.getByRole('link',{name:'Open institution source (PDF)'})).toHaveAttribute('href',row.sourceUrl);
   expect(screen.getByRole('link',{name:/Open institution source/})).toHaveAttribute('rel','noopener noreferrer');
-  expect(screen.getByText('2026-12-28')).toBeVisible();
+  expect(screen.getAllByText('2026-12-28')).toHaveLength(row.sourceId==='IR-O-U-0196'?2:1);
   expect(screen.getByText('No editor-uploaded gallery media')).toBeVisible();
   expect(screen.queryByText('No published campus media available')).toBeNull();
-  expect(screen.queryByRole('img')).toBeNull();
+  if(row.sourceId==='IR-O-U-0196'){
+   expect(screen.getByRole('img')).toHaveAttribute('src','/media/verified-campus-cohort10/ir-o-u-0196.jpg');
+  } else expect(screen.queryByRole('img')).toBeNull();
   expect(document.querySelectorAll('iframe,video,audio')).toHaveLength(0);
   expect(mock.getCollegeDetail).toHaveBeenCalledExactlyOnceWith(p.slug);
   cleanup();

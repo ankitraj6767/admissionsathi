@@ -5,6 +5,7 @@ import data6 from '../../data/verified/ranked-campus-media-6.json';
 import data7 from '../../data/verified/ranked-campus-media-7.json';
 import data8 from '../../data/verified/ranked-campus-media-8.json';
 import data9 from '../../data/verified/ranked-campus-media-9.json';
+import data10 from '../../data/verified/ranked-campus-media-10.json';
 import {createHash} from 'node:crypto';
 import cohort3 from '../../data/verified/nirf-2025-cohort-3.json';
 import cohort2 from '../../data/verified/nirf-2025-cohort-2.json';
@@ -140,10 +141,29 @@ export function validateRankedCampusMedia9(value:typeof data9):boolean{
     return true;
 }
 const reviewed9=validateRankedCampusMedia9(data9)?data9.rows:[];
-export function getRankedCampusMediaReviewedOn(row:RankedCampusMedia){
-    return reviewed9.includes(row)?data9.reviewedOn:reviewed8.includes(row)?data8.reviewedOn:reviewed7.includes(row)?data7.reviewedOn:reviewed6.includes(row)?data6.reviewedOn:reviewed5.includes(row)?data5.reviewedOn:data.reviewedOn;
+// Cohort10 retains two historical photo-document pages and one institution photo-gallery post.
+const approved10Ids=new Set(['IR-O-U-0136','IR-C-C-41035','IR-P-S-58036']);
+const cohort10Pin='7fe5179096498c229d53f7ff06dac1f62dc97caf759f26242e1eb4495963de28';
+export function validateRankedCampusMedia10(value:typeof data10):boolean{
+    if(!validateRankedCampusMedia9(data9)||value.schemaVersion!==1||value.reviewedOn!=='2026-12-28'||value.rows.length!==3
+        ||createHash('sha256').update(JSON.stringify(value,null,2)+'\n').digest('hex')!==cohort10Pin)return false;
+    const previousIds=new Set([...existingIds,...reviewed5.map(r=>r.sourceId),...reviewed6.map(r=>r.sourceId),...reviewed7.map(r=>r.sourceId),...reviewed8.map(r=>r.sourceId),...reviewed9.map(r=>r.sourceId)]);
+    const ids=new Set<string>(),urls=new Set<string>();
+    for(const row of value.rows){
+        const matches=cohort5.institutions.filter(i=>i.sourceId===row.sourceId),i=matches[0];
+        if(!approved10Ids.has(row.sourceId)||previousIds.has(row.sourceId)||ids.has(row.sourceId)||urls.has(row.sourceUrl)
+            ||!i||matches.length!==1||i.name!==row.institutionName||i.city!==row.city||i.state!==row.state
+            ||i.ownership!==row.ownership||i.website!==row.officialWebsite||i.rankingSource!==row.rankingSource
+            ||row.kind!==(row.sourceId==='IR-P-S-58036'?'photo-gallery':'photo-document')||!sourceLinkAllowed(row))return false;
+        ids.add(row.sourceId);urls.add(row.sourceUrl);
+    }
+    return true;
 }
-for(const row of [...data.rows,...reviewed5,...reviewed6,...reviewed7,...reviewed8,...reviewed9]){
+const reviewed10=validateRankedCampusMedia10(data10)?data10.rows:[];
+export function getRankedCampusMediaReviewedOn(row:RankedCampusMedia){
+    return reviewed10.includes(row)?data10.reviewedOn:reviewed9.includes(row)?data9.reviewedOn:reviewed8.includes(row)?data8.reviewedOn:reviewed7.includes(row)?data7.reviewedOn:reviewed6.includes(row)?data6.reviewedOn:reviewed5.includes(row)?data5.reviewedOn:data.reviewedOn;
+}
+for(const row of [...data.rows,...reviewed5,...reviewed6,...reviewed7,...reviewed8,...reviewed9,...reviewed10]){
     if(!sourceLinkAllowed(row))continue;
     const key=exactKey(row.institutionName,row.city,row.state),existing=byIdentity.get(key)??[];
     existing.push(row);byIdentity.set(key,existing);

@@ -169,6 +169,32 @@ export function ResourceForm({
         formState: { errors, isSubmitting },
     } = useForm<Record<string, unknown>>({ defaultValues: defaults });
 
+    // Booking values include reservation status and slot details. RHF retains
+    // its mounted defaults after a router refresh, so compare the canonical
+    // editable snapshot before allowing the full existing update payload.
+    const bookingFields = useMemo(() => resource.key === 'counselling' && mode === 'edit'
+        ? resource.fields.filter(field => !field.readOnly && !lockedReferenceFields.includes(field.name))
+        : [], [resource.key, resource.fields, mode, lockedReferenceFields]);
+    const bookingSnapshot = resource.key === 'counselling' && mode === 'edit'
+        ? JSON.stringify([docId, bookingFields.map(field => [field.name, defaults[field.name]])])
+        : null;
+    const [reviewedBooking, setReviewedBooking] = useState({ id: docId, snapshot: bookingSnapshot });
+    const bookingReviewRequired = bookingSnapshot !== null && reviewedBooking.snapshot !== bookingSnapshot;
+
+    useLayoutEffect(() => {
+        if (!bookingReviewRequired || reviewedBooking.id !== docId || !bookingFields.length) return;
+        // A successful save may refresh to exactly what the editor already
+        // displays. Only that exact agreement needs no additional review.
+        let currentSnapshot = true;
+        queueMicrotask(() => {
+            if (!currentSnapshot) return;
+            const current = getValues();
+            const displayed = JSON.stringify([docId, bookingFields.map(field => [field.name, readFormValue(current, field.name)])]);
+            if (displayed === bookingSnapshot) setReviewedBooking({ id: docId, snapshot: bookingSnapshot });
+        });
+        return () => { currentSnapshot = false; };
+    }, [bookingReviewRequired, bookingSnapshot, bookingFields, reviewedBooking.id, docId, getValues]);
+
     const groups = useMemo(() => {
         const map = new Map<string, AdminField[]>();
         resource.fields.forEach((field) => {
@@ -243,7 +269,7 @@ export function ResourceForm({
     };
 
     const onSubmit = async (values: Record<string, unknown>) => {
-        if (mutationState.current !== 'idle') return;
+        if (mutationState.current !== 'idle' || bookingReviewRequired) return;
         setError(null);
         setMessage(null);
         clearPreview(false);
@@ -546,6 +572,12 @@ export function ResourceForm({
                     }}>Reload current record</Button> : null}
                 </div>
             </div> : null}
+            {bookingReviewRequired ? <div role="alert" className="space-y-2 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">
+                <p>The current booking record has changed since this draft was opened. Saving the old status or appointment details could overwrite the refreshed record. Your local draft remains visible; review the current booking before saving again.</p>
+                <Button type="button" variant="outline" size="sm" onClick={() => {
+                    if (window.confirm('Reload the current booking? Any unsaved local draft will be discarded.')) window.location.reload();
+                }}>Reload current booking</Button>
+            </div> : null}
             {message ? (
                 <p role="status" className="flex items-center gap-2 rounded-[10px] border border-green/30 bg-green-50 px-3 py-2 text-[12.5px] font-semibold text-green">
                     <CheckCircle2 className="h-4 w-4" aria-hidden />
@@ -576,7 +608,7 @@ export function ResourceForm({
             ))}
 
             <div className="sticky bottom-0 flex flex-wrap items-center gap-2 rounded-panel border border-line bg-white/95 p-3 shadow-raised backdrop-blur">
-                <Button type="submit" variant="primary" disabled={requiredRestricted || isSubmitting || mutationKind !== null || uncertain} loading={isSubmitting || mutationKind === 'save'} loadingText="Saving…">
+                <Button type="submit" variant="primary" disabled={requiredRestricted || bookingReviewRequired || isSubmitting || mutationKind !== null || uncertain} loading={isSubmitting || mutationKind === 'save'} loadingText="Saving…">
                     <Save className="h-4 w-4" aria-hidden />
                     {mode === 'create' ? `Create ${resource.labelSingular.toLowerCase()}` : 'Save changes'}
                 </Button>

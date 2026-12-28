@@ -1,0 +1,563 @@
+{
+  "institution": "University of Hyderabad",
+  "academicCycle": "2026-27",
+  "reviewedOn": "2026-12-28",
+  "prospectusUrl": "https://acad.uohyd.ac.in/downloads/pros2026.pdf",
+  "prospectusSha256": "f245bfcf3af4e56cae876e9d98a0e37693a529528083419f4cf1edc6cd0e5425",
+  "admissionsUrl": "https://acad.uohyd.ac.in/",
+  "cuetUgScopePages": [
+    25,
+    26
+  ],
+  "records": [
+    {
+      "id": "integrated-msc-mathematical-sciences",
+      "degree": "5 Year Integrated M.Sc",
+      "subject": "Mathematical Sciences",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 1,
+      "sourcePages": [
+        19
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "319",
+          "name": "Mathematics"
+        },
+        {
+          "code": "322",
+          "name": "Physics"
+        },
+        {
+          "code": "306",
+          "name": "Chemistry"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "Mathematics + Physics + Chemistry",
+      "eligibilityReference": "Minimum 60% at +2 with Science subjects only. Mathematics at +2 is essential.",
+      "scopeNote": null
+    },
+    {
+      "id": "integrated-msc-physics",
+      "degree": "5 Year Integrated M.Sc",
+      "subject": "Physics",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 2,
+      "sourcePages": [
+        19
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "322",
+          "name": "Physics"
+        },
+        {
+          "code": "319",
+          "name": "Mathematics"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "Physics + Mathematics",
+      "eligibilityReference": "Minimum 60% at +2 with Science subjects only. Mathematics at +2 is essential.",
+      "scopeNote": "Distinct five-year integrated award, not the already-reviewed two-year M.Sc. Physics."
+    },
+    {
+      "id": "integrated-msc-chemistry",
+      "degree": "5 Year Integrated M.Sc",
+      "subject": "Chemistry",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 3,
+      "sourcePages": [
+        20
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "306",
+          "name": "Chemistry"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        },
+        {
+          "code": "322",
+          "name": "Physics"
+        }
+      ],
+      "meritBasis": "Chemistry",
+      "eligibilityReference": "Minimum 60% at +2 with Science subjects only.",
+      "scopeNote": "The historical issuer note states experiments must be conducted independently, with no assistance or scribe to conduct experiments; confirm current accessibility provisions with UoH."
+    },
+    {
+      "id": "integrated-msc-biology",
+      "degree": "5 Year Integrated M.Sc",
+      "subject": "Biology",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 4,
+      "sourcePages": [
+        20,
+        21
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "304",
+          "name": "Biology"
+        },
+        {
+          "code": "319",
+          "name": "Mathematics"
+        },
+        {
+          "code": "306",
+          "name": "Chemistry"
+        },
+        {
+          "code": "322",
+          "name": "Physics"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "Biology OR Mathematics (higher score if both taken) + Chemistry + Physics",
+      "eligibilityReference": "Minimum 60% at +2 with Science subjects.",
+      "scopeNote": "Biology OR Mathematics is one alternative core-paper requirement, not both required. The admitted programme branches in year 3 into Plant Biology and Biotechnology, Animal Biology and Biotechnology, Biotechnology and Bioinformatics, Biochemistry, Molecular Microbiology or Systems and Computational Biology. Counted once as the entry programme."
+    },
+    {
+      "id": "integrated-msc-applied-geology",
+      "degree": "5 Year Integrated M.Sc",
+      "subject": "Applied Geology",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 5,
+      "sourcePages": [
+        21
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "322",
+          "name": "Physics"
+        },
+        {
+          "code": "306",
+          "name": "Chemistry"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        },
+        {
+          "code": "319",
+          "name": "Mathematics"
+        },
+        {
+          "code": "304",
+          "name": "Biology"
+        }
+      ],
+      "meritBasis": "Physics + Chemistry",
+      "eligibilityReference": "Minimum 60% at +2 with Science subjects.",
+      "scopeNote": "All three qualifying papers are shown as listed by the issuer; no inferred alternative rule."
+    },
+    {
+      "id": "integrated-msc-psychology",
+      "degree": "5 Year Integrated M.Sc",
+      "subject": "Psychology",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 6,
+      "sourcePages": [
+        22
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "324",
+          "name": "Psychology"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "501",
+          "name": "General Aptitude Test"
+        },
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "Psychology",
+      "eligibilityReference": "Minimum 60% at +2 or equivalent in Arts or Sciences.",
+      "scopeNote": "The General Aptitude Test qualifying threshold is 45% (not 45 marks)."
+    },
+    {
+      "id": "integrated-ma-philosophy",
+      "degree": "5 Year Integrated M.A",
+      "subject": "Philosophy",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 7,
+      "sourcePages": [
+        22
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "501",
+          "name": "General Aptitude Test"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "General Aptitude Test",
+      "eligibilityReference": "Minimum 60% at +2 level.",
+      "scopeNote": null
+    },
+    {
+      "id": "integrated-ma-hindi",
+      "degree": "5 Year Integrated M.A",
+      "subject": "Hindi",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 8,
+      "sourcePages": [
+        22,
+        23
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "102",
+          "name": "Hindi"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "Hindi",
+      "eligibilityReference": "Minimum 60% at +2 level. Hindi as one of the subjects, or government-recognised oriental title examination in Hindi equivalent to +2 along with +2.",
+      "scopeNote": "Historical qualifying-paper minimum 35 marks."
+    },
+    {
+      "id": "integrated-ma-telugu",
+      "degree": "5 Year Integrated M.A",
+      "subject": "Telugu",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 9,
+      "sourcePages": [
+        23
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "112",
+          "name": "Telugu"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "Telugu",
+      "eligibilityReference": "Minimum 60% at +2 level. Telugu as one of the subjects; candidates who studied Telugu through class 10 but not at +1/+2 may also apply.",
+      "scopeNote": "Historical qualifying-paper minimum 35 marks."
+    },
+    {
+      "id": "integrated-ma-urdu",
+      "degree": "5 Year Integrated M.A",
+      "subject": "Urdu",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 10,
+      "sourcePages": [
+        23,
+        24
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "113",
+          "name": "Urdu"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "Urdu",
+      "eligibilityReference": "Minimum 60% at +2 level. Urdu as one of the subjects, or government-recognised oriental title examination in Urdu equivalent to +2 along with +2.",
+      "scopeNote": "Historical qualifying-paper minimum 35 marks."
+    },
+    {
+      "id": "integrated-ma-language-sciences",
+      "degree": "5 Year Integrated M.A",
+      "subject": "Language Sciences",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 11,
+      "sourcePages": [
+        24
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "101",
+          "name": "English"
+        },
+        {
+          "code": "501",
+          "name": "General Aptitude Test"
+        }
+      ],
+      "qualifyingPapers": [],
+      "meritBasis": "English + General Aptitude Test",
+      "eligibilityReference": "Minimum 60% at +2 level.",
+      "scopeNote": "Both tests are core; table lists no separate qualifying paper."
+    },
+    {
+      "id": "integrated-ma-economics",
+      "degree": "5 Year Integrated M.A",
+      "subject": "Economics",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 12,
+      "sourcePages": [
+        24
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "501",
+          "name": "General Aptitude Test"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "General Aptitude Test",
+      "eligibilityReference": "Minimum 60% at +2 level.",
+      "scopeNote": null
+    },
+    {
+      "id": "integrated-ma-history",
+      "degree": "5 Year Integrated M.A",
+      "subject": "History",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 13,
+      "sourcePages": [
+        24
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "501",
+          "name": "General Aptitude Test"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "General Aptitude Test",
+      "eligibilityReference": "Minimum 60% at +2 level.",
+      "scopeNote": null
+    },
+    {
+      "id": "integrated-ma-political-science",
+      "degree": "5 Year Integrated M.A",
+      "subject": "Political Science",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 14,
+      "sourcePages": [
+        25
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "501",
+          "name": "General Aptitude Test"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "General Aptitude Test",
+      "eligibilityReference": "Minimum 60% at +2 level.",
+      "scopeNote": null
+    },
+    {
+      "id": "integrated-ma-sociology",
+      "degree": "5 Year Integrated M.A",
+      "subject": "Sociology",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 15,
+      "sourcePages": [
+        25
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "501",
+          "name": "General Aptitude Test"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "General Aptitude Test",
+      "eligibilityReference": "Minimum 60% at +2 level.",
+      "scopeNote": null
+    },
+    {
+      "id": "integrated-ma-anthropology",
+      "degree": "5 Year Integrated M.A",
+      "subject": "Anthropology",
+      "sourceSection": "Integrated PG programmes through CUET-UG",
+      "sourceRow": 16,
+      "sourcePages": [
+        25
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "CUET-UG 2026",
+      "corePapers": [
+        {
+          "code": "501",
+          "name": "General Aptitude Test"
+        }
+      ],
+      "qualifyingPapers": [
+        {
+          "code": "101",
+          "name": "English"
+        }
+      ],
+      "meritBasis": "General Aptitude Test",
+      "eligibilityReference": "Minimum 60% at +2 level.",
+      "scopeNote": null
+    },
+    {
+      "id": "integrated-mtech-materials-engineering",
+      "degree": "5-year Integrated M.Tech",
+      "subject": "Materials Engineering",
+      "sourceSection": "Integrated PG programmes through other examinations",
+      "sourceRow": null,
+      "sourcePages": [
+        27
+      ],
+      "durationSemesters": 10,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "JEE Main rank + JoSAA/CSAB counselling",
+      "corePapers": [],
+      "qualifyingPapers": [],
+      "meritBasis": "JEE Main rank; centralized JoSAA/CSAB seat allocation",
+      "eligibilityReference": "Candidates must satisfy IIT-JEE and JoSAA/CSAB eligibility criteria as specified by the historical issuer table.",
+      "scopeNote": "The separate integrated Computer Science and Engineering route is already reviewed and is not repeated."
+    },
+    {
+      "id": "mtech-microelectronics-vlsi-design",
+      "degree": "M.Tech.",
+      "subject": "Microelectronics & VLSI Design",
+      "sourceSection": "PG programmes through other examinations",
+      "sourceRow": null,
+      "sourcePages": [
+        40,
+        41
+      ],
+      "durationSemesters": 4,
+      "studyMode": null,
+      "programmeCode": null,
+      "admissionRoute": "Valid GATE score + UoH counselling",
+      "corePapers": [],
+      "qualifyingPapers": [],
+      "meritBasis": "Valid GATE score + counselling at UoH; no exact merit formula stated in this row.",
+      "eligibilityReference": "Valid GATE score in Electronics & Communication Engineering, Instrumentation Engineering or Physics AND at least 60% aggregate or equivalent CGPA in an issuer-listed B.E./B.Tech. electronics/instrumentation discipline OR issuer-listed M.Sc. electronics/instrumentation/physics discipline. See PDF p40 for exact complete branches.",
+      "scopeNote": "Recognised university/institute award; primary CGPA or percentage as shown on qualifying degree certificate/mark sheet is considered (PDF p41). Not CCMT counselling; no GATE paper codes inferred."
+    }
+  ]
+}

@@ -17,7 +17,7 @@ beforeEach(()=>{mocks.resolve.mockReset().mockResolvedValue({page:1,pageSize:12}
 describe('main and level course directory recovery',()=>{
     it('offers separately labelled official course sources without changing published result counts',async()=>{
         const html=renderToStaticMarkup(await Courses({searchParams:Promise.resolve({})}));
-        for(const route of ['/official-medical-pg-programmes','/official-technical-course-nomenclature','/official-allied-health-degree-nomenclature','/official-historical-degree-nomenclature','/official-online-distance-programmes','/official-distance-programme-prospectus','/official-bhu-pg-programmes','/official-jnu-pg-programmes','/official-du-pg-programmes','/official-jmi-pg-programmes','/official-uoh-pg-programmes','/iit-jam-historical-ranks'])expect(html).toContain('href="'+route+'"');
+        for(const route of ['/official-medical-pg-programmes','/official-technical-course-nomenclature','/official-allied-health-degree-nomenclature','/official-historical-degree-nomenclature','/official-online-distance-programmes','/official-distance-programme-prospectus','/official-bhu-pg-programmes','/official-jnu-pg-programmes','/official-du-pg-programmes','/official-jmi-pg-programmes','/official-uoh-pg-programmes','/official-uoh-integrated-programmes','/iit-jam-historical-ranks'])expect(html).toContain('href="'+route+'"');
         expect(html).toContain('Official course source catalogues');
         expect(html).toContain('published courses match');
         expect(html).toContain('101 distinct course IDs and 116 exact institute/course/paper combinations');

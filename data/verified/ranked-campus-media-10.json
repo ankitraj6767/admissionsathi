@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "reviewedOn": "2026-12-28",
+  "notes": [
+    "Three exact previously-empty published gallery profiles; two historical official PDF photo-document references and one dated-unknown institution photo-gallery post, link only. No copied media or current facility claim."
+  ],
+  "rows": [
+    {
+      "sourceId": "IR-O-U-0136",
+      "institutionName": "Gujarat University",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "ownership": "Government",
+      "officialWebsite": "https://www.gujaratuniversity.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/UniversityRanking.html",
+      "sourceUrl": "https://beta.gujaratuniversity.ac.in/data/pdfs/vidyavrut/Vidyavrut%20July%20to%20September%202024.pdf#page=1",
+      "kind": "photo-document",
+      "title": "Gujarat University Ahmedabad main clock-tower building",
+      "sourceScope": "Historical July–September 2024 Vidyavrut university newsletter cover, physical page 1 displays the distinctive main building and clock tower in a colour-treated cover photograph. No current facility or admission claim."
+    },
+    {
+      "sourceId": "IR-C-C-41035",
+      "institutionName": "Government Arts College",
+      "city": "Coimbatore",
+      "state": "Tamil Nadu",
+      "ownership": "Government",
+      "officialWebsite": "https://gacbe.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/CollegeRanking.html",
+      "sourceUrl": "https://gacbe.ac.in/images/departments/arts/bba/news-letter/Volume%201%20%20%20May%202022%20%20BBA.pdf#page=1",
+      "kind": "photo-document",
+      "title": "Government Arts College Coimbatore entrance photograph",
+      "sourceScope": "Historical May 2022 Business Administration department newsletter, physical page 1 shows the signposted Coimbatore college entrance. Not another government arts college, current facilities or availability."
+    },
+    {
+      "sourceId": "IR-P-S-58036",
+      "institutionName": "National Institute Of Pharmaceutical Education And Research Hajipur",
+      "city": "Hajipur",
+      "state": "Bihar",
+      "ownership": "Government",
+      "officialWebsite": "https://niperhajipur.ac.in/",
+      "rankingSource": "https://www.nirfindia.org/Rankings/2025/PharmacyRanking.html",
+      "sourceUrl": "https://niperhajipur.ac.in/institute-facilities/",
+      "kind": "photo-gallery",
+      "title": "NIPER Hajipur official institute photo page",
+      "sourceScope": "Issuer gallery post titled Institute Facilities in the Campus Buildings category, with attached institution photographs. Capture dates and individual building identities not established; no specific facility or current campus/facility availability claim."
+    }
+  ]
+}
