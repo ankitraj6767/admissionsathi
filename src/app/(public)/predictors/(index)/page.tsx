@@ -95,7 +95,7 @@ export default async function PredictorsPage() {
 
                 <section aria-labelledby="predictor-start" className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h2 id="predictor-start" tabIndex={-1} className="text-xl font-extrabold text-navy-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">What would you like to do?</h2>
+                        <h2 id="predictor-start" tabIndex={-1} className="scroll-mt-3 text-xl font-extrabold text-navy-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">What would you like to do?</h2>
                         <span className="inline-flex items-center gap-1.5 rounded-full bg-navy-50 px-3 py-1.5 text-xs font-bold text-navy-700"><ShieldCheck aria-hidden="true" className="h-4 w-4"/> Source-aware guidance</span>
                     </div>
                     <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
