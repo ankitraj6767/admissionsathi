@@ -56,7 +56,7 @@ describe('independent official predictor guide discovery',()=>{
         expect(evidence.compareDocumentPosition(tasks)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         expect(within(evidence).getByRole('link',{name:'Choose by marks, rank or percentile'})).toHaveAttribute('href','#predictor-start');
         expect(within(tasks).getByRole('heading',{name:'What would you like to do?'})).toHaveAttribute('tabindex','-1');
-        expect(within(tasks).getByRole('heading',{name:'What would you like to do?'})).toHaveClass('scroll-mt-3');
+        expect(within(tasks).getByRole('heading',{name:'What would you like to do?'})).toHaveClass('scroll-mt-3','max-[380px]:scroll-mt-7');
         for(const slug of VERIFIED_PREDICTOR_SLUGS){
             const entry=getVerifiedPredictorEntrypoint(slug)!;
             const link=within(evidence).getByRole('link',{name:new RegExp(entry.exam+' admission evidence')});
@@ -90,7 +90,7 @@ describe('independent official predictor guide discovery',()=>{
             const heading=screen.getByRole('heading',{name:target});
             expect(heading.id).toBe(href.substring(1));
             expect(heading).toHaveAttribute('tabindex','-1');
-            expect(heading).toHaveClass('scroll-mt-3');
+            expect(heading).toHaveClass('scroll-mt-3','max-[380px]:scroll-mt-7');
             expect(container.querySelectorAll(href)).toHaveLength(1);
         }
         const firstExam=screen.getByRole('link',{name:'JEE Main admission evidence'});
