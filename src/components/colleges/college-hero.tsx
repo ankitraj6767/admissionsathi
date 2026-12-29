@@ -37,20 +37,6 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
 
                 <div className="grid min-w-0 items-start gap-4 pb-4 lg:grid-cols-[minmax(0,1fr)_350px] lg:gap-5">
                     <div className="relative min-w-0 overflow-hidden rounded-[24px] border border-line bg-white p-4 shadow-card sm:p-6">
-                        {banner ? (
-                            <div className="mb-4">
-                                {bannerMode !== 'source-only' ? (
-                                    <div aria-hidden="true" className="relative h-28 overflow-hidden rounded-2xl border border-line sm:h-36">
-                                        {bannerMode === 'optimized' ? <PageBannerImage src={banner} priority sizes="(max-width: 1024px) 100vw, 850px" className="object-center" />
-                                            : <Image src={banner} alt="" fill unoptimized className="object-cover" />}
-                                    </div>
-                                ) : null}
-                                <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-ink-soft">
-                                    Profile image supplied for this listing; campus identity not independently verified.
-                                    <SafeLink href={banner} className="font-medium underline">{gallerySourceLabel(banner)}</SafeLink>
-                                </p>
-                            </div>
-                        ) : null}
                         <div className="mb-4 flex flex-wrap items-center gap-2">
                             <span className="rounded-pill bg-navy-50 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.09em] text-navy-700">College profile</span>
                             {college.isSponsored ? <Badge tone="neutral">Sponsored listing</Badge> : null}
@@ -89,6 +75,20 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                             {college.approvals?.slice(0, 3).map((item) => <Badge key={item} tone="neutral">{item}</Badge>)}
                         </div>
 
+                        {banner ? (
+                            <div className="mt-4">
+                                {bannerMode !== 'source-only' ? (
+                                    <div aria-hidden="true" className="relative h-28 overflow-hidden rounded-2xl border border-line sm:h-36">
+                                        {bannerMode === 'optimized' ? <PageBannerImage src={banner} priority sizes="(max-width: 1024px) 100vw, 850px" className="object-center" />
+                                            : <Image src={banner} alt="" fill unoptimized className="object-cover" />}
+                                    </div>
+                                ) : null}
+                                <p className="mt-1 flex flex-wrap items-center gap-x-2 text-xs text-ink-soft">
+                                    Profile image supplied for this listing; campus identity not independently verified.
+                                    <SafeLink href={banner} className="font-medium underline">{gallerySourceLabel(banner)}</SafeLink>
+                                </p>
+                            </div>
+                        ) : null}
                         <div className="mt-4 grid grid-cols-2 gap-2 border-t border-line pt-4 sm:gap-3">
                             <div className="min-w-0 rounded-2xl bg-navy-50/70 p-3">
                                 <p className="text-xs font-medium text-ink-soft">Recorded annual fee (from)</p>
@@ -109,8 +109,8 @@ export function CollegeHero({ college }: { college: CollegeDoc }) {
                             <div className="inline-flex items-center gap-2 rounded-full bg-navy-50 px-3 py-1.5 text-xs font-bold text-navy-700"><CalendarCheck className="h-4 w-4" aria-hidden /> YOUR NEXT STEP</div>
                             <h2 className="mt-3 font-display text-lg font-extrabold text-navy-900">Make an informed choice</h2>
                             <p className="mt-1 text-sm leading-relaxed text-ink-soft">Review admission requirements, organise deadlines and compare your shortlist.</p>
-                            <div className="mt-4 grid gap-2">
-                                <Link href={`${base}/admissions`} className="flex min-h-11 items-center justify-between gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-bold text-white hover:bg-navy-800">View admission details <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></Link>
+                            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-1">
+                                <Link href={`${base}/admissions`} className="col-span-full flex min-h-11 items-center justify-between gap-2 rounded-xl bg-navy px-4 py-2.5 text-sm font-bold text-white hover:bg-navy-800">View admission details <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></Link>
                                 <Link href="/admission-planner" className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-navy-700 hover:border-navy-200 hover:bg-navy-50">Open admission planner <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></Link>
                                 <Link href={`/book-counselling?college=${college.slug}`} className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-semibold text-navy-700 hover:border-navy-200 hover:bg-navy-50">Get free counselling <ArrowRight className="h-4 w-4 shrink-0" aria-hidden /></Link>
                             </div>

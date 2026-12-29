@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { getOperationsDashboard } from '@/services/admin/operations-dashboard.service';
+import { getOperationsDashboard, loadOperationsDashboardPanels } from '@/services/admin/operations-dashboard.service';
 import { DEMO_DATA_NOTICE } from '@/config/constants';
 import { markReadFailure } from '@/lib/db-read-context';
 
@@ -97,6 +97,35 @@ describe('permission-scoped admin operations dashboard', () => {
             status: 'published', isDeleted: { $ne: true }, dataSourceNote: DEMO_DATA_NOTICE,
         });
         expect(mocks.recentArticles).not.toHaveBeenCalled();
+    });
+
+    it('makes lead-review work available while unrelated college and lifetime lead counts are pending, without duplicate reads', async () => {
+        let finishCollege!: (value: number) => void;
+        let finishLead!: (value: number) => void;
+        const collegeCount = new Promise<number>(resolve => { finishCollege = resolve; });
+        const leadCount = new Promise<number>(resolve => { finishLead = resolve; });
+        const previousLeadCalls = mocks.leads.mock.calls.length;
+        const previousCollegeCalls = mocks.colleges.mock.calls.length;
+        mocks.colleges.mockImplementationOnce(() => collegeCount);
+        // The first lead read is the new-lead counter; hold only the second
+        // (lifetime total), leaving independently scoped work accessible.
+        mocks.leads.mockResolvedValueOnce(3).mockImplementationOnce(() => leadCount);
+        const panels = loadOperationsDashboardPanels({ permissions: ['lead.read', 'college.read'] });
+        let overviewResolved = false;
+        void panels.overview.then(() => { overviewResolved = true; });
+        try {
+            const tasks = await panels.actionInbox;
+            expect(tasks.newLeads).toBe(3);
+            expect(tasks.reviewsPending).toBeUndefined();
+            expect(tasks.bookings).toBeUndefined();
+            expect(overviewResolved).toBe(false);
+            expect(mocks.leads.mock.calls.length - previousLeadCalls).toBe(4);
+            expect(mocks.colleges.mock.calls.length - previousCollegeCalls).toBe(4);
+        } finally {
+            finishCollege(1);
+            finishLead(1);
+        }
+        expect((await panels.overview).leadMetrics?.newLeads).toBe(3);
     });
 
     it('distinguishes a failed read and a legitimate zero count', async () => {

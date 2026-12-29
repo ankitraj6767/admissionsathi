@@ -20,15 +20,17 @@ export function SourceExamSchedule({ dates, title = 'Examination schedule', asOf
             return <div key={phase} className="mb-4 last:mb-0">
                 <h3 className="mb-2 flex flex-wrap items-center gap-2 text-sm font-extrabold text-navy-900">{groupTitle}<Badge tone="neutral">{group.length}</Badge></h3>
                 <ul className="space-y-2">
-                    {group.map(({ date, source, index }) => <li key={String(date._id ?? index)} className="grid min-w-0 gap-3 rounded-xl border border-line bg-white p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                        <div className="min-w-0">
-                            <p className="break-words text-sm font-semibold text-ink">{date.event}</p>
-                            {date.sessionLabel ? <p className="break-words text-xs text-ink-soft">{date.sessionLabel}</p> : null}
-                            {source ? <div className="mt-1 text-xs text-ink-soft"><SafeLink href={source.url} className="inline-flex min-h-11 font-bold text-navy-700 underline underline-offset-2">Issuer notice</SafeLink><p>{source.kind === 'structured' ? 'Source checked' : 'Reviewed'} {source.reviewed}</p></div> : <p className="mt-1 text-xs text-ink-soft">Catalogue date · issuer source not recorded.</p>}
+                    {group.map(({ date, source, index }) => <li key={String(date._id ?? index)} className="min-w-0 rounded-2xl border border-line bg-white p-3">
+                        <div className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-start">
+                            <div className="min-w-0">
+                                <p className="break-words text-sm font-bold text-ink">{date.event}</p>
+                                {date.sessionLabel ? <p className="mt-0.5 break-words text-xs font-medium text-ink-soft">{date.sessionLabel}</p> : null}
+                            </div>
+                            <p className="min-w-0 break-words rounded-lg bg-muted/65 px-2.5 py-2 text-sm font-extrabold leading-relaxed text-navy-900">{examDateRange(date)}</p>
                         </div>
-                        <div className="min-w-0">
-                            <p className="break-words text-sm font-bold text-navy-900">{examDateRange(date)}</p>
-                            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                        <div className="mt-2 flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-line pt-1">
+                            {source ? <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-soft"><SafeLink href={source.url} className="min-h-11 font-bold text-navy-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Issuer notice</SafeLink><p>{source.kind === 'structured' ? 'Source checked' : 'Reviewed'} {source.reviewed}</p></div> : <p className="min-w-0 py-2 text-xs text-ink-soft">Catalogue date · issuer source not recorded.</p>}
+                            <div className="flex min-w-0 flex-wrap items-center gap-1.5">
                                 {date.isTentative ? <Badge tone="amber">Tentative</Badge> : null}
                                 <Badge tone={source ? 'navy' : 'neutral'}>{source ? source.kind === 'structured' ? 'Source-linked catalogue date' : 'Issuer schedule' : 'Verify date'}</Badge>
                                 {phase === 'unknown' && <Badge tone="amber">Check date range</Badge>}

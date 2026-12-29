@@ -147,15 +147,20 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
             <div className="shell py-6">
                 <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
                     <div className="min-w-0 space-y-5">
-                        <div className="rounded-2xl border border-navy-100 bg-white p-4 shadow-card sm:p-5">
-                            <p className="text-xs font-bold uppercase tracking-[0.1em] text-navy-700">Start with the issuer</p>
-                            <h2 className="mt-1 font-display text-lg font-extrabold text-navy-900">Exam dates & application notices</h2>
-                            <p className="mt-1 text-sm leading-relaxed text-ink-soft">{hasSourcedDates ? 'Issuer-linked catalogue dates are shown below with their cited notices; check for changes before applying.' : hasSpecialSchedule ? 'Review the cycle-specific source or pending-status notice below before planning your application.' : baseSource ? 'Source-linked recorded catalogue dates are shown below. Check the cited issuer notice for changes.' : keyDates.length || hasBaseExamDates(exam) ? 'Listed or previously recorded catalogue dates are not issuer-verified here. Confirm the current schedule directly with the conducting body.' : 'No examination dates are recorded in our catalogue for this cycle. Check the conducting body for current notices.'}</p>
-                            <div className="mt-3 flex flex-wrap items-center gap-2">
-                                <SafeLink href={portalHref} className="min-h-10 rounded-xl bg-navy-50 px-3 text-sm font-bold text-navy-700 hover:underline" fallback={<span className="text-xs text-ink-soft">Official portal not recorded.</span>}>Open official portal</SafeLink>
-                                <Link href={`/exams/${exam.slug}/application`} className="inline-flex min-h-10 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Application guide →</Link>
+                        <section aria-labelledby="exam-action-title" className="min-w-0 overflow-hidden rounded-[24px] border border-navy-100 bg-white shadow-card">
+                            <div className="bg-linear-to-r from-navy-900 to-navy-700 p-4 text-white sm:p-5">
+                                <p className="text-xs font-bold uppercase tracking-[0.12em] text-white/85">Start with the issuer</p>
+                                <h2 id="exam-action-title" className="mt-1 font-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">Exam dates & application notices</h2>
                             </div>
-                        </div>
+                            <div className="p-4 sm:p-5">
+                                <p className="text-sm leading-relaxed text-ink-soft">{hasSourcedDates ? 'Issuer-linked catalogue dates are shown below with their cited notices; check for changes before applying.' : hasSpecialSchedule ? 'Review the cycle-specific source or pending-status notice below before planning your application.' : baseSource ? 'Source-linked recorded catalogue dates are shown below. Check the cited issuer notice for changes.' : keyDates.length || hasBaseExamDates(exam) ? 'Listed or previously recorded catalogue dates are not issuer-verified here. Confirm the current schedule directly with the conducting body.' : 'No examination dates are recorded in our catalogue for this cycle. Check the conducting body for current notices.'}</p>
+                                <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+                                    <SafeLink href={portalHref} className="col-span-full min-h-11 rounded-xl bg-navy px-3 py-2 text-sm font-bold text-white hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:col-span-1" fallback={<span className="col-span-full flex min-h-11 items-center rounded-xl border border-line bg-muted/50 px-3 py-2 text-xs text-ink-soft sm:col-span-1">Official portal not recorded.</span>}>Open official portal</SafeLink>
+                                    <Link href={`/exams/${exam.slug}/application`} className="inline-flex min-h-11 min-w-0 items-center break-words rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Application guide →</Link>
+                                    <Link href={`/exams/${exam.slug}/eligibility`} className="inline-flex min-h-11 min-w-0 items-center break-words rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Check eligibility →</Link>
+                                </div>
+                            </div>
+                        </section>
 
                         {catSchedule && !hasSourcedDates ? <Cat2027Schedule /> : null}
                         {verifiedSchedule ? (
@@ -266,8 +271,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                     <aside className="min-w-0 space-y-4">
                         <SectionCard title="Your exam checklist" icon="ListChecks" description="Read the current rules before committing to deadlines or paying.">
                             <div className="grid gap-2">
-                                <Link href={`/exams/${exam.slug}/eligibility`} className="flex min-h-11 items-center rounded-xl bg-navy px-3 text-sm font-bold text-white hover:bg-navy-800">Check eligibility →</Link>
-                                <Link href={`/exams/${exam.slug}/syllabus`} className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Read syllabus →</Link>
+                                <Link href={`/exams/${exam.slug}/syllabus`} className="flex min-h-11 items-center rounded-xl bg-navy px-3 text-sm font-bold text-white hover:bg-navy-800">Read syllabus →</Link>
                                 <Link href="/admission-calendar" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Explore official admission calendar →</Link>
                                 <Link href="/admission-planner" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Plan application deadlines →</Link>
                                 <Link href="/college-match" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Explore college preferences →</Link>

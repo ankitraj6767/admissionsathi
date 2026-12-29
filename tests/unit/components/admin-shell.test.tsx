@@ -60,6 +60,22 @@ describe('admin shell mobile and compact navigation', () => {
         expect(aside).not.toHaveAttribute('aria-hidden');
         expect(trigger).toHaveFocus();
     });
+    it('shows a permission-safe workspace context and avoids costly backdrop filtering in the sticky toolbar', () => {
+        const { rerender } = render(<AdminShell {...props}><p>Admin content</p></AdminShell>);
+        const header = screen.getByRole('banner');
+        expect(header).not.toHaveClass('backdrop-blur');
+        const labels = within(header).getAllByRole('group', { name: 'Current workspace section' });
+        expect(labels).toHaveLength(2);
+        for (const label of labels) {
+            expect(label).toHaveTextContent('Catalogue');
+            expect(label).toHaveTextContent('Exams');
+        }
+        rerender(<AdminShell {...props} actor={{ ...props.actor, permissions: [] }}><p>Admin content</p></AdminShell>);
+        for (const label of labels) {
+            expect(label).not.toHaveTextContent('Exams');
+            expect(label).toHaveTextContent('Admin workspace');
+        }
+    });
     it('does not stack the launcher over another active modal',()=>{
         render(<AdminShell {...props}><div role="dialog" aria-modal="true" aria-label="Media picker">Synthetic modal</div></AdminShell>);
         fireEvent.keyDown(document,{key:'k',ctrlKey:true});

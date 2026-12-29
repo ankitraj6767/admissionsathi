@@ -3,7 +3,7 @@ import { ManagementCollegeSource } from '@/components/exams/management-college-s
 import { managementCollegeExam } from '@/config/management-exam-colleges';
 import { Suspense } from 'react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
-import { PageHeader } from '@/components/shared/page-header';
+import { DirectoryMasthead, DirectoryResultsToolbar } from '@/components/shared/directory-masthead';
 import { FilterPanel } from '@/components/shared/filter-panel';
 import { DirectoryMobileJump } from '@/components/shared/directory-mobile-jump';
 import { DirectoryQueryScope } from '@/components/shared/directory-query-scope';
@@ -109,49 +109,55 @@ export default async function CollegesPage({
             />
 
             <DirectoryQueryScope basePath="/colleges">
-            <PageHeader
-                variant="directory"
+            <DirectoryMasthead
+                section="Colleges"
                 eyebrow="College discovery"
                 title="Find the right college"
-                description="Compare colleges across India on fees, ranking, accreditation, placements and student reviews. Explore the available course, cutoff and admission information for each published listing."
-                breadcrumbs={[
-                    { label: 'Home', href: '/' },
-                    { label: 'Colleges' },
-                ]}
+                description="Compare fees, rankings, accreditation, placements and reviews. Explore each published college’s courses, cutoffs and admission information."
             >
-                <div className="max-w-2xl">
-                    <SearchBox
-                        key={params.q ?? ''}
-                        initialQuery={params.q ?? ''}
-                        searchPath="/colleges"
-                        directoryParams={{ ...params }}
-                        ariaLabel="Search colleges"
-                        placeholder="Search colleges by name, city or state…"
-                        types={['college', 'city', 'state']}
-                        size="md"
-                    />
-                    <DirectoryMobileJump targetId="colleges-directory-controls" />
-                </div>
-            </PageHeader>
+                <SearchBox
+                    key={params.q ?? ''}
+                    initialQuery={params.q ?? ''}
+                    searchPath="/colleges"
+                    directoryParams={{ ...params }}
+                    ariaLabel="Search colleges"
+                    placeholder="Search colleges by name, city or state…"
+                    types={['college', 'city', 'state']}
+                    size="md"
+                />
+                <DirectoryMobileJump targetId="colleges-directory-controls" />
+            </DirectoryMasthead>
 
-            <div className="shell py-6">
-                <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/70 px-4 py-3 text-sm leading-relaxed text-navy-800">Compare published information, but verify fees, cutoffs and recognition with the institution or official authority before applying. Unavailable information is not evidence of a lower quality college. <Link href="/official-institution-catalogue" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline underline-offset-2">Browse official UGC institution records</Link> (separate source catalogue).</p>
+            <div className="shell py-4 sm:py-6">
+                <details className="group mb-4 rounded-2xl border border-navy-100 bg-white shadow-xs">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-3 py-2.5 marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:px-4">
+                        <span className="min-w-0">
+                            <span className="block text-sm font-extrabold text-navy-900">Official sources &amp; comparison guidance</span>
+                            <span className="mt-0.5 block text-xs leading-relaxed text-ink-soft">Verify fees, cutoffs and recognition before applying.</span>
+                        </span>
+                        <span aria-hidden="true" className="shrink-0 text-lg text-navy-700 group-open:rotate-180">⌄</span>
+                    </summary>
+                    <div className="border-t border-line px-3 pb-3 pt-2 text-sm leading-relaxed text-ink-soft sm:px-4">
+                        <p>Compare published information, but verify fees, cutoffs and recognition with the institution or official authority before applying. Unavailable information is not evidence of a lower quality college.</p>
+                        <Link href="/official-institution-catalogue" className="inline-flex min-h-11 items-center font-bold text-navy-700 underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Browse official UGC institution records</Link> (separate source catalogue).
+                    </div>
+                </details>
                 {params.course ? <p className="mb-4 rounded-xl border border-line bg-white p-3 text-sm text-ink-soft">Course-filter results use matching active programme records and reviewed degree-family source evidence where available. General catalogue facet counts are hidden because they are not specific to this course.</p> : null}
                 {lawColleges ? <div className="mb-4"><Law2027CollegeLinks exam={lawColleges} /></div> : null}
                 {managementExam ? <div className="mb-4"><ManagementCollegeSource exam={managementExam} /></div> : null}
                 {facetsRead.unavailable && <p role="status" className="mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">Filter options are temporarily unavailable. Your existing selections can still be changed or removed.</p>}
                 <Suspense><CollegeFacetShortcuts categories={facets.categories.slice(0, 8)} initialParams={params} showCounts={!directoryOnly && !params.course && !facetsRead.unavailable} /></Suspense>
-                <div id="colleges-directory-controls" tabIndex={-1} role="group" aria-label="College filters and results" className="grid gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
+                <div id="colleges-directory-controls" tabIndex={-1} role="group" aria-label="College filters and results" className="grid min-w-0 gap-3 lg:gap-5 lg:grid-cols-[262px_minmax(0,1fr)]">
                     <Suspense><FilterPanel groups={shownFilterGroups} basePath="/colleges" contextFilters={[{ key: 'course', label: 'Course' }, ...Object.entries(COLLEGE_FILTER_LABELS).filter(([key]) => key !== 'course' && !!params[key as keyof CollegeSearchParams] && !shownFilterGroups.some((group) => group.key === key)).map(([key,label]) => ({key,label}))]} className="sticky top-24 self-start" /></Suspense>
 
                     <section aria-labelledby="college-results-heading" className="min-w-0">
-                        <h2 id="college-results-heading" className="sr-only">College directory results</h2>
-                        <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-3 sm:p-4">
-                            {resultRead.unavailable ? <p role="status" className="text-sm font-semibold text-ink-soft">Directory results unavailable{cards.length ? ' or incomplete' : ''}</p> : directoryOnly ? <p role="status" className="text-sm text-ink-soft">Directory links</p> : unresolved.length ? <p role="status" className="text-sm font-semibold text-ink-soft">Resolve unavailable selections</p> : (
-                                <p role="status" className="text-[13px] text-ink-soft"><span className="font-bold text-ink">{result.total}</span> published colleges match</p>
-                            )}
+                        <DirectoryResultsToolbar heading="College directory results" headingId="college-results-heading" status={
+                            resultRead.unavailable ? <p role="status" className="text-sm font-semibold text-ink-soft">Directory results unavailable{cards.length ? ' or incomplete' : ''}</p> : directoryOnly ? <p role="status" className="text-sm text-ink-soft">Directory links</p> : unresolved.length ? <p role="status" className="text-sm font-semibold text-ink-soft">Resolve unavailable selections</p> : (
+                                <p role="status" className="text-sm text-ink-soft"><span className="font-extrabold tabular-nums text-ink">{result.total}</span> published colleges match</p>
+                            )
+                        }>
                             <Suspense><SortSelect options={COLLEGE_SORTS} basePath="/colleges" defaultValue="relevance" descriptionId={['ranking','fee-low','rating'].includes(params.sort ?? '') ? 'college-sort-note' : undefined} /></Suspense>
-                        </div>
+                        </DirectoryResultsToolbar>
 
                         {['ranking','fee-low','rating'].includes(params.sort ?? '') && <p id="college-sort-note" className="mb-3 rounded-xl bg-muted/50 p-3 text-xs leading-relaxed text-ink-soft">{params.sort === 'rating' ? 'This sort uses stored catalogue ratings, which may lag changes in approved student reviews. Cards show the available public approved-review summary.' : 'This sort uses recorded values and missing ranks or fees can appear before recorded ones. Apply the corresponding recorded-rank or fee filter to exclude missing values.'}</p>}
                         {params.rating && params.sort !== 'rating' && <p className="mb-3 rounded-xl bg-muted/50 p-3 text-xs leading-relaxed text-ink-soft">The rating filter uses stored catalogue ratings, which may lag approval or removal of student reviews. Cards show the available public approved-review summary.</p>}
@@ -185,7 +191,7 @@ export default async function CollegesPage({
                                     </div>}
                                 />
                             ) : (
-                                <div className="space-y-3">
+                                <div className="space-y-4">
                                     {cards.map((college) => (
                                         <CollegeCard key={college.id} college={college} />
                                     ))}

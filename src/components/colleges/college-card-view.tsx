@@ -31,9 +31,9 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
     const hasPlacement = nonnegative(college.averagePackage) || nonnegative(college.placementPercentage) && college.placementPercentage! <= 100;
     const rankYear = Number.isInteger(college.nirfYear) && college.nirfYear! >= 1900 && college.nirfYear! <= 2100 ? String(college.nirfYear) : 'year not recorded';
     return (
-        <article className="group min-w-0 rounded-panel border border-line bg-white p-4 shadow-card transition-colors hover:border-navy-200">
+        <article className="group min-w-0 rounded-panel border border-line bg-white p-3 shadow-card transition-colors hover:border-navy-200 sm:p-5">
             <div className="flex min-w-0 items-start gap-3">
-                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line bg-navy-50">
+                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-line bg-navy-50">
                     {logo && logoMode !== 'source-only' ? (
                         <Image src={logo} unoptimized={logoMode === 'direct'} alt="" width={56} height={56} className="h-14 w-14 object-contain p-1" />
                     ) : (
@@ -45,12 +45,12 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
                     )}
                 </span>
                 <div className="min-w-0 flex-1">
-                    <h3 className="break-words text-base font-extrabold leading-snug text-navy-900 [overflow-wrap:anywhere]">
+                    <h3 className="break-words font-display text-base font-extrabold leading-snug text-navy-900 sm:text-lg [overflow-wrap:anywhere]">
                         <Link href={`/colleges/${college.slug}`} className="inline-flex min-h-11 items-center gap-1.5 hover:underline focus-visible:outline-2 focus-visible:outline-navy-600">
                             {college.name}<span aria-hidden="true" className="shrink-0 text-sm text-navy-600">→</span>
                         </Link>
                     </h3>
-                    <p className="text-xs leading-relaxed text-ink-soft">
+                    <p className="text-sm leading-relaxed text-ink-soft">
                         {[college.cityName, college.stateName].filter(Boolean).join(', ') || 'Location not recorded'} · {college.ownership || 'Ownership not recorded'}
                         {college.establishedYear ? ` · Est. ${college.establishedYear}` : ''}
                     </p>
@@ -74,22 +74,22 @@ export function CollegeCard({ college }: { college: CollegeCardData }) {
                 {college.approvals.slice(0, 3).map((approval, index) => <Badge key={approval + index} tone="neutral">{approval}</Badge>)}
                 {college.accreditation.slice(0, 1).map((item) => <Badge key={item} tone="neutral">{item}</Badge>)}
             </div>}
-            <dl className="mt-3 grid min-w-0 grid-cols-2 gap-2 rounded-xl bg-muted/45 p-3 text-xs sm:grid-cols-3">
+            <dl className="mt-3 grid min-w-0 grid-cols-2 gap-2 rounded-2xl border border-line bg-muted/35 p-3 text-xs sm:grid-cols-3">
                 <div className="col-span-2 min-w-0 border-b border-line pb-2 sm:col-span-1 sm:border-0 sm:pb-0">
                     <dt className="break-words text-ink-soft">Recorded annual fee (from)</dt>
-                    <dd className="mt-1 break-words text-sm font-extrabold text-ink sm:text-xs sm:font-bold">{amount(college.feeMin, college.feeCurrency ?? '')}</dd>
+                    <dd className="mt-1 break-words text-sm font-extrabold tabular-nums text-ink sm:text-xs sm:font-bold">{amount(college.feeMin, college.feeCurrency ?? '')}</dd>
                 </div>
                 <div className="min-w-0">
                     <dt className="break-words text-ink-soft">Recorded average package</dt>
-                    <dd className="mt-1 break-words font-bold text-ink">{amount(college.averagePackage)}</dd>
+                    <dd className="mt-1 break-words font-bold tabular-nums text-ink">{amount(college.averagePackage)}</dd>
                 </div>
                 <div className="min-w-0">
                     <dt className="text-ink-soft">Recorded placement rate</dt>
-                    <dd className="mt-1 font-bold text-ink">{nonnegative(college.placementPercentage) && college.placementPercentage! <= 100 ? `${college.placementPercentage}%` : 'Not recorded'}</dd>
+                    <dd className="mt-1 font-bold tabular-nums text-ink">{nonnegative(college.placementPercentage) && college.placementPercentage! <= 100 ? `${college.placementPercentage}%` : 'Not recorded'}</dd>
                 </div>
             </dl>
             {(rankCaption || hasPlacement) && <p className="mt-2 text-xs leading-relaxed text-ink-soft">Recorded figures, not independently verified by this card.{hasPlacement ? ` Placement reporting: ${placementYear}; exact salary period and cohort not stated here.` : ''}</p>}
-            <div className="mt-3 flex flex-wrap items-center gap-2">
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3">
                 <CollegeCardActions slug={college.slug} name={college.name} id={college.id} className="[&_button]:min-h-11" />
             </div>
         </article>

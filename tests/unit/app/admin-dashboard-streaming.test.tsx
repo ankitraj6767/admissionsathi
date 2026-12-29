@@ -6,6 +6,7 @@ const mock = vi.hoisted(() => ({ require: vi.fn(), panels: vi.fn() }));
 vi.mock('@/lib/auth/session', () => ({ requireStaffPage: mock.require }));
 vi.mock('@/services/admin/operations-dashboard.service', () => ({ loadOperationsDashboardPanels: mock.panels }));
 vi.mock('@/components/admin/dashboard-charts-lazy', () => ({ EventBarChart: () => <p>Events chart</p>, LeadTrendChart: () => null, SourceBreakdownChart: () => null }));
+vi.mock('@/components/admin/admin-route-link', () => ({ AdminRouteLink: ({ children, href }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href}>{children}</a> }));
 vi.mock('@/components/ui/intent-link', () => ({ IntentLink: ({ children, href }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href}>{children}</a> }));
 
 import AdminDashboardPage from '@/app/admin/page';
@@ -24,8 +25,9 @@ beforeEach(() => {
 describe('admin dashboard independent streaming', () => {
     it('streams authorized dashboard heading and overview before analytics finish', async () => {
         const overview = deferred<{ searches: { total: number; zeroResults: number } }>();
+        const actionInbox = deferred<{ searches: { total: number; zeroResults: number } }>();
         const analytics = deferred<{ events: []; topPages: [] }>();
-        mock.panels.mockReturnValue({ overview: overview.promise, analytics: analytics.promise, content: Promise.resolve({}), crm: Promise.resolve({}) });
+        mock.panels.mockReturnValue({ actionInbox: actionInbox.promise, overview: overview.promise, analytics: analytics.promise, content: Promise.resolve({}), crm: Promise.resolve({}) });
         const tree = await AdminDashboardPage();
         const out = new PassThrough();
         let html = '';
@@ -40,6 +42,14 @@ describe('admin dashboard independent streaming', () => {
         try {
             await vi.waitFor(() => expect(html).toContain('Loading platform overview'));
             expect(html).toContain('Command centre');
+            expect(html).toMatch(/<h1[^>]*class="[^"]*text-white[^"]*"[^>]*>Command centre<\/h1>/);
+            expect(html).toContain('Workspace shortcuts');
+            expect(html).toContain('href="/admin/search"');
+            expect(html).not.toContain('href="/admin/leads"');
+            expect(html).toContain('Loading action inbox');
+            actionInbox.resolve({ searches: { total: 9, zeroResults: 2 } });
+            await vi.waitFor(() => expect(html).toContain('Zero-result searches'));
+            expect(html).not.toContain('operations-overview');
             expect(html).not.toContain('Loading student enquiry pipeline');
             expect(html).not.toContain('Loading content and calendar');
             overview.resolve({ searches: { total: 9, zeroResults: 2 } });
@@ -49,6 +59,7 @@ describe('admin dashboard independent streaming', () => {
             await done;
             expect(html).toContain('Tracked events · last 30 days');
         } finally {
+            actionInbox.resolve({ searches: { total: 0, zeroResults: 0 } });
             overview.resolve({ searches: { total: 0, zeroResults: 0 } });
             analytics.resolve({ events: [], topPages: [] });
         }
@@ -61,7 +72,7 @@ describe('admin dashboard independent streaming', () => {
     });
     it('never serializes contaminated private top-page labels for analytics.view-only staff', async () => {
         mock.panels.mockReturnValue({
-            overview: Promise.resolve({}), content: Promise.resolve({}), crm: Promise.resolve({}),
+            actionInbox: Promise.resolve({}), overview: Promise.resolve({}), content: Promise.resolve({}), crm: Promise.resolve({}),
             analytics: Promise.resolve({ events: [], topPages: [
                 { _id: '/admin/leads/synthetic-private-id', count: 90 },
                 { _id: '/%2561dmin/encoded-id', count: 80 },

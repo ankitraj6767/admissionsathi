@@ -41,19 +41,19 @@ export function CollegeFacetShortcuts({ categories, initialParams, showCounts }:
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <div className="min-w-0">
                 <h2 className="text-base font-extrabold text-navy-900">Explore a stream</h2>
-                {activeLabel ? <p className="mt-1 break-words text-xs text-ink-soft">Selected: <span className="font-bold text-navy-700">{activeLabel}</span></p> : <p className="mt-1 text-xs text-ink-soft">Choose a study stream while keeping your other filters.</p>}
+                {activeLabel ? <p className="mt-1 break-words text-xs text-ink-soft">Selected: <span className="font-bold text-navy-700">{activeLabel}</span></p> : <p className="mt-1 text-xs text-ink-soft">Choose a study stream while keeping your other filters.{categories.length > 3 && <span className="sm:hidden"> Swipe to see more.</span>}</p>}
             </div>
             {params.category && !activeCategory && <Link href={streamDestination()} onClick={event=>navigate(event,streamDestination())} className="inline-flex min-h-11 shrink-0 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-600">Clear stream</Link>}
         </div>
         {countsVisible && <p className="mt-2 text-xs text-ink-soft">Counts are recorded colleges across the published directory, before your other filters.</p>}
-        <ul className="mt-3 flex min-w-0 flex-wrap gap-2">
+        <ul aria-label="Study streams" className="mt-2 flex min-w-0 gap-2 overflow-x-auto overscroll-x-contain p-1 sm:mt-3 sm:flex-wrap sm:overflow-visible">
             {categories.map((category) => {
                 const selected = params.category === category.value;
                 const href = streamDestination(selected ? undefined : category.value);
-                return <li key={category.value} className="min-w-0 max-w-full">
+                return <li key={category.value} className="min-w-0 max-w-full shrink-0">
                     <Link href={href} onClick={event=>navigate(event,href)}
                         aria-label={selected ? 'Remove stream: ' + category.label : undefined}
-                        className={cn('inline-flex min-h-11 max-w-full flex-wrap items-center gap-1.5 rounded-xl border px-3 py-1.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600',
+                        className={cn('inline-flex min-h-11 max-w-full flex-wrap items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600',
                             selected ? 'border-navy bg-navy text-white' : 'border-line text-navy-700 hover:bg-navy-50')}>
                         <span className="min-w-0 break-words [overflow-wrap:anywhere]">{category.label}</span>
                         {countsVisible && typeof category.count === 'number' && <span className="text-xs">{category.count}</span>}

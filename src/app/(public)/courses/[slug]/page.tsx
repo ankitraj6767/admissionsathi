@@ -4,6 +4,8 @@ import { MbaHistoricalCapDiscovery } from '@/components/courses/mba-historical-c
 import { ClatHistoricalCourseCoverage } from '@/components/courses/clat-historical-course-coverage';
 import { NcahpCourseAdvisory } from '@/components/courses/ncahp-course-advisory';
 import type { Metadata } from 'next';
+import { GraduationCap, IndianRupee, ShieldCheck } from 'lucide-react';
+import { DecisionJourney } from '@/components/shared/decision-journey';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { DuHistoricalProgrammeCoverage } from '@/components/courses/du-historical-programme-coverage';
 import { JosaaHistoricalCourseCoverage } from '@/components/courses/josaa-historical-course-coverage';
@@ -122,6 +124,29 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                         <NcahpCourseAdvisory course={course} />
                         <CutnMcomCourseSourceEvidence course={course} />
                         <GujaratMbaCourseSourceEvidence course={course} />
+                        <DecisionJourney
+                            id="course-decision-summary"
+                            eyebrow="Your course decisions"
+                            title="Find the right programme for you"
+                            description="Compare the exact institution programme, its admission route and your budget before deciding."
+                            steps={[
+                                {
+                                    title: 'Check the entry requirements', icon: ShieldCheck,
+                                    detail: 'Confirm qualification, subjects, exam route and admission cycle with the institution.',
+                                    action: 'Check eligibility', href: `/courses/${course.slug}/admission`,
+                                },
+                                {
+                                    title: 'Understand the costs', icon: IndianRupee,
+                                    detail: 'Read the recorded fee basis and source; a missing amount does not mean a zero fee.',
+                                    action: 'Review fee details', href: `/courses/${course.slug}/fees`,
+                                },
+                                {
+                                    title: 'Build a shortlist', icon: GraduationCap,
+                                    detail: 'Explore institution programme links and check the current degree, duration and availability.',
+                                    action: 'Explore college options', href: `/colleges/course/${course.slug}`,
+                                },
+                            ]}
+                        />
                         <SectionCard title="Course overview" icon={course.icon ?? 'GraduationCap'}>
                             <GuideFacts
                                 className="mb-4"
@@ -249,8 +274,7 @@ export default async function CourseDetailPage({ params }: { params: Promise<{ s
                     <aside className="min-w-0 space-y-4">
                         <SectionCard title="Plan your next step" icon="ListChecks" description="Build a shortlist and confirm the official requirements.">
                             <div className="grid gap-2">
-                                <Link href={`/courses/${course.slug}/admission`} className="flex min-h-11 items-center justify-between rounded-xl bg-navy px-3 py-2 text-sm font-bold text-white hover:bg-navy-800">Check eligibility →</Link>
-                                <Link href="/college-match" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Find matching colleges →</Link>
+                                <Link href="/college-match" className="flex min-h-11 items-center rounded-xl bg-navy px-3 text-sm font-bold text-white hover:bg-navy-800">Find matching colleges →</Link>
                                 <Link href="/scholarship-finder" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Explore scholarship sources →</Link>
                                 <Link href="/institution-admission-notices" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Check official institution notices →</Link>
                                 <Link href="/compare-colleges" className="flex min-h-11 items-center rounded-xl border border-line px-3 text-sm font-semibold text-navy-700 hover:bg-navy-50">Compare shortlisted colleges →</Link>

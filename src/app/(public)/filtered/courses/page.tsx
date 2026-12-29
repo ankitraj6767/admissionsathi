@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { BookOpenCheck, ChevronDown } from 'lucide-react';
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import type { Metadata } from 'next';
-import { PageHeader } from '@/components/shared/page-header';
+import { DirectoryMasthead, DirectoryResultsToolbar } from '@/components/shared/directory-masthead';
 import { FilterPanel } from '@/components/shared/filter-panel';
 import { DirectoryMobileJump } from '@/components/shared/directory-mobile-jump';
 import { DirectoryPaginationPending } from '@/components/shared/directory-pagination-pending';
@@ -78,31 +78,29 @@ export default async function CoursesPage({
             />
 
             <DirectoryQueryScope basePath="/courses">
-            <PageHeader
-                variant="directory"
+            <DirectoryMasthead
+                section="Courses"
                 eyebrow="Course discovery"
                 title="Find the right course"
-                description="Compare courses on eligibility, duration, fees, entrance exams, specialisations and career outcomes — then explore colleges that offer them. Confirm current eligibility and fees before applying."
-                breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Courses' }]}
+                description="Explore eligibility, duration, fees, exams and career outcomes. Compare recorded course details and discover the colleges that offer them."
             >
-                <div className="max-w-2xl">
-                    <SearchBox key={params.q ?? ''} initialQuery={params.q ?? ''} searchPath="/courses" directoryParams={{ ...params }} ariaLabel="Search courses" placeholder="Search courses, e.g. B.Tech, MBBS, MBA…" types={['course']} size="md" />
-                    <DirectoryMobileJump targetId="courses-directory-controls" />
-                </div>
-            </PageHeader>
+                <SearchBox key={params.q ?? ''} initialQuery={params.q ?? ''} searchPath="/courses" directoryParams={{ ...params }} ariaLabel="Search courses" placeholder="Search courses, e.g. B.Tech, MBBS, MBA…" types={['course']} size="md" />
+                <DirectoryMobileJump targetId="courses-directory-controls" />
+            </DirectoryMasthead>
 
-            <div className="shell py-6">
-                <p className="mb-4 rounded-xl border border-navy-100 bg-navy-50/70 p-3 text-sm leading-relaxed text-navy-800">Compare recorded course details; institution-specific fees, curriculum and eligibility may differ. Fee filters use recorded INR fee floors, not total course costs.</p>
+            <div className="shell py-4 sm:py-6">
                 <details id="course-source-catalogues" className="group mb-4 min-w-0 rounded-2xl border border-navy-100 bg-card shadow-card">
                     <summary className="flex min-h-11 cursor-pointer list-none items-start gap-3 rounded-2xl p-3 text-left marker:hidden [&::-webkit-details-marker]:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:p-4">
                         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy-700"><BookOpenCheck aria-hidden="true" className="h-5 w-5"/></span>
                         <span className="min-w-0 flex-1">
                             <span className="block break-words text-sm font-extrabold text-navy-900">Official course source catalogues</span>
                             <span className="mt-1 block text-xs leading-relaxed text-ink-soft">Separate degree and programme references, not published course profiles or verified current offerings.</span>
+                            <span className="mt-1 block text-xs leading-relaxed text-ink-soft">Fee filters use recorded INR fee floors, not total course costs.</span>
                         </span>
                         <ChevronDown aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-navy-700 group-open:rotate-180"/>
                     </summary>
                     <div className="min-w-0 border-t border-line p-3 sm:p-4">
+                        <p className="mb-3 text-sm leading-relaxed text-ink-soft">Compare recorded course details; institution-specific fees, curriculum and eligibility may differ.</p>
                         <nav aria-label="Official course source catalogues" className="flex min-w-0 flex-wrap gap-2">
                             <Link href="/official-medical-pg-programmes" className="inline-flex min-h-11 max-w-full items-center rounded-xl border border-line bg-white px-3 py-2 text-xs font-bold text-navy-700 [overflow-wrap:anywhere] hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">NMC medical PG programme matrix</Link>
                             <Link href="/official-technical-course-nomenclature" className="inline-flex min-h-11 max-w-full items-center rounded-xl border border-line bg-white px-3 py-2 text-xs font-bold text-navy-700 [overflow-wrap:anywhere] hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">AICTE technical course names</Link>
@@ -128,18 +126,19 @@ export default async function CoursesPage({
                 </details>
                 <Suspense><CourseStreamShortcuts categories={categories.map(category=>({label:category.name,value:category.slug}))} initialParams={params}/></Suspense>
                 {(filtersRead.unavailable||categoriesRead.unavailable)&&<p role="status" className="mb-3 rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-ink">Some filter options could not be loaded. Existing selections can still be removed.</p>}
-                <div id="courses-directory-controls" tabIndex={-1} role="group" aria-label="Course filters and results" className="grid gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
+                <div id="courses-directory-controls" tabIndex={-1} role="group" aria-label="Course filters and results" className="grid min-w-0 gap-3 lg:gap-5 lg:grid-cols-[250px_minmax(0,1fr)]">
                     <Suspense><FilterPanel groups={filterGroups} basePath="/courses" contextFilters={Object.entries(COURSE_FILTER_LABELS).filter(([key])=>!!params[key as keyof CourseSearchParams]&&!filterGroups.some(group=>group.key===key)).map(([key,label])=>({key,label}))} className="sticky top-24 self-start" /></Suspense>
 
                     <section aria-label="Course directory results" className="min-w-0">
-                        <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-panel border border-line bg-white p-3 sm:p-4">
-                            <p role="status" className="text-sm text-ink-soft">{resultRead.unavailable?'Course directory results unavailable or incomplete':unresolved.length?'Resolve unavailable selections':<><span className="font-bold text-ink">{result.total}</span> published courses match</>}</p>
+                        <DirectoryResultsToolbar heading="Course directory results" status={
+                            <p role="status" className="text-sm text-ink-soft">{resultRead.unavailable?'Course directory results unavailable or incomplete':unresolved.length?'Resolve unavailable selections':<><span className="font-extrabold tabular-nums text-ink">{result.total}</span> published courses match</>}</p>
+                        }>
                             <Suspense><SortSelect options={COURSE_SORTS} basePath="/courses" defaultValue="default" descriptionId={params.sort && ['fee-low','fee-high','colleges'].includes(params.sort)?'course-sort-note':undefined}/></Suspense>
-                        </div>
+                        </DirectoryResultsToolbar>
 
                         <CourseSortNotice sort={params.sort}/>
                         <CourseDirectoryRecovery basePath="/courses" params={params} result={result} unavailable={resultRead.unavailable} unresolved={unresolved}/>
-                        {cards.length>0&&!outOfRange&&(!unresolved.length||resultRead.unavailable)&&<div className="grid min-w-0 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                        {cards.length>0&&!outOfRange&&(!unresolved.length||resultRead.unavailable)&&<div className="grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3">
                             {cards.map(course=><CourseCard key={course.id} course={course}/>)}
                         </div>}
 

@@ -91,6 +91,18 @@ describe('source-first guide journeys', () => {
         expect(screen.getAllByText('Not recorded').length).toBeGreaterThan(1);
     });
 
+    it('places compact course decisions before the overview and keeps their three exact destinations', async () => {
+        render(await CourseDetailPage({ params: Promise.resolve({ slug: 'fixture' }) }));
+        const journey = screen.getByRole('region', { name: 'Find the right programme for you' });
+        const decisions = within(journey);
+        expect(decisions.getAllByRole('listitem')).toHaveLength(3);
+        expect(decisions.getByRole('link', { name: 'Check eligibility' })).toHaveAttribute('href', '/courses/fixture/admission');
+        expect(decisions.getByRole('link', { name: 'Review fee details' })).toHaveAttribute('href', '/courses/fixture/fees');
+        expect(decisions.getByRole('link', { name: 'Explore college options' })).toHaveAttribute('href', '/colleges/course/fixture');
+        expect(journey.compareDocumentPosition(screen.getByRole('heading', { name: 'Course overview' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(decisions.getByText(/missing amount does not mean a zero fee/)).toBeInTheDocument();
+    });
+
     it('course overview shows strictly matched historical DU source evidence separately from missing live programme links', async () => {
         controls.pathname = '/courses/b-sc-hons-physics';
         controls.course = {
@@ -160,6 +172,18 @@ describe('source-first guide journeys', () => {
         expect(screen.getByRole('link', { name: 'Check exam dates' })).toHaveAttribute('href', '/exams/fixture-exam/dates');
         expect(screen.getByRole('link', { name: /Explore official admission calendar/ })).toHaveAttribute('href', '/admission-calendar');
         expect(container.innerHTML).not.toContain('javascript:');
+    });
+
+    it('puts the exact exam application and eligibility destinations in the issuer-first action panel', async () => {
+        controls.pathname = '/exams/fixture-exam';
+        controls.exam = { ...controls.exam, officialWebsite: 'https://example.edu/exam' };
+        render(await ExamDetailPage({ params: Promise.resolve({ slug: 'fixture-exam' }) }));
+        const panel = screen.getByRole('region', { name: 'Exam dates & application notices' });
+        const actions = within(panel);
+        expect(actions.getByRole('link', { name: /Open official portal/ })).toHaveAttribute('href', 'https://example.edu/exam');
+        expect(actions.getByRole('link', { name: 'Application guide →' })).toHaveAttribute('href', '/exams/fixture-exam/application');
+        expect(actions.getByRole('link', { name: 'Check eligibility →' })).toHaveAttribute('href', '/exams/fixture-exam/eligibility');
+        expect(panel.compareDocumentPosition(screen.getByRole('heading', { name: 'Overview' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
     it('exam overview preserves real issuer-linked date rows ahead of overview and links official portal', async () => {

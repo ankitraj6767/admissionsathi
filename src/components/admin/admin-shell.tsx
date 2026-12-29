@@ -7,7 +7,7 @@ import { Menu, LogOut } from 'lucide-react';
 import { Icon } from '@/components/ui/icon';
 import { signOutAction } from '@/actions/auth.actions';
 import { cn, initials } from '@/lib/utils';
-import { visibleAdminNavigation } from '@/lib/admin/navigation';
+import { activeAdminContext, visibleAdminNavigation } from '@/lib/admin/navigation';
 import type { BrandingConfig } from '@/lib/branding';
 import { AdminNavigation, type AdminDeferred, type AdminNavBadges } from './admin-navigation';
 import { AdminPageLauncher } from './admin-page-launcher';
@@ -50,6 +50,7 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
     // derivation for the current actor; a changed permission array immediately
     // re-filters the navigation and never changes server-side authorization.
     const groups = useMemo(() => visibleAdminNavigation(actor.permissions), [actor.permissions]);
+    const context = useMemo(() => activeAdminContext(pathname, groups), [pathname, groups]);
     const closeMobile = useCallback(() => setMobilePath(null), []);
     const closeLauncher = useCallback(() => setLauncherPath(null), []);
     const openLauncher = useCallback(() => {
@@ -86,7 +87,7 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
     return (
         <div className="min-h-dvh bg-page">
             <a href="#admin-main" className="sr-only z-[80] rounded-xl bg-white px-4 py-3 font-bold text-navy focus:not-sr-only focus:absolute focus:left-3 focus:top-3">Skip to admin content</a>
-            <aside className={cn('fixed inset-y-0 left-0 z-40 hidden flex-col bg-navy-800 lg:flex', collapsed ? 'w-[64px]' : 'w-[250px]')}>
+            <aside className={cn('fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-navy-700 bg-navy-800 lg:flex', collapsed ? 'w-[64px]' : 'w-[250px]')}>
                 <AdminNavigation groups={groups} pathname={pathname} branding={branding} badges={badges} compact={collapsed} onToggleCompact={toggleCollapsed} />
             </aside>
 
@@ -96,8 +97,8 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
             {launcherOpen ? <AdminPageLauncher groups={groups} onClose={closeLauncher} /> : null}
 
             <div className={cn('flex min-h-dvh min-w-0 flex-col', collapsed ? 'lg:pl-[64px]' : 'lg:pl-[250px]')}>
-                <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
-                    <div className="flex min-h-14 min-w-0 items-center gap-2 px-3 md:gap-3 md:px-5">
+                <header className="sticky top-0 z-30 border-b border-line bg-white">
+                    <div className="flex min-h-14 min-w-0 items-center gap-2 px-3 md:px-5">
                         <button type="button" onClick={() => setMobilePath(pathname)} aria-label="Open admin menu" aria-expanded={mobileOpen} aria-haspopup="dialog"
                             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line focus-visible:outline-2 focus-visible:outline-navy-500 lg:hidden">
                             <Menu className="h-5 w-5" aria-hidden />
@@ -108,6 +109,11 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
                             <span className="hidden sm:inline">Find an admin page</span>
                             <kbd className="hidden rounded border border-line bg-white px-1 py-0.5 text-[10px] xl:inline">Ctrl K</kbd>
                         </button>
+
+                        <div className="hidden min-w-0 max-w-[220px] flex-1 border-l border-line pl-3 sm:block" role="group" aria-label="Current workspace section">
+                            <span className="block truncate text-[10px] font-semibold uppercase tracking-wide text-ink-soft">{context?.group ?? 'Workspace'}</span>
+                            <span className="block truncate text-xs font-bold leading-tight text-navy-800">{context?.item.label ?? 'Admin workspace'}</span>
+                        </div>
 
                         {actor.permissions.includes('analytics.view') ? <form action="/admin/search" className="hidden min-w-0 max-w-xs flex-1 xl:block">
                             <label htmlFor="admin-student-search" className="sr-only">Test student search</label>
@@ -126,9 +132,9 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
                                 className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-ink-soft lg:h-10 lg:w-10 hover:text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-500">
                                 <Icon name="BellRing" className="h-4 w-4" />
                             </AdminRouteLink> : null}
-                            <div className="flex min-w-0 items-center gap-1 rounded-xl border border-line p-1 sm:gap-2 sm:px-2">
-                                <span aria-hidden="true" className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-navy text-[10px] font-bold text-white">{initials(actor.name)}</span>
-                                <span className="hidden min-w-0 leading-tight sm:block">
+                            <div className="flex min-w-0 items-center gap-1 rounded-xl border border-line sm:gap-2 sm:p-1 sm:px-2">
+                                <span title={actor.name} aria-hidden="true" className="hidden h-7 w-7 shrink-0 place-items-center rounded-full bg-navy text-[10px] font-bold text-white min-[380px]:grid">{initials(actor.name)}</span>
+                                <span className="hidden min-w-0 leading-tight xl:block">
                                     <span className="block max-w-[120px] truncate text-xs font-bold text-ink">{actor.name}</span>
                                     <span className="block max-w-[120px] truncate text-[10px] capitalize text-ink-soft">{actor.roles.join(', ').replace(/_/g, ' ')}</span>
                                 </span>
@@ -140,8 +146,13 @@ export function AdminShell({ actor, badges, branding, children }: AdminShellProp
                             </div>
                         </div>
                     </div>
+                    <div className="flex min-h-7 min-w-0 items-center gap-2 border-t border-line/70 bg-page/50 px-3 py-1 sm:hidden" role="group" aria-label="Current workspace section">
+                        <span className="shrink-0 text-[10px] font-semibold text-ink-soft">{context?.group ?? 'Workspace'}</span>
+                        <Icon name="ChevronRight" className="h-3 w-3 shrink-0 text-ink-soft" />
+                        <span className="min-w-0 truncate text-xs font-bold text-navy-800">{context?.item.label ?? 'Admin workspace'}</span>
+                    </div>
                 </header>
-                <main id="admin-main" tabIndex={-1} className="min-w-0 flex-1 px-3 py-4 outline-none md:px-5 md:py-6">{children}</main>
+                <main id="admin-main" tabIndex={-1} className="min-w-0 flex-1 px-3 py-4 outline-none md:px-5 md:py-5 xl:px-7">{children}</main>
             </div>
         </div>
     );

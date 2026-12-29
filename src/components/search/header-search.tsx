@@ -44,17 +44,21 @@ function HeaderSearchForLocation() {
         <>
             <button ref={triggerRef} type="button" onClick={show} aria-label="Search"
                 aria-haspopup="dialog" aria-expanded={open} data-header-overlay-open={open} aria-controls={open ? dialogId : undefined}
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-line bg-white text-ink-soft transition-colors hover:border-navy-200 hover:text-navy-700 focus-visible:outline-2 focus-visible:outline-navy-600">
-                <Search className="h-4 w-4" aria-hidden />
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-line bg-muted/60 text-navy-700 transition-colors hover:border-navy-200 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-600 sm:max-xl:w-auto sm:max-xl:px-3 min-[1700px]:w-auto min-[1700px]:px-3">
+                <Search className="h-[18px] w-[18px]" aria-hidden />
+                <span className="hidden text-[13px] font-semibold sm:max-xl:inline min-[1700px]:inline">Search</span>
             </button>
 
             {open && <Portal>
                 <div data-header-overlay className="fixed inset-0 z-[80]">
-                    <button type="button" aria-hidden="true" tabIndex={-1} onClick={close} className="absolute inset-0 bg-navy-900/45 backdrop-blur-[2px]" />
+                    <button type="button" aria-hidden="true" tabIndex={-1} onClick={close} className="absolute inset-0 bg-navy-900/50" />
                     <div ref={setPanel} id={dialogId} role="dialog" aria-modal="true" aria-label="Site search" tabIndex={-1}
                         className="absolute left-1/2 top-[max(1rem,env(safe-area-inset-top),8dvh)] max-h-[calc(100dvh-max(1rem,8dvh,env(safe-area-inset-top))-max(1rem,env(safe-area-inset-bottom)))] w-[min(680px,calc(100vw-24px))] min-w-0 -translate-x-1/2 overflow-y-auto overscroll-contain rounded-panel border border-line bg-white p-3 shadow-pop outline-none sm:p-4">
                         <div className="mb-3 flex min-w-0 items-center justify-between gap-2">
-                            <h2 className="min-w-0 break-words text-sm font-bold text-ink">Search Admission Sathi</h2>
+                            <div className="min-w-0">
+                                <h2 className="break-words font-display text-lg font-extrabold text-ink">Search Admission Sathi</h2>
+                                <p className="mt-0.5 text-xs text-ink-soft">Find colleges, courses, exams and admission guides.</p>
+                            </div>
                             <button type="button" onClick={close} aria-label="Close search" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink-soft hover:bg-muted focus-visible:outline-2 focus-visible:outline-navy-600">
                                 <X className="h-5 w-5" aria-hidden />
                             </button>

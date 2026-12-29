@@ -31,6 +31,33 @@ describe('homepage artwork and markup efficiency', () => {
         expect(image.getAttribute('src')).not.toContain('w=1920');
     });
 
+    it('uses a bounded compact artwork slot without undersizing configured custom imagery', () => {
+        expect(heroImageSizes(true, true, true)).toContain('175px, 116px');
+        expect(heroImageSizes(true, false, true)).toContain('calc(100vw - 34px)');
+        const { container, rerender } = render(<HeroArtwork desktop={{ url: BUNDLED_HERO_IMAGE, alt: 'Students' }} mobile={{ url: BUNDLED_HERO_IMAGE, alt: 'Students' }} withForm compact />);
+        expect(container.firstElementChild).toHaveClass('h-24', 'sm:h-36', 'lg:row-start-1', 'lg:col-start-2');
+        expect(screen.getByRole('img', {name: 'Students'}).getAttribute('sizes')).toContain('116px');
+        rerender(<HeroArtwork desktop={{ url: '/custom.png', alt: 'Custom' }} mobile={{ url: '/custom.png', alt: 'Custom' }} withForm compact />);
+        expect(container.firstElementChild).toHaveClass('h-40', 'sm:h-52');
+        expect(screen.getByRole('img', {name: 'Custom'}).getAttribute('sizes')).toContain('calc(100vw - 34px)');
+    });
+
+    it('keeps the premium hero readable and search before artwork and optional contact', () => {
+        const hero = section('hero', heroConfigSchema.parse({ headingBeforeHighlight: 'Find your future', highlightText: 'with confidence', heroImage: {url: BUNDLED_HERO_IMAGE, alt:'Students'}, form:{title:'Request guidance',submitLabel:'Request'} }));
+        const quickActions = section('quick_actions', quickActionsConfigSchema.parse({cards:[{title:'Colleges',url:'/colleges',icon:'Building2'},{title:'Courses',url:'/courses',icon:'GraduationCap'}]}));
+        const { container } = render(<HeroSection hero={hero} quickActions={quickActions} showQuickActions formContent={<form aria-label="Opt-in guidance" />} />);
+        const heading = screen.getByRole('heading',{name:'Find your future with confidence'});
+        const search = screen.getByRole('textbox',{name:'Search admissions'});
+        const artwork = screen.getByRole('img',{name:'Students'});
+        expect(heading).toHaveClass('text-white');
+        expect(heading.querySelector('span')).toHaveClass('text-orange-200');
+        expect(search.compareDocumentPosition(artwork) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        const journey = screen.getByRole('region',{name:'Choose your next step'});
+        expect(journey.querySelector('ul')).toHaveClass('grid-cols-2');
+        expect(journey.compareDocumentPosition(container.querySelector('[data-home-callback-form]')!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.getAllByRole('form',{name:'Opt-in guidance'})).toHaveLength(1);
+    });
+
     it('uses native media-selected art direction and preserves distinct CMS alt descriptions', () => {
         const { container, rerender } = render(<HeroArtwork desktop={{ url: '/desktop.png', alt: 'Shared' }} mobile={{ url: '/mobile.png', alt: 'Shared' }} withForm={false} />);
         expect(container.querySelectorAll('img')).toHaveLength(1);

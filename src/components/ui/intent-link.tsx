@@ -2,7 +2,7 @@ import type { ComponentProps } from 'react';
 import Link from 'next/link';
 import { publicPrefetchMode } from '@/lib/public-link-prefetch';
 import { IntentPrefetchLink } from './intent-prefetch-link';
-import { HomePrefetchLink } from './home-prefetch-link';
+import { HomePrefetchLink, ViewportPrefetchLink } from './home-prefetch-link';
 
 /**
  * Keep public navigation responsive without eagerly rendering every link in
@@ -21,8 +21,11 @@ export function IntentLink(props: Omit<ComponentProps<typeof Link>, 'prefetch' |
         const { href: _href, ...homeProps } = props;
         return <HomePrefetchLink {...homeProps} />;
     }
+    if (mode === 'viewport' && typeof href === 'string') {
+        return <ViewportPrefetchLink {...props} href={href} />;
+    }
     if (mode === 'intent' && typeof href === 'string') {
         return <IntentPrefetchLink key={href} {...props} href={href} />;
     }
-    return <Link {...props} prefetch={mode === 'viewport' ? 'auto' : false} />;
+    return <Link {...props} prefetch={false} />;
 }

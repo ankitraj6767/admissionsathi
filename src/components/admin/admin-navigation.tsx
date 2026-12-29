@@ -56,8 +56,8 @@ const NavigationRow = memo(function NavigationRow({ item, current, compact, badg
         <Link href={item.href} onClick={onNavigate} aria-current={current}
             aria-label={compact ? item.label : undefined} title={compact ? item.label : undefined} aria-describedby={compact && item.badgeKey ? badgeId : undefined}
             className={cn('flex min-h-11 items-center gap-2.5 rounded-xl lg:min-h-10 px-2.5 text-[12.5px] font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-orange',
-                current ? 'bg-white/15 text-white ring-1 ring-white/15' : 'text-white/75 hover:bg-white/10 hover:text-white', compact && 'justify-center px-0')}>
-            <Icon name={item.icon} className="h-4 w-4 shrink-0" />
+                current ? 'bg-white/15 text-white shadow-[inset_3px_0_0_var(--color-orange)] ring-1 ring-white/15' : 'text-white/75 hover:bg-white/10 hover:text-white', compact && 'justify-center px-0')}>
+            <Icon name={item.icon} className={cn("h-4 w-4 shrink-0", current && "text-orange-200")} />
             {!compact ? <span className="flex-1 truncate">{item.label}</span> : null}
             {item.badgeKey ? <Suspense fallback={null}>
                 <NavigationBadge badges={badges} badgeKey={item.badgeKey} compact={compact} id={badgeId} />
@@ -90,12 +90,12 @@ export function AdminNavigation({ groups, pathname, compact = false, branding, b
                         </Suspense>
                     </Link>}
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-2 py-3">
+            <div className="min-h-0 flex-1 overflow-y-auto px-2.5 py-3">
                 {groups.map((group, index) => {
                     const activeGroup = group.items.some((item) => item.href === activeHref);
                     const expanded = compact || !closedGroups[group.label] || (activeGroup && closedGroups[group.label] !== pathname);
                     const id = baseId + '-' + index;
-                    return <section key={group.label} className="mb-2">
+                    return <section key={group.label} className="mb-3">
                         {!compact ? <button type="button" aria-expanded={expanded} aria-controls={id}
                             onClick={() => setClosedGroups((previous) => ({ ...previous, [group.label]: expanded ? pathname : undefined }))}
                             className="flex min-h-11 w-full items-center justify-between rounded-lg lg:min-h-8 px-2 text-left text-[10px] font-bold uppercase tracking-wider text-white/65 hover:bg-white/8 focus-visible:outline-2 focus-visible:outline-orange">

@@ -62,11 +62,11 @@ export function ExamDirectoryCard({ exam, asOf = new Date() }: { exam: ExamDoc; 
     const dateValue = longDateLayout ? 'mt-1 break-words text-sm font-bold text-ink sm:text-xs' : 'mt-1 break-words font-bold text-ink';
     const phase = (value: ReturnType<typeof examCalendarPhase>) => value === 'past' ? <p className="mt-1 text-xs font-medium text-ink-soft">Listed date passed</p> : value === 'today' ? <p className="mt-1 text-xs font-medium text-ink-soft">Listed date includes today (IST)</p> : value === 'future' ? <p className="mt-1 text-xs font-medium text-navy-700">Later listed date</p> : null;
     return (
-        <article className="flex h-full min-w-0 flex-col rounded-panel border border-line bg-white p-4 shadow-card transition-colors hover:border-navy-200">
+        <article className="flex h-full min-w-0 flex-col rounded-panel border border-line bg-white p-3 shadow-card transition-colors hover:border-navy-200 sm:p-4">
             <div className="flex min-w-0 items-start gap-3">
                 <IconTile icon="FileText" tone="navy" />
                 <div className="min-w-0 flex-1">
-                    <h2 className="break-words text-base font-extrabold text-navy-900"><Link href={`/exams/${exam.slug}`} className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-navy-500">{exam.shortName} {exam.examYear}</Link></h2>
+                    <h2 className="break-words font-display text-base font-extrabold text-navy-900 sm:text-lg"><Link href={`/exams/${exam.slug}`} className="inline-flex min-h-11 items-center hover:underline focus-visible:outline-2 focus-visible:outline-navy-500">{exam.shortName} {exam.examYear}</Link></h2>
                     <p className="mt-0.5 break-words text-xs text-ink-soft">{exam.name}</p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                         <Badge tone={unverified ? 'amber' : hasSnapshot || sourceForCard ? 'navy' : 'neutral'}>{unverified ? 'Awaiting verified dates at review' : hasSnapshot ? 'Reviewed issuer reference' : sourceForCard ? 'Source-linked catalogue dates' : 'Catalogue dates · verify'}</Badge>
@@ -74,7 +74,7 @@ export function ExamDirectoryCard({ exam, asOf = new Date() }: { exam: ExamDoc; 
                     </div>
                 </div>
             </div>
-            <dl className="mt-3 grid min-w-0 grid-cols-2 gap-2 rounded-xl bg-muted/40 p-3 text-xs">
+            <dl className="mt-3 grid min-w-0 grid-cols-2 gap-2 rounded-2xl border border-line bg-muted/35 p-3 text-xs">
                 <div className={dateField}>
                     <dt className="text-ink-soft">{jee ? 'Session 2 regular registration deadline' : ini ? 'Official schedule' : engineering ? 'Registration notice' : gate ? 'Registration (issuer report)' : hasSnapshot ? 'Listed registration deadline' : unverified ? 'Registration ends' : 'Recorded registration end'}</dt>
                     <dd className={dateValue}>{jee ? <time dateTime={jee.session2.regularCloses.iso}>{jee.session2.regularCloses.label}</time> : ini ? <SafeLink href={ini.keyDates} className="underline">See AIIMS Key Dates</SafeLink> : (nimcet || pending) ? unverifiedDateStatus : cat ? cat2027.status : gate ? 'Registration closed at source review' : law ? <time dateTime={law.registrationCloses.iso}>{law.registrationCloses.label}</time> : xat ? <time dateTime={xat2027.closes.iso}>{xat2027.closes.label}</time> : engineering ? engineering.registration : genericRegistrationDate}</dd>
@@ -92,9 +92,9 @@ export function ExamDirectoryCard({ exam, asOf = new Date() }: { exam: ExamDoc; 
             </dl>
             {sourceForCard?<BaseExamScheduleSource evidence={sourceForCard}/>:null}
             <p className="mt-2 text-xs leading-relaxed text-ink-soft">Date context as of {formatExamDate(asOf)} IST; confirm current applications, results and participation with the issuer.</p>
-            <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-3">
-                <Link href={`/exams/${exam.slug}/dates`} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-3 text-xs font-bold text-white">Important dates</Link>
-                <Link href={`/exams/${exam.slug}/application`} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700">Application guide</Link>
+            <div className="mt-auto flex flex-wrap gap-2 border-t border-line pt-3 [&>a]:grow [&>a]:justify-center">
+                <Link href={`/exams/${exam.slug}/dates`} className="inline-flex min-h-11 items-center rounded-xl bg-navy px-3 text-xs font-bold text-white hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Important dates</Link>
+                <Link href={`/exams/${exam.slug}/application`} className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Application guide</Link>
                 <SafeLink href={portal} className="min-h-11 rounded-xl border border-line px-3 text-xs font-bold text-navy-700" fallback={<p className="self-center text-xs text-ink-soft">Issuer website not recorded.</p>}>{hasSnapshot||unverified?'Issuer website':'Recorded issuer website'}</SafeLink>
             </div>
         </article>

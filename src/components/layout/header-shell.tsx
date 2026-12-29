@@ -22,8 +22,8 @@ export function HeaderShell({ children }: { children: React.ReactNode }) {
         <div
             data-scrolled={scrolled}
             className={cn(
-                'w-full border-b bg-white transition-shadow duration-300',
-                scrolled ? 'border-line shadow-[0_6px_20px_-14px_rgba(16,32,64,0.35)]' : 'border-transparent',
+                'w-full border-b border-line bg-white transition-shadow duration-300',
+                scrolled && 'shadow-[0_6px_20px_-14px_rgba(16,32,64,0.35)]',
             )}
         >
             {children}

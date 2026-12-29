@@ -125,3 +125,37 @@ it('groups long menus by CMS purpose and native keyboard activation exposes only
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(opener).toHaveFocus();
 });
+
+it('promotes only exact unrestricted CMS destinations, retaining labels and native new-tab links', async () => {
+    const user = userEvent.setup();
+    location.pathname = '/courses';
+    const courses = { ...leaf, id: 'courses', label: 'Programmes', url: '/courses', openInNewTab: true };
+    const exact = { ...branch, children: [courses] };
+    const restricted = { ...leaf, id: 'exam-staff', label: 'Staff exams', url: '/exams', visibility: 'staff' as const };
+    const queryOnly = { ...leaf, id: 'predictors-query', label: 'Filtered predictors', url: '/predictors?mode=rank' };
+    const privateAncestor = { ...branch, id: 'private', label: 'Staff', url: '#', visibility: 'staff' as const,
+        children: [{ ...leaf, id: 'exam-child', label: 'Exam child', url: '/exams' }] };
+    render(<MobileNav {...props} items={[exact, restricted, queryOnly, privateAncestor]} />);
+    await user.click(screen.getByRole('button', {name:'Open menu'}));
+    const rail = screen.getByRole('region', {name:'Quick discovery'});
+    expect(within(rail).getAllByRole('link')).toHaveLength(2);
+    expect(within(rail).getByRole('link', {name:'Colleges'})).toHaveAttribute('href', '/colleges');
+    const programme = within(rail).getByRole('link', {name:'Programmes'});
+    expect(programme).toHaveAttribute('href', '/courses');
+    expect(programme).toHaveAttribute('target', '_blank');
+    expect(programme).toHaveAttribute('rel','noopener noreferrer');
+    expect(programme).toHaveAttribute('aria-current','page');
+    await user.click(programme);
+    expect(screen.getByRole('dialog', {name:'Site menu'})).toBeInTheDocument();
+    await user.click(within(rail).getByRole('link', {name:'Colleges'}));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.getByRole('button', {name:'Open menu'})).toHaveFocus();
+});
+
+it('does not invent quick destinations when no exact published campus links are configured', async () => {
+    const user = userEvent.setup();
+    render(<MobileNav {...props} items={[leaf]} />);
+    await user.click(screen.getByRole('button',{name:'Open menu'}));
+    expect(screen.queryByRole('region',{name:'Quick discovery'})).toBeNull();
+    expect(screen.getByRole('link',{name:'Find my college match'})).toHaveAttribute('href','/college-match');
+});

@@ -218,16 +218,16 @@ async function HomeHeroForm({ form, options, consentText }: {
     const { courses, states } = await options;
     return <CounsellingForm title={form.title} subtitle={form.subtitle} submitLabel={form.submitLabel}
         badges={form.badges} courses={courses} states={states} showEmail={form.showEmail} showState={form.showState}
-        consentText={consentText} source="homepage_counselling_form" sourceDetail="hero" variant="dark"
-        className="rounded-[24px] lg:rounded-[28px]" />;
+        consentText={consentText} source="homepage_counselling_form" sourceDetail="hero" variant="light"
+        className="rounded-[24px] border-navy-100 shadow-card lg:rounded-[28px]" />;
 }
 
 function HeroFormFallback({ form }: { form: NonNullable<HeroConfig['form']> }) {
     const fields = 4 + Number(form.showEmail) + Number(form.showState);
-    return <div role="status" className="min-h-[30rem] rounded-[24px] bg-navy-800 p-5 text-white lg:rounded-[28px]">
+    return <div role="status" className="min-h-[30rem] rounded-[24px] border border-navy-100 bg-white p-5 text-navy-900 shadow-card lg:rounded-[28px]">
         <p className="text-sm font-semibold">Loading counselling request form…</p>
         <div aria-hidden className="mt-5 space-y-4">
-            {Array.from({ length: fields }, (_, index) => <div key={index} className="h-11 rounded-xl bg-white/15" />)}
+            {Array.from({ length: fields }, (_, index) => <div key={index} className="h-11 rounded-xl bg-muted" />)}
         </div>
     </div>;
 }
@@ -262,8 +262,9 @@ async function HomeSections({ config, settings, data }: {
     const showAi = aiSection.isEnabled && readBool(settings, 'ai.enabled', true);
     const whatsappGroupUrl = publicDestination(readString(settings, 'whatsapp.groupUrl', ''));
     const showWhatsapp = whatsappSection.isEnabled && readBool(settings, 'whatsapp.enabled', true) && Boolean(whatsappGroupUrl);
-    const hasLeftTools = topCourses.isEnabled || predictorSection.isEnabled || showGuidance;
-    const hasRightTools = compare.isEnabled || trending.isEnabled || showAi || showWhatsapp || loanPromo.isEnabled;
+    const hasLeftTools = topCourses.isEnabled || predictorSection.isEnabled;
+    const hasRightTools = compare.isEnabled || trending.isEnabled;
+    const showSupport = showAi || showWhatsapp || loanPromo.isEnabled;
     const reviewedFaqRows = faqRows.map(faq => ({ ...faq, answerHtml: replaceLegacyHomepageFaq(faq.answerHtml) }));
     const faqJsonLd =
         faqSection.isEnabled && faqSection.config.emitStructuredData
@@ -296,8 +297,6 @@ async function HomeSections({ config, settings, data }: {
                                 }))}
                             />
                         ) : null}
-
-                        {showGuidance ? <GuidanceToolsSection section={guidance} /> : null}
                     </div> : null}
                     {hasRightTools ? <div className="min-w-0 space-y-5 lg:space-y-6">
                         {compare.isEnabled ? (
@@ -320,40 +319,6 @@ async function HomeSections({ config, settings, data }: {
                                 }))}
                             />
                         ) : null}
-
-                        {showAi || showWhatsapp || loanPromo.isEnabled ? <div className="space-y-4">
-                            {showAi ? (
-                                <AiAssistantPanel
-                                    title={readString(settings, 'ai.title', aiSection.heading ?? 'Ask Admission Sathi AI')}
-                                    description={replaceLegacyHomepageCopy(readString(settings, 'ai.greeting', aiSection.description ?? ''))}
-                                    placeholder={readString(settings, 'ai.placeholder', 'Type your question…')}
-                                    suggestions={aiSection.config.suggestions}
-                                />
-                            ) : null}
-
-                            {showWhatsapp ? (
-                                <WhatsappPanel
-                                    title={readString(settings, 'whatsapp.title', whatsappSection.heading ?? '')}
-                                    description={readString(settings, 'whatsapp.description', whatsappSection.description ?? '')}
-                                    ctaLabel={whatsappSection.ctaLabel ?? 'Join Now'}
-                                    groupUrl={whatsappGroupUrl}
-                                    qrImageUrl={readString(settings, 'whatsapp.qrImageUrl', '')}
-                                    campaign={readString(settings, 'whatsapp.campaign', 'homepage_community')}
-                                    showQr={whatsappSection.config.showQr}
-                                />
-                            ) : null}
-
-
-                            {loanPromo.isEnabled ? (
-                                <LoanPromoCard
-                                    heading={loanPromo.heading ?? 'Loan Calculator'}
-                                    description={loanPromo.description}
-                                    ctaLabel={loanPromo.ctaLabel ?? 'Calculate Now'}
-                                    ctaUrl={loanPromo.ctaUrl ?? '/education-loans/calculator'}
-                                    config={loanPromo.config}
-                                />
-                            ) : null}
-                        </div> : null}
                     </div> : null}
                 </div> : null}
 
@@ -405,6 +370,45 @@ async function HomeSections({ config, settings, data }: {
                         scholarships={scholarshipRows}
                     />
                 ) : null}
+
+                {/* ---------- Planning and support tools ---------- */}
+                {(showGuidance || showSupport) ? <div className={showGuidance && showSupport
+                    ? "grid items-start gap-5 lg:gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(340px,0.48fr)]"
+                    : "grid min-w-0 gap-5"}>
+                    {showGuidance ? <GuidanceToolsSection section={guidance} /> : null}
+                    {showSupport ? <div className="space-y-4">
+                        {showAi ? (
+                            <AiAssistantPanel
+                                title={readString(settings, 'ai.title', aiSection.heading ?? 'Ask Admission Sathi AI')}
+                                description={replaceLegacyHomepageCopy(readString(settings, 'ai.greeting', aiSection.description ?? ''))}
+                                placeholder={readString(settings, 'ai.placeholder', 'Type your question…')}
+                                suggestions={aiSection.config.suggestions}
+                            />
+                        ) : null}
+
+                        {showWhatsapp ? (
+                            <WhatsappPanel
+                                title={readString(settings, 'whatsapp.title', whatsappSection.heading ?? '')}
+                                description={readString(settings, 'whatsapp.description', whatsappSection.description ?? '')}
+                                ctaLabel={whatsappSection.ctaLabel ?? 'Join Now'}
+                                groupUrl={whatsappGroupUrl}
+                                qrImageUrl={readString(settings, 'whatsapp.qrImageUrl', '')}
+                                campaign={readString(settings, 'whatsapp.campaign', 'homepage_community')}
+                                showQr={whatsappSection.config.showQr}
+                            />
+                        ) : null}
+
+                        {loanPromo.isEnabled ? (
+                            <LoanPromoCard
+                                heading={loanPromo.heading ?? 'Loan Calculator'}
+                                description={loanPromo.description}
+                                ctaLabel={loanPromo.ctaLabel ?? 'Calculate Now'}
+                                ctaUrl={loanPromo.ctaUrl ?? '/education-loans/calculator'}
+                                config={loanPromo.config}
+                            />
+                        ) : null}
+                    </div> : null}
+                </div> : null}
 
                 {/* ---------- Trust: reviews, guides, counsellors ---------- */}
                 {reviewSection.isEnabled ? (

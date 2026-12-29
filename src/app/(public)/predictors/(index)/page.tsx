@@ -28,6 +28,31 @@ const EVIDENCE_METRICS: Record<VerifiedPredictorSlug, string> = {
     'clat-college-predictor': 'Historical ranks',
 };
 
+/** Match the student's result type to a distinct task, without implying conversion. */
+const RESULT_SHORTCUTS = [
+    { id: 'predictor-marks', label: 'I have marks', detail: 'Rank evidence', icon: BarChart3 },
+    { id: 'predictor-cutoffs', label: 'I have a rank or score', detail: 'College cutoffs', icon: GraduationCap },
+    { id: 'predictor-cat', label: 'I have CAT percentiles', detail: 'Admission policy', icon: ListChecks },
+] as const;
+
+function ResultShortcuts() {
+    return (
+        <nav aria-label="Choose guidance by your result" className="grid min-w-0 grid-cols-3 gap-1.5 sm:gap-2.5">
+            {RESULT_SHORTCUTS.map(({ id, label, detail, icon: Icon }) => (
+                <a key={id} href={'#'+id} className="flex min-h-11 min-w-0 flex-col gap-1.5 rounded-xl border border-white/20 bg-white/10 px-2.5 py-2.5 text-left transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex-row sm:items-center sm:gap-3 sm:p-3">
+                    <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-white/80 sm:h-5 sm:w-5"/>
+                    <span className="min-w-0">
+                        <span className="block break-words text-xs font-bold leading-snug text-white sm:text-sm">{label}</span>
+                        <span className="mt-0.5 block break-words text-[11px] leading-snug text-white/80 sm:text-xs">{detail}</span>
+                    </span>
+                </a>
+            ))}
+        </nav>
+    );
+}
+
+const TASK_FOCUS = 'scroll-mt-3 rounded-sm text-lg font-extrabold text-navy-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600';
+
 function TaskLink({ href, label, detail }: { href: string; label: string; detail: string }) {
     return <Link href={href} className="flex min-h-11 items-center justify-between gap-2 rounded-xl border border-line p-3 text-sm font-bold text-navy-800 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">
         <span className="min-w-0">{label} <span className="block text-xs font-normal text-ink-soft">{detail}</span></span>
@@ -63,34 +88,40 @@ export default async function PredictorsPage() {
                 breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Predictors' }]}
             />
 
-            <div className="shell space-y-4 py-6">
-                <section aria-labelledby="predictor-exam-guides" className="min-w-0 rounded-2xl border border-navy-100 bg-card p-4 shadow-card sm:p-6">
-                    <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+            <div className="shell space-y-4 py-4 sm:space-y-5 sm:py-6">
+                <section aria-labelledby="predictor-exam-guides" className="min-w-0 overflow-hidden rounded-2xl border border-navy-100 bg-card shadow-card">
+                    <div className="grid min-w-0 gap-3 bg-navy-900 p-3 text-white sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:items-center">
+                        <div className="min-w-0">
+                            <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-white/80"><ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0"/> Source-aware guidance</p>
+                            <a href="#predictor-start" className="mt-1.5 inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-bold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-base">
+                                <span className="min-w-0 break-words">Choose by marks, rank or percentile</span> <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0"/>
+                            </a>
+                        </div>
+                        <ResultShortcuts />
+                    </div>
+                    <div className="p-3 sm:p-5">
                         <div className="min-w-0 max-w-3xl">
                             <p className="text-xs font-bold uppercase tracking-wide text-navy-600">Find your exam</p>
                             <h2 id="predictor-exam-guides" className="mt-1 text-xl font-extrabold text-navy-900 sm:text-2xl">{evidenceGuides.length} official evidence guides</h2>
-                            <p className="mt-2 text-sm leading-relaxed text-ink-soft">Open the exact exam and source scope. These tools are available independently of published predictor datasets. None is a prediction of admission probability.</p>
+                            <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">Open the exact exam and source scope. These tools are available independently of published predictor datasets. None is a prediction of admission probability.</p>
                         </div>
-                        <a href="#predictor-start" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 py-2 text-sm font-bold text-navy-800 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">
-                            <span className="min-w-0 break-words">Choose by marks, rank or percentile</span> <ArrowDown aria-hidden="true" className="h-4 w-4 shrink-0"/>
-                        </a>
-                    </div>
-                    <ul className="mt-4 grid min-w-0 gap-3 min-[375px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                        <ul className="mt-3 grid min-w-0 gap-2.5 min-[375px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                         {evidenceGuides.map(({slug,entry}) => (
                             <li key={slug} className="min-w-0">
-                                <Link href={`/predictors/${slug}`} aria-labelledby={slug+'-title'} aria-describedby={slug+'-metric '+slug+'-source '+slug+'-scope'} className="flex h-full min-h-11 min-w-0 flex-col rounded-xl border border-line bg-muted/50 p-3 transition-colors hover:border-navy-300 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:p-4">
+                                <Link href={`/predictors/${slug}`} aria-labelledby={slug+'-title'} aria-describedby={slug+'-metric '+slug+'-source '+slug+'-scope'} className="group flex h-full min-h-11 min-w-0 flex-col rounded-xl border border-line bg-white p-3 transition-colors hover:border-navy-300 hover:bg-navy-50/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:p-4">
                                     <div className="flex min-w-0 items-start justify-between gap-1.5">
                                         <h3 id={slug+'-title'} className="min-w-0 break-words text-sm font-extrabold text-navy-900 [overflow-wrap:anywhere] sm:text-base">{entry.exam} <span className="block text-xs font-semibold text-ink-soft">admission evidence</span></h3>
-                                        <ArrowRight aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-navy-700"/>
+                                        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-navy-50 text-navy-700 group-hover:bg-navy-100"><ArrowRight aria-hidden="true" className="h-4 w-4"/></span>
                                     </div>
-                                    <p id={slug+'-metric'} className="mt-2 self-start rounded-md border border-navy-100 bg-white px-2 py-1 text-xs font-bold text-navy-800 [overflow-wrap:anywhere]">{EVIDENCE_METRICS[slug]}</p>
+                                    <p id={slug+'-metric'} className="mt-2 self-start rounded-md bg-navy-50 px-2 py-1 text-xs font-bold text-navy-800 [overflow-wrap:anywhere]">{EVIDENCE_METRICS[slug]}</p>
                                     <p id={slug+'-source'} className="mt-2 break-words text-xs font-semibold leading-relaxed text-navy-700">{entry.source}</p>
                                     <p id={slug+'-scope'} className="mt-2 flex-1 break-words text-xs leading-relaxed text-ink-soft [overflow-wrap:anywhere]">{entry.scope}</p>
-                                    <span className="mt-3 self-start text-xs font-bold text-navy-700 underline underline-offset-2 sm:text-sm">Open evidence guide →</span>
+                                    <span className="mt-3 border-t border-line pt-2 text-xs font-bold text-navy-700 underline underline-offset-2 sm:text-sm">Open evidence guide →</span>
                                 </Link>
                             </li>
                         ))}
-                    </ul>
+                        </ul>
+                    </div>
                 </section>
 
                 <section aria-labelledby="predictor-start" className="space-y-3">
@@ -102,7 +133,7 @@ export default async function PredictorsPage() {
                         <article className="flex min-w-0 flex-col rounded-2xl border border-navy-100 bg-card p-5 shadow-card sm:p-6">
                             <div className="flex items-center gap-3">
                                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy-50 text-navy-700"><BarChart3 aria-hidden="true" className="h-6 w-6"/></span>
-                                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-navy-600">I have marks</p><h3 className="text-lg font-extrabold text-navy-900">Explore rank evidence</h3></div>
+                                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-navy-600">I have marks</p><h3 id="predictor-marks" tabIndex={-1} className={TASK_FOCUS}>Explore rank evidence</h3></div>
                             </div>
                             <p className="mt-3 text-sm leading-relaxed text-ink-soft">Use reviewed score-to-rank evidence only where comparable historical data exists.</p>
                             <ul className="mt-4 space-y-2">
@@ -115,7 +146,7 @@ export default async function PredictorsPage() {
                         <article className="flex min-w-0 flex-col rounded-2xl border border-navy-100 bg-card p-5 shadow-card sm:p-6">
                             <div className="flex items-center gap-3">
                                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-700"><GraduationCap aria-hidden="true" className="h-6 w-6"/></span>
-                                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-navy-600">I have a scorecard or rank</p><h3 className="text-lg font-extrabold text-navy-900">Compare college cutoffs</h3></div>
+                                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-navy-600">I have a scorecard or rank</p><h3 id="predictor-cutoffs" tabIndex={-1} className={TASK_FOCUS}>Compare college cutoffs</h3></div>
                             </div>
                             <p className="mt-3 text-sm leading-relaxed text-ink-soft">Match the counselling route, programme, rank list, category, quota and round. Compare your result with official historical thresholds.</p>
                             <div className="mt-4 rounded-xl bg-surface p-3">
@@ -129,7 +160,7 @@ export default async function PredictorsPage() {
                         <article className="flex min-w-0 flex-col rounded-2xl border border-navy-100 bg-card p-5 shadow-card sm:p-6 md:col-span-2 lg:col-span-1">
                             <div className="flex items-center gap-3">
                                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-600"><ListChecks aria-hidden="true" className="h-6 w-6"/></span>
-                                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-navy-600">I have CAT percentiles</p><h3 className="text-lg font-extrabold text-navy-900">Check admission policy</h3></div>
+                                <div className="min-w-0"><p className="text-xs font-bold uppercase tracking-wide text-navy-600">I have CAT percentiles</p><h3 id="predictor-cat" tabIndex={-1} className={TASK_FOCUS}>Check admission policy</h3></div>
                             </div>
                             <p className="mt-3 text-sm leading-relaxed text-ink-soft">Check published minimum requirements and, where explicitly documented, the institution’s own profile-score formula.</p>
                             <ul className="mt-4 space-y-2">

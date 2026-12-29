@@ -73,6 +73,30 @@ describe('independent official predictor guide discovery',()=>{
         expect(within(evidence).getByText('Opening & closing ranks')).toBeInTheDocument();
         expect(evidence).toHaveTextContent('None is a prediction of admission probability.');
     });
+    it('offers three exact result-type shortcuts with focusable distinct targets before the exam cards',async()=>{
+        list.mockResolvedValue([]);
+        const {container}=render(await Page());
+        const shortcuts=screen.getByRole('navigation',{name:'Choose guidance by your result'});
+        const targets=[
+            [/I have marks.*Rank evidence/,'#predictor-marks','Explore rank evidence'],
+            [/I have a rank or score.*College cutoffs/,'#predictor-cutoffs','Compare college cutoffs'],
+            [/I have CAT percentiles.*Admission policy/,'#predictor-cat','Check admission policy'],
+        ] as const;
+        expect(within(shortcuts).getAllByRole('link')).toHaveLength(3);
+        for(const [name,href,target] of targets){
+            const link=within(shortcuts).getByRole('link',{name});
+            expect(link).toHaveAttribute('href',href);
+            expect(link).toHaveClass('min-h-11','min-w-0');
+            const heading=screen.getByRole('heading',{name:target});
+            expect(heading.id).toBe(href.substring(1));
+            expect(heading).toHaveAttribute('tabindex','-1');
+            expect(heading).toHaveClass('scroll-mt-3');
+            expect(container.querySelectorAll(href)).toHaveLength(1);
+        }
+        const firstExam=screen.getByRole('link',{name:'JEE Main admission evidence'});
+        expect(shortcuts.compareDocumentPosition(firstExam)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(list).toHaveBeenCalledTimes(1);
+    });
     it('deduplicates matching CMS slugs while preserving unrelated published tool copy and link',async()=>{
         list.mockResolvedValue([{_id:'one',slug:'jee-advanced-college-predictor',name:'Legacy title',description:'Legacy promise'},
             {_id:'two',slug:'other-published',name:'Other published tool',description:'Recorded historical thresholds'}]);

@@ -64,6 +64,35 @@ export function groupNavChildren(children: NavNode[]): { label: string; items: N
     return [...groups].map(([label, items]) => ({ label, items }));
 }
 
+/** A short, task-first mobile rail derived from the actual published menu.
+ * No synthetic routes, query variants or restricted descendants are promoted.
+ * Respect editor labels, visibility, link target, and the original hierarchy. */
+const QUICK_DISCOVERY_DESTINATIONS = [
+    { href: '/colleges', icon: 'Building2' },
+    { href: '/courses', icon: 'GraduationCap' },
+    { href: '/exams', icon: 'ClipboardList' },
+    { href: '/predictors', icon: 'Target' },
+] as const;
+
+export function mobileQuickDestinations(items: NavNode[]) {
+    const found = new Map<string, NavNode>();
+    function visit(nodes: NavNode[]) {
+        for (const node of nodes) {
+            if (node.visibility !== 'public' || node.requiredPermission) continue;
+            const href = navigationHref(node);
+            if (href && QUICK_DISCOVERY_DESTINATIONS.some((destination) => destination.href === href) && !found.has(href)) {
+                found.set(href, node);
+            }
+            visit(node.children);
+        }
+    }
+    visit(items);
+    return QUICK_DISCOVERY_DESTINATIONS.flatMap((destination) => {
+        const node = found.get(destination.href);
+        return node ? [{ ...destination, node }] : [];
+    });
+}
+
 /** The cached footer is public rather than session-dependent. Keep nested
  * public destinations in CMS order while omitting restricted branches and
  * non-destination headings; don't expose restricted descendants via flattening. */

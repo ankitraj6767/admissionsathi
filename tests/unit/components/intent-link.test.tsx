@@ -120,6 +120,40 @@ describe('IntentLink', () => {
         }
     });
 
+    it('keeps primary routes cold under data saving or slow 2G, then restores AUTO on connection recovery', () => {
+        const original = Object.getOwnPropertyDescriptor(navigator, 'connection');
+        const network = Object.assign(new EventTarget(), { saveData: true, effectiveType: '4g' });
+        const add = vi.spyOn(network, 'addEventListener');
+        const remove = vi.spyOn(network, 'removeEventListener');
+        Object.defineProperty(navigator, 'connection', { configurable: true, value: network });
+        try {
+            route.pathname = '/courses';
+            const click = vi.fn((event: React.MouseEvent) => event.preventDefault());
+            const {unmount} = render(<><IntentLink href="/" onClick={click}>Home</IntentLink><IntentLink href="/colleges" onClick={click}>Colleges</IntentLink></>);
+            const links = screen.getAllByRole('link');
+            expect(links.every(link => link.getAttribute('data-prefetch') === 'false')).toBe(true);
+            expect(add).toHaveBeenCalledTimes(1);
+            fireEvent.click(links[0]); fireEvent.click(links[1], { ctrlKey: true });
+            expect(click).toHaveBeenCalledTimes(2);
+            network.saveData = false;
+            network.effectiveType = 'slow-2g';
+            act(() => network.dispatchEvent(new Event('change')));
+            expect(links.every(link => link.getAttribute('data-prefetch') === 'false')).toBe(true);
+            network.effectiveType = '4g';
+            act(() => network.dispatchEvent(new Event('change')));
+            expect(links.every(link => link.getAttribute('data-prefetch') === 'auto')).toBe(true);
+            expect(screen.getAllByRole('link')[0]).toBe(links[0]);
+            network.effectiveType = '2g';
+            act(() => network.dispatchEvent(new Event('change')));
+            expect(links.every(link => link.getAttribute('data-prefetch') === 'false')).toBe(true);
+            unmount();
+            expect(remove).toHaveBeenCalledTimes(1);
+        } finally {
+            if (original) Object.defineProperty(navigator, 'connection', original);
+            else Reflect.deleteProperty(navigator, 'connection');
+        }
+    });
+
     it('does not prefetch reused link destinations without a new intent', () => {
         const {rerender} = render(<IntentLink href="/exams/ailet">AILET</IntentLink>);
         fireEvent.focus(screen.getByRole('link'));

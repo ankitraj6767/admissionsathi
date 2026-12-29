@@ -1,6 +1,7 @@
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Card, EmptyState, SectionHeader, toneStyles } from '@/components/ui/primitives';
 import { Icon } from '@/components/ui/icon';
+import { HomeArrow } from './home-arrow';
 import { cn } from '@/lib/utils';
 import type { CourseCategoryDoc } from '@/db/models/course.model';
 import type { ResolvedSection } from '@/services/homepage.service';
@@ -14,7 +15,7 @@ export function TopCoursesSection({
     categories: Pick<CourseCategoryDoc, 'slug' | 'name' | 'subtitle' | 'themeColor' | 'icon'>[];
 }) {
     return (
-        <Card as="section" aria-labelledby="top-courses-heading" className="min-w-0">
+        <Card as="section" aria-labelledby="top-courses-heading" className="min-w-0 border-navy-100 sm:p-5">
             <SectionHeader
                 headingId="top-courses-heading"
                 title={section.heading ?? 'Explore Top Courses'}
@@ -34,18 +35,20 @@ export function TopCoursesSection({
                         <li key={category.slug}>
                             <Link
                                 href={`/courses/category/${category.slug}`}
-                                className="group flex h-full min-h-[104px] flex-col items-center justify-center gap-1.5 rounded-[14px] border border-line bg-white px-2 py-3 text-center transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-raised"
+                                className="group flex h-full min-h-[112px] min-w-0 flex-col items-start gap-2 rounded-[14px] border border-line bg-muted/35 px-3 py-3 transition-colors hover:border-navy-300 hover:bg-navy-50"
                             >
-                                <span
-                                    className={cn(
-                                        'inline-flex h-10 w-10 items-center justify-center rounded-[11px] transition-transform duration-300 group-hover:scale-105',
+                                <span className="flex w-full items-center justify-between gap-1">
+                                    <span className={cn(
+                                        'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[11px]',
                                         toneStyles[category.themeColor] ?? toneStyles.navy,
                                     )}
                                 >
                                     <Icon name={category.icon} className="h-5 w-5" strokeWidth={2.1} />
+                                    </span>
+                                    <HomeArrow className="text-navy-600" />
                                 </span>
-                                <span className="text-[12px] font-bold leading-tight text-ink">{category.name}</span>
-                                <span className="text-[9.5px] leading-tight text-ink-soft">
+                                <span className="break-words text-sm font-bold leading-tight text-ink [overflow-wrap:anywhere]">{category.name}</span>
+                                <span className="break-words text-xs leading-snug text-ink-soft [overflow-wrap:anywhere]">
                                     {category.subtitle && !/^\s*[\d,.]+\s*[KkMm]?\s*\+?\s*colleges?\s*$/i.test(category.subtitle)
                                         ? category.subtitle : 'Explore courses'}
                                 </span>

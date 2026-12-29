@@ -148,14 +148,14 @@ function DesktopNavForLocation({ items, pathname }: { items: NavNode[]; pathname
                                 }
                             }}
                             className={cn('relative flex min-h-16 items-center gap-1 whitespace-nowrap px-1.5 py-2 text-[13px] font-semibold leading-tight transition-colors focus-visible:outline-2 focus-visible:outline-navy-600 2xl:px-2 2xl:text-[13.5px]',
-                                active || open ? 'text-navy-700' : 'text-ink hover:text-navy-700')}>
+                                active || open ? 'text-navy-700 bg-navy-50/70' : 'text-ink hover:bg-navy-50/50 hover:text-navy-700')}>
                             <span className="whitespace-nowrap">{item.label}</span>
                             <ChevronDown className={cn('h-3.5 w-3.5 shrink-0 transition-transform', open && 'rotate-180')} aria-hidden />
                             {active && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-navy-700" aria-hidden />}
                         </button> : href ? <Link href={href} aria-current={isCurrentNavPage(item, pathname) ? 'page' : undefined}
                             target={item.openInNewTab ? '_blank' : undefined} rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
                             className={cn('relative flex min-h-16 items-center whitespace-nowrap px-1.5 py-2 text-[13px] font-semibold leading-tight focus-visible:outline-2 focus-visible:outline-navy-600 2xl:px-2',
-                                active ? 'text-navy-700' : 'text-ink hover:text-navy-700')}>
+                                active ? 'text-navy-700 bg-navy-50/70' : 'text-ink hover:bg-navy-50/50 hover:text-navy-700')}>
                             {item.label}
                             {active && <span className="absolute inset-x-2 bottom-0 h-[3px] rounded-t-full bg-navy-700" aria-hidden />}
                         </Link> : <span className="flex min-h-16 items-center whitespace-nowrap px-2 text-xs font-semibold text-ink-soft">{item.label}</span>}
@@ -164,16 +164,24 @@ function DesktopNavForLocation({ items, pathname }: { items: NavNode[]; pathname
                             <div id={panelId} role="group" aria-label={item.label} data-nav-panel
                                 onPointerEnter={cancelClose}
                                 className={cn('fixed z-50 min-w-0 max-w-[calc(100vw-24px)] overflow-y-auto overscroll-contain rounded-[20px] border border-line bg-white shadow-pop',
-                                    item.itemType === 'mega' ? 'left-1/2 w-[min(1080px,calc(100vw-24px))] -translate-x-1/2 p-5' : 'p-2')}
+                                    item.itemType === 'mega' ? 'left-1/2 w-[min(1080px,calc(100vw-24px))] -translate-x-1/2 p-4' : 'p-2')}
                                 style={{ top: position.top, maxHeight: position.maxHeight, ...(item.itemType === 'mega' ? {} : { left: position.left, width: position.width }) }}>
-                                {item.itemType === 'mega' ? <div className="grid grid-cols-2 gap-x-4 gap-y-4 lg:grid-cols-3 2xl:grid-cols-4">
+                                {item.itemType === 'mega' ? <>
+                                    <div className="mb-3 flex items-center justify-between gap-3 border-b border-line pb-3">
+                                        <div className="min-w-0">
+                                            <p className="text-[11px] font-bold uppercase tracking-[0.13em] text-navy-600">Explore</p>
+                                            <p className="break-words font-display text-lg font-extrabold text-ink">{item.label}</p>
+                                        </div>
+                                        <span className="hidden shrink-0 rounded-full bg-navy-50 px-3 py-1.5 text-xs font-semibold text-navy-700 sm:inline">Choose a destination</span>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-3 lg:grid-cols-3 2xl:grid-cols-4">
                                     {groupNavChildren(navBranchItems(item)).map(({ label: group, items: children }) => (
-                                        <div key={group || 'default'} className="min-w-0">
-                                            {group && <p className="mb-2 break-words text-xs font-bold uppercase tracking-wider text-ink-soft">{group}</p>}
+                                        <div key={group || 'default'} className="min-w-0 rounded-xl border border-line bg-muted/35 p-2.5">
+                                            {group && <p className="mb-1.5 break-words px-2 pt-1 text-[11px] font-bold uppercase tracking-wider text-navy-700">{group}</p>}
                                             <NavBranch items={children} pathname={pathname} onNavigate={navigate} />
                                         </div>
                                     ))}
-                                </div> : groupNavChildren(navBranchItems(item)).map(({ label, items: children }) => (
+                                </div></> : groupNavChildren(navBranchItems(item)).map(({ label, items: children }) => (
                                     <div key={label || 'default'} className="min-w-0">
                                         {label && <p className="border-t border-line px-3 pb-1 pt-3 text-xs font-bold uppercase tracking-wide text-ink-soft">{label}</p>}
                                         <NavBranch items={children} pathname={pathname} onNavigate={navigate} />

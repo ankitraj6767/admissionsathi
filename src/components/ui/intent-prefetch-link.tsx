@@ -2,16 +2,11 @@
 
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import Link from 'next/link';
+import { permitsPublicSpeculation } from '@/lib/public-prefetch-network';
 
 type Props = Omit<ComponentProps<typeof Link>, 'prefetch' | 'href' | 'unstable_dynamicOnHover'> & { href: string; intentEnabled?: boolean };
 const HOVER_INTENT_MS = 120;
 
-function permitsSpeculation() {
-    const connection = (navigator as Navigator & {
-        connection?: { saveData?: boolean; effectiveType?: string };
-    }).connection;
-    return !connection?.saveData && !['slow-2g', '2g'].includes(connection?.effectiveType ?? '');
-}
 
 /**
  * Enable Next's AUTO prefetch only after a deliberate catalogue-link intent.
@@ -43,7 +38,7 @@ export function IntentPrefetchLink({
 
     const enable = () => {
         clear();
-        if (intentEnabled && permitsSpeculation()) setIntentHref(href);
+        if (intentEnabled && permitsPublicSpeculation()) setIntentHref(href);
     };
 
     return (
@@ -53,7 +48,7 @@ export function IntentPrefetchLink({
             prefetch={intentEnabled && intentHref === href ? 'auto' : false}
             onMouseEnter={(event) => {
                 onMouseEnter?.(event);
-                if (intentEnabled && !event.defaultPrevented && intentHref !== href && permitsSpeculation()) {
+                if (intentEnabled && !event.defaultPrevented && intentHref !== href && permitsPublicSpeculation()) {
                     clear();
                     timer.current = setTimeout(enable, HOVER_INTENT_MS);
                 }

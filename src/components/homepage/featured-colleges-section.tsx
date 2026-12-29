@@ -1,5 +1,3 @@
-'use client';
-
 import { IntentLink as Link } from '@/components/ui/intent-link';
 import Image from 'next/image';
 import { IndianRupee, MapPin, TrendingUp } from 'lucide-react';
@@ -68,7 +66,7 @@ export function FeaturedCollegesSection({
             <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {colleges.map((college) => (
                     <li key={college.slug}>
-                        <article className="flex h-full flex-col rounded-[14px] border border-line bg-white p-3.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-navy-200 hover:shadow-card">
+                        <article className="flex h-full min-w-0 flex-col rounded-[16px] border border-line bg-white p-4 transition-colors hover:border-navy-300">
                             <div className="flex items-start gap-2.5">
                                 {college.logoUrl ? (
                                     <Image
@@ -88,14 +86,14 @@ export function FeaturedCollegesSection({
                                 )}
 
                                 <div className="min-w-0 flex-1">
-                                    <h3 className="break-words text-[13px] font-extrabold leading-snug text-ink">
+                                    <h3 className="break-words text-sm font-extrabold leading-snug text-ink [overflow-wrap:anywhere]">
                                         <Link href={`/colleges/${college.slug}`} className="inline-flex min-h-11 items-center hover:text-navy-700 hover:underline focus-visible:outline-2 focus-visible:outline-navy-600">
                                             {college.name}<span className="sr-only"> — college profile</span>
                                         </Link>
                                     </h3>
-                                    <p className="mt-0.5 flex items-center gap-1 text-[11px] text-ink-soft">
+                                    <p className="mt-0.5 flex items-start gap-1 text-xs text-ink-soft">
                                         <MapPin className="h-3 w-3 shrink-0" aria-hidden />
-                                        <span className="truncate">
+                                        <span className="break-words [overflow-wrap:anywhere]">
                                             {college.cityName}
                                             {college.stateName ? `, ${college.stateName}` : ''}
                                         </span>
@@ -115,7 +113,7 @@ export function FeaturedCollegesSection({
                                 ) : null}
                             </div>
 
-                            {config.showFees || config.showPlacement ? <dl className="mt-2.5 grid grid-cols-2 gap-2 border-t border-line pt-2.5 text-xs">
+                            {config.showFees || config.showPlacement ? <dl className="mt-3 grid grid-cols-2 gap-3 rounded-xl bg-muted/55 p-3 text-xs">
                                 {config.showFees ? (
                                     <div>
                                         <dt className="flex items-center gap-1 text-ink-soft">
@@ -123,7 +121,7 @@ export function FeaturedCollegesSection({
                                             Recorded fee (from)
                                         </dt>
                                         <dd className="mt-0.5 font-bold text-ink">
-                                            <Link href={`/colleges/${college.slug}/fees`} className="break-words underline decoration-line underline-offset-2 hover:decoration-navy-700">{recordedMoney(college.feeMin, college.feeCurrency)}<span className="sr-only"> — fee information</span></Link>
+                                            <Link href={`/colleges/${college.slug}/fees`} className="inline-flex min-h-11 items-center break-words underline decoration-navy-200 underline-offset-2 hover:decoration-navy-700 [overflow-wrap:anywhere]">{recordedMoney(college.feeMin, college.feeCurrency)}<span className="sr-only"> — fee information</span></Link>
                                         </dd>
                                     </div>
                                 ) : null}
@@ -134,7 +132,7 @@ export function FeaturedCollegesSection({
                                             Recorded avg package
                                         </dt>
                                         <dd className="mt-0.5 font-bold text-ink">
-                                            <Link href={`/colleges/${college.slug}/placements`} className="break-words underline decoration-line underline-offset-2 hover:decoration-navy-700">{recordedMoney(college.averagePackage, 'INR')}<span className="sr-only"> — placement information</span></Link>
+                                            <Link href={`/colleges/${college.slug}/placements`} className="inline-flex min-h-11 items-center break-words underline decoration-navy-200 underline-offset-2 hover:decoration-navy-700 [overflow-wrap:anywhere]">{recordedMoney(college.averagePackage, 'INR')}<span className="sr-only"> — placement information</span></Link>
                                             {typeof college.averagePackage === 'number' && Number.isFinite(college.averagePackage) && college.averagePackage >= 0 ? <span className="block text-[10px] font-normal text-ink-soft">{college.placementYear ?? 'Year not recorded'}</span> : null}
                                         </dd>
                                     </div>
@@ -144,9 +142,9 @@ export function FeaturedCollegesSection({
                             <div className="mt-auto pt-2.5">
                                 <Link
                                     href={`/colleges/${college.slug}/courses`}
-                                    className="inline-flex min-h-11 items-center rounded-xl border border-line px-3 text-xs font-bold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-navy-600"
+                                    className="inline-flex min-h-11 w-full items-center justify-between rounded-xl border border-navy-200 bg-navy-50 px-3 text-sm font-bold text-navy-800 hover:bg-navy-100 focus-visible:outline-2 focus-visible:outline-navy-600"
                                 >
-                                    Courses & fees
+                                    Courses & fees <span aria-hidden="true">→</span>
                                 </Link>
                             </div>
                         </article>

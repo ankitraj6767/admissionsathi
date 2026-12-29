@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { activeAdminHref, searchAdminNavigation, visibleAdminNavigation } from '@/lib/admin/navigation';
+import { activeAdminContext, activeAdminHref, adminWorkspaceShortcuts, searchAdminNavigation, visibleAdminNavigation } from '@/lib/admin/navigation';
 import { ADMIN_NAV } from '@/config/admin-nav';
 import { ADMIN_RESOURCES } from '@/config/admin-resources';
 
@@ -16,6 +16,19 @@ describe('admin navigation visibility', () => {
         expect(searchAdminNavigation(groups, 'exam dates').map((item) => item.href)).toEqual(['/admin/exam-dates']);
         expect(activeAdminHref('/admin/exam-dates/123', groups)).toBe('/admin/exam-dates');
         expect(activeAdminHref('/admin/users/123', groups)).toBeUndefined();
+    });
+    it('uses only visible menu labels for nested route context, never private record IDs', () => {
+        const groups = visibleAdminNavigation(['exam.read']);
+        expect(activeAdminContext('/admin/exams/source-review', groups)).toMatchObject({ group: 'Catalogue', item: { label: 'Exam source review' } });
+        expect(activeAdminContext('/admin/exams/synthetic-record-id', groups)).toMatchObject({ group: 'Catalogue', item: { label: 'Exams' } });
+        expect(activeAdminContext('/admin/leads/private-id', groups)).toBeUndefined();
+    });
+    it('prioritizes accessible work and supports specialized roles without exposing unauthorized destinations', () => {
+        const shortcuts = adminWorkspaceShortcuts(visibleAdminNavigation(['lead.read', 'college.read', 'exam.read', 'counselling.read', 'users.read']));
+        expect(shortcuts.map(item => item.href)).toEqual(['/admin/leads', '/admin/catalogue-quality', '/admin/counselling', '/admin/exams']);
+        const settingsOnly = adminWorkspaceShortcuts(visibleAdminNavigation(['settings.manage']));
+        expect(settingsOnly.map(item => item.href)).toEqual(['/admin/settings']);
+        expect(adminWorkspaceShortcuts(visibleAdminNavigation([]))).toEqual([]);
     });
     it('allows both required permission and optional any-of permissions', () => {
         const custom = [{ label: 'Test', items: [{ label: 'Combined', href: '/admin/test', icon: 'Shield', permission: 'exam.read' as const, permissionsAny: ['exam.manage' as const, 'college.read' as const] }] }];
