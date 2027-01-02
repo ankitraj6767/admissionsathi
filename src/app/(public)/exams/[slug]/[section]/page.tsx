@@ -16,6 +16,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
 import { IniCetJanuary2027Schedule } from '@/components/exams/ini-cet-january-2027-schedule';
 import { JeeMain2027Fee, JeeMain2027Schedule } from '@/components/exams/jee-main-2027-schedule';
+import { JeeMain2027CityChangeNotice } from '@/components/exams/jee-main-2027-city-change-notice';
 import { MatDecember2026Schedule } from '@/components/exams/mat-december-2026-schedule';
 import { Unverified2027Schedule } from '@/components/exams/unverified-2027-schedule';
 import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule } from '@/config/exam-calendar-2027';
@@ -172,6 +173,7 @@ export default async function ExamSectionPage({
                         Confirm the cycle, category, exact fee and deadline using the conducting body’s official notice; unrecorded dates are not evidence that an application is closed.
                     </p>
                 ) : null}
+                {verifiedSchedule && ['dates', 'application', 'admit-card'].includes(section) ? <JeeMain2027CityChangeNotice /> : null}
                 {catScheduleSection && !hasSourcedDates ? <Cat2027Schedule /> : null}
                 {iniScheduleSection ? <IniCetJanuary2027Schedule schedule={iniScheduleSection} showExam={section !== 'dates' || !hasSourcedDates} /> : null}
                 {pendingScheduleSection && !hasSourcedDates ? <Unverified2027Schedule cycle={pendingScheduleSection} /> : null}

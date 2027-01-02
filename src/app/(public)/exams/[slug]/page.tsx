@@ -20,6 +20,7 @@ import { PageHeader } from '@/components/shared/page-header';
 import { ExamTabs } from '@/components/exams/exam-tabs';
 import { IniCetJanuary2027Schedule } from '@/components/exams/ini-cet-january-2027-schedule';
 import { JeeMain2027Fee, JeeMain2027Schedule } from '@/components/exams/jee-main-2027-schedule';
+import { JeeMain2027CityChangeNotice } from '@/components/exams/jee-main-2027-city-change-notice';
 import { MatDecember2026Schedule } from '@/components/exams/mat-december-2026-schedule';
 import { Unverified2027Schedule } from '@/components/exams/unverified-2027-schedule';
 import { iniCetJanuary2027Schedule, jeeMain2027Schedule, pending2027Schedule } from '@/config/exam-calendar-2027';
@@ -154,6 +155,7 @@ export default async function ExamDetailPage({ params }: { params: Promise<{ slu
                             </div>
                             <div className="p-4 sm:p-5">
                                 <p className="text-sm leading-relaxed text-ink-soft">{hasSourcedDates ? 'Issuer-linked catalogue dates are shown below with their cited notices; check for changes before applying.' : hasSpecialSchedule ? 'Review the cycle-specific source or pending-status notice below before planning your application.' : baseSource ? 'Source-linked recorded catalogue dates are shown below. Check the cited issuer notice for changes.' : keyDates.length || hasBaseExamDates(exam) ? 'Listed or previously recorded catalogue dates are not issuer-verified here. Confirm the current schedule directly with the conducting body.' : 'No examination dates are recorded in our catalogue for this cycle. Check the conducting body for current notices.'}</p>
+                                {verifiedSchedule ? <div className="mt-3"><JeeMain2027CityChangeNotice nested /></div> : null}
                                 <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                                     <SafeLink href={portalHref} className="col-span-full min-h-11 rounded-xl bg-navy px-3 py-2 text-sm font-bold text-white hover:bg-navy-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600 sm:col-span-1" fallback={<span className="col-span-full flex min-h-11 items-center rounded-xl border border-line bg-muted/50 px-3 py-2 text-xs text-ink-soft sm:col-span-1">Official portal not recorded.</span>}>Open official portal</SafeLink>
                                     <Link href={`/exams/${exam.slug}/application`} className="inline-flex min-h-11 min-w-0 items-center break-words rounded-xl border border-line px-3 py-2 text-sm font-semibold text-navy-700 hover:bg-navy-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-600">Application guide →</Link>
